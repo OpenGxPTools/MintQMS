@@ -297,6 +297,15 @@
                     {
                         <div class="form-text text-warning"><i class="bi bi-exclamation-triangle-fill"></i> @L["GMP note: with the four-eyes rule off, one person can do and approve the same work."]</div>
                     }
+                    <div class="form-check mt-3">
+                        <input asp-for="EnforceFourEyesPV" class="form-check-input" disabled="@dis" />
+                        <label asp-for="EnforceFourEyesPV" class="form-check-label"></label>
+                    </div>
+                    <div class="form-text">@L["Pharmacovigilance has its own switch: the person who completed a case's evaluation cannot approve it, the person who did a signal's assessment cannot confirm or refute it, and the person who prepared a periodic report cannot submit it. Turn off only if your pharmacovigilance function is one person, and record that decision in your pharmacovigilance procedures."]</div>
+                    @if (!Model.EnforceFourEyesPV)
+                    {
+                        <div class="form-text text-warning"><i class="bi bi-exclamation-triangle-fill"></i> @L["GVP note: with this rule off, one person can do and approve the same pharmacovigilance work."]</div>
+                    }
                 </div>
             </div>
             <div class="mb-3 row">

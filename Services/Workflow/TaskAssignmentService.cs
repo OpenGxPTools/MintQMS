@@ -68,7 +68,8 @@ namespace OpenQMS.Services.Workflow
             _users = users;
         }
 
-        public static bool IsWorkflowModule(string? module) => module != null && WorkflowRules.Modules.ContainsKey(module);
+        public static bool IsWorkflowModule(string? module) =>
+            module != null && WorkflowRules.Modules.TryGetValue(module, out var m) && m.Assignment;
 
         public async Task<object?> LoadRecordAsync(string module, int id)
         {
@@ -111,10 +112,11 @@ namespace OpenQMS.Services.Workflow
         public static string DisplayName(AppUser u) =>
             string.IsNullOrWhiteSpace($"{u.FirstName}{u.LastName}") ? u.Email ?? u.UserName ?? "" : $"{u.FirstName} {u.LastName}".Trim();
 
-        public Task<bool> FourEyesOnPublicAsync() => FourEyesOnAsync();
+        public Task<bool> FourEyesOnPublicAsync(string module) => FourEyesOnAsync(module);
 
-        private async Task<bool> FourEyesOnAsync() =>
-            (await _db.SystemSettings.FindAsync(1))?.EnforceFourEyes ?? true;
+        // The general switch, or the pharmacovigilance switch for the PV modules (FourEyes.IsOn).
+        private async Task<bool> FourEyesOnAsync(string module) =>
+            FourEyes.IsOn(await _db.SystemSettings.FindAsync(1), module);
 
         /// <summary>
         /// Active users who may do at least one task of a stage of the record (default: its current stage): they hold one
@@ -129,7 +131,7 @@ namespace OpenQMS.Services.Workflow
             if (tasks.Count == 0)
                 return new List<AppUser>();
 
-            var fourEyes = await FourEyesOnAsync();
+            var fourEyes = await FourEyesOnAsync(module);
             var byRole = new Dictionary<string, HashSet<int>>();
             foreach (var role in tasks.SelectMany(t => t.Roles).Distinct())
                 byRole[role] = (await _users.GetUsersInRoleAsync(role)).Select(u => u.Id).ToHashSet();
@@ -171,10 +173,10 @@ namespace OpenQMS.Services.Workflow
             var roles = (await _users.GetRolesAsync(user)).ToHashSet();
             if (!IsActive(user) || roles.Contains(Constants.ReadOnlyRole))
                 return (_, _) => false;
-            var fourEyes = await FourEyesOnAsync();
+            var settings = await _db.SystemSettings.FindAsync(1);
             return (module, record) => WorkflowRules.TasksFrom(module, StateOf(record), record).Any(t =>
                 (t.Roles.Any(roles.Contains) || (t.AlsoUserIn is { } f && FourEyes.IsUser(FourEyes.Value(record, f), user)))
-                && (!fourEyes || FourEyes.ExcludedReason(module, t, record, user) == null));
+                && (!FourEyes.IsOn(settings, module) || FourEyes.ExcludedReason(module, t, record, user) == null));
         }
 
         /// <summary>Current assignments of a module by record (any stage; match the record's state when showing one).</summary>
@@ -297,7 +299,7 @@ namespace OpenQMS.Services.Workflow
             var changed = false;
 
             // Four-eyes: refuse a plan that names one person for two steps the rule keeps apart (it would fail later).
-            if (await FourEyesOnAsync())
+            if (await FourEyesOnAsync(module))
             {
                 int Who(int stage) => byStage.TryGetValue(stage, out var e) ? e.UserId
                                     : existing.TryGetValue(stage, out var c) ? c.AssignedToUserId : 0;

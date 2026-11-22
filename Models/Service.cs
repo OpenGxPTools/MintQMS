@@ -35,6 +35,9 @@ namespace OpenQMS.Models
 
         [Display(Name = "Approved On")]
         public DateTime? ApprovedOn { get; set; }
+        /// <summary>Who submitted the record for review (the four-eyes rule keeps them out of its approval).</summary>
+        public string? SubmittedBy { get; set; }
+        public DateTime? SubmittedOn { get; set; }
 
         public bool IsLocked { get; set; }
         public bool IsDeleted { get; set; } = false;

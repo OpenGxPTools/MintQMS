@@ -94,6 +94,11 @@ namespace OpenQMS.Models
         [Display(Name = "Enforce Four-Eyes Rule")]
         public bool EnforceFourEyes { get; set; } = true;
 
+        // The same rule for pharmacovigilance (adverse-event approval, signal decision, PSUR submission), with its own
+        // switch so a site with a one-person PV function can turn it off there while Quality keeps it on.
+        [Display(Name = "Enforce Four-Eyes Rule in Pharmacovigilance")]
+        public bool EnforceFourEyesPV { get; set; } = true;
+
         [Display(Name = "Password Expiry (days)")]
         [Range(0, 365)]
         public int PasswordExpiryDays { get; set; } = 90;   // 0 = disabled

@@ -70,7 +70,7 @@ namespace OpenQMS.Services.Workflow
             var names = await NamesAsync(current.Select(t => t.AssignedBy));
 
             var items = new List<WorkItem>();
-            foreach (var m in WorkflowRules.Modules.Values.Where(m => onlyModule == null || m.Name == onlyModule))
+            foreach (var m in WorkflowRules.AssignmentModules.Where(m => onlyModule == null || m.Name == onlyModule))
             {
                 foreach (var record in await LoadWaitingAsync(m))
                 {

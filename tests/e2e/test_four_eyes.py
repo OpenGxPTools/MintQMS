@@ -18,6 +18,8 @@ from workflow_lib import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = json.load(open(os.path.join(HERE, "..", "..", "Resources", "Workflow", "workflow-rules.json"), encoding="utf-8"))
+# Pharmacovigilance (its own switch; cases need their linked records to be valid): test_pv_four_eyes.py
+RULES["modules"] = [m for m in RULES["modules"] if m.get("fourEyesSetting") != "PV"]
 BASE = json.load(open(os.path.join(HERE, "baseline", "workflow_baseline.json"), encoding="utf-8"))
 X = "fe-x@e2e.local"     # did the work
 Y = "fe-y@e2e.local"     # someone else with the same role
@@ -32,8 +34,8 @@ def as_user(email):
 
 
 def spec_for(ctrl, action):
-    return next((m for m in MODULES if m["ctrl"] == ctrl and any(a == action for a, _, _ in m["steps"])), None) \
-        or next(m for m in MODULES if m["ctrl"] == ctrl and any(a == action for _, a, _ in m["returns"]))
+    return next((m for m in MODULES + REF_MODULES if m["ctrl"] == ctrl and any(a == action for a, _, _ in m["steps"])), None) \
+        or next(m for m in MODULES + REF_MODULES if m["ctrl"] == ctrl and any(a == action for _, a, _ in m["returns"]))
 
 
 def extra_for(m, action):
@@ -88,7 +90,8 @@ def try_as(m, cid, action, extra, email):
 # ── 1. the rules file matches the role matrix of the baseline ───────────────────────────────────────
 names = {"Deviations": ["Deviations"], "Complaints": ["Complaints"], "Capas": ["CAPA"], "Changes": ["Change Control"],
          "Audits": ["Audits"], "Risks": ["Risk"], "Maintenances": ["Maintenance"], "AppDocuments": ["Documents"],
-         "Suppliers": ["Suppliers", "Suppliers (qualification)"]}
+         "Suppliers": ["Suppliers", "Suppliers (qualification)"],
+         **{m["ctrl"]: [] for m in REF_MODULES}}   # reference data: not in the 1.1.0 baseline, measured live (1b)
 for mod in RULES["modules"]:
     for st in mod["steps"]:
         key = f'{st["action"]}@{st["from"]}'

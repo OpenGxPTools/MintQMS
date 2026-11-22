@@ -143,7 +143,7 @@ namespace OpenQMS.ViewComponents
                 RecordId = recordId,
                 Rows = rows,
                 CanAssign = canAssign,
-                FourEyesOn = await _svc.FourEyesOnPublicAsync(),
+                FourEyesOn = await _svc.FourEyesOnPublicAsync(module),
                 RaiserId = FourEyesRaiser(module, record) is { } raiser ? (await _users.FindByNameAsync(raiser) ?? await _users.FindByEmailAsync(raiser))?.Id : null,
                 OpenDialog = canAssign && HttpContext.Request.Query.ContainsKey("plan"),
                 Next = next,

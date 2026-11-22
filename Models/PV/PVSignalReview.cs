@@ -30,6 +30,11 @@ namespace OpenQMS.Models
         [Display(Name = "Reviewed By")]
         public string? ReviewedBy { get; set; }
 
+        /// <summary>Who did the assessment: the last person to change the assessment notes, or else whoever put the
+        /// signal under review; cleared when it goes back to Open. The four-eyes rule keeps them out of the decision.</summary>
+        public string? AssessedBy { get; set; }
+        public DateTime? AssessedOn { get; set; }
+
         [Display(Name = "Conclusion")]
         public SignalConclusion? Conclusion { get; set; }
 

@@ -260,6 +260,14 @@ whoever is assigned to the step (§2.10).
 | Documents | Approve | the document's author |
 | Suppliers | Approve; Qualify | whoever submitted the assessment |
 | Suppliers | Suspend (from *Pending Suspension*); Cancel (from *Pending Cancellation*) | whoever recommended the suspension or cancellation in the assessment |
+| Reference data (Products, Materials, Processes, Assets, Services, Customers) | Approve | whoever submitted it for review or made the last change |
+| Adverse events ¹ | Approve | whoever completed the evaluation |
+| Signal review ¹ | Confirm; Refute | whoever did the assessment (last changed the assessment notes, or put the signal under review) |
+| Periodic reports (PSUR) ¹ | Submit Report | whoever prepared the report (sent it for review) |
+
+¹ Pharmacovigilance has its **own switch**, *Enforce Four-Eyes Rule in Pharmacovigilance* (§11.2), so a site whose
+pharmacovigilance function is one person can turn it off there while Quality keeps the rule. It is on by default,
+also after an upgrade.
 
 - **The person who raised the record** (deviations, complaints, CAPA, changes, risks) may approve or close it,
   **provided its acceptance was signed by someone else**. If they also signed the acceptance, the approval is
@@ -268,7 +276,8 @@ whoever is assigned to the step (§2.10).
   undoes, so the rule compares with whoever did the current version of the work; earlier attempts stay in the
   audit trail.
 - **Not covered:** send-backs, administrative re-opens, suspensions and cancellations decided directly by a
-  manager, and the modules not listed above (Batch Release has its own Authorised-Person rules, §6.3).
+  manager, and the modules not listed above (Batch Release has its own Authorised-Person rules, §6.3; Regulatory
+  Intelligence and Licences & Certifications record the authority's decisions).
 - **On by default.** An Administrator can turn the rule off in *Settings → System Settings → Security Policy →
   Enforce Four-Eyes Rule* (§11.2), for a site too small to separate these duties. The change is logged, and the
   settings page then warns that one person can do and approve the same work. Your procedures should say whether
@@ -361,7 +370,7 @@ relevant operational roles; final approval is more tightly restricted. Read-Only
 | Pharmacovigilance / RI / Licences | Regulatory (RU/RM) | **Admin / Regulatory Manager / Regulatory User** (Quality Manager can also move Signal Reviews and Periodic Reports) |
 | Documents | any user (author) | **Quality Manager / Authorised Person / Administrator** (approve/issue) |
 | Training | Admin/QM/RegM/Trainer/AP (assign); trainees (acknowledge) | Trainer/QM/Admin (verify competency) |
-| Reference data (Products, etc.) | Quality User / QM / Admin | **Quality Manager / Authorised Person / Administrator** (approve) |
+| Reference data (Products, etc.) | Quality User / QM / Admin | **Quality Manager / Authorised Person** (approve, four-eyes) |
 | Users / Roles / Settings | view: Admin/QM/RegM/Auditor | **Administrator only** (manage) |
 
 Operations User and Commercial User cannot open the Regulatory modules (Pharmacovigilance, Regulatory
@@ -1110,10 +1119,10 @@ CAPAs and periodic reports (PSURs). A case locks when it is approved.
 | Step | Move | Rule |
 |---|---|---|
 | Submit for Review | Draft → Under Medical Review | Needs the four minimum case elements (below); serious cases also need Day 0 |
-| Complete Evaluation | Under Medical Review → Pending Approval | Needs the medical narrative; blocked if a reportable serious case has passed its reporting deadline with no submission date recorded |
+| Complete Evaluation | Under Medical Review → Pending Approval | Needs the medical narrative; blocked if a reportable serious case has passed its reporting deadline with no submission date recorded. Records who completed the evaluation (cleared again by Send Back or Reject) |
 | Send Back | Under Medical Review or Pending Approval → Draft | Optional comment |
 | Reject | Pending Approval → Under Medical Review | Optional comment |
-| Approve | Pending Approval → Approved | Locks the case |
+| Approve | Pending Approval → Approved | Locks the case; records the approver. **Four-eyes:** not by whoever completed the evaluation (§2.9) |
 | Close Case | Approved → Closed | |
 | Void | Any unlocked case → Voided | Approved and closed cases cannot be voided |
 
@@ -1232,6 +1241,9 @@ records the term, the date it was detected and the number of cases.
 - **Edit** (assignee, assessment notes, conclusion): Administrator, Regulatory Manager, Regulatory User.
 - **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User. Moves are
   audit-logged but not electronically signed.
+- **Four-eyes (§2.9):** whoever did the assessment cannot Confirm or Refute the signal. MintQMS records the assessor
+  as the person who last changed the assessment notes, or else the person who put the signal under review; moving
+  it back to Open clears it.
 
 **Record lifecycle.**
 
@@ -1294,8 +1306,10 @@ reporting period, linking the adverse-event cases it covers, review, submission 
    produces an Excel workbook of the report details and all linked cases (seriousness, causality,
    expectedness, regulatory status), as input to the report document. Upload the report and supporting files
    under **Attachments**.
-4. **Under Review:** move it for review; send it back to In Preparation if changes are needed.
-5. **Submit Report** (signed) when sent to the authority. Then record the authority's reference number.
+4. **Under Review:** move it for review (MintQMS records who prepared it); send it back to In Preparation if
+   changes are needed.
+5. **Submit Report** (signed) when sent to the authority — by **someone other than the person who prepared it**
+   (four-eyes, §2.9). Then record the authority's reference number.
 6. **Accept Report** (signed) when the authority acknowledges or accepts it. The report is then locked: it can
    no longer be edited and attachments cannot be added.
 
@@ -1690,13 +1704,13 @@ and Customers**. They behave identically, so they are documented together.
 records refer to — for example a deviation about a product, or a release against a product specification. Records
 **lock once approved**, so approved reference data cannot be silently changed.
 
-**Who can do what** (Read-Only views only; these registers do **not** require an electronic signature):
+**Who can do what** (Read-Only views only; **approval is electronically signed**):
 
 | Action | Who can do it |
 |---|---|
 | Create / Edit / Submit for review | Quality User, Quality Manager, Administrator |
-| Send back to draft | Quality Manager, Authorised Person, Administrator |
-| **Approve; Make Obsolete** | **Quality Manager, Authorised Person, Administrator** |
+| Send back to draft | Quality Manager, Authorised Person, Administrator (Customers: Quality Manager, Administrator) |
+| **Approve** (signed; the previous version becomes **Obsolete**) | **Quality Manager, Authorised Person** — not the person who submitted it for review or made the last change (four-eyes rule, §2.9) |
 | Upload / remove documents on the record | Quality User, Quality Manager, Administrator |
 | Delete record (early states) | Quality Manager, Administrator |
 
@@ -1704,18 +1718,22 @@ records refer to — for example a deviation about a product, or a release again
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for review | Draft → Under Review | QU/QM/Admin |
-| Approve | Draft/Under Review → Approved (locks) | **QM/AP/Admin** |
+| Submit for review | Draft → Under Review (records who submitted it) | QU/QM/Admin |
+| Approve | Under Review → Approved (locks) | **QM/AP**, signed |
 | Send back to draft | Under Review → Draft | QM/AP/Admin |
-| Make obsolete | Approved → Obsolete | **QM/AP/Admin** |
+| Previous version | Approved → Obsolete, when its new revision is approved | automatic |
 
 **Step-by-step walkthrough.**
 1. **Create.** *Reference Data → (Products / Materials / …) → Create.* Enter the record's details and attach any
    controlling documents. It starts in **Draft**.
-2. **Submit for review** (→ Under Review) where a review step is used.
-3. **Approve.** A Quality Manager/Administrator **Approves** the record; it **locks** and is stamped with the
-   approver and date.
-4. **Maintain.** Edit early-state records as needed; **Make Obsolete** when a record is superseded or retired.
+2. **Submit for review** (→ Under Review). MintQMS records who submitted it.
+3. **Approve.** Another person — a Quality Manager or the Authorised Person — checks the record and **Approves**
+   it with their e-mail and password; it **locks** and is stamped with the approver and date. Under the four-eyes
+   rule (§2.9) the person who submitted it for review, or who made the last change, cannot approve it: this is the
+   second check on the accuracy of the data (product specifications, for example, become the acceptance criteria of
+   Batch Release). The Administrator, a technical role, does not approve reference data.
+4. **Maintain.** Edit early-state records as needed. Editing an approved record starts a new revision; when that
+   is approved, the previous version becomes **Obsolete**.
 
 **Per-register notes.** *Products* carry specifications, strengths and types; *Customers* add a dashboard and link
 to complaints; *Services, Assets, Processes* and *Materials* carry linked documents and connect to the quality
@@ -1727,8 +1745,8 @@ an approved record is **locked**, changing one means unlocking it, editing and r
 documents, reference data does not keep a separate copy of each prior version; its change history is the
 record's **audit log**, which captures every field-level change with who made it and when.
 
-**Notes.** Unlike the quality and regulatory workflows, approving reference data is **role-gated but not
-electronically signed** — appropriate to lower-ceremony reference records (a point to capture in SOPs/validation).
+**Notes.** Approval is electronically signed and under the four-eyes rule; submitting and sending back are not
+signed. Reference data has no task assignment (§2.10).
 
 ---
 
@@ -1836,6 +1854,10 @@ retried after 1, 5, 15, 60 and 240 minutes, then marked failed.
 of §2.9. Turning it off lets one person do and approve the same work; the page then shows a GMP warning, and the
 change is logged like every other setting. After an upgrade from an earlier version, a record already half-way
 through may need a different person for its next acceptance or approval.
+**Security Policy → Enforce Four-Eyes Rule in Pharmacovigilance** (on by default, also after an upgrade) does the
+same for adverse-event approval, signal decisions and PSUR submission (§2.9), independently of the general switch:
+a site whose pharmacovigilance function is one person can turn it off there (the page then shows a GVP warning)
+while Quality keeps the rule. Logged like every other setting.
 **Display Preferences → Site Time Zone** sets the time zone in which every date/time is shown — screens, audit
 trails, exports and watermarks — and the "today" used for due and overdue flags; stored time-stamps are not
 changed. Choose your site's own time zone from the full world list (a new installation starts on UTC; an
@@ -1947,7 +1969,7 @@ Points of behaviour that are deliberate and worth knowing when you write procedu
 
 | Topic | Behaviour |
 |---|---|
-| Independent approval (four-eyes rule) | Enforced on the signed steps listed in §2.9 while *Enforce Four-Eyes Rule* is on (the default). The person who raised a record may approve it when someone else signed its acceptance. Batch Release, PV, Regulatory Intelligence, Licences & Certifications, Training and reference data are not covered by this rule: there, enforce independence through role assignment and review. |
+| Independent approval (four-eyes rule) | Enforced on the signed steps listed in §2.9 while *Enforce Four-Eyes Rule* is on (the default). The person who raised a record may approve it when someone else signed its acceptance. Pharmacovigilance follows its own switch. Batch Release (Authorised Person only), Regulatory Intelligence, Licences & Certifications and Training are not covered by this rule: there, enforce independence through role assignment and review. |
 | Task assignment | Information for accountability, never a permission: it does not change who may sign. The roles offered for each step come from the same rules file as the four-eyes rule (`Resources/Workflow/workflow-rules.json`, built into the program), which the automated tests check against the real role checks. |
 | Regulatory modules (PV, Regulatory Intelligence, Licences & Certifications) | Most roles can view these records; workflow actions are limited to Administrator, Regulatory Manager and Regulatory User. |
 | Supplier approval | Approve and Qualify are limited to Administrator, Quality Manager and Authorised Person. |

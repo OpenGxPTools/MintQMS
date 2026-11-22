@@ -9,6 +9,7 @@ using OpenQMS.Services;
 using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Models.ViewModels;
+using OpenQMS.Services.Workflow;
 using static OpenQMS.Models.Service;
 
 using static OpenQMS.Localization.RecordText;
@@ -95,7 +96,7 @@ namespace OpenQMS.Controllers
 
             try
             {
-                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
                 if (!isAuthorized)
                 {
                     TempData["WorkflowError"] = this.T("You do not have permission to perform this action.");
@@ -120,6 +121,13 @@ namespace OpenQMS.Controllers
                 if (service.Status != ServiceStatus.UnderReview)
                 {
                     TempData["WorkflowError"] = this.T("Only services under review can be approved.");
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                // Four-eyes rule: not by whoever submitted it for review or made the last change
+                if (await this.RefusalAsync("Services", "Details", service) is { } fourEyes)
+                {
+                    TempData["WorkflowError"] = fourEyes;
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
@@ -172,6 +180,8 @@ namespace OpenQMS.Controllers
             }
 
             service.Status = ServiceStatus.UnderReview;
+            service.SubmittedBy = _userManager.GetUserName(User);
+            service.SubmittedOn = DateTime.UtcNow;
             _context.Service.Update(service);
             AddAuditLog(service.Id, "Submitted for review", "Draft", "UnderReview");
             await _context.SaveChangesAsync();

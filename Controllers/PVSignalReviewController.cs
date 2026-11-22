@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OpenQMS.Data;
 using OpenQMS.Models;
+using OpenQMS.Services.Workflow;
 
 namespace OpenQMS.Controllers
 {
@@ -133,6 +134,11 @@ namespace OpenQMS.Controllers
             // Status is driven by the workflow actions on the Details page, not the Edit form;
             // Edit only captures the assessment (assignee, notes, conclusion).
             existing.AssignedTo = signal.AssignedTo;
+            if (existing.AssessmentNotes != signal.AssessmentNotes)
+            {
+                existing.AssessedBy = _userManager.GetUserName(User);   // the assessment's author (four-eyes)
+                existing.AssessedOn = DateTime.UtcNow;
+            }
             existing.AssessmentNotes = signal.AssessmentNotes;
             existing.Conclusion = signal.Conclusion;
 
@@ -160,8 +166,28 @@ namespace OpenQMS.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            // Four-eyes (pharmacovigilance switch): whoever did the assessment cannot confirm or refute the signal
+            if (await this.RefusalAsync("PVSignalReview", "Transition", signal, (int)newStatus) is { } fourEyes)
+            {
+                TempData["Error"] = fourEyes;
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
             var oldStatus = signal.Status.ToString();
             signal.Status = newStatus;
+
+            // Who did the assessment: set when the signal is put under review (unless the notes' author is known),
+            // cleared when it goes back to Open.
+            if (newStatus == PVSignalReview.SignalStatus.UnderReview && string.IsNullOrEmpty(signal.AssessedBy))
+            {
+                signal.AssessedBy = _userManager.GetUserName(User);
+                signal.AssessedOn = DateTime.UtcNow;
+            }
+            else if (newStatus == PVSignalReview.SignalStatus.Open)
+            {
+                signal.AssessedBy = null;
+                signal.AssessedOn = null;
+            }
 
             // Keep the conclusion aligned with a confirm/refute decision.
             if (newStatus == PVSignalReview.SignalStatus.Confirmed)

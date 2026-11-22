@@ -76,6 +76,12 @@ namespace OpenQMS.Services.Workflow
             [JsonPropertyName("raisedOnField")] public string RaisedOnField { get; set; } = "";
             /// <summary>The record's own target/due date field (optional), shown when a step has no due date.</summary>
             [JsonPropertyName("targetDateField")] public string? TargetDateField { get; set; }
+            /// <summary>false: the module has four-eyes rules only — no task assignment, work lists or report rows
+            /// (reference data).</summary>
+            [JsonPropertyName("assignment")] public bool Assignment { get; set; } = true;
+            /// <summary>"PV": the four-eyes rule of this module follows System Settings → Enforce Four-Eyes Rule in
+            /// Pharmacovigilance instead of the general switch.</summary>
+            [JsonPropertyName("fourEyesSetting")] public string? FourEyesSetting { get; set; }
             [JsonPropertyName("steps")] public List<Step> Steps { get; set; } = new();
         }
 
@@ -88,10 +94,13 @@ namespace OpenQMS.Services.Workflow
 
         public static IReadOnlyDictionary<string, Module> Modules => _modules.Value;
 
+        /// <summary>The modules with task assignment (work lists, Responsibilities box, Task Assignments report).</summary>
+        public static IEnumerable<Module> AssignmentModules => Modules.Values.Where(m => m.Assignment);
+
         /// <summary>The step a module's action performs from a given state, or null.</summary>
-        public static Step? Find(string module, string action, int fromState) =>
+        public static Step? Find(string module, string action, int fromState, int? toState = null) =>
             Modules.TryGetValue(module, out var m)
-                ? m.Steps.FirstOrDefault(s => s.Action == action && s.From == fromState)
+                ? m.Steps.FirstOrDefault(s => s.Action == action && s.From == fromState && (toState == null || s.To == toState))
                 : null;
 
         /// <summary>The forward steps (tasks) a record can take from its current state.</summary>

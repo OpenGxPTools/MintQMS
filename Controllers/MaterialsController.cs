@@ -31,6 +31,7 @@ using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Models.ViewModels;
 using OpenQMS.Services;
+using OpenQMS.Services.Workflow;
 using static OpenQMS.Models.Material;
 using static OpenQMS.Models.Process;
 using static OpenQMS.Models.Product;
@@ -142,7 +143,7 @@ namespace OpenQMS.Controllers
 
             try
             {
-                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
                 if (!isAuthorized)
                 {
                     TempData["WorkflowError"] = this.T("You do not have permission to perform this action.");
@@ -167,6 +168,13 @@ namespace OpenQMS.Controllers
                 if (material.Status != Material.MaterialStatus.UnderReview)
                 {
                     TempData["WorkflowError"] = this.T("Only materials under review can be approved.");
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                // Four-eyes rule: not by whoever submitted it for review or made the last change
+                if (await this.RefusalAsync("Materials", "Details", material) is { } fourEyes)
+                {
+                    TempData["WorkflowError"] = fourEyes;
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
@@ -224,6 +232,8 @@ namespace OpenQMS.Controllers
             }
 
             material.Status = Material.MaterialStatus.UnderReview;
+            material.SubmittedBy = _userManager.GetUserName(User);
+            material.SubmittedOn = DateTime.UtcNow;
             _context.Material.Update(material);
             AddAuditLog(material.Id, "Submitted for review", "Draft", "UnderReview");
             await _context.SaveChangesAsync();

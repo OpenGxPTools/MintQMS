@@ -487,6 +487,12 @@ namespace OpenQMS.Migrations
                     b.Property<int?>("AccessPathwayRecordId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ApprovedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ApprovedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("Causality")
                         .HasColumnType("INTEGER");
 
@@ -498,6 +504,12 @@ namespace OpenQMS.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("Day0Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EvaluatedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("EvaluatedOn")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("EvaluationDate")
@@ -912,6 +924,12 @@ namespace OpenQMS.Migrations
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal>("Version")
                         .HasColumnType("TEXT");
@@ -2566,6 +2584,12 @@ namespace OpenQMS.Migrations
                     b.Property<string>("Street")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("TradingName")
                         .HasColumnType("TEXT");
 
@@ -4146,6 +4170,12 @@ namespace OpenQMS.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("Version")
                         .HasColumnType("TEXT");
 
@@ -4550,6 +4580,12 @@ namespace OpenQMS.Migrations
                     b.Property<DateTime?>("PeriodStart")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PreparedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PreparedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("ProductId")
                         .HasColumnType("INTEGER");
 
@@ -4650,6 +4686,12 @@ namespace OpenQMS.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("AssessedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("AssessedOn")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("AssessmentNotes")
                         .HasColumnType("TEXT");
@@ -4771,6 +4813,12 @@ namespace OpenQMS.Migrations
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal>("Version")
                         .HasColumnType("TEXT");
@@ -4968,6 +5016,12 @@ namespace OpenQMS.Migrations
 
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal>("Version")
                         .HasColumnType("TEXT");
@@ -6874,6 +6928,12 @@ namespace OpenQMS.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("SubmittedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("Version")
                         .HasColumnType("TEXT");
 
@@ -7809,6 +7869,9 @@ namespace OpenQMS.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("EnforceFourEyes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EnforceFourEyesPV")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("FatalAEReportingDays")

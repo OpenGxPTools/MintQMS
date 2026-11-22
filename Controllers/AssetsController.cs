@@ -31,6 +31,7 @@ using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Models.ViewModels;
 using OpenQMS.Services;
+using OpenQMS.Services.Workflow;
 using static OpenQMS.Models.Asset;
 using static OpenQMS.Models.Process;
 
@@ -137,7 +138,7 @@ namespace OpenQMS.Controllers
 
             try
             {
-                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+                var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
                 if (!isAuthorized)
                 {
                     TempData["WorkflowError"] = this.T("You do not have permission to approve.");
@@ -162,6 +163,13 @@ namespace OpenQMS.Controllers
                 if (asset.Status != AssetStatus.UnderReview)
                 {
                     TempData["WorkflowError"] = this.T("Only assets under review can be approved.");
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                // Four-eyes rule: not by whoever submitted it for review or made the last change
+                if (await this.RefusalAsync("Assets", "Details", asset) is { } fourEyes)
+                {
+                    TempData["WorkflowError"] = fourEyes;
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
@@ -219,6 +227,8 @@ namespace OpenQMS.Controllers
             }
 
             asset.Status = AssetStatus.UnderReview;
+            asset.SubmittedBy = _userManager.GetUserName(User);
+            asset.SubmittedOn = DateTime.UtcNow;
             _context.Asset.Update(asset);
             AddAuditLog(asset.Id, "Submitted for review", "Draft", "UnderReview");
             await _context.SaveChangesAsync();

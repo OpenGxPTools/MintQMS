@@ -21,7 +21,8 @@ namespace OpenQMS.Services.Workflow
         {
             "EvaluatedBy", "ResolvedBy", "Complaints.ActionBy", "AssessedBy", "Suppliers.AssessedBy", "ImplementedBy",
             "Audits.ConductedBy", "Audits.ReviewedBy", "Risks.ReviewedBy", "Maintenances.PerformedBy",
-            "AppDocuments.AuthoredBy", "raiser",
+            "AppDocuments.AuthoredBy", "raiser", "SubmittedBy", "EditedBy",
+            "Pharmacovigilance.EvaluatedBy", "PreparedBy", "PVSignalReview.AssessedBy",
         };
         private static readonly string[] ReasonTexts = new[] { /* i18n */
             "you submitted the evaluation", "you submitted the resolution", "you submitted the evaluation",
@@ -29,6 +30,8 @@ namespace OpenQMS.Services.Workflow
             "you started the audit", "you submitted the report for review", "you submitted the mitigation for review",
             "you started the work", "you are the author of this document",
             "you raised this record and its acceptance was not signed by someone else",
+            "you submitted it for review", "you made the last change to it",
+            "you completed the evaluation", "you prepared the report", "you did the assessment",
         };
         private static readonly Dictionary<string, string> Reasons =
             ReasonKeys.Zip(ReasonTexts).ToDictionary(p => p.First, p => p.Second);
@@ -38,15 +41,20 @@ namespace OpenQMS.Services.Workflow
         /// under the four-eyes rule; null when the step may be signed. Call it after the signature has been verified
         /// and before the record is changed.
         /// </summary>
-        public static async Task<string?> RefusalAsync(this Controller controller, string module, string action, object record)
+        public static Task<string?> RefusalAsync(this Controller controller, string module, string action, object record) =>
+            controller.RefusalAsync(module, action, record, null);
+
+        /// <summary>As above, for an action that can lead to more than one state (e.g. a signal's Transition to
+        /// Confirmed or Refuted): <paramref name="toState"/> picks the step.</summary>
+        public static async Task<string?> RefusalAsync(this Controller controller, string module, string action, object record, int? toState)
         {
-            var step = WorkflowRules.Find(module, action, StateOf(record));
+            var step = WorkflowRules.Find(module, action, StateOf(record), toState);
             if (step?.FourEyes is not { } rule)
                 return null;
 
             var services = controller.HttpContext.RequestServices;
             var settings = await services.GetRequiredService<ApplicationDbContext>().SystemSettings.FindAsync(1);
-            if (!(settings?.EnforceFourEyes ?? true))
+            if (!IsOn(settings, module))
                 return null;
 
             var user = await services.GetRequiredService<UserManager<AppUser>>().GetUserAsync(controller.User);
@@ -55,6 +63,13 @@ namespace OpenQMS.Services.Workflow
 
             return ExcludedReason(module, step, record, user) is { } reason ? Message(controller, reason) : null;
         }
+
+        /// <summary>Whether the rule is enforced for this module: the general switch, or the pharmacovigilance switch
+        /// for the modules whose rules name it (fourEyesSetting "PV").</summary>
+        public static bool IsOn(SystemSettings? settings, string module) =>
+            WorkflowRules.Modules.TryGetValue(module, out var m) && m.FourEyesSetting == "PV"
+                ? settings?.EnforceFourEyesPV ?? true
+                : settings?.EnforceFourEyes ?? true;
 
         /// <summary>
         /// Why the four-eyes rule excludes this user from signing this step of this record (English reason, a

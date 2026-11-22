@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Services;
+using OpenQMS.Services.Workflow;
 
 namespace OpenQMS.Controllers
 {
@@ -1030,6 +1031,13 @@ namespace OpenQMS.Controllers
             if (!validation.Success)
             {
                 TempData["Error"] = this.TError(validation);
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            // Four-eyes (pharmacovigilance switch): e.g. whoever completed the evaluation cannot approve the case
+            if (await this.RefusalAsync("Pharmacovigilance", ControllerContext.ActionDescriptor.ActionName, ae) is { } fourEyes)
+            {
+                TempData["Error"] = fourEyes;
                 return RedirectToAction(nameof(Details), new { id });
             }
 

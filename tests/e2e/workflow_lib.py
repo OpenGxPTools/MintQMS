@@ -192,6 +192,17 @@ MODULES += [
 
 
 
+# Reference data (1.3.0): four-eyes on approval only — no task assignment, not part of the 1.1.0 baseline walk.
+REF_MODULES = [
+    dict(name=ctrl, ctrl=ctrl, table=table, uniq=uniq, prefix=prefix, audit="MasterDataAuditLog", audit_key="ParentId",
+         email_f="InputEmail", pwd_f="InputPassword", init={"Status": 0, "IsLocked": 0, "Version": 0.1},
+         steps=[("SubmitForReview", {}, 3), ("Details", {}, 1)], returns=[(3, "SendBackToDraft", {})])
+    for ctrl, table, uniq, prefix in [("Products", "Product", "ProductId", "PRD-FE"), ("Materials", "Material", "MaterialId", "MAT-FE"),
+                                      ("Processes", "Process", "ProcessId", "PRC-FE"), ("Assets", "Asset", "AssetId", "AST-FE"),
+                                      ("Services", "Service", "ServiceId", "SRV-FE"), ("Customers", "Customer", "CustomerId", "CUS-FE")]
+]
+
+
 def four_eyes(on):
     """Switch System Settings → Enforce Four-Eyes Rule (the settings row exists from the first start)."""
     exec_sql("update SystemSettings set EnforceFourEyes=?", (1 if on else 0,))

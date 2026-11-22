@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Services;
+using OpenQMS.Services.Workflow;
 
 using static OpenQMS.Localization.RecordText;
 
@@ -567,6 +568,13 @@ namespace OpenQMS.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            // Four-eyes (pharmacovigilance switch): whoever prepared the report cannot submit it
+            if (await this.RefusalAsync("PVPeriodicReports", ControllerContext.ActionDescriptor.ActionName, report) is { } fourEyes)
+            {
+                TempData["Error"] = fourEyes;
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
             // Stamp the submission date when the report is submitted.
             if (to == PVPeriodicReport.PSURStatus.Submitted)
                 report.SubmissionDate ??= SiteTime.Today;
@@ -580,6 +588,17 @@ namespace OpenQMS.Controllers
         {
             var oldStatus = report.Status.ToString();
             report.Status = newStatus;
+            // Who prepared the report (four-eyes on its submission); preparing it again starts afresh.
+            if (newStatus == PVPeriodicReport.PSURStatus.UnderReview)
+            {
+                report.PreparedBy = _userManager.GetUserName(User);
+                report.PreparedOn = DateTime.UtcNow;
+            }
+            else if (newStatus == PVPeriodicReport.PSURStatus.InPreparation)
+            {
+                report.PreparedBy = null;
+                report.PreparedOn = null;
+            }
             AddAuditLog(report.Id, "Status Changed", oldStatus, newStatus.ToString());
             await _context.SaveChangesAsync();
         }

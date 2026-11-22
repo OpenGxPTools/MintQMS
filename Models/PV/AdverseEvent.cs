@@ -127,6 +127,13 @@ namespace OpenQMS.Models
         [Display(Name = "Modified By")]
         public string? ModifiedBy { get; set; }
 
+        /// <summary>Who completed the evaluation (moved the case to Pending Approval); cleared when the case is sent back.
+        /// The four-eyes rule keeps them out of the approval.</summary>
+        public string? EvaluatedBy { get; set; }
+        public DateTime? EvaluatedOn { get; set; }
+        public string? ApprovedBy { get; set; }
+        public DateTime? ApprovedOn { get; set; }
+
         [Display(Name = "Modified On")]
         public DateTime? ModifiedOn { get; set; }
 

@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+**Pharmacovigilance: four-eyes rule, with its own switch**
+
+- **Adverse events:** whoever completed the evaluation cannot approve the case. Complete Evaluation records the
+  evaluator (cleared again by Send Back or Reject, so whoever evaluates again counts); Approve records the approver.
+- **Signal review:** whoever did the assessment cannot confirm or refute the signal. The assessor is the person
+  who last changed the assessment notes, or else who put the signal under review; back to Open clears it.
+- **Periodic reports (PSUR):** whoever prepared the report (sent it for review) cannot submit it to the authority.
+- New setting **System Settings → Security Policy → Enforce Four-Eyes Rule in Pharmacovigilance**, on by default
+  (also after an upgrade), independent of the general switch: a site whose pharmacovigilance function is one person
+  can turn it off there while Quality keeps the rule. Changes are logged. The adverse-event reporting clock is not
+  affected: the report to the authority is recorded before the case is approved.
+- Database change: who-and-when fields on adverse events (evaluation, approval), signals (assessment) and periodic
+  reports (preparation), and the new setting.
+
+**Reference data: four-eyes on approval**
+
+- Approving a Product, Material, Process, Asset, Service or Customer record is refused when signed by the person
+  who submitted it for review or made the last change to it (the four-eyes rule, PIC/S Annex 11 §6: a second check
+  on the accuracy of critical data — product specifications become the acceptance criteria of Batch Release).
+  Covered by the existing *Enforce Four-Eyes Rule* setting.
+- Approval is for the **Quality Manager** and the **Authorised Person**: the Administrator, a technical role, no
+  longer approves reference data (the button is not shown and the action is refused).
+- Submit for Review now records who submitted the record and when. Database change: two fields on each of the six
+  reference-data tables.
+- No task assignment for reference data (rules file: `"assignment": false`).
+- User guide §9 corrected: reference-data approval *is* electronically signed, and only a record under review can
+  be approved.
+
 - Release Certification Statements: the **Change History** box is always shown. Before the first change it says
   that no statement has been changed yet (it used to be hidden until then, so it was hard to find).
 

@@ -253,6 +253,8 @@ names = {"Deviations": "Deviations", "Complaints": "Complaints", "Capas": "CAPA"
          "Risks": "Risk", "Maintenances": "Maintenance", "AppDocuments": "Documents", "Suppliers": "Suppliers"}
 bad = []
 for mod in rules["modules"]:
+    if mod["module"] not in names:
+        continue   # reference data (four-eyes only, no assignment): checked by test_reference_four_eyes.py
     walk = {(w["from"], w["action"]): w["changed"] for w in base[names[mod["module"]]]["walk"]}
     for st in mod["steps"]:
         if st.get("records") and (st["from"], st["action"]) in walk and st["records"] not in walk[(st["from"], st["action"])]:

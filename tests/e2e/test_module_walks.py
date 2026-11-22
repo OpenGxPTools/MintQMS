@@ -11,6 +11,7 @@ from workflow_lib import module, new_record, row, run, NOW, FUTURE, four_eyes
 s = login()
 get(s, "/Settings")
 four_eyes(False)          # walks are signed by one Administrator; the four-eyes rule has its own suite
+exec_sql("update SystemSettings set EnforceFourEyesPV=0")   # likewise in pharmacovigilance (test_pv_four_eyes.py)
 
 
 def says(text, english):
@@ -578,4 +579,5 @@ if spec:
     check("Products: specification line removed", q1("select Id from ProductSpecLines where Id=?", (spec["Id"],)) is None)
 
 four_eyes(True)
+exec_sql("update SystemSettings set EnforceFourEyesPV=1")
 sys.exit(summary())

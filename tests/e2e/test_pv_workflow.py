@@ -21,6 +21,8 @@ exec_sql("insert into AEPatient (AdverseEventId, PatientIdentifier) values (?, '
 exec_sql("insert into AESuspectProduct (AdverseEventId, ProductName) values (?, 'E2E Product')", (ae,))
 
 s = login()
+# one Administrator signs every step; the PV four-eyes rule has its own suite (test_pv_four_eyes.py)
+exec_sql("update SystemSettings set EnforceFourEyesPV=0")
 status = lambda: q1("select Status from AdverseEvent where Id=?", (ae,))["Status"]
 names = {0: "Draft", 1: "UnderMedicalReview", 2: "PendingApproval", 3: "Approved", 4: "Closed", 5: "Voided"}
 
@@ -47,4 +49,5 @@ post_form(s, f"/Pharmacovigilance/Reject/{ae}", f"/Pharmacovigilance/Details/{ae
           {"email": ADMIN, "pwd": "wrong-password", "comment": "x"})
 check("Reject with a wrong password is refused", names.get(status()) == "PendingApproval", names.get(status()))
 
+exec_sql("update SystemSettings set EnforceFourEyesPV=1")
 sys.exit(summary())

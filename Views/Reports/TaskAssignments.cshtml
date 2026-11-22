@@ -27,7 +27,7 @@
         .Select(g => new { g.Key.Module, g.Key.ModuleName, Stage = g.First().StageValue, Count = g.Count(),
                            Oldest = g.Min(i => i.RaisedOn) })
         .OrderBy(g => g.ModuleName).ThenBy(g => g.Stage.ToString()).ToList();
-    var modules = OpenQMS.Services.Workflow.WorkflowRules.Modules.Values.OrderBy(m => L[m.DisplayName].Value).ToList();
+    var modules = OpenQMS.Services.Workflow.WorkflowRules.AssignmentModules.OrderBy(m => L[m.DisplayName].Value).ToList();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">

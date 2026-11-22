@@ -45,6 +45,11 @@ namespace OpenQMS.Models
         [Display(Name = "Created On")]
         public DateTime CreatedOn { get; set; }
 
+        /// <summary>Who prepared the report (moved it to Under Review); cleared when it goes back to preparation.
+        /// The four-eyes rule keeps them out of its submission.</summary>
+        public string? PreparedBy { get; set; }
+        public DateTime? PreparedOn { get; set; }
+
         public virtual ICollection<AERegulatoryReport>? LinkedAECases { get; set; }
         public virtual ICollection<PVPsurAuditLog>? AuditLogs { get; set; }
         public virtual ICollection<PSURAttachment>? Attachments { get; set; }

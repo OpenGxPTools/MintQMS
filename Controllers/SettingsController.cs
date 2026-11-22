@@ -143,6 +143,7 @@ namespace OpenQMS.Controllers
             LogChange(settings.SeriousAEReportingDays.ToString(), model.SeriousAEReportingDays.ToString(), "SeriousAEReportingDays", changedBy, now);
             LogChange(settings.FatalAEReportingDays.ToString(), model.FatalAEReportingDays.ToString(), "FatalAEReportingDays", changedBy, now);
             LogChange(settings.EnforceFourEyes.ToString(), model.EnforceFourEyes.ToString(), "EnforceFourEyes", changedBy, now);
+            LogChange(settings.EnforceFourEyesPV.ToString(), model.EnforceFourEyesPV.ToString(), "EnforceFourEyesPV", changedBy, now);
             LogChange(settings.PasswordExpiryDays.ToString(), model.PasswordExpiryDays.ToString(), "PasswordExpiryDays", changedBy, now);
             LogChange(settings.PasswordHistoryCount.ToString(), model.PasswordHistoryCount.ToString(), "PasswordHistoryCount", changedBy, now);
             LogChange(settings.IdleTimeoutMinutes.ToString(), model.IdleTimeoutMinutes.ToString(), "IdleTimeoutMinutes", changedBy, now);
@@ -201,6 +202,7 @@ namespace OpenQMS.Controllers
             settings.SeriousAEReportingDays         = model.SeriousAEReportingDays;
             settings.FatalAEReportingDays           = model.FatalAEReportingDays;
             settings.EnforceFourEyes                = model.EnforceFourEyes;
+            settings.EnforceFourEyesPV              = model.EnforceFourEyesPV;
             settings.PasswordExpiryDays             = model.PasswordExpiryDays;
             settings.PasswordHistoryCount           = model.PasswordHistoryCount;
             settings.IdleTimeoutMinutes             = model.IdleTimeoutMinutes;

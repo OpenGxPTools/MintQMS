@@ -131,6 +131,24 @@ namespace OpenQMS.Services
             ae.ModifiedBy = performedBy;
             ae.ModifiedOn = DateTime.UtcNow;
 
+            // Who did the evaluation and the approval (four-eyes). A case sent back is evaluated again, so the
+            // previous evaluator no longer counts.
+            if (newStatus == AdverseEvent.AEStatus.PendingApproval)
+            {
+                ae.EvaluatedBy = performedBy;
+                ae.EvaluatedOn = DateTime.UtcNow;
+            }
+            else if (newStatus is AdverseEvent.AEStatus.UnderMedicalReview or AdverseEvent.AEStatus.Draft)
+            {
+                ae.EvaluatedBy = null;
+                ae.EvaluatedOn = null;
+            }
+            else if (newStatus == AdverseEvent.AEStatus.Approved)
+            {
+                ae.ApprovedBy = performedBy;
+                ae.ApprovedOn = DateTime.UtcNow;
+            }
+
             _context.AEAuditLog.Add(new AEAuditLog
             {
                 AdverseEventId = ae.Id,
