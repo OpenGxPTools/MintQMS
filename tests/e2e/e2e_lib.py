@@ -177,4 +177,5 @@ def _test_accounts():
         pass   # no database yet (e.g. --help); the tests that need these accounts will say so
 
 
-_test_accounts()
+if not os.environ.get("E2E_NO_TEST_ACCOUNTS"):   # a trial database (launcher) keeps its Administrator pure
+    _test_accounts()
