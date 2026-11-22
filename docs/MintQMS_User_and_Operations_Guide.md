@@ -1815,7 +1815,8 @@ eligibility), password policy and cool-down periods — and the **batch-release 
 - **System Settings:** **view** — Administrator, Quality Manager, Regulatory Manager, Authorised Person, Auditor;
   **save changes** — **Administrator only**. Changes are logged.
 - **Release Certification Statements:** **view** — Administrator, Quality Manager, Auditor; **edit** —
-  **Administrator only**. Changes are logged.
+  **Administrator only**. Changes are logged: the **Change History** box at the bottom of the page lists every
+  change, newest first, with who made it, when, and the old and new wording (before the first change it says so).
 
 **How to use.** *Settings → System Settings* to review configuration; an Administrator makes and saves changes,
 which are recorded in the settings audit log. The page covers the organisation's name, address and logo; display

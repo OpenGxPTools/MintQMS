@@ -103,10 +103,14 @@
 @{
     var auditLogs = ViewBag.AuditLogs as List<ReleaseCertSettingAuditLog> ?? new List<ReleaseCertSettingAuditLog>();
 }
-@if (auditLogs.Any())
-{
-    <div class="card mb-4">
-        <div class="card-header fw-semibold"><i class="fas fa-history me-1"></i>@L["Change History"]</div>
+<div class="card mb-4">
+    <div class="card-header fw-semibold"><i class="fas fa-history me-1"></i>@L["Change History"]</div>
+    @if (!auditLogs.Any())
+    {
+        <div class="card-body small text-muted">@L["No statement has been changed yet. Each change will be listed here with the old and new wording."]</div>
+    }
+    else
+    {
         <div class="card-body p-0">
             <table class="table table-sm table-hover mb-0">
                 <thead class="table-light">
@@ -137,8 +141,8 @@
                 </tbody>
             </table>
         </div>
-    </div>
-}
+    }
+</div>
 
 @if (canEdit)
 {

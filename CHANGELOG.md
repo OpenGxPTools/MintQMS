@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Release Certification Statements: the **Change History** box is always shown. Before the first change it says
+  that no statement has been changed yet (it used to be hidden until then, so it was hard to find).
+
 ## MintQMS 1.2.1 (2026-11-22)
 
 A small update to 1.2.0: batch-release decisions are reserved to the Authorised Person, and one bundled library
