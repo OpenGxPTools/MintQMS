@@ -39,9 +39,9 @@ Copyright (C) 2022-2025  C-realize IT Services SRL (https://www.c-realize.com)
     bool isQU = isQM || User.IsInRole(Constants.QualityUserRole);
 
     bool canSubmitForAcceptance = isQU && (Model.Status == Capa.CapaStatus.Determination || Model.Status == Capa.CapaStatus.Assessment);
-    bool canAccept              = isQM && Model.Status == Capa.CapaStatus.PendingAssessment;
+    bool canAccept              = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "AcceptCapa") && Model.Status == Capa.CapaStatus.PendingAssessment;
     bool canSubmitForApproval   = isQU && Model.Status == Capa.CapaStatus.Implementation;
-    bool canApprove             = isQM && Model.Status == Capa.CapaStatus.PendingApproval;
+    bool canApprove             = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "ApproveCapa") && Model.Status == Capa.CapaStatus.PendingApproval;
     bool canReturn              = isQM && (Model.Status == Capa.CapaStatus.PendingAssessment
                                         || Model.Status == Capa.CapaStatus.PendingApproval
                                         || Model.Status == Capa.CapaStatus.Implementation);

@@ -40,7 +40,6 @@
      "from": 5,
      "to": 2,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -74,7 +73,6 @@
      "from": 3,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -190,7 +188,6 @@
      "from": 2,
      "to": 5,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -224,7 +221,6 @@
      "from": 3,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -326,7 +322,6 @@
      "from": 5,
      "to": 3,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -361,7 +356,6 @@
      "from": 6,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -466,7 +460,6 @@
      "from": 5,
      "to": 3,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -500,7 +493,6 @@
      "from": 6,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -617,7 +609,6 @@
      "from": 3,
      "to": 4,
      "roles": [
-      "Administrator",
       "QualityManager"
      ],
      "fourEyes": {
@@ -709,7 +700,6 @@
      "from": 5,
      "to": 2,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -747,7 +737,6 @@
      "from": 6,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -815,7 +804,6 @@
      "from": 3,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -890,7 +878,6 @@
      "from": 2,
      "to": 3,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1051,7 +1038,6 @@
      "from": 4,
      "to": 5,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1119,7 +1105,6 @@
      "from": 1,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1148,7 +1133,6 @@
      "from": 4,
      "to": 6,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1159,7 +1143,6 @@
      "from": 4,
      "to": 7,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1181,7 +1164,6 @@
      "from": 4,
      "to": 5,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1203,7 +1185,6 @@
      "from": 2,
      "to": 6,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1221,7 +1202,6 @@
      "from": 3,
      "to": 7,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1239,7 +1219,6 @@
      "from": 5,
      "to": 6,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1250,7 +1229,6 @@
      "from": 5,
      "to": 7,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1612,8 +1590,8 @@
   {
    "module": "Pharmacovigilance",
    "entity": "AdverseEvent",
-   "raisedBy": "",
-   "assignment": false,
+   "raisedBy": "CreatedBy",
+   "assignment": true,
    "fourEyesSetting": "PV",
    "steps": [
     {
@@ -1648,7 +1626,6 @@
      "from": 2,
      "to": 3,
      "roles": [
-      "Administrator",
       "RegulatoryManager",
       "RegulatoryUser"
      ],
@@ -1710,7 +1687,11 @@
    ],
    "auditTable": "AEAuditLog",
    "auditKey": "AdverseEventId",
-   "displayName": "Adverse Events"
+   "displayName": "Adverse Events",
+   "numberField": "AENumber",
+   "titleField": "",
+   "raisedOnField": "CreatedOn",
+   "targetDateField": "TGADeadlineDate"
   },
   {
    "module": "PVSignalReview",
@@ -1739,7 +1720,6 @@
      "from": 1,
      "to": 2,
      "roles": [
-      "Administrator",
       "QualityManager",
       "RegulatoryManager",
       "RegulatoryUser"
@@ -1758,7 +1738,6 @@
      "from": 1,
      "to": 3,
      "roles": [
-      "Administrator",
       "QualityManager",
       "RegulatoryManager",
       "RegulatoryUser"
@@ -1819,8 +1798,8 @@
   {
    "module": "PVPeriodicReports",
    "entity": "PVPeriodicReport",
-   "raisedBy": "",
-   "assignment": false,
+   "raisedBy": "CreatedBy",
+   "assignment": true,
    "fourEyesSetting": "PV",
    "steps": [
     {
@@ -1843,7 +1822,6 @@
      "from": 1,
      "to": 2,
      "roles": [
-      "Administrator",
       "QualityManager",
       "RegulatoryManager",
       "RegulatoryUser"
@@ -1886,7 +1864,187 @@
    ],
    "auditTable": "PVPsurAuditLog",
    "auditKey": "ParentId",
-   "displayName": "Periodic Reports"
+   "displayName": "Periodic Reports",
+   "numberField": "",
+   "titleField": "Title",
+   "raisedOnField": "CreatedOn",
+   "targetDateField": "DueDate"
+  },
+  {
+   "module": "Release",
+   "entity": "Release.ReleaseRecord",
+   "raisedBy": "CreatedBy",
+   "assignment": true,
+   "steps": [
+    {
+     "action": "SubmitForReview",
+     "from": 1,
+     "to": 2,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "task",
+     "label": "Submit for Review",
+     "task": "Prepare the release record"
+    },
+    {
+     "action": "SubmitToAP",
+     "from": 2,
+     "to": 4,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "task",
+     "label": "Submit to AP",
+     "task": "Review"
+    },
+    {
+     "action": "Certify",
+     "from": 4,
+     "to": 5,
+     "roles": [
+      "AuthorisedPerson"
+     ],
+     "kind": "task",
+     "label": "Certify Batch",
+     "task": "Certify"
+    },
+    {
+     "action": "ConfirmRelease",
+     "from": 5,
+     "to": 8,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager"
+     ],
+     "kind": "task",
+     "label": "Confirm Transfer to Saleable Stock",
+     "task": "Confirm release"
+    },
+    {
+     "action": "LiftHold",
+     "from": 3,
+     "to": 2,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager"
+     ],
+     "kind": "task",
+     "label": "Lift Hold",
+     "task": "Resolve the hold"
+    },
+    {
+     "action": "Close",
+     "from": 7,
+     "to": 8,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "task",
+     "label": "Close",
+     "task": "Close"
+    },
+    {
+     "action": "Reject",
+     "from": 4,
+     "to": 7,
+     "roles": [
+      "AuthorisedPerson"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "ReturnFromRejection",
+     "from": 7,
+     "to": 2,
+     "roles": [
+      "AuthorisedPerson"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "PlaceOnHold",
+     "from": 2,
+     "to": 3,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "PlaceOnHold",
+     "from": 4,
+     "to": 3,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson",
+      "QualityManager"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "ReturnForReview",
+     "from": 2,
+     "to": 1,
+     "roles": [
+      "Administrator",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "ReturnToUnderReview",
+     "from": 4,
+     "to": 2,
+     "roles": [
+      "Administrator",
+      "AuthorisedPerson"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "Cancel",
+     "from": 1,
+     "to": 9,
+     "roles": [
+      "Administrator",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "Cancel",
+     "from": 2,
+     "to": 9,
+     "roles": [
+      "Administrator",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "other"
+    }
+   ],
+   "auditTable": "ReleaseAuditEntries",
+   "auditKey": "ReleaseRecordId",
+   "numberField": "RecordNumber",
+   "titleField": "ProductName",
+   "raisedOnField": "CreatedDate",
+   "displayName": "Batch Release"
   }
  ]
 }

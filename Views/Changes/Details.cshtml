@@ -38,9 +38,9 @@
     // Workflow action visibility
     bool canSubmitForAssessment  = isQU && s == OpenQMS.Models.Change.ChangeStatus.Proposal;
     bool canSubmitForAcceptance  = isQU && s == OpenQMS.Models.Change.ChangeStatus.Assessment;
-    bool canAccept               = isQM && s == OpenQMS.Models.Change.ChangeStatus.PendingAssessment;
+    bool canAccept               = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Changes", "AcceptChange") && s == OpenQMS.Models.Change.ChangeStatus.PendingAssessment;
     bool canSubmitForApproval    = isQU && s == OpenQMS.Models.Change.ChangeStatus.Implementation;
-    bool canApprove              = isQM && s == OpenQMS.Models.Change.ChangeStatus.PendingApproval;
+    bool canApprove              = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Changes", "ApproveChange") && s == OpenQMS.Models.Change.ChangeStatus.PendingApproval;
     bool canReturn               = isQM && (s == OpenQMS.Models.Change.ChangeStatus.PendingAssessment
                                          || s == OpenQMS.Models.Change.ChangeStatus.PendingApproval
                                          || s == OpenQMS.Models.Change.ChangeStatus.Implementation);

@@ -753,7 +753,7 @@ namespace OpenQMS.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) || capa.Status != CapaStatus.PendingAssessment)
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) || capa.Status != CapaStatus.PendingAssessment)
             {
                 TempData["WorkflowError"] = this.T("Not authorised to accept this CAPA in its current status.");
                 TempData["ActiveTab"] = "workflow";
@@ -814,7 +814,7 @@ namespace OpenQMS.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) || capa.Status != CapaStatus.PendingApproval)
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) || capa.Status != CapaStatus.PendingApproval)
             {
                 TempData["WorkflowError"] = this.T("Not authorised to approve this CAPA in its current status.");
                 TempData["ActiveTab"] = "workflow";

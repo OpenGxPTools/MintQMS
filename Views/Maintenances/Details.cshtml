@@ -85,7 +85,7 @@
                 {
                     <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#completeWorkModal">@L["Complete Work"]</button>
                 }
-                @if (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Completed && isQM)
+                @if (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Completed && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Maintenances", "ReviewWork"))
                 {
                     <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#reviewWorkModal">@L["Review & Close"]</button>
                 }

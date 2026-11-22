@@ -28,7 +28,7 @@
 
     bool canSubmit   = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Create)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.Draft;
-    bool canApprove  = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
+    bool canApprove  = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "AppDocuments", "Approve") && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.UnderReview;
     bool canReject   = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Reject)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.UnderReview;

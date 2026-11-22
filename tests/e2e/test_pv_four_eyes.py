@@ -115,8 +115,9 @@ def new_signal():
                                                               "TriggerCount": 3, "AssessmentNotes": None, "AssessedBy": None})
 
 
-def sig_move(email, sid, to):
-    return post_as(email, "/PVSignalReview/Transition", f"/PVSignalReview/Details/{sid}", {"id": sid, "newStatus": to})
+def sig_move(email, sid, to, pwd=PW):
+    return post_as(email, "/PVSignalReview/Transition", f"/PVSignalReview/Details/{sid}",
+                   {"id": sid, "newStatus": to, "email": email, "pwd": pwd})
 
 
 sig = lambda sid: row("PVSignalReview", sid)
@@ -127,6 +128,15 @@ msg = sig_move(X, sid, "Confirmed")
 check("signal: the assessor cannot confirm it", sig(sid)["Status"] == 1 and any(w in msg.lower() for w in WORDS), msg)
 msg = sig_move(X, sid, "Refuted")
 check("signal: the assessor cannot refute it", sig(sid)["Status"] == 1, msg)
+sig_move(Y, sid, "Confirmed", pwd="wrong-password")
+check("signal: the decision is electronically signed (wrong password refused)", sig(sid)["Status"] == 1)
+s = login(Y)
+post_form(s, "/PVSignalReview/Transition", f"/PVSignalReview/Details/{sid}", {"id": sid, "newStatus": "Confirmed"})
+check("signal: the decision without a signature is refused", sig(sid)["Status"] == 1)
+page = get(login(PURE_ADMIN), f"/PVSignalReview/Details/{sid}").text
+check("signal: the Administrator is not offered Confirm / Refute", "#confirmSignalModal" not in page and "#refuteSignalModal" not in page)
+sig_move(PURE_ADMIN, sid, "Confirmed")
+check("signal: the Administrator cannot confirm it", sig(sid)["Status"] == 1)
 sig_move(Y, sid, "Confirmed")
 check("signal: another person confirms it", sig(sid)["Status"] == 2 and sig(sid)["ReviewedBy"] == Y, sig(sid))
 
@@ -164,7 +174,7 @@ check("PSUR: another person submits it", psur(pid)["Status"] == 2, psur(pid)["St
 
 # ── roles of the four-eyes steps (rules file = live role check) ─────────────────────────────────────
 pv_switch(False)
-role_mail = {r: (ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
+role_mail = {r: (PURE_ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
 for r_, e in role_mail.items():
     if r_ != "Administrator":
         ensure_user(e, [r_], "BL", r_)

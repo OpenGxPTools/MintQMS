@@ -155,10 +155,25 @@ namespace OpenQMS.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,RegulatoryUser")]
-        public async Task<IActionResult> Transition(int id, PVSignalReview.SignalStatus newStatus)
+        public async Task<IActionResult> Transition(int id, PVSignalReview.SignalStatus newStatus, string? email = null, string? pwd = null)
         {
             var signal = await _context.PVSignalReview.FindAsync(id);
             if (signal == null) return NotFound();
+
+            // The decision (Confirm / Refute) is electronically signed, and taken by a pharmacovigilance or quality role
+            // (not the Administrator, a technical role).
+            if (newStatus is PVSignalReview.SignalStatus.Confirmed or PVSignalReview.SignalStatus.Refuted)
+            {
+                if (!WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)newStatus))
+                    return Forbid();
+                var signer = await _userManager.GetUserAsync(User);
+                if (signer == null || !string.Equals(signer.Email, email, StringComparison.OrdinalIgnoreCase)
+                    || !await _userManager.CheckPasswordAsync(signer, pwd ?? string.Empty))
+                {
+                    TempData["Error"] = this.T("Invalid credentials. Action not authorised.");
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+            }
 
             if (!IsValidSignalTransition(signal.Status, newStatus))
             {

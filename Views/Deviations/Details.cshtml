@@ -46,11 +46,11 @@
         && Model.Status == OpenQMS.Models.Deviation.DeviationStatus.Identification;
     bool canSubmitEvaluation = isQU
         && Model.Status == OpenQMS.Models.Deviation.DeviationStatus.Evaluation;
-    bool canAccept = isQM
+    bool canAccept = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Deviations", "AcceptDeviation")
         && Model.Status == OpenQMS.Models.Deviation.DeviationStatus.PendingAcceptance;
     bool canSubmitResolution = isQU && !User.IsInRole(Constants.ReadOnlyRole)
         && Model.Status == OpenQMS.Models.Deviation.DeviationStatus.Accepted;
-    bool canApprove = isQM
+    bool canApprove = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Deviations", "ApproveDeviation")
         && Model.Status == OpenQMS.Models.Deviation.DeviationStatus.Resolution;
     bool canReturn  = isQM
         && (Model.Status == OpenQMS.Models.Deviation.DeviationStatus.Evaluation

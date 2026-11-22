@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+**Task assignment in Batch Release, adverse events and periodic reports**
+
+- The **Responsibilities** box, *Assign / plan*, the "Assign the next step to" list in the signature dialogs, the
+  home work lists, an *Assigned to* column (with *Assigned to me*) in the three registers, the Task Assignments
+  report and the assignment e-mails now also cover **Batch Release**, **adverse events** and **periodic reports
+  (PSUR)**. Only Authorised Persons are offered for *Certify*. An adverse event's due date in the work lists is its
+  reporting deadline when the step has none of its own; lists and e-mails never show the case description.
+- Signal reviews keep their own *Assigned To* field; Regulatory Intelligence, Licences & Certifications, Training
+  and reference data have no task assignment.
+
+**The Administrator no longer takes GMP decisions**
+
+- The Administrator is a technical role. It can no longer sign the decision steps: accept, approve or close
+  deviations, complaints, CAPA, changes and risks; approve audits; review maintenance work; approve documents;
+  approve, qualify, suspend or cancel suppliers; approve adverse-event cases; confirm or refute signals; submit
+  periodic reports (and, as before 1.3.0 for Batch Release and reference data, certify batches or approve
+  reference data). The buttons are not shown and the actions are refused. These decisions are for the Quality
+  Manager and Authorised Person (pharmacovigilance: Regulatory Manager, Regulatory User; signals and PSURs also
+  the Quality Manager). An Administrator account that also holds one of those roles keeps them through that role.
+- The Administrator can still submit, send back, re-open administratively, delete in early states, issue and
+  obsolete documents, and run the system-restricted actions.
+- **Before you upgrade:** if your Administrator account has been approving records, give the person concerned
+  the Quality Manager (or the relevant) role.
+
+**Signal review: the decision is electronically signed**
+
+- Confirm Signal and Refute Signal now open a dialog that asks for your e-mail and password (electronic
+  signature), like the other pharmacovigilance decisions.
+
 **Pharmacovigilance: four-eyes rule, with its own switch**
 
 - **Adverse events:** whoever completed the evaluation cannot approve the case. Complete Evaluation records the

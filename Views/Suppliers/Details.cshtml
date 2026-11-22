@@ -138,6 +138,8 @@
 @{
     bool canApprove     = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
     bool canAssess      = canApprove || User.IsInRole("QualityUser");
+    // GMP decisions (approve, qualify, suspend, cancel): Quality Manager / Authorised Person, not the Administrator
+    bool canDecide      = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Suppliers", "Approve");
     // Matches SuppliersController.AddAddress / DeleteAddress role gate
     bool canManageAddresses = canAssess || User.IsInRole("OperationsUser") || User.IsInRole("CommercialUser");
     bool showWorkflow   = (isPending && canAssess)
@@ -159,20 +161,29 @@
             }
             @if (isUnderAssessment && canApprove)
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approveModal">@L["Approve"]</button>
+                @if (canDecide)
+                {
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approveModal">@L["Approve"]</button>
+                }
                 <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#returnToAssessmentModal">@L["Return to Assessment"]</button>
             }
             @if (isPendingSuspension && canApprove)
             {
-                <button class="btn btn-warning text-dark" data-bs-toggle="modal" data-bs-target="#confirmSuspendModal">@L["Confirm Suspension"]</button>
+                @if (canDecide)
+                {
+                    <button class="btn btn-warning text-dark" data-bs-toggle="modal" data-bs-target="#confirmSuspendModal">@L["Confirm Suspension"]</button>
+                }
                 <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#returnToAssessmentModal">@L["Return to Assessment"]</button>
             }
             @if (isPendingCancellation && canApprove)
             {
-                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmCancelModal">@L["Confirm Cancellation"]</button>
+                @if (canDecide)
+                {
+                    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmCancelModal">@L["Confirm Cancellation"]</button>
+                }
                 <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#returnToAssessmentModal">@L["Return to Assessment"]</button>
             }
-            @if ((isApproved || isQualified) && canApprove)
+            @if ((isApproved || isQualified) && canDecide)
             {
                 @if (isApproved && Model.QualificationRequired)
                 {

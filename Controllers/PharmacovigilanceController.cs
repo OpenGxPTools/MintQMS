@@ -906,7 +906,7 @@ namespace OpenQMS.Controllers
         // POST: Approve (PendingApproval → Approved + lock)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Approve(int id, string email, string pwd)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.Approved, null);
 

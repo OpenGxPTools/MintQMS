@@ -533,7 +533,7 @@ namespace OpenQMS.Controllers
         // POST: Submit to authority (password-gated e-signature)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,RegulatoryUser")]
         public Task<IActionResult> SubmitReport(int id, string email, string pwd)
             => GatedTransition(id, email, pwd,
                 PVPeriodicReport.PSURStatus.UnderReview, PVPeriodicReport.PSURStatus.Submitted);

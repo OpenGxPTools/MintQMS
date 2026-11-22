@@ -599,7 +599,7 @@ namespace OpenQMS.Controllers
         // matching the Details view and the Deviations/Changes acceptance gate)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Accept(int id, string email, string pwd, string? notes)
         {
             var complaint = await _context.Complaint.FindAsync(id);
@@ -680,7 +680,7 @@ namespace OpenQMS.Controllers
         // POST: Workflow — Closed (Resolution → Closed; QualityManager/Admin only)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Closed(int id, string email, string pwd, string? notes)
         {
             var complaint = await _context.Complaint.FindAsync(id);

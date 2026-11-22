@@ -159,3 +159,22 @@ def shows(html, english, *args):
         if tmpl.format(*vals) in page:
             return True
     return False
+
+
+# Since 1.3.0 the Administrator (a technical role) does not take GMP decisions (accept, approve, close, certify…).
+# The test Administrator account therefore also holds the Quality Manager and Regulatory Manager roles, so the
+# workflow walks can still be signed by one account; PURE_ADMIN holds only the Administrator role and is the one
+# used wherever a test checks what the Administrator role itself may do.
+PURE_ADMIN = "pure-admin@e2e.local"
+
+
+def _test_accounts():
+    try:
+        if q1("select 1 from AspNetRoles where Name='QualityManager'") and q1("select 1 from AspNetUsers where NormalizedEmail=?", (ADMIN.upper(),)):
+            ensure_user(ADMIN, ["QualityManager", "RegulatoryManager"])
+            ensure_user(PURE_ADMIN, ["Administrator"], "Pure", "Administrator")
+    except Exception:
+        pass   # no database yet (e.g. --help); the tests that need these accounts will say so
+
+
+_test_accounts()

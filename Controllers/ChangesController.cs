@@ -676,7 +676,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AcceptChange(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);
@@ -799,7 +799,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ApproveChange(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);

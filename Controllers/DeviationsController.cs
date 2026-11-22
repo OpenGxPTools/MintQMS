@@ -713,7 +713,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AcceptDeviation(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var deviation = await _context.Deviation.FindAsync(id);
@@ -846,7 +846,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ApproveDeviation(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var deviation = await _context.Deviation.FindAsync(id);

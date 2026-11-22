@@ -120,6 +120,8 @@
 <!-- Workflow actions -->
 @await Html.PartialAsync("_WorkflowActions", Model)
 
+@await Component.InvokeAsync("Assignment", new { module = "Release", recordId = Model.Id })
+
 @{
     var isAdminReopenable = Model.IsLocked &&
         (Model.Status == ReleaseStatus.Closed ||

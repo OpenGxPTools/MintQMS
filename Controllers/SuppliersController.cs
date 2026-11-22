@@ -715,7 +715,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Approve(int? id, string email, string pwd, string? notes = null,
             DateTime? approvalExpiry = null, string? approvalExpiryReason = null)
         {
@@ -790,7 +790,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Qualify(int? id, string email, string pwd,
             string? qualJustification, QualificationBasis? qualBasis,
             string? qualRefDoc, string? qualificationComments,
@@ -865,7 +865,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Suspend(int? id, string email, string pwd, string? suspensionReason = null)
         {
             if (id == null) return NotFound();
@@ -909,7 +909,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Cancel(int? id, string email, string pwd, string? cancellationReason)
         {
             if (id == null) return NotFound();

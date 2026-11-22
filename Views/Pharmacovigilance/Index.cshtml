@@ -1,5 +1,9 @@
 @model IEnumerable<OpenQMS.Models.AdverseEvent>
+@inject OpenQMS.Services.Workflow.TaskAssignmentService AssignSvc
 @{
+    var assignedMap = await AssignSvc.CurrentByRecordAsync("Pharmacovigilance");
+    var meId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    ViewData["MeId"] = meId;
     ViewData["Title"] = L["Adverse Events"].Value;
     var allStatuses = Enum.GetNames(typeof(AdverseEvent.AEStatus));
 }
@@ -63,6 +67,10 @@
                     <input class="form-check-input" type="checkbox" id="filterOverdue" />
                     <label class="form-check-label small fw-bold" for="filterOverdue">@L["Overdue Only"]</label>
                 </div>
+                <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="filterMine" />
+                    <label class="form-check-label small fw-bold" for="filterMine">@L["Assigned to me"]</label>
+                </div>
             </div>
             <div class="col-md-2 d-flex align-items-end">
                 <button id="clearFilters" class="btn btn-outline-secondary btn-sm w-100">@L["Clear Filters"]</button>
@@ -82,6 +90,7 @@
                     <th>@L["Reporting Deadline"]</th>
                     <th>@L["Serious"]</th>
                     <th>@L["Status"]</th>
+                    <th>@L["Assigned to"]</th>
                     <th>@L["Actions"]</th>
                 </tr>
             </thead>
@@ -97,7 +106,8 @@
                         deadlineBadge = daysLeft < 0 ? "danger" : daysLeft <= 2 ? "danger" : daysLeft <= 5 ? "warning" : "success";
                     }
                     var isOverdue = ae.IsSerious && ae.TGADeadlineDate.HasValue && ae.TGADeadlineDate.Value.Date < SiteTime.Today;
-                    <tr data-status="@ae.Status"
+                    var assigned = OpenQMS.Services.Workflow.TaskAssignmentService.For(assignedMap, ae.Id, (int)ae.Status);
+                    <tr data-status="@ae.Status" data-mine="@(assigned != null && assigned.AssignedToUserId.ToString() == meId ? "1" : "0")"
                         data-serious="@(ae.IsSerious ? "Serious" : "Non-Serious")"
                         data-report-date="@ae.ReportDate.ToSite().ToString("yyyy-MM-dd")"
                         data-overdue="@(isOverdue ? "1" : "0")">
@@ -146,6 +156,7 @@
                                 <span class="badge bg-@statusClass">@L.Enum(ae.Status)</span>
                             }
                         </td>
+                        <partial name="_AssignedToCell" model="@assigned" />
                         <td>
                             <a asp-action="Details" asp-route-id="@ae.Id">@L["Details"]</a>
                             @if (!ae.IsLocked && ae.Status != AdverseEvent.AEStatus.Voided && (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser")))
@@ -177,6 +188,7 @@
         var dateFrom   = document.getElementById('filterDateFrom').value;
         var dateTo     = document.getElementById('filterDateTo').value;
         var overdueOnly = document.getElementById('filterOverdue').checked;
+        var mineOnly = document.getElementById('filterMine').checked;
 
         document.querySelectorAll('#aeTable tbody tr').forEach(function(row) {
             var rowStatus  = row.getAttribute('data-status') || '';
@@ -190,6 +202,7 @@
             if (dateFrom   && rowDate < dateFrom)                     show = false;
             if (dateTo     && rowDate > dateTo)                       show = false;
             if (overdueOnly && !rowOverdue)                           show = false;
+            if (mineOnly && row.getAttribute('data-mine') !== '1')    show = false;
 
             row.style.display = show ? '' : 'none';
         });
@@ -199,12 +212,14 @@
         document.getElementById(id).addEventListener('change', applyFilters);
     });
     document.getElementById('filterOverdue').addEventListener('change', applyFilters);
+    document.getElementById('filterMine').addEventListener('change', applyFilters);
     document.getElementById('clearFilters').addEventListener('click', function() {
         document.getElementById('filterStatus').value = '';
         document.getElementById('filterSerious').value = '';
         document.getElementById('filterDateFrom').value = '';
         document.getElementById('filterDateTo').value = '';
         document.getElementById('filterOverdue').checked = false;
+        document.getElementById('filterMine').checked = false;
         applyFilters();
     });
 })();

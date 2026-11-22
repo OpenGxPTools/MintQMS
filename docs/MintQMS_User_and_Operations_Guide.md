@@ -118,7 +118,7 @@ Every user is assigned one or more **roles**. Roles decide what you can see and 
 
 | Role | In plain terms |
 |---|---|
-| **Administrator** | Full system access; the only role that manages user roles and system settings. |
+| **Administrator** | Full system access; the only role that manages user roles and system settings. A technical role: it does **not** take GMP decisions — accepting, approving, closing or certifying records, deciding on suppliers, approving reference data or pharmacovigilance cases, confirming signals or submitting PSURs (§2.9). It can still re-open records administratively, send them back and run the system-restricted actions. |
 | **Quality Manager** | Senior quality approver; can approve/close most quality records. |
 | **Quality User** | Quality staff; prepares and progresses records, but cannot give final approval on most workflows. |
 | **Regulatory Manager** | Senior regulatory approver (pharmacovigilance, registrations, licences). |
@@ -285,7 +285,8 @@ also after an upgrade.
 
 ### 2.10 Who does each step (task assignment and planning)
 
-Records of Deviations, Complaints, CAPA, Change Control, Audits, Risk, Maintenance, Documents and Suppliers show a
+Records of Deviations, Complaints, CAPA, Change Control, Audits, Risk, Maintenance, Documents, Suppliers, Batch
+Release, adverse events and periodic reports (PSUR) show a
 **Responsibilities** box under *Workflow Actions*. It lists every step still ahead of the record, in order, each
 with its task in plain words (for a deviation at Evaluation: *Evaluate › Accept › Resolve › Approve*). The step the
 record is at is marked **Now**; the others are **Later**. Each line shows the person named and the due date.
@@ -345,8 +346,11 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
   Each register has an **Assigned to** column and an **Assigned to me** button that shows only your rows (the
   register remembers it, like its other filters). *Reports → Task Assignments* (also in the Reports menu) gives managers the overall
   picture (§10.1).
-- Assignment is not yet available in Batch Release, Pharmacovigilance, Regulatory Intelligence, Licences &
-  Certifications, Training or reference data. Training is assigned per trainee in the Training module (§8.2).
+- Assignment is not available in Regulatory Intelligence, Licences & Certifications (which record the
+  authority's decisions), signal reviews (which have their own *Assigned To* field), Training or reference data.
+  Training is assigned per trainee in the Training module (§8.2). In Batch Release only Authorised Persons are
+  offered for *Certify*; an adverse event's due date in the work lists is its reporting deadline unless the step has
+  its own.
 
 ---
 
@@ -357,18 +361,18 @@ relevant operational roles; final approval is more tightly restricted. Read-Only
 
 | Module | Typically prepared by | Final approval / key decision by |
 |---|---|---|
-| Deviations | Quality (QU/QM), AP, Ops, Commercial | **Admin / Quality Manager / AP** |
-| Complaints | Quality, AP, Ops, Commercial | **Admin / Quality Manager / AP** (close) |
-| CAPA | Quality, AP, Auditor, Ops, Commercial | **Admin / Quality Manager / AP** (accept & approve) |
-| Change Control | Quality, AP, Ops, Commercial | **Admin / Quality Manager / AP** (accept & approve) |
-| Audits | Quality, Auditor | **Admin / Quality Manager** (approve & close) |
-| Risk | Quality, Regulatory, AP, Auditor, Trainer | **Admin / Quality Manager / AP** (accept & close) |
-| Suppliers | Quality, AP, Ops, Commercial | **Admin / Quality Manager / AP** (approve/qualify) |
-| Maintenance | Quality, AP, **Operations** | **Admin / Quality Manager / AP** (review) |
+| Deviations | Quality (QU/QM), AP, Ops, Commercial | **Quality Manager / AP** |
+| Complaints | Quality, AP, Ops, Commercial | **Quality Manager / AP** (accept & close) |
+| CAPA | Quality, AP, Auditor, Ops, Commercial | **Quality Manager / AP** (accept & approve) |
+| Change Control | Quality, AP, Ops, Commercial | **Quality Manager / AP** (accept & approve) |
+| Audits | Quality, Auditor | **Quality Manager** (approve); Admin / QM (close) |
+| Risk | Quality, Regulatory, AP, Auditor, Trainer | **Quality Manager / AP** (accept & close) |
+| Suppliers | Quality, AP, Ops, Commercial | **Quality Manager / AP** (approve, qualify, suspend, cancel) |
+| Maintenance | Quality, AP, **Operations** | **Quality Manager / AP** (review) |
 | Batch Release | Quality, AP, Operations | **Authorised Person** (certify) |
 | Disposal | — | **Administrator** (dispose) |
-| Pharmacovigilance / RI / Licences | Regulatory (RU/RM) | **Admin / Regulatory Manager / Regulatory User** (Quality Manager can also move Signal Reviews and Periodic Reports) |
-| Documents | any user (author) | **Quality Manager / Authorised Person / Administrator** (approve/issue) |
+| Pharmacovigilance / RI / Licences | Regulatory (RU/RM) | **Regulatory Manager / Regulatory User** (case approval; signal decisions and PSUR submission also Quality Manager) |
+| Documents | any user (author) | **Quality Manager / Authorised Person** (approve); QM / AP / Admin (issue) |
 | Training | Admin/QM/RegM/Trainer/AP (assign); trainees (acknowledge) | Trainer/QM/Admin (verify competency) |
 | Reference data (Products, etc.) | Quality User / QM / Admin | **Quality Manager / Authorised Person** (approve, four-eyes) |
 | Users / Roles / Settings | view: Admin/QM/RegM/Auditor | **Administrator only** (manage) |
@@ -396,7 +400,7 @@ deviation can raise a linked **CAPA**.
 | Create / record a deviation | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
 | Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
 | Submit for evaluation; submit evaluation; submit for approval | Admin, Quality Manager, Quality User, Authorised Person |
-| **Accept; Approve** | **Admin, Quality Manager, Authorised Person** (Quality User cannot) |
+| **Accept; Approve** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
 | Return (send back) | Admin, Quality Manager, Authorised Person |
 | Delete (early states only) | **Administrator** |
 | Administratively re-open | **Administrator** |
@@ -408,9 +412,9 @@ deviation can raise a linked **CAPA**.
 |---|---|---|---|
 | Submit for evaluation | Identification → Evaluation | Admin/QM/QU/AP | Event type and identification description completed |
 | Submit evaluation | Evaluation → Pending Acceptance | Admin/QM/QU/AP | Evaluation, investigation, root-cause category and corrective action completed |
-| Accept | Pending Acceptance → Accepted | **Admin/QM/AP** | — |
+| Accept | Pending Acceptance → Accepted | **QM/AP** | — |
 | Submit for approval | Accepted → Resolution | Admin/QM/QU/AP | Resolution documented |
-| Approve | Resolution → Approved | **Admin/QM/AP** | Resolution documented |
+| Approve | Resolution → Approved | **QM/AP** | Resolution documented |
 
 **Step-by-step walkthrough.**
 1. **Log it.** Open *Quality Events → Deviation Register → Create*. Enter the title, event type and a clear
@@ -464,7 +468,7 @@ acceptance, resolution and closure. Complaints can be linked to the relevant **C
 | Create / log a complaint | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
 | Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
 | Send for evaluation; submit for acceptance; submit for resolution | Admin, Quality Manager, Quality User, Authorised Person |
-| **Accept; Close** | **Admin, Quality Manager, Authorised Person** (Quality User cannot) |
+| **Accept; Close** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
 | Return (send back) | Admin, Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 | Administratively re-open | **Administrator** |
@@ -475,9 +479,9 @@ acceptance, resolution and closure. Complaints can be linked to the relevant **C
 |---|---|---|
 | Send for evaluation | Received → Evaluation | Admin/QM/QU/AP |
 | Submit for acceptance | Evaluation → Pending Acceptance | Admin/QM/QU/AP |
-| Accept | Pending Acceptance → Accepted | **Admin/QM/AP** |
+| Accept | Pending Acceptance → Accepted | **QM/AP** |
 | Submit for resolution | Accepted → Resolution | Admin/QM/QU/AP |
-| **Close** | Resolution → Closed | **Admin/QM/AP** |
+| **Close** | Resolution → Closed | **QM/AP** |
 
 **Step-by-step walkthrough.**
 1. **Log it.** *Quality Events → Complaint Register → Create.* Capture the complaint details and, if known, link
@@ -507,7 +511,7 @@ is recalculated from the date received. The record and the **Complaint Dashboard
 **Four-eyes rule (§2.9).** Whoever submitted the evaluation cannot accept the complaint, and whoever submitted the resolution cannot close it. Name or plan the next people with **Assign / plan** or in the signature dialog (§2.10).
 
 **Notes.** As with deviations, the Quality User can prepare and submit a complaint but cannot **Accept** or
-**Close** — those decisions are reserved for Manager/AP/Admin. Complaints can spawn a CAPA and can be linked to Adverse Events for
+**Close** — those decisions are reserved for the Quality Manager / AP. Complaints can spawn a CAPA and can be linked to Adverse Events for
 pharmacovigilance traceability.
 
 ---
@@ -526,7 +530,8 @@ chain traceable.
 | Create / raise a CAPA | Admin, Quality Manager, Quality User, Authorised Person, Auditor, Operations User, Commercial User |
 | Edit (status-permitting) | Admin, Quality Manager, Quality User, Authorised Person, Auditor |
 | Submit for acceptance; submit for approval | Admin, Quality Manager, Quality User, Authorised Person, Auditor |
-| **Accept; Approve; Return** | **Admin, Quality Manager, Authorised Person** |
+| **Accept; Approve** | **Quality Manager, Authorised Person** |
+| Return | Admin, Quality Manager, Authorised Person |
 | Delete | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -535,9 +540,9 @@ chain traceable.
 | Step | Move | Who |
 |---|---|---|
 | Submit for acceptance | Determination → Pending Assessment | Admin/QM/QU/AP/Auditor |
-| Accept | Pending Assessment → Implementation | **Admin/QM/AP** |
+| Accept | Pending Assessment → Implementation | **QM/AP** |
 | Submit for approval | Implementation → Pending Approval | Admin/QM/QU/AP/Auditor |
-| Approve | Pending Approval → Approved | **Admin/QM/AP** |
+| Approve | Pending Approval → Approved | **QM/AP** |
 
 **Step-by-step walkthrough.**
 1. **Raise it.** Either create a CAPA directly (*Quality Assurance → CAPA Register → Create*) or raise one from a
@@ -586,7 +591,8 @@ closure until they are done. Supporting files can be attached and every edit is 
 | Create / propose a change | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
 | Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
 | Submit for assessment; submit for acceptance; submit for approval | Admin, Quality Manager, Quality User, Authorised Person |
-| **Accept; Approve; Return** | **Admin, Quality Manager, Authorised Person** (Quality User cannot) |
+| **Accept; Approve** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
+| Return | Admin, Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -596,9 +602,9 @@ closure until they are done. Supporting files can be attached and every edit is 
 |---|---|---|
 | Submit for assessment | Proposal → Assessment | Admin/QM/QU/AP |
 | Submit for acceptance | Assessment → Pending Assessment | Admin/QM/QU/AP |
-| Accept | Pending Assessment → Implementation | **Admin/QM/AP** |
+| Accept | Pending Assessment → Implementation | **QM/AP** |
 | Submit for approval | Implementation → Pending Approval | Admin/QM/QU/AP |
-| Approve | Pending Approval → Approved | **Admin/QM/AP** |
+| Approve | Pending Approval → Approved | **QM/AP** |
 
 **Step-by-step walkthrough.**
 1. **Propose.** *Quality Assurance → Change Register → Create.* Describe the proposed change and its rationale.
@@ -651,7 +657,7 @@ the CAPA raised from the audit.
 - **Create and edit an audit, add attachments, raise a CAPA:** Administrator, Quality Manager, Quality User,
   Authorised Person, Auditor.
 - **Start, Submit Report Draft, Submit for Review:** Administrator, Quality Manager, Auditor.
-- **Approve, Close, Return for Revision, Return to Review:** Administrator, Quality Manager. The Auditor cannot
+- **Approve:** Quality Manager. **Close, Return for Revision, Return to Review:** Administrator, Quality Manager. The Auditor cannot
   approve their own audit.
 - **Administrative re-open, Delete:** Administrator.
 - **Electronically signed:** every workflow step.
@@ -663,7 +669,7 @@ the CAPA raised from the audit.
 | Start | Scheduled → In Progress | Admin/QM/Auditor |
 | Submit Report Draft | In Progress → Report Draft | Admin/QM/Auditor |
 | Submit for Review | Report Draft → Under Review | Admin/QM/Auditor |
-| Approve | Under Review → Approved | **Admin/QM** |
+| Approve | Under Review → Approved | **QM** |
 | Return for Revision | Under Review → Report Draft (reason required) | **Admin/QM** |
 | Close | Approved → Closed | **Admin/QM** |
 | Return to Review | Approved → Under Review (reason required) | **Admin/QM** |
@@ -692,7 +698,7 @@ the CAPA raised from the audit.
 
    Then **Submit Report Draft** (signed) → Report Draft. Attach the full report.
 4. **Submit for Review** (signed) → Under Review. Add the auditee's management response when received.
-5. **Approve** (QM/Admin, signed). If the report needs changes, **Return for Revision** instead, with a reason.
+5. **Approve** (Quality Manager, signed). If the report needs changes, **Return for Revision** instead, with a reason.
 6. **Raise the CAPA.** From the audit, **Create CAPA** opens a new CAPA already linked to this audit. This works
    once the audit is underway and before it is closed. One CAPA is linked per audit; it can cover several
    findings.
@@ -734,7 +740,7 @@ acceptance decision is documented with a justification.
 - **View:** every role except Operations User and Commercial User.
 - **Create and edit a risk, Submit for Assessment, Submit for Review:** Administrator, Quality Manager, Quality
   User, Regulatory Manager, Regulatory User, Authorised Person, Auditor, Trainer.
-- **Accept assessment, Return, Close:** Administrator, Quality Manager, Authorised Person.
+- **Accept assessment, Close:** Quality Manager, Authorised Person. **Return:** Administrator, Quality Manager, Authorised Person.
 - **Administrative re-open, Delete:** Administrator.
 - **Electronically signed:** every workflow step.
 
@@ -759,10 +765,10 @@ After mitigation, the same three factors are scored again to give the **residual
 | Step | Move | Who | Requires |
 |---|---|---|---|
 | Submit for Assessment | Identification → Pending Assessment | any role above | |
-| Accept Assessment | Pending Assessment → Mitigation | Admin/QM/AP | Optional assessment notes |
+| Accept Assessment | Pending Assessment → Mitigation | QM/AP | Optional assessment notes |
 | Return | Pending Assessment → Identification | Admin/QM/AP | |
 | Submit for Review | Mitigation → Pending Review | any role above | Mitigation strategy, residual scores, acceptance decision and its justification |
-| Close | Pending Review → Closed | Admin/QM/AP | Review conclusion |
+| Close | Pending Review → Closed | QM/AP | Review conclusion |
 | Return | Pending Review → Mitigation | Admin/QM/AP | |
 | Re-open | Closed → Mitigation | Administrator | Justification |
 
@@ -777,7 +783,7 @@ After mitigation, the same three factors are scored again to give the **residual
 
    The risk gets a number and starts in **Identification**.
 2. **Submit for Assessment** (signed). The risk can no longer be edited while it waits.
-3. **Accept Assessment** (Admin/QM/AP, signed, with optional assessment notes). The risk moves to
+3. **Accept Assessment** (QM/AP, signed, with optional assessment notes). The risk moves to
    **Mitigation**. A manager who disagrees uses **Return** to send it back to Identification.
 4. **Mitigate.** Edit the risk to record:
    - the mitigation strategy, target and actual completion dates
@@ -786,7 +792,7 @@ After mitigation, the same three factors are scored again to give the **residual
    - the monitoring plan and next review date
 5. **Submit for Review** (signed). MintQMS refuses until the mitigation strategy, all three residual scores, the
    acceptance decision and its justification are filled in.
-6. **Close** (Admin/QM/AP, signed, with a **review conclusion**). The risk is closed and its retention date is
+6. **Close** (QM/AP, signed, with a **review conclusion**). The risk is closed and its retention date is
    set. A reviewer who is not satisfied uses **Return** to send it back to Mitigation.
 
 **Handling exceptions.**
@@ -830,7 +836,8 @@ supply chain.
 | Add / remove addresses (while *Pending*) | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
 | Upload / remove supplier documents (assessment stages only) | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
 | Link / unlink quality records (assessment stages only) | Admin, Quality Manager, Authorised Person |
-| **Approve; Qualify; Suspend; Cancel; Reactivate; Return to assessment; Start New Review** | **Admin, Quality Manager, Authorised Person** |
+| **Approve; Qualify; Suspend; Cancel** | **Quality Manager, Authorised Person** |
+| Reactivate; Return to assessment; Start New Review | Admin, Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 
 **Record lifecycle.** Main path: `Pending → Under Assessment → Approved → Qualified`. Exception/terminal states:
@@ -839,11 +846,11 @@ supply chain.
 | Step | Move | Who |
 |---|---|---|
 | Start assessment | Pending → Under Assessment (or → Pending Suspension / Pending Cancellation when recommending) | Admin/QM/QU/AP |
-| Approve | Under Assessment → Approved | **Admin/QM/AP** |
-| Qualify | Approved → Qualified | **Admin/QM/AP** |
+| Approve | Under Assessment → Approved | **QM/AP** |
+| Qualify | Approved → Qualified | **QM/AP** |
 | Return to assessment | Under Assessment / Pending Suspension / Pending Cancellation → Pending | **Admin/QM/AP** |
-| Suspend | Approved / Qualified / Pending Suspension → Suspended | **Admin/QM/AP** |
-| Cancel | Approved / Qualified / Pending Cancellation → Cancelled | **Admin/QM/AP** |
+| Suspend | Approved / Qualified / Pending Suspension → Suspended | **QM/AP** |
+| Cancel | Approved / Qualified / Pending Cancellation → Cancelled | **QM/AP** |
 | Reactivate | Suspended → Pending (approval cleared) | **Admin/QM/AP** |
 | Start New Review | Approved / Qualified / Suspended / Cancelled → Pending | **Admin/QM/AP** |
 
@@ -912,7 +919,7 @@ re-qualifications.
 
 **Notes.** Creating suppliers and maintaining their addresses and documents is open to operational and
 commercial roles, but every
-**qualification, approval, suspension and cancellation decision is reserved for Admin/Quality
+**qualification, approval, suspension and cancellation decision is reserved for the Quality
 Manager/Authorised Person**. A supplier record can be linked to the **quality records raised against it** —
 deviations, complaints, CAPAs, changes, risks and audits — giving a single view of a supplier's quality
 history (see §2.8).
@@ -935,7 +942,7 @@ a job is reviewed, the next one is created automatically.
   Manager, Quality User, Authorised Person, Operations User.
 - **Start Work, Complete Work, Send Back to Scheduled / In Progress:** Administrator, Quality Manager, Quality
   User, Authorised Person, Operations User.
-- **Review Work, Send Back to Completed, Suspend, Reactivate:** Administrator, Quality Manager, Authorised
+- **Review Work:** Quality Manager, Authorised Person. **Send Back to Completed, Suspend, Reactivate:** Administrator, Quality Manager, Authorised
   Person.
 - **Administratively re-open a reviewed job; Delete:** Administrator.
 - **Electronically signed:** every workflow step.
@@ -948,7 +955,7 @@ a job is reviewed, the next one is created automatically.
 | Complete Work | In Progress → Completed | operations roles | Records the end time; downtime is calculated |
 | Send Back | In Progress → Scheduled | operations roles | Reason required |
 | Send Back | Completed → In Progress | operations roles | Reason required |
-| Review Work | Completed → Reviewed | Admin/QM/AP | Closes the job; schedules the next one |
+| Review Work | Completed → Reviewed | QM/AP | Closes the job; schedules the next one |
 | Send Back to Completed | Reviewed → Completed | Admin/QM/AP | Reason required; cancels the auto-scheduled next job |
 | Suspend | Scheduled, In Progress or Completed → Suspended | Admin/QM/AP | Reason required |
 | Reactivate | Suspended → Scheduled | Admin/QM/AP | |
@@ -971,7 +978,7 @@ a job is reviewed, the next one is created automatically.
    the audit trail. Attach calibration certificates, service reports or checklists.
 4. **Complete Work** (signed) when it is finished, with optional notes. MintQMS records the end time and
    calculates the downtime.
-5. **Review Work** (Admin/QM/AP, signed). The reviewer checks the record and attachments, and the job moves to
+5. **Review Work** (QM/AP, signed). The reviewer checks the record and attachments, and the job moves to
    **Reviewed** (its retention date is set). For recurring work, the next job is **created automatically**,
    scheduled for the next due date. The confirmation message gives its number.
 
@@ -1110,7 +1117,8 @@ CAPAs and periodic reports (PSURs). A case locks when it is approved.
 **Who can do what.**
 - **View** the register, dashboard and cases: every role except Operations User and Commercial User.
 - **Create, edit, move through the workflow, record the submission to the authority, link complaints, create follow-ups and
-  void cases:** Administrator, Regulatory Manager, Regulatory User.
+  void cases:** Administrator, Regulatory Manager, Regulatory User. **Approve** a case: Regulatory Manager, Regulatory
+  User (not the Administrator, a technical role).
 - **Electronically signed:** every workflow move (Submit for Review, Complete Evaluation, Send Back, Approve,
   Reject, Close) and Create Follow-up.
 
@@ -1240,7 +1248,8 @@ records the term, the date it was detected and the number of cases.
 - **View:** every role except Operations User and Commercial User.
 - **Edit** (assignee, assessment notes, conclusion): Administrator, Regulatory Manager, Regulatory User.
 - **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User. Moves are
-  audit-logged but not electronically signed.
+  audit-logged; the **decision** — Confirm or Refute — is **electronically signed** and taken by a Quality
+  Manager, Regulatory Manager or Regulatory User (not the Administrator).
 - **Four-eyes (§2.9):** whoever did the assessment cannot Confirm or Refute the signal. MintQMS records the assessor
   as the person who last changed the assessment notes, or else the person who put the signal under review; moving
   it back to Open clears it.
@@ -1285,7 +1294,8 @@ reporting period, linking the adverse-event cases it covers, review, submission 
 **Who can do what.**
 - **View:** every role except Operations User and Commercial User.
 - **Create, edit, link cases, and add or remove attachments:** Administrator, Regulatory Manager, Regulatory User.
-- **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User.
+- **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User; **Submit
+  Report** (to the authority): Quality Manager, Regulatory Manager, Regulatory User (not the Administrator).
 - **Electronically signed:** Submit and Accept.
 
 **Record lifecycle.**
@@ -1569,7 +1579,8 @@ download is watermarked with the document's status.
 | Create a document | Any signed-in user (you become the document's **author**) |
 | Edit a document | The document's **author**, or an Administrator |
 | Submit for review | The author / Administrator |
-| **Approve; Reject; Issue** | **Quality Manager, Authorised Person or Administrator** |
+| **Approve** | **Quality Manager or Authorised Person** |
+| Reject; Issue | Quality Manager, Authorised Person or Administrator |
 | Return for rework | Quality Manager / Authorised Person / Administrator |
 | Obsolete | Quality Manager / Authorised Person / Administrator |
 | Initiate periodic review | The document's author, Quality Manager, Authorised Person or Administrator |
@@ -1581,7 +1592,7 @@ download is watermarked with the document's status.
 | Step | Move | Who |
 |---|---|---|
 | Submit for review | Draft → Under Review | Author/Admin |
-| Approve (assigns training) | Under Review → Approved | **QM/AP/Admin** |
+| Approve (assigns training) | Under Review → Approved | **QM/AP** |
 | Return for rework | Under Review → Draft | QM/AP/Admin |
 | Reject | Under Review → Rejected | **QM/AP/Admin** |
 | Issue (manual) | Approved → Effective | **QM/AP/Admin** |
@@ -1593,7 +1604,7 @@ download is watermarked with the document's status.
 1. **Draft.** *Documents → Document Register → Create.* Author the document and upload the file. It starts in
    **Draft**; as its author you can edit it.
 2. **Submit for review** and sign → **Under Review**.
-3. **Approve.** A Quality Manager/Administrator **Approves** the document and signs. During approval, **training
+3. **Approve.** A Quality Manager or Authorised Person **Approves** the document and signs. During approval, **training
    is assigned** to the relevant groups (by role or named users), as read-and-understand or competency
    assessment, with a due date. The document moves to **Approved**.
 4. **Training completes.** As assigned people complete their training (see §8.2), the document **automatically
@@ -1633,7 +1644,7 @@ and you can always see what was effective at any point.
 
 **Four-eyes rule (§2.9).** A document's author cannot approve it (the approval form does not open for them). Name or plan the next people with **Assign / plan** or in the signature dialog (§2.10).
 
-**Notes.** The approval and issue steps are reserved for Quality Manager/Authorised Person/Administrator; authors manage their own
+**Notes.** Approval is reserved for the Quality Manager / Authorised Person, issue for them and the Administrator; authors manage their own
 drafts. Coupling effectiveness to training completion is the core control of this module.
 
 ---
@@ -1765,7 +1776,7 @@ Auditor, Trainer and Read-Only.
 - **Training Compliance** — who is up to date and who is outstanding on training (Excel export).
 - **Overdue Items** — records past their due dates across modules, with who is **assigned** to each (§2.10).
 - **Supporting Document Expiry** — supporting documents approaching or past expiry.
-- **Task Assignments** — who is responsible for the step every open record in the nine workflow modules is at, and
+- **Task Assignments** — who is responsible for the step every open record in the workflow modules with task assignment is at, and
   who is planned next: open and overdue tasks **by person** (with their oldest assignment), the tasks **no one is
   named for** by module and stage, and the full list with the task, the person, *Planned next*, the due date and an
   **Assign / plan** button that opens the record's Responsibilities dialog — filtered by module, person (or *No one
@@ -1972,7 +1983,7 @@ Points of behaviour that are deliberate and worth knowing when you write procedu
 | Independent approval (four-eyes rule) | Enforced on the signed steps listed in §2.9 while *Enforce Four-Eyes Rule* is on (the default). The person who raised a record may approve it when someone else signed its acceptance. Pharmacovigilance follows its own switch. Batch Release (Authorised Person only), Regulatory Intelligence, Licences & Certifications and Training are not covered by this rule: there, enforce independence through role assignment and review. |
 | Task assignment | Information for accountability, never a permission: it does not change who may sign. The roles offered for each step come from the same rules file as the four-eyes rule (`Resources/Workflow/workflow-rules.json`, built into the program), which the automated tests check against the real role checks. |
 | Regulatory modules (PV, Regulatory Intelligence, Licences & Certifications) | Most roles can view these records; workflow actions are limited to Administrator, Regulatory Manager and Regulatory User. |
-| Supplier approval | Approve and Qualify are limited to Administrator, Quality Manager and Authorised Person. |
+| Supplier approval | Approve, Qualify, Suspend and Cancel are limited to the Quality Manager and Authorised Person. |
 | Data disposal | Viewing and setting holds: Administrator, Quality Manager, Regulatory Manager. Removing a hold and disposing: Administrator only, with an electronic signature. |
 | Users and roles | Creating users and changing roles is Administrator-only; other senior roles can view. |
 | Older status values | A few status values (e.g. CAPA "Assessment"/"Accepted", Change "Accepted") exist only on records created before the current workflows. They are kept so those records still display, and are not part of the workflows described in this guide. |

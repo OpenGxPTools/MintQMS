@@ -635,7 +635,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager")]
+        [Authorize(Roles = "QualityManager")]
         public async Task<IActionResult> Approved(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

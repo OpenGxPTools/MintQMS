@@ -79,7 +79,7 @@ def role_outcomes(m, snaps, result, s, email):
     return out
 
 
-def compare(name, got, want):
+def compare(name, got, want, ctrl):
     if want is None:
         check(f"{name}: in baseline", WRITE, "module missing from the baseline file")
         return
@@ -93,16 +93,23 @@ def compare(name, got, want):
     for key, roles in want.get("roles", {}).items():
         for role, outcome in roles.items():
             now = got["roles"].get(key, {}).get(role)
-            if now != outcome:
+            if role == "Administrator" and (ctrl, key) in ADMIN_OUT and outcome == "allowed":
+                check(f"{name}: {key} no longer signed by the Administrator (1.3.0)", now == "refused", now)
+            elif now != outcome:
                 check(f"{name}: {key} by {role} same as baseline", False, f"now {now} / baseline {outcome}")
     extra = set(got["roles"]) - set(want.get("roles", {}))
     check(f"{name}: no steps beyond the baseline", not extra, sorted(extra))
     check(f"{name}: role matrix same as baseline ({len(want.get('roles', {}))} steps × {len(ROLES)} roles)",
-          all(got["roles"].get(k) == v for k, v in want.get("roles", {}).items()))
+          all(got["roles"].get(k, {}).get(r) == (("refused" if r == "Administrator" and (ctrl, k) in ADMIN_OUT and o == "allowed" else o))
+              for k, v in want.get("roles", {}).items() for r, o in v.items()))
 
 
-users = {r: (ADMIN if r == "Administrator" else ensure_user(f"bl-{r.lower()}@e2e.local", [r], "BL", r)) for r in ROLES}
-emails = {r: (ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
+users = {r: (PURE_ADMIN if r == "Administrator" else ensure_user(f"bl-{r.lower()}@e2e.local", [r], "BL", r)) for r in ROLES}
+emails = {r: (PURE_ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
+# 1.3.0: the Administrator no longer signs GMP decisions — the steps whose roles in workflow-rules.json leave it out
+RULES = json.load(open(os.path.join(HERE, "..", "..", "Resources", "Workflow", "workflow-rules.json"), encoding="utf-8"))
+ADMIN_OUT = {(m["module"], f'{s["action"]}@{s["from"]}') for m in RULES["modules"] for s in m["steps"]
+             if "Administrator" not in s["roles"]}
 # The baseline is 1.1.0 behaviour, which had no four-eyes rule: with the rule off, every step must behave exactly
 # as then (the Administrator walks every step alone). test_four_eyes.py covers the rule itself.
 four_eyes(False)
@@ -121,12 +128,12 @@ for m in MODULES:
     for k, v in matrix.items():
         refused_route = any(r[1] == k.split("@")[0] and str(r[0]) == k.split("@")[1] and r[2].get("_refused")
                             for r in m["returns"])
-        if v["Administrator"] != "allowed" and not refused_route:
+        if v["Administrator"] != "allowed" and not refused_route and (m["ctrl"], k) not in ADMIN_OUT:
             check(f"{m['name']}: {k} can be signed from a copy (Administrator)", False, v["Administrator"])
     res["roles"] = matrix
     results[m["name"]] = res
     if not WRITE:
-        compare(m["name"], res, baseline.get(m["name"]))
+        compare(m["name"], res, baseline.get(m["name"]), m["ctrl"])
 
 if WRITE and all(ok for _, ok in e2e_results()):
     os.makedirs(os.path.dirname(BASELINE), exist_ok=True)

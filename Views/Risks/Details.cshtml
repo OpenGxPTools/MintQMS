@@ -137,7 +137,7 @@ else if (isApproaching)
             else if (awaitingQMAssess)
             {
                 <p class="text-muted small mb-2">@L["This risk has been submitted for formal assessment. A Quality Manager must review the scoring and either accept or return it for revision."]</p>
-                @if (isQM)
+                @if (isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "AcceptAssessment"))
                 {
                     <div class="d-flex gap-2">
                         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#acceptAssessmentModal">
@@ -165,7 +165,7 @@ else if (isApproaching)
             else if (awaitingQMClose)
             {
                 <p class="text-muted small mb-2">@L["Mitigation has been completed and submitted for review. A Quality Manager must review and formally close this risk."]</p>
-                @if (isQM)
+                @if (isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "CloseRisk"))
                 {
                     <div class="d-flex gap-2">
                         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closeRiskModal">

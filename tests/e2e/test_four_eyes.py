@@ -92,6 +92,8 @@ names = {"Deviations": ["Deviations"], "Complaints": ["Complaints"], "Capas": ["
          "Audits": ["Audits"], "Risks": ["Risk"], "Maintenances": ["Maintenance"], "AppDocuments": ["Documents"],
          "Suppliers": ["Suppliers", "Suppliers (qualification)"],
          **{m["ctrl"]: [] for m in REF_MODULES}}   # reference data: not in the 1.1.0 baseline, measured live (1b)
+# Batch Release (Authorised-Person rules, no four-eyes; its roles: test_module_walks / test_assignment_regulatory)
+RULES["modules"] = [m for m in RULES["modules"] if m["module"] in names]
 for mod in RULES["modules"]:
     for st in mod["steps"]:
         key = f'{st["action"]}@{st["from"]}'
@@ -99,12 +101,15 @@ for mod in RULES["modules"]:
         if got is None:
             continue   # a stage the baseline walk does not reach: measured live below
         allowed = sorted(r for r, o in got.items() if o == "allowed")
+        if "Administrator" not in st["roles"]:
+            # 1.3.0: the Administrator no longer signs GMP decisions (checked live by test_workflow_baseline.py)
+            allowed = [r for r in allowed if r != "Administrator"]
         check(f"rules = baseline: {mod['module']} {key} roles", allowed == st["roles"],
               f"rules {st['roles']} / baseline {allowed}")
 
 # ── 1b. stages the baseline does not reach (older states, supplier decisions): every role tried live ───
 four_eyes(False)
-role_mail = {r: (ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
+role_mail = {r: (PURE_ADMIN if r == "Administrator" else f"bl-{r.lower()}@e2e.local") for r in ROLES}
 for r, e in role_mail.items():
     if r != "Administrator":
         ensure_user(e, [r], "BL", r)

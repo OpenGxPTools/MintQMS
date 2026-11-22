@@ -962,7 +962,7 @@ namespace OpenQMS.Controllers
 
         // GET: AppDocuments/Approve/5
         [HttpGet]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Approve(int id)
         {
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
@@ -999,7 +999,7 @@ namespace OpenQMS.Controllers
         // POST: AppDocuments/Approve/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Approve(int id, ApproveDocumentViewModel vm)
         {
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);

@@ -64,9 +64,12 @@
         }
         else if (Model.Status == PVPeriodicReport.PSURStatus.UnderReview)
         {
-            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#submitModal">
-                <i class="fas fa-paper-plane me-1"></i>@L["Submit to Authority"]
-            </button>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "SubmitReport"))
+            {
+                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#submitModal">
+                    <i class="fas fa-paper-plane me-1"></i>@L["Submit to Authority"]
+                </button>
+            }
             <form asp-action="Transition" method="post" class="d-inline">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
@@ -86,6 +89,8 @@
         }
     </div>
 </div>
+
+@await Component.InvokeAsync("Assignment", new { module = "PVPeriodicReports", recordId = Model.Id })
 
 <!-- Tabs -->
 <ul class="nav nav-tabs mb-0" id="psurTabs">

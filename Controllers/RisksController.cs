@@ -581,7 +581,7 @@ namespace OpenQMS.Controllers
         // POST: Risks/AcceptAssessment — Admin/QM formally accepts the assessment; moves to Mitigation
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> AcceptAssessment(int id, string email, string pwd, string? assessmentNotes, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -709,7 +709,7 @@ namespace OpenQMS.Controllers
         // POST: Risks/CloseRisk — Admin/QM reviews and formally closes the risk
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> CloseRisk(int id, string email, string pwd, string reviewConclusion, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

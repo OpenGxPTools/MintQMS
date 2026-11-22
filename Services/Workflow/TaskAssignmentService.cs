@@ -491,10 +491,11 @@ namespace OpenQMS.Services.Workflow
             if (step == null)
                 return null;
             var m = WorkflowRules.Modules[module];
+            var c = AuditColumnsOf(m.AuditTable);
             try
             {
                 var who = (await _db.Database.SqlQueryRaw<string>(
-                        $"SELECT \"PerformedBy\" AS \"Value\" FROM \"{m.AuditTable}\" WHERE \"{m.AuditKey}\" = {{0}} AND \"FromStatus\" = {{1}} AND \"ToStatus\" = {{2}}",
+                        $"SELECT \"PerformedBy\" AS \"Value\" FROM \"{m.AuditTable}\" WHERE \"{m.AuditKey}\" = {{0}} AND \"{c.From}\" = {{1}} AND \"{c.To}\" = {{2}}",
                         IdOf(record), StageValue(record, stage).ToString(), StageValue(record, step.To).ToString())
                     .ToListAsync()).LastOrDefault();
                 if (string.IsNullOrWhiteSpace(who))
@@ -552,12 +553,23 @@ namespace OpenQMS.Services.Workflow
         }
 
         // One line in the record's own audit trail. Table and column names come from the embedded rules file.
+        // Audit tables whose columns are named differently: (from, to, notes, when).
+        private static readonly Dictionary<string, (string From, string To, string Notes, string On)> AuditColumns = new()
+        {
+            ["ReleaseAuditEntries"] = ("FromStatus", "ToStatus", "Details", "Timestamp"),
+            ["AEAuditLog"] = ("OldValue", "NewValue", "Notes", "PerformedOn"),
+        };
+
+        private static (string From, string To, string Notes, string On) AuditColumnsOf(string table) =>
+            AuditColumns.TryGetValue(table, out var c) ? c : ("FromStatus", "ToStatus", "Notes", "PerformedOn");
+
         private void AddAudit(string module, int recordId, object record, string action, string notes, string by, DateTime now)
         {
             var m = WorkflowRules.Modules[module];
             var state = record.GetType().GetProperty("Status")!.GetValue(record)!.ToString();
+            var c = AuditColumnsOf(m.AuditTable);
             _db.Database.ExecuteSqlRaw(
-                $"INSERT INTO \"{m.AuditTable}\" (\"{m.AuditKey}\", \"Action\", \"FromStatus\", \"ToStatus\", \"Notes\", \"PerformedBy\", \"PerformedOn\") " +
+                $"INSERT INTO \"{m.AuditTable}\" (\"{m.AuditKey}\", \"Action\", \"{c.From}\", \"{c.To}\", \"{c.Notes}\", \"PerformedBy\", \"{c.On}\") " +
                 "VALUES ({0}, {1}, {2}, {3}, {4}, {5}, {6})",
                 recordId, action, state!, state!, notes, by, now);
         }

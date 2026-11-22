@@ -1,5 +1,8 @@
 @model IEnumerable<OpenQMS.Models.PVPeriodicReport>
+@inject OpenQMS.Services.Workflow.TaskAssignmentService AssignSvc
 @{
+    var assignedMap = await AssignSvc.CurrentByRecordAsync("PVPeriodicReports");
+    ViewData["MeId"] = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     ViewData["Title"] = L["PSUR Periods"].Value;
 }
 
@@ -12,6 +15,7 @@
         </a>
     }
 </div>
+<div class="mb-2"><partial name="_AssignedToMeFilter" model="5" /></div>
 
 @if (TempData["Success"] != null)
 {
@@ -28,6 +32,7 @@
             <th>@L["Period"]</th>
             <th>@L["Due Date"]</th>
             <th>@L["Status"]</th>
+            <th>@L["Assigned to"]</th>
             <th>@L["Submission Date"]</th>
             <th></th>
         </tr>
@@ -56,6 +61,7 @@
                 </td>
                 <td>@(r.DueDate?.ToString("dd MMM yyyy", DisplayDates.Culture) ?? "—")</td>
                 <td><span class="badge bg-@statusClass">@L.Enum(r.Status)</span></td>
+                <partial name="_AssignedToCell" model="@(OpenQMS.Services.Workflow.TaskAssignmentService.For(assignedMap, r.Id, (int)r.Status))" />
                 <td>@(r.SubmissionDate?.ToString("dd MMM yyyy", DisplayDates.Culture) ?? "—")</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">@L["Details"]</a>
@@ -72,9 +78,10 @@
 }
 
 @section Scripts {
+<script src="~/js/assigned-filter.js" asp-append-version="true"></script>
 <script>
     $(document).ready(function () {
-        $('#psurTable').DataTable({ stateSave: true, order: [[3, 'asc']], language: { searchPlaceholder: @Json.Serialize(L["Search within filtered results…"].Value), search: '' } });
+        $('#psurTable').DataTable({ stateSave: true, order: [[3, 'asc']], initComplete: function () { MintAssignedFilter(this.api()); }, language: { searchPlaceholder: @Json.Serialize(L["Search within filtered results…"].Value), search: '' } });
     });
 </script>
 }

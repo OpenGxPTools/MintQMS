@@ -103,6 +103,12 @@ namespace OpenQMS.Services.Workflow
                 ? m.Steps.FirstOrDefault(s => s.Action == action && s.From == fromState && (toState == null || s.To == toState))
                 : null;
 
+        /// <summary>Whether the user holds a role that may sign this action of the module (any of its steps, or the step
+        /// to <paramref name="toState"/>). Screens use it to show a decision only to those who may take it.</summary>
+        public static bool MaySign(System.Security.Claims.ClaimsPrincipal user, string module, string action, int? toState = null) =>
+            Modules.TryGetValue(module, out var m)
+            && m.Steps.Where(s => s.Action == action && (toState == null || s.To == toState)).SelectMany(s => s.Roles).Distinct().Any(user.IsInRole);
+
         /// <summary>The forward steps (tasks) a record can take from its current state.</summary>
         public static IReadOnlyList<Step> TasksFrom(string module, int state, object record) =>
             Modules.TryGetValue(module, out var m)

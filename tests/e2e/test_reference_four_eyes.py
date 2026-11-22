@@ -38,9 +38,9 @@ for m in REF_MODULES:
     r = row(m["table"], rid)
     check(f"{n}: Submit for Review records who submitted it", r["Status"] == 3 and r["SubmittedBy"] == X and r["SubmittedOn"], r)
 
-    page = get(login(), f"/{m['ctrl']}/Details/{rid}").text
+    page = get(login(PURE_ADMIN), f"/{m['ctrl']}/Details/{rid}").text
     check(f"{n}: the Administrator is not offered Approve", 'data-bs-target="#approveModal"' not in page)
-    st, msg, same = approve_as(m, rid, ADMIN)
+    st, msg, same = approve_as(m, rid, PURE_ADMIN)
     check(f"{n}: the Administrator cannot approve (refused, unchanged)", st == 3 and same, (st, msg))
 
     st, msg, same = approve_as(m, rid, X)

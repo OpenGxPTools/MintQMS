@@ -497,6 +497,8 @@
     <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
 }
 
+@await Component.InvokeAsync("Assignment", new { module = "Pharmacovigilance", recordId = Model.Id })
+
 @if (Model.Status == AdverseEvent.AEStatus.Draft)
 {
     <div class="card mb-3 border-primary">
@@ -544,7 +546,7 @@
     </div>
 }
 
-@if (Model.Status == AdverseEvent.AEStatus.PendingApproval)
+@if (Model.Status == AdverseEvent.AEStatus.PendingApproval && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "Approve"))
 {
     <div class="card mb-3 border-success">
         <div class="card-header bg-success text-white"><strong>@L["Approve & Lock Record"]</strong></div>
@@ -559,6 +561,9 @@
             </form>
         </div>
     </div>
+}
+@if (Model.Status == AdverseEvent.AEStatus.PendingApproval)
+{
     <div class="card mb-3 border-warning">
         <div class="card-header bg-warning"><strong>@L["Reject — Return to Medical Review"]</strong></div>
         <div class="card-body">

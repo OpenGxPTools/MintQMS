@@ -24,8 +24,12 @@
         }
     }
 
+    // The form's action path without a trailing record number ("/Pharmacovigilance/Approve/12" → ".../Approve"),
+    // as the actions are listed.
     function path(form) {
-        try { return new URL(form.getAttribute("action") || "", window.location.href).pathname; } catch (e) { return ""; }
+        var p;
+        try { p = new URL(form.getAttribute("action") || "", window.location.href).pathname; } catch (e) { return ""; }
+        return data.actions[p] ? p : p.replace(/\/\d+$/, "");
     }
 
     document.querySelectorAll("form").forEach(function (form) {

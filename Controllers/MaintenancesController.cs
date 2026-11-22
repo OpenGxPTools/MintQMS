@@ -640,7 +640,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReviewWork(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

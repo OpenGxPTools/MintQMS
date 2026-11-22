@@ -15,16 +15,21 @@
         s == ReleaseStatus.Closed ? "Released" : EnumDisplay(s);
 }
 
+@inject OpenQMS.Services.Workflow.TaskAssignmentService AssignSvc
 @{
+    var assignedMap = await AssignSvc.CurrentByRecordAsync("Release");
+    ViewData["MeId"] = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     ViewData["Title"] = L["Release Records"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 @section Scripts {
+<script src="~/js/assigned-filter.js" asp-append-version="true"></script>
 <script>
     $(document).ready(function () {
         var table = $('#releaseTable').DataTable({ stateSave: true,
             initComplete: function () {
+                MintAssignedFilter(this.api());
                 $('.status-filter').on('click', function () {
                     $('.status-filter').removeClass('active');
                     $(this).addClass('active');
@@ -34,7 +39,7 @@
                 $('.status-filter[data-status=""]').addClass('active');
             },
             columns: [
-                null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null
             ],
             paging: true,
             orderCellsTop: true,
@@ -44,8 +49,8 @@
             displayLength: 10,
             buttons: [
                 'colvis',
-                { extend: 'pdf',   footer: false, exportOptions: { columns: [0,1,2,3,4,5,6] } },
-                { extend: 'excel', footer: false, exportOptions: { columns: [0,1,2,3,4,5,6] } }
+                { extend: 'pdf',   footer: false, exportOptions: { columns: [0,1,2,3,4,5,6,7] } },
+                { extend: 'excel', footer: false, exportOptions: { columns: [0,1,2,3,4,5,6,7] } }
             ]
         });
     });
@@ -68,6 +73,7 @@
     <button class="btn btn-outline-success btn-sm status-filter" data-status="Certified">@L["Certified"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="Released">@L["Released"]</button>
     <button class="btn btn-outline-danger btn-sm status-filter" data-status="Rejected">@L["Rejected"]</button>
+    <partial name="_AssignedToMeFilter" model="6" />
 </div>
 
 <table id="releaseTable" class="table" style="width:100%">
@@ -79,6 +85,7 @@
             <th>@L["Status"]</th>
             <th>@L["Release Type"]</th>
             <th>@L["AP"]</th>
+            <th>@L["Assigned to"]</th>
             <th>@L["Cert. Date"]</th>
             <th>@L["Actions"]</th>
         </tr>
@@ -106,6 +113,7 @@
                 <td><span class="badge @badge">@L[ReleaseStatusLabel(r.Status)]</span></td>
                 <td>@L[EnumDisplay(r.ReleaseType)]</td>
                 <td>@(r.APFullNameQualification ?? "-")</td>
+                <partial name="_AssignedToCell" model="@(OpenQMS.Services.Workflow.TaskAssignmentService.For(assignedMap, r.Id, (int)r.Status))" />
                 <td>@(r.CertificationDate.ToSite()?.ToString("dd-MMM-yyyy", DisplayDates.Culture) ?? "-")</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@r.Id">@L["Details"]</a>

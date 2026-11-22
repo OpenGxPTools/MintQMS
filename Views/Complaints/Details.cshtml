@@ -134,7 +134,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Acceptance"]
                 </button>
             }
-            @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.PendingAcceptance && isQM)
+            @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.PendingAcceptance && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Complaints", "Accept"))
             {
                 <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
                     <i class="fas fa-check-circle me-1"></i>@L["Accept Complaint"]
@@ -146,7 +146,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
                     <i class="fas fa-arrow-right me-1"></i>@L["Submit for Closure"]
                 </button>
             }
-            @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Resolution && isQM)
+            @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Resolution && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Complaints", "Closed"))
             {
                 <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#closedModal">
                     <i class="fas fa-lock me-1"></i>@L["Close Complaint"]

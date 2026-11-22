@@ -73,18 +73,11 @@
         }
         else if (Model.Status == PVSignalReview.SignalStatus.UnderReview)
         {
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="Confirmed" />
-                <button type="submit" class="btn btn-sm btn-dark"><i class="fas fa-exclamation-triangle me-1"></i>@L["Confirm Signal"]</button>
-            </form>
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="Refuted" />
-                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-times me-1"></i>@L["Refute Signal"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)PVSignalReview.SignalStatus.Confirmed))
+            {
+                <button type="button" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#confirmSignalModal"><i class="fas fa-exclamation-triangle me-1"></i>@L["Confirm Signal"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#refuteSignalModal"><i class="fas fa-times me-1"></i>@L["Refute Signal"]</button>
+            }
             <form asp-action="Transition" method="post" class="d-inline">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
@@ -293,3 +286,46 @@
     </div>
 </div><!-- end tab-audit -->
 </div><!-- end tab-content -->
+
+@if (Model.Status == PVSignalReview.SignalStatus.UnderReview && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)PVSignalReview.SignalStatus.Confirmed))
+{
+    <div class="modal fade" id="confirmSignalModal" tabindex="-1">
+        <div class="modal-dialog"><div class="modal-content">
+            <form asp-action="Transition" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="newStatus" value="Confirmed" />
+                <div class="modal-header"><h5 class="modal-title">@L["Confirm Signal"]</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-2">@L["Enter your credentials to confirm this action (electronic signature)."]</p>
+                    <div class="mb-2"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
+                    <div class="mb-2"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-dark">@L["Confirm Signal"]</button>
+                </div>
+            </form>
+        </div></div>
+    </div>
+    <div class="modal fade" id="refuteSignalModal" tabindex="-1">
+        <div class="modal-dialog"><div class="modal-content">
+            <form asp-action="Transition" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="newStatus" value="Refuted" />
+                <div class="modal-header"><h5 class="modal-title">@L["Refute Signal"]</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-2">@L["Enter your credentials to confirm this action (electronic signature)."]</p>
+                    <div class="mb-2"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
+                    <div class="mb-2"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-outline-secondary">@L["Refute Signal"]</button>
+                </div>
+            </form>
+        </div></div>
+    </div>
+}
+

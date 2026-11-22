@@ -9,6 +9,7 @@
    the link (not the posted supplierId), audit entries name the record code, error shown.
 """
 import hashlib, re, subprocess, tempfile
+import json
 from e2e_lib import *
 from html import unescape as _unescape
 
@@ -51,9 +52,15 @@ check("6 Release/Edit: no raw injected markup", f'<b id="xss3{run}"' not in html
 
 
 def scripts_parse(page):
-    """Syntax-check every inline <script> with node; return list of failures."""
+    """Syntax-check every inline <script> with node (data blocks, type=application/json, as JSON); return failures."""
     bad = []
-    for i, sc in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page, re.S)):
+    for i, (attrs, sc) in enumerate(re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", page, re.S)):
+        if "application/json" in attrs:
+            try:
+                json.loads(sc)
+            except ValueError as e:
+                bad.append((i, f"JSON: {e}"))
+            continue
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
             fh.write(sc)
         p = subprocess.run(["node", "--check", fh.name], capture_output=True, text=True)
