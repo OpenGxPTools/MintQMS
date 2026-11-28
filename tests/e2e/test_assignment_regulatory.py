@@ -66,7 +66,8 @@ for i in q("select Id from ReleaseChecklistItems where ReleaseRecordId=?", (rel,
 exec_sql("update ReleaseRecords set Status=2 where Id=?", (rel,))          # Under Review
 p, people, nxt = panel(s, "Release", rel)
 check("Release: Responsibilities panel shown", p is not None)
-check("Release: Review offered to the quality roles (QM, AP)", ids[QM] in people and ids[AP] in people, people)
+check("Release: Review offered to the quality roles and the AP (QM, AP — not the Administrator)",
+      ids[QM] in people and ids[AP] in people and pure_admin_id not in people, people)
 check("Release: the signature dialog to the AP carries the next-step list (Certify: AP only)",
       nxt and "/Release/SubmitToAP" in nxt["actions"] and {x["id"] for x in nxt["actions"]["/Release/SubmitToAP"]} >= {ids[AP]}
       and ids[QM] not in {x["id"] for x in nxt["actions"]["/Release/SubmitToAP"]}

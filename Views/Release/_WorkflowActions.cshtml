@@ -17,13 +17,9 @@
 }
 
 @{
-    // isAP: can place on hold / return from the AP stage (Administrator too)
-    var isAP = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
-    // isRealAP: the disposition decisions — certify, reject, override rejection — are the Authorised Person's only
-    var isRealAP = User.IsInRole(Constants.AuthorisedPersonRole);
-    // isQO: all quality roles — Admin, QualityManager, QualityUser
-    var isQO = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) ||
-               User.IsInRole(Constants.QualityUserRole);
+    // Each button is shown only to the roles that may take that step (Resources/Workflow/workflow-rules.json, the same
+    // roles the controller checks). The Administrator (a technical role) takes none of these decisions.
+    bool May(string action) => OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Release", action);
 }
 
 @if (Model.Status != ReleaseStatus.Closed && Model.Status != ReleaseStatus.Cancelled)
@@ -35,52 +31,84 @@
         </div>
         <div class="card-body d-flex gap-2 flex-wrap">
 
-            @* Finding 6: isQO already includes QualityUser — single condition sufficient *@
-            @if (Model.Status == ReleaseStatus.Draft && isQO)
+            @if (Model.Status == ReleaseStatus.Draft)
             {
-                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#submitReviewModal">@L["Submit for Review"]</button>
-                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                @if (May("SubmitForReview"))
+                {
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#submitReviewModal">@L["Submit for Review"]</button>
+                }
+                @if (May("Cancel"))
+                {
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                }
             }
 
-            @if (Model.Status == ReleaseStatus.UnderReview && isQO)
+            @if (Model.Status == ReleaseStatus.UnderReview)
             {
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitAPModal">@L["Submit to AP"]</button>
-                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#holdModal">@L["Place on Hold"]</button>
-                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#returnDraftModal">@L["Return for Rework"]</button>
+                @if (May("SubmitToAP"))
+                {
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitAPModal">@L["Submit to AP"]</button>
+                }
+                @if (May("PlaceOnHold"))
+                {
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#holdModal">@L["Place on Hold"]</button>
+                }
+                @if (May("ReturnForReview"))
+                {
+                    <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#returnDraftModal">@L["Return for Rework"]</button>
+                }
                 @* Finding 4: direct cancel from Under Review *@
-                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                @if (May("Cancel"))
+                {
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                }
             }
 
-            @if (Model.Status == ReleaseStatus.OnHold && (isQO || isAP))
+            @if (Model.Status == ReleaseStatus.OnHold)
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#liftHoldModal">@L["Lift Hold"]</button>
-                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                @if (May("LiftHold"))
+                {
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#liftHoldModal">@L["Lift Hold"]</button>
+                }
+                @if (May("Cancel"))
+                {
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">@L["Cancel"]</button>
+                }
             }
 
-            @if (Model.Status == ReleaseStatus.PendingAPDecision && isAP)
+            @if (Model.Status == ReleaseStatus.PendingAPDecision)
             {
-                @if (isRealAP)
+                @if (May("Certify"))
                 {
                     <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#certifyModal">@L["Certify Batch"]</button>
+                }
+                @if (May("Reject"))
+                {
                     <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal">@L["Reject"]</button>
                 }
-                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#holdModal">@L["Place on Hold"]</button>
-                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#returnReviewModal">@L["Return for Rework"]</button>
+                @if (May("PlaceOnHold"))
+                {
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#holdModal">@L["Place on Hold"]</button>
+                }
+                @if (May("ReturnToUnderReview"))
+                {
+                    <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#returnReviewModal">@L["Return for Rework"]</button>
+                }
             }
 
-            @if (Model.Status == ReleaseStatus.Certified && (isQO || isAP))
+            @if (Model.Status == ReleaseStatus.Certified && May("ConfirmRelease"))
             {
                 <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confirmReleaseModal">@L["Confirm Transfer to Saleable Stock"]</button>
             }
 
             @if (Model.Status == ReleaseStatus.Rejected)
             {
-                @if (isQO)
+                @if (May("Close"))
                 {
                     <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#closeModal">@L["Close"]</button>
                 }
                 @* Finding 5: AP can override rejection *@
-                @if (isRealAP)
+                @if (May("ReturnFromRejection"))
                 {
                     <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnFromRejectionModal">@L["Override Rejection"]</button>
                 }
@@ -90,6 +118,8 @@
 
     <!-- ══ Modals ══════════════════════════════════════════════════════════ -->
 
+    @if (May("SubmitForReview"))
+    {
     <div class="modal fade" id="submitReviewModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="SubmitForReview" asp-route-id="@Model.Id" method="post">
@@ -118,7 +148,10 @@
             </form>
         </div></div>
     </div>
+    }
 
+    @if (May("SubmitToAP"))
+    {
     <div class="modal fade" id="submitAPModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="SubmitToAP" asp-route-id="@Model.Id" method="post">
@@ -176,7 +209,10 @@
             </form>
         </div></div>
     </div>
+    }
 
+    @if (May("PlaceOnHold"))
+    {
     <div class="modal fade" id="holdModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="PlaceOnHold" asp-route-id="@Model.Id" method="post">
@@ -205,8 +241,11 @@
             </form>
         </div></div>
     </div>
+    }
 
     @* Finding 8: Lift Hold modal includes target state selection *@
+    @if (May("LiftHold"))
+    {
     <div class="modal fade" id="liftHoldModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="LiftHold" asp-route-id="@Model.Id" method="post">
@@ -217,7 +256,10 @@
                         <label class="form-label">@L["Return Record To"]</label>
                         <select name="targetState" class="form-select">
                             <option value="UnderReview" selected>@L["Under Review (continue quality review)"]</option>
-                            <option value="Draft">@L["Draft (major rework required)"]</option>
+                            @if (OpenQMS.Services.ReleaseWorkflowService.HeldFrom(Model.AuditEntries) != ReleaseStatus.PendingAPDecision)
+                            {
+                                <option value="Draft">@L["Draft (major rework required)"]</option>
+                            }
                         </select>
                     </div>
                     <div class="mb-3">
@@ -242,7 +284,10 @@
             </form>
         </div></div>
     </div>
+    }
 
+    @if (May("ReturnForReview"))
+    {
     <div class="modal fade" id="returnDraftModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="ReturnForReview" asp-route-id="@Model.Id" method="post">
@@ -272,7 +317,10 @@
             </form>
         </div></div>
     </div>
+    }
 
+    @if (May("ReturnToUnderReview"))
+    {
     <div class="modal fade" id="returnReviewModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="ReturnToUnderReview" asp-route-id="@Model.Id" method="post">
@@ -302,9 +350,10 @@
             </form>
         </div></div>
     </div>
+    }
 
     @* Certify and Reject: the Authorised Person only *@
-    @if (isRealAP)
+    @if (May("Certify"))
     {
     <div class="modal fade" id="certifyModal" tabindex="-1">
         <div class="modal-dialog modal-lg"><div class="modal-content">
@@ -369,6 +418,8 @@
     </div>
     }
 
+    @if (May("ConfirmRelease"))
+    {
     <div class="modal fade" id="confirmReleaseModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="ConfirmRelease" asp-route-id="@Model.Id" method="post">
@@ -408,6 +459,7 @@
             </form>
         </div></div>
     </div>
+    }
 
     <!-- Popover help content for Release Reference Number -->
     <div class="d-none">
@@ -438,6 +490,8 @@
         });
     </script>
 
+    @if (May("Close"))
+    {
     <div class="modal fade" id="closeModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="Close" asp-route-id="@Model.Id" method="post">
@@ -466,7 +520,10 @@
             </form>
         </div></div>
     </div>
+    }
 
+    @if (May("Cancel"))
+    {
     <div class="modal fade" id="cancelModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
             <form asp-action="Cancel" asp-route-id="@Model.Id" method="post">
@@ -495,9 +552,10 @@
             </form>
         </div></div>
     </div>
+    }
 
     @* Finding 5: AP override of rejection modal *@
-    @if (isRealAP)
+    @if (May("ReturnFromRejection"))
     {
     <div class="modal fade" id="returnFromRejectionModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">

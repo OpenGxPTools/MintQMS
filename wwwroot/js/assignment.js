@@ -1,7 +1,9 @@
 // Adds an optional "Assign the next step to" list to each signature dialog of a workflow record page whose form
 // posts to one of the actions in #assign-next-data (written by the Assignment view component). Only people who can
 // do the step after it are listed, and the person planned for that step is chosen already; the server checks the
-// choice again once the step is signed. Also opens the responsibilities dialog when the page was opened with ?plan.
+// choice again once the step is signed. When the step the record is at now is assigned to someone else, each form of
+// a step from this stage warns (inside its dialog, or with a confirmation for a button without one): assignment is not
+// a lock, so it never blocks. Also opens the responsibilities dialog when the page was opened with ?plan.
 (function () {
     "use strict";
     // The panel (and this script) comes before the page's signature dialogs: wait until the page is complete.
@@ -30,6 +32,30 @@
         var p;
         try { p = new URL(form.getAttribute("action") || "", window.location.href).pathname; } catch (e) { return ""; }
         return data.actions[p] ? p : p.replace(/\/\d+$/, "");
+    }
+
+    var assigned = {};
+    (data.assignedActions || []).forEach(function (a) { assigned[a] = true; });
+    if (data.assignedTo) {
+        document.querySelectorAll("form").forEach(function (form) {
+            var p;
+            try { p = new URL(form.getAttribute("action") || "", window.location.href).pathname; } catch (e) { return; }
+            if (!assigned[p] && !assigned[p.replace(/\/\d+$/, "")]) return;
+            var body = form.querySelector(".modal-body") || (form.closest(".modal") || document.createElement("div")).querySelector(".modal-body");
+            if (body) {
+                if (body.querySelector(".assigned-other")) return;
+                var note = document.createElement("div");
+                note.className = "alert alert-warning py-2 small assigned-other";
+                note.setAttribute("role", "alert");
+                note.textContent = data.assignedNotice;
+                body.insertBefore(note, body.firstChild);
+            } else {
+                form.classList.add("assigned-other-confirm");
+                form.addEventListener("submit", function (ev) {
+                    if (!window.confirm(data.assignedConfirm)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+                });
+            }
+        });
     }
 
     document.querySelectorAll("form").forEach(function (form) {

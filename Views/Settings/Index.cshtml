@@ -2,6 +2,13 @@
 @model OpenQMS.Models.SystemSettings
 
 @inject OpenQMS.Localization.Languages Languages
+@functions {
+    // The modules whose four-eyes rule follows the general switch (pv=false) or the pharmacovigilance one (pv=true),
+    // read from workflow-rules.json so the list always matches what the program enforces.
+    string FourEyesModules(bool pv) => string.Join(", ", OpenQMS.Services.Workflow.WorkflowRules.Modules.Values
+        .Where(m => m.Steps.Any(st => st.FourEyes != null) && (m.FourEyesSetting == "PV") == pv)
+        .Select(m => L[m.DisplayName].Value));
+}
 @{
     ViewData["Title"] = L["System Settings"].Value;
     bool canEdit = ViewBag.CanEdit == true;
@@ -293,6 +300,7 @@
                         <label asp-for="EnforceFourEyes" class="form-check-label"></label>
                     </div>
                     <div class="form-text">@L["On (recommended): a review, acceptance, approval, closure or certification must be signed by someone who did not do the work being reviewed. The person who raised a record may approve it when its review or acceptance was signed by someone else. Turn off only if your site is too small to separate these duties, and record that decision in your procedures."]</div>
+                    <div class="form-text"><strong>@L["Applies to: {0}.", FourEyesModules(false)]</strong></div>
                     @if (!Model.EnforceFourEyes)
                     {
                         <div class="form-text text-warning"><i class="bi bi-exclamation-triangle-fill"></i> @L["GMP note: with the four-eyes rule off, one person can do and approve the same work."]</div>
@@ -302,6 +310,7 @@
                         <label asp-for="EnforceFourEyesPV" class="form-check-label"></label>
                     </div>
                     <div class="form-text">@L["Pharmacovigilance has its own switch: the person who completed a case's evaluation cannot approve it, the person who did a signal's assessment cannot confirm or refute it, and the person who prepared a periodic report cannot submit it. Turn off only if your pharmacovigilance function is one person, and record that decision in your pharmacovigilance procedures."]</div>
+                    <div class="form-text"><strong>@L["Applies to: {0}.", FourEyesModules(true)]</strong></div>
                     @if (!Model.EnforceFourEyesPV)
                     {
                         <div class="form-text text-warning"><i class="bi bi-exclamation-triangle-fill"></i> @L["GVP note: with this rule off, one person can do and approve the same pharmacovigilance work."]</div>

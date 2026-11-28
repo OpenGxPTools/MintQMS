@@ -136,6 +136,10 @@ namespace OpenQMS.Controllers
 
             if (toAdd.Any())    await _userManager.AddToRolesAsync(user, toAdd);
             if (toRemove.Any()) await _userManager.RemoveFromRolesAsync(user, toRemove);
+            // Tasks for steps the person's roles no longer allow become unassigned (noted in each record's audit trail).
+            if (toRemove.Any() || toAdd.Contains(OpenQMS.Authorization.Constants.ReadOnlyRole))
+                await HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.Workflow.TaskAssignmentService>()
+                    .EndForChangedRolesAsync(user, User.Identity?.Name ?? "System");
 
             var performedBy = User.Identity?.Name ?? "System";
             var now         = DateTime.UtcNow;

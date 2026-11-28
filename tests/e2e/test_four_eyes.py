@@ -211,6 +211,21 @@ html = get(s, "/Settings").text
 fields = form_fields(html, "/Settings/Save")
 check("settings page shows the four-eyes switch, on", fields is not None and fields.get("EnforceFourEyes") == "true",
       fields and fields.get("EnforceFourEyes"))
+ALL_RULES = json.load(open(os.path.join(HERE, "..", "..", "Resources", "Workflow", "workflow-rules.json"), encoding="utf-8"))
+TR = json.load(open(os.path.join(HERE, "..", "..", "Resources", "Localization", "translations.json"), encoding="utf-8"))
+def applies_to(pv):
+    """The settings page names the modules each switch covers (in the site language)."""
+    names = [m["displayName"] for m in ALL_RULES["modules"]
+             if any(st.get("fourEyes") for st in m["steps"]) and (m.get("fourEyesSetting") == "PV") == pv]
+    import html as _h
+    page = _h.unescape(html)
+    for lang in ("en", "es", "pt-BR"):
+        tr = (lambda k: k) if lang == "en" else (lambda k: TR.get(k, {}).get(lang) or k)
+        if tr("Applies to: {0}.").format(", ".join(tr(n) for n in names)) in page:
+            return True
+    return False
+check("settings page lists the modules the four-eyes switch covers", applies_to(False))
+check("settings page lists the modules the pharmacovigilance switch covers", applies_to(True))
 fields["OrganisationName"] = fields.get("OrganisationName") or "E2E Organisation"      # required to save
 fields["OrganisationAddress"] = fields.get("OrganisationAddress") or "1 Test Street"
 before = len(q("select Id from SettingsAuditLog where FieldName='EnforceFourEyes'"))

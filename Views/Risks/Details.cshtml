@@ -127,7 +127,7 @@ else if (isApproaching)
             <span class="small">@L["Current: {0}", statusLabel]</span>
         </div>
         <div class="card-body">
-            @if (canSubmitAssess)
+            @if (canSubmitAssess && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "SubmitForAssessment"))
             {
                 <p class="text-muted small mb-2">@L["Complete the risk identification and initial assessment, then submit for formal Quality Manager assessment."]</p>
                 <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#submitForAssessmentModal">
@@ -137,15 +137,21 @@ else if (isApproaching)
             else if (awaitingQMAssess)
             {
                 <p class="text-muted small mb-2">@L["This risk has been submitted for formal assessment. A Quality Manager must review the scoring and either accept or return it for revision."]</p>
-                @if (isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "AcceptAssessment"))
+                @if (isQM && (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "AcceptAssessment") || OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "ReturnFromAssessment")))
                 {
                     <div class="d-flex gap-2">
-                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#acceptAssessmentModal">
-                            <i class="fas fa-check me-1"></i>@L["Accept Assessment"]
-                        </button>
-                        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnFromAssessmentModal">
-                            <i class="fas fa-undo me-1"></i>@L["Return for Revision"]
-                        </button>
+                        @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "AcceptAssessment"))
+                        {
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#acceptAssessmentModal">
+                                <i class="fas fa-check me-1"></i>@L["Accept Assessment"]
+                            </button>
+                        }
+                        @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "ReturnFromAssessment"))
+                        {
+                            <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnFromAssessmentModal">
+                                <i class="fas fa-undo me-1"></i>@L["Return for Revision"]
+                            </button>
+                        }
                     </div>
                 }
                 else
@@ -153,7 +159,7 @@ else if (isApproaching)
                     <div class="alert alert-info mb-0 py-2 small">@L["Awaiting Quality Manager acceptance. No actions available at this stage."]</div>
                 }
             }
-            else if (canSubmitReview)
+            else if (canSubmitReview && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "SubmitForReview"))
             {
                 <p class="text-muted small mb-2">
                     @L["Complete all mitigation details: strategy, residual risk scores (S/P/D), and the risk acceptance decision with justification. Then submit for Quality Manager review and closure."]
@@ -165,15 +171,21 @@ else if (isApproaching)
             else if (awaitingQMClose)
             {
                 <p class="text-muted small mb-2">@L["Mitigation has been completed and submitted for review. A Quality Manager must review and formally close this risk."]</p>
-                @if (isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "CloseRisk"))
+                @if (isQM && (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "CloseRisk") || OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "ReturnFromReview")))
                 {
                     <div class="d-flex gap-2">
-                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closeRiskModal">
-                            <i class="fas fa-lock me-1"></i>@L["Close Risk"]
-                        </button>
-                        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnFromReviewModal">
-                            <i class="fas fa-undo me-1"></i>@L["Return to Mitigation"]
-                        </button>
+                        @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "CloseRisk"))
+                        {
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closeRiskModal">
+                                <i class="fas fa-lock me-1"></i>@L["Close Risk"]
+                            </button>
+                        }
+                        @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "ReturnFromReview"))
+                        {
+                            <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnFromReviewModal">
+                                <i class="fas fa-undo me-1"></i>@L["Return to Mitigation"]
+                            </button>
+                        }
                     </div>
                 }
                 else
@@ -481,7 +493,7 @@ else if (isApproaching)
 
 <!-- ── Workflow Modals ────────────────────────────────────────────────── -->
 
-@if (canSubmitAssess)
+@if (canSubmitAssess && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "SubmitForAssessment"))
 {
     <div class="modal fade" id="submitForAssessmentModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
@@ -545,7 +557,7 @@ else if (isApproaching)
     </div>
 }
 
-@if (canSubmitReview)
+@if (canSubmitReview && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "SubmitForReview"))
 {
     <div class="modal fade" id="submitForReviewModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">

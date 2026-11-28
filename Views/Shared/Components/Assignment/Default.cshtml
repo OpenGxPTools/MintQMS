@@ -173,9 +173,10 @@
         </div>
     }
 }
-@if (Model.Next.Count > 0 || Model.CanAssign)
+@if (Model.Next.Count > 0 || Model.CanAssign || Model.AssignedToOther != null)
 {
-    @* For the signature dialogs: script adds an optional "Assign the next step to" list to each dialog whose form
+    @* For the signature dialogs: when the step is assigned to someone else, the script warns in each dialog of a step
+       from this stage (and asks to confirm a step button without a dialog). It also adds an optional "Assign the next step to" list to each dialog whose form
        posts to one of these actions, with the planned person chosen already. The server checks the choice again after
        the step. The script also opens the responsibilities dialog when the page was opened with ?plan. *@
     <script type="application/json" id="assign-next-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
@@ -186,6 +187,10 @@
         actions = Model.Next.ToDictionary(kv => kv.Key, kv => kv.Value.Select(p => new { id = p.Id, name = $"{p.Name} ({p.Email})" })),
         planned = Model.Planned,
         modal = Model.CanAssign ? modalId : null,
+        assignedTo = Model.AssignedToOther,
+        assignedActions = Model.AssignedActions,
+        assignedNotice = Model.AssignedToOther == null ? null : L["This step is assigned to {0}. You can still sign it, but check with them first.", Model.AssignedToOther].Value,
+        assignedConfirm = Model.AssignedToOther == null ? null : L["This step is assigned to {0}. Continue anyway?", Model.AssignedToOther].Value,
     }))</script>
     <script src="~/js/assignment.js" asp-append-version="true"></script>
 }

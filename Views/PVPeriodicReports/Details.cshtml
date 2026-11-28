@@ -55,12 +55,15 @@
     <div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center">
         @if (Model.Status == PVPeriodicReport.PSURStatus.InPreparation)
         {
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="UnderReview" />
-                <button type="submit" class="btn btn-sm btn-info"><i class="fas fa-search me-1"></i>@L["Move to Under Review"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "Transition", (int)PVPeriodicReport.PSURStatus.UnderReview))
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="newStatus" value="UnderReview" />
+                    <button type="submit" class="btn btn-sm btn-info"><i class="fas fa-search me-1"></i>@L["Move to Under Review"]</button>
+                </form>
+            }
         }
         else if (Model.Status == PVPeriodicReport.PSURStatus.UnderReview)
         {
@@ -70,18 +73,24 @@
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit to Authority"]
                 </button>
             }
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="InPreparation" />
-                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>@L["Revert to In Preparation"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "Transition", (int)PVPeriodicReport.PSURStatus.InPreparation))
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="newStatus" value="InPreparation" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>@L["Revert to In Preparation"]</button>
+                </form>
+            }
         }
         else if (Model.Status == PVPeriodicReport.PSURStatus.Submitted)
         {
-            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#acceptModal">
-                <i class="fas fa-check-circle me-1"></i>@L["Mark Accepted"]
-            </button>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "AcceptReport"))
+            {
+                <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#acceptModal">
+                    <i class="fas fa-check-circle me-1"></i>@L["Mark Accepted"]
+                </button>
+            }
         }
         else
         {

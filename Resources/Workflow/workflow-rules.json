@@ -1578,6 +1578,7 @@
      "to": 0,
      "roles": [
       "Administrator",
+      "AuthorisedPerson",
       "QualityManager"
      ],
      "kind": "other"
@@ -1665,17 +1666,6 @@
     {
      "action": "SendBack",
      "from": 1,
-     "to": 0,
-     "roles": [
-      "Administrator",
-      "RegulatoryManager",
-      "RegulatoryUser"
-     ],
-     "kind": "other"
-    },
-    {
-     "action": "SendBack",
-     "from": 2,
      "to": 0,
      "roles": [
       "Administrator",
@@ -1881,7 +1871,6 @@
      "from": 1,
      "to": 2,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager",
       "QualityUser"
@@ -1895,7 +1884,6 @@
      "from": 2,
      "to": 4,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager",
       "QualityUser"
@@ -1920,7 +1908,6 @@
      "from": 5,
      "to": 8,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1933,7 +1920,6 @@
      "from": 3,
      "to": 2,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1942,11 +1928,21 @@
      "task": "Resolve the hold"
     },
     {
+     "action": "LiftHold",
+     "from": 3,
+     "to": 1,
+     "roles": [
+      "AuthorisedPerson",
+      "QualityManager"
+     ],
+     "kind": "other",
+     "label": "Lift Hold"
+    },
+    {
      "action": "Close",
      "from": 7,
      "to": 8,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager",
       "QualityUser"
@@ -1978,7 +1974,6 @@
      "from": 2,
      "to": 3,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -1989,7 +1984,6 @@
      "from": 4,
      "to": 3,
      "roles": [
-      "Administrator",
       "AuthorisedPerson",
       "QualityManager"
      ],
@@ -2000,7 +1994,7 @@
      "from": 2,
      "to": 1,
      "roles": [
-      "Administrator",
+      "AuthorisedPerson",
       "QualityManager",
       "QualityUser"
      ],
@@ -2011,7 +2005,6 @@
      "from": 4,
      "to": 2,
      "roles": [
-      "Administrator",
       "AuthorisedPerson"
      ],
      "kind": "other"
@@ -2021,7 +2014,6 @@
      "from": 1,
      "to": 9,
      "roles": [
-      "Administrator",
       "QualityManager",
       "QualityUser"
      ],
@@ -2032,7 +2024,16 @@
      "from": 2,
      "to": 9,
      "roles": [
-      "Administrator",
+      "QualityManager",
+      "QualityUser"
+     ],
+     "kind": "other"
+    },
+    {
+     "action": "Cancel",
+     "from": 3,
+     "to": 9,
+     "roles": [
       "QualityManager",
       "QualityUser"
      ],

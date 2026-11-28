@@ -74,11 +74,42 @@ check("release: test result entered (Pass)", q1("select Status from ReleaseTestR
 
 r, _ = step(s, P, "/Release/PlaceOnHold", extra={"reason": "awaiting stability data"})
 check("release: Place on Hold → On Hold", status("ReleaseRecords", rel) == RS["OnHold"], page_message(s, r))
+
+
+def lift_options(sess):
+    soup = BeautifulSoup(get(sess, P).text, "html.parser")
+    return {o["value"] for o in soup.select("#liftHoldModal select[name=targetState] option")}
+
+
+check("release: a hold placed at Under Review may be lifted to Under Review or Draft", lift_options(s) == {"UnderReview", "Draft"}, lift_options(s))
 r, _ = step(s, P, "/Release/LiftHold", extra={"targetState": "UnderReview"})
 check("release: Lift Hold → back to Under Review", status("ReleaseRecords", rel) == RS["UnderReview"], page_message(s, r))
 
+# Submit to AP: quality roles and the Authorised Person — not the Administrator (technical role)
+AP = "walk-ap@e2e.local"
+ensure_user(AP, ["AuthorisedPerson"], "Walk", "AuthorisedPerson")
+ap_page = get(login(AP), P).text
+check("release: the Authorised Person is offered Submit to AP", find_form(ap_page, "/Release/SubmitToAP")[0] is not None)
+check("release: the Authorised Person is offered Return for Rework (to Draft)", find_form(ap_page, "/Release/ReturnForReview")[0] is not None)
+sx = login(PURE_ADMIN)
+check("release: the Administrator is not offered Submit to AP", find_form(get(sx, P).text, "/Release/SubmitToAP")[0] is None)
+r = post_form(sx, "/Release/SubmitToAP", P, {"id": rel, "pwd": PW, "email": PURE_ADMIN})
+check("release: the Administrator cannot submit to AP (refused, unchanged)", status("ReleaseRecords", rel) == RS["UnderReview"], r.status_code)
+s = login()
 r, _ = step(s, P, "/Release/SubmitToAP")
 check("release: Submit to AP → Pending AP Decision", status("ReleaseRecords", rel) == RS["PendingAP"], page_message(s, r))
+
+# a hold placed at Pending AP Decision goes back one step only (to Under Review), as every approval step does
+r, _ = step(s, P, "/Release/PlaceOnHold", extra={"reason": "query on the CoA"})
+check("release: Place on Hold from Pending AP Decision → On Hold", status("ReleaseRecords", rel) == RS["OnHold"], page_message(s, r))
+check("release: …that hold is offered only Under Review (no Draft)", lift_options(s) == {"UnderReview"}, lift_options(s))
+r, _ = step(s, P, "/Release/LiftHold", extra={"targetState": "Draft"})
+check("release: …lifting it straight to Draft is refused (unchanged)", status("ReleaseRecords", rel) == RS["OnHold"]
+      and says(page_message(s, r), "A hold placed at Pending AP Decision can only be lifted to Under Review."), page_message(s, r))
+r, _ = step(s, P, "/Release/LiftHold", extra={"targetState": "UnderReview"})
+check("release: …lifted to Under Review", status("ReleaseRecords", rel) == RS["UnderReview"], page_message(s, r))
+r, _ = step(s, P, "/Release/SubmitToAP")
+check("release: Submit to AP again → Pending AP Decision", status("ReleaseRecords", rel) == RS["PendingAP"], page_message(s, r))
 
 QU = "walk-qu@e2e.local"
 ensure_user(QU, ["QualityUser"], "Walk", "QualityUser")
@@ -90,8 +121,6 @@ check("release: the Administrator is not offered Certify / Reject (Authorised Pe
       find_form(get(s, P).text, "/Release/Certify")[0] is None and find_form(get(s, P).text, "/Release/Reject")[0] is None)
 r = post_form(s, "/Release/Certify", P, {"id": rel, "statement": "x", "pwd": PW, "apFullName": "System Administrator", "email": ADMIN})
 check("release: the Administrator cannot certify (refused, unchanged)", status("ReleaseRecords", rel) == RS["PendingAP"], r.status_code)
-AP = "walk-ap@e2e.local"
-ensure_user(AP, ["AuthorisedPerson"], "Walk", "AuthorisedPerson")
 sap = login(AP)
 r, _ = step(sap, P, "/Release/Certify", signer=AP, extra={"pwd": "wrong-password"})
 check("release: certify with a wrong password is refused", status("ReleaseRecords", rel) == RS["PendingAP"], page_message(sap, r))
@@ -99,6 +128,11 @@ r, _ = step(sap, P, "/Release/Certify", signer=AP, extra={"apFullName": "Walk Au
 rec = row("ReleaseRecords", rel)
 check("release: AP certifies → Certified (who and when recorded)", rec["Status"] == RS["Certified"] and rec["CertifiedBy"] == AP
       and rec["CertificationDate"], page_message(sap, r))
+sx = login(PURE_ADMIN)
+check("release: the Administrator is not offered Confirm Transfer to Saleable Stock",
+      find_form(get(sx, P).text, "/Release/ConfirmRelease")[0] is None)
+r = post_form(sx, "/Release/ConfirmRelease", P, {"id": rel, "pwd": PW, "email": PURE_ADMIN})
+check("release: the Administrator cannot confirm the transfer (refused, unchanged)", status("ReleaseRecords", rel) == RS["Certified"], r.status_code)
 s = login()
 r, _ = step(s, P, "/Release/ConfirmRelease", extra={"releaseRegisterRef": "REG-1"})
 rec = row("ReleaseRecords", rel)

@@ -195,7 +195,7 @@ namespace OpenQMS.Services.Workflow
         /// </summary>
         public async Task<bool> CanAssignAsync(string module, object record, ClaimsPrincipal principal)
         {
-            if (principal.IsInRole(Constants.ReadOnlyRole))
+            if (principal.IsInRole(Constants.ReadOnlyRole) || !CanOpenModule(principal, module))
                 return false;
             var tasks = WorkflowRules.TasksFrom(module, StateOf(record), record);
             if (tasks.Count == 0)
@@ -206,6 +206,25 @@ namespace OpenQMS.Services.Workflow
             var user = await _users.GetUserAsync(principal);
             return user != null && tasks.Any(t => t.Roles.Any(principal.IsInRole)
                                                   || (t.AlsoUserIn is { } f && FourEyes.IsUser(FourEyes.Value(record, f), user)));
+        }
+
+        /// <summary>Whether the user's roles let them open the module's record pages: the roles of the module controller's
+        /// [Authorize(Roles = …)] and of its Details page, if it names any. Managers never assign in a module they cannot
+        /// open.</summary>
+        public static bool CanOpenModule(ClaimsPrincipal principal, string module)
+        {
+            var type = typeof(TaskAssignmentService).Assembly.GetType($"OpenQMS.Controllers.{module}Controller");
+            if (type == null)
+                return false;
+            static bool Allows(ClaimsPrincipal p, IEnumerable<Microsoft.AspNetCore.Authorization.AuthorizeAttribute> attrs) =>
+                attrs.Where(a => !string.IsNullOrWhiteSpace(a.Roles))
+                     .All(a => a.Roles!.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Any(p.IsInRole));
+            var details = type.GetMethods().Where(m => m.Name == "Details"
+                && !m.GetCustomAttributes(typeof(Microsoft.AspNetCore.Mvc.HttpPostAttribute), true).Any());
+            return Allows(principal, type.GetCustomAttributes(typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute), true)
+                                         .Cast<Microsoft.AspNetCore.Authorization.AuthorizeAttribute>())
+                   && details.All(m => Allows(principal, m.GetCustomAttributes(typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute), true)
+                                                          .Cast<Microsoft.AspNetCore.Authorization.AuthorizeAttribute>()));
         }
 
         // ── Assign the step the record is at now ──────────────────────────────────────────────────────────────────
@@ -541,6 +560,39 @@ namespace OpenQMS.Services.Workflow
                         + $"{DisplayName(user)} ({user.Email}) — user account deactivated.", by, now);
             }
             await _db.SaveChangesAsync();
+            await tx.CommitAsync();
+        }
+
+        /// <summary>After a user's roles change: their current and planned tasks for steps none of their roles can do any
+        /// more (or all of them, when they became ReadOnly) end, each noted in its record's audit trail. Tasks they can
+        /// still do stay.</summary>
+        public async Task EndForChangedRolesAsync(AppUser user, string by)
+        {
+            var open = await _db.TaskAssignments.Where(t => t.IsCurrent && t.AssignedToUserId == user.Id).ToListAsync();
+            if (open.Count == 0)
+                return;
+            var roles = (await _users.GetRolesAsync(user)).ToHashSet();
+            var readOnly = roles.Contains(Constants.ReadOnlyRole);
+            var now = DateTime.UtcNow;
+            var ended = false;
+            await using var tx = await _db.Database.BeginTransactionAsync();
+            foreach (var t in open)
+            {
+                if (!IsWorkflowModule(t.Module) || await LoadRecordAsync(t.Module, t.RecordId) is not { } record)
+                    continue;
+                var tasks = WorkflowRules.TasksFrom(t.Module, t.Stage, record);
+                if (!readOnly && tasks.Any(s => s.Roles.Any(roles.Contains)
+                                                || (s.AlsoUserIn is { } f && FourEyes.IsUser(FourEyes.Value(record, f), user))))
+                    continue;
+                End(t, TaskAssignmentEndReasons.NotAllowed, by, now);
+                ended = true;
+                if (StateOf(record) == t.Stage || t.IsPlanned)
+                    AddAudit(t.Module, t.RecordId, record, t.IsPlanned ? "Planned Step Removed" : "Task Unassigned",
+                        $"No longer {(t.IsPlanned ? "planned" : "responsible")} for \"{TaskAt(t.Module, t.Stage, record)}\": "
+                        + $"{DisplayName(user)} ({user.Email}) — their roles no longer allow this step.", by, now);
+            }
+            if (ended)
+                await _db.SaveChangesAsync();
             await tx.CommitAsync();
         }
 

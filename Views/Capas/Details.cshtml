@@ -38,9 +38,9 @@ Copyright (C) 2022-2025  C-realize IT Services SRL (https://www.c-realize.com)
     bool isQM = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
     bool isQU = isQM || User.IsInRole(Constants.QualityUserRole);
 
-    bool canSubmitForAcceptance = isQU && (Model.Status == Capa.CapaStatus.Determination || Model.Status == Capa.CapaStatus.Assessment);
+    bool canSubmitForAcceptance = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "SubmitForAcceptance") && (Model.Status == Capa.CapaStatus.Determination || Model.Status == Capa.CapaStatus.Assessment);
     bool canAccept              = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "AcceptCapa") && Model.Status == Capa.CapaStatus.PendingAssessment;
-    bool canSubmitForApproval   = isQU && Model.Status == Capa.CapaStatus.Implementation;
+    bool canSubmitForApproval   = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "SubmitForApproval") && Model.Status == Capa.CapaStatus.Implementation;
     bool canApprove             = isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "ApproveCapa") && Model.Status == Capa.CapaStatus.PendingApproval;
     bool canReturn              = isQM && (Model.Status == Capa.CapaStatus.PendingAssessment
                                         || Model.Status == Capa.CapaStatus.PendingApproval

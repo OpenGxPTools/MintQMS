@@ -91,6 +91,10 @@ ae2 = new_case()
 ae_step(ADMIN, ae2, "SubmitForReview")
 ae_step(X, ae2, "CompleteEvaluation")
 ae_step(Y, ae2, "SendBack", {"comment": "e2e"})
+check("AE: a case awaiting approval cannot be sent straight back to Draft (Reject returns it one step)",
+      aerow(ae2)["Status"] == 2 and aerow(ae2)["EvaluatedBy"] == X, aerow(ae2)["Status"])
+ae_step(Y, ae2, "Reject", {"comment": "e2e"})
+ae_step(Y, ae2, "SendBack", {"comment": "e2e"})
 check("AE: Send Back clears the evaluator", aerow(ae2)["Status"] == 0 and not aerow(ae2)["EvaluatedBy"])
 
 # the two switches are independent

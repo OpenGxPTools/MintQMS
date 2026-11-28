@@ -499,7 +499,7 @@
 
 @await Component.InvokeAsync("Assignment", new { module = "Pharmacovigilance", recordId = Model.Id })
 
-@if (Model.Status == AdverseEvent.AEStatus.Draft)
+@if (Model.Status == AdverseEvent.AEStatus.Draft && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "SubmitForReview"))
 {
     <div class="card mb-3 border-primary">
         <div class="card-header bg-primary text-white"><strong>@L["Submit for Medical Review"]</strong></div>
@@ -516,7 +516,7 @@
     </div>
 }
 
-@if (Model.Status == AdverseEvent.AEStatus.UnderMedicalReview)
+@if (Model.Status == AdverseEvent.AEStatus.UnderMedicalReview && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "CompleteEvaluation"))
 {
     <div class="card mb-3 border-success">
         <div class="card-header bg-success text-white"><strong>@L["Complete Medical Evaluation"]</strong></div>
@@ -531,6 +531,9 @@
             </form>
         </div>
     </div>
+}
+@if (Model.Status == AdverseEvent.AEStatus.UnderMedicalReview && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "SendBack"))
+{
     <div class="card mb-3 border-warning">
         <div class="card-header bg-warning"><strong>@L["Send Back to Draft"]</strong></div>
         <div class="card-body">
@@ -562,7 +565,7 @@
         </div>
     </div>
 }
-@if (Model.Status == AdverseEvent.AEStatus.PendingApproval)
+@if (Model.Status == AdverseEvent.AEStatus.PendingApproval && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "Reject"))
 {
     <div class="card mb-3 border-warning">
         <div class="card-header bg-warning"><strong>@L["Reject — Return to Medical Review"]</strong></div>
@@ -579,7 +582,7 @@
     </div>
 }
 
-@if (Model.Status == AdverseEvent.AEStatus.Approved)
+@if (Model.Status == AdverseEvent.AEStatus.Approved && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Pharmacovigilance", "CloseCase"))
 {
     <div class="card mb-3 border-dark">
         <div class="card-header bg-dark text-white"><strong>@L["Close Case"]</strong></div>

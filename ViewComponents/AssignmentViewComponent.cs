@@ -63,6 +63,12 @@ namespace OpenQMS.ViewComponents
             public Dictionary<string, List<Person>> Next { get; init; } = new();
             /// <summary>Signature dialog form action → the person planned for the step after it (chosen already).</summary>
             public Dictionary<string, int> Planned { get; init; } = new();
+            /// <summary>The person the step the record is at now is assigned to, when it is not the user viewing the page;
+            /// else null. The page's step forms then warn before signing (assignment is not a lock).</summary>
+            public string? AssignedToOther { get; init; }
+            /// <summary>Form actions of the steps from the record's current state ("/Deviations/AcceptDeviation"), which
+            /// carry that warning.</summary>
+            public List<string> AssignedActions { get; init; } = new();
             public string? MessageType { get; init; }
             public string? Message { get; init; }
         }
@@ -92,6 +98,17 @@ namespace OpenQMS.ViewComponents
                     if (plan.TryGetValue(step.To, out var p) && next[key].Any(x => x.Id == p.AssignedToUserId))
                         planned[key] = p.AssignedToUserId;
                 }
+            }
+
+            // The step is someone else's: the page's step forms say so before they are signed (a warning, not a block).
+            string? assignedToOther = null;
+            var assignedActions = new List<string>();
+            if (me != null && !User.IsInRole(OpenQMS.Authorization.Constants.ReadOnlyRole)
+                && plan.TryGetValue(state, out var now) && now.StartedOn != null && now.AssignedToUser is { } owner && owner.Id != me.Id)
+            {
+                assignedToOther = TaskAssignmentService.DisplayName(owner);
+                assignedActions = WorkflowRules.Modules[module].Steps.Where(s => s.From == state && s.AppliesTo(record))
+                                               .Select(s => $"/{module}/{s.Action}").Distinct().ToList();
             }
 
             var canAssign = await _svc.CanAssignAsync(module, record, HttpContext.User);
@@ -148,6 +165,8 @@ namespace OpenQMS.ViewComponents
                 OpenDialog = canAssign && HttpContext.Request.Query.ContainsKey("plan"),
                 Next = next,
                 Planned = planned,
+                AssignedToOther = assignedToOther,
+                AssignedActions = assignedActions,
                 MessageType = parts?.Length == 2 ? parts[0] : null,
                 Message = parts?.Length == 2 ? parts[1] : null,
             };

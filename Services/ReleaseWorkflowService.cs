@@ -40,6 +40,14 @@ namespace OpenQMS.Services
             (ReleaseStatus.Rejected,          ReleaseStatus.UnderReview),   // Finding 5: AP can override rejection
         };
 
+        /// <summary>The status a record on hold was put on hold from (its latest audit entry moving it to OnHold from
+        /// another status — not the lines that only note something while on hold, e.g. a task assignment), or null.</summary>
+        public static ReleaseStatus? HeldFrom(IEnumerable<ReleaseAuditEntry>? entries) =>
+            entries?.Where(e => e.ToStatus == nameof(ReleaseStatus.OnHold) && e.FromStatus != nameof(ReleaseStatus.OnHold))
+                    .OrderByDescending(e => e.Timestamp).ThenByDescending(e => e.Id)
+                    .Select(e => Enum.TryParse<ReleaseStatus>(e.FromStatus, out var s) ? s : (ReleaseStatus?)null)
+                    .FirstOrDefault();
+
         public ReleaseWorkflowService(
             ApplicationDbContext context,
             ILogger<ReleaseWorkflowService> logger)
@@ -128,6 +136,13 @@ namespace OpenQMS.Services
 
             if (record == null)
                 return WorkflowResult.Fail("Release record not found.");
+
+            // A hold placed at Pending AP Decision is lifted back one step, to Under Review — as every module's approval
+            // step sends a record back one step; only a hold placed at Under Review may go back to Draft (1.3.0).
+            if (record.Status == ReleaseStatus.OnHold && targetStatus == ReleaseStatus.Draft
+                && HeldFrom(await _context.ReleaseAuditEntries.Where(e => e.ReleaseRecordId == releaseRecordId).ToListAsync())
+                   == ReleaseStatus.PendingAPDecision)
+                return WorkflowResult.Fail("A hold placed at Pending AP Decision can only be lifted to Under Review.");
 
             var validation = ValidateTransition(record, targetStatus, comments);
             if (!validation.Success)

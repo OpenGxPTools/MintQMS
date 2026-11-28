@@ -64,12 +64,15 @@
     <div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center">
         @if (Model.Status == PVSignalReview.SignalStatus.Open)
         {
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="UnderReview" />
-                <button type="submit" class="btn btn-sm btn-warning"><i class="fas fa-search me-1"></i>@L["Start Review"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)PVSignalReview.SignalStatus.UnderReview))
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="newStatus" value="UnderReview" />
+                    <button type="submit" class="btn btn-sm btn-warning"><i class="fas fa-search me-1"></i>@L["Start Review"]</button>
+                </form>
+            }
         }
         else if (Model.Status == PVSignalReview.SignalStatus.UnderReview)
         {
@@ -78,21 +81,27 @@
                 <button type="button" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#confirmSignalModal"><i class="fas fa-exclamation-triangle me-1"></i>@L["Confirm Signal"]</button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#refuteSignalModal"><i class="fas fa-times me-1"></i>@L["Refute Signal"]</button>
             }
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="Open" />
-                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>@L["Back to Open"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)PVSignalReview.SignalStatus.Open))
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="newStatus" value="Open" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>@L["Back to Open"]</button>
+                </form>
+            }
         }
         else if (Model.Status == PVSignalReview.SignalStatus.Confirmed || Model.Status == PVSignalReview.SignalStatus.Refuted)
         {
-            <form asp-action="Transition" method="post" class="d-inline">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@Model.Id" />
-                <input type="hidden" name="newStatus" value="Closed" />
-                <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-check-circle me-1"></i>@L["Close Signal"]</button>
-            </form>
+            @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVSignalReview", "Transition", (int)PVSignalReview.SignalStatus.Closed))
+            {
+                <form asp-action="Transition" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="newStatus" value="Closed" />
+                    <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-check-circle me-1"></i>@L["Close Signal"]</button>
+                </form>
+            }
         }
         else
         {

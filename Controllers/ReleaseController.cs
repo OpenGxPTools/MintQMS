@@ -699,7 +699,9 @@ namespace OpenQMS.Controllers
         // ── Workflow Transitions ─────────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        // Workflow decisions are signed by quality roles and the Authorised Person; the Administrator (a technical role)
+        // does not take them (1.3.0). Roles here and in Resources/Workflow/workflow-rules.json must match.
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> SubmitForReview(int id, string? comments, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -715,7 +717,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> SubmitToAP(int id, string? comments, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -731,7 +733,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> PlaceOnHold(int id, string? reason, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -748,7 +750,7 @@ namespace OpenQMS.Controllers
 
         // Finding 8: targetState allows lifting hold directly to Draft
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> LiftHold(int id, string? comments, string? targetState, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -806,7 +808,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> ReturnForReview(int id, string? comments, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -822,7 +824,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,AuthorisedPerson")]
+        [Authorize(Roles = "AuthorisedPerson")]
         public async Task<IActionResult> ReturnToUnderReview(int id, string? comments, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -838,7 +840,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,AuthorisedPerson,QualityManager")]
+        [Authorize(Roles = "AuthorisedPerson,QualityManager")]
         public async Task<IActionResult> ConfirmRelease(int id, string? comments, string? releaseRegisterRef, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -872,7 +874,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> Close(int id, string? comments, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -888,7 +890,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> Cancel(int id, string? reason, string email, string pwd)
         {
             if (!await VerifyCredentials(email, pwd))

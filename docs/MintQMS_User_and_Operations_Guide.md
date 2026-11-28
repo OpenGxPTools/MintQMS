@@ -118,7 +118,7 @@ Every user is assigned one or more **roles**. Roles decide what you can see and 
 
 | Role | In plain terms |
 |---|---|
-| **Administrator** | Full system access; the only role that manages user roles and system settings. A technical role: it does **not** take GMP decisions — accepting, approving, closing or certifying records, deciding on suppliers, approving reference data or pharmacovigilance cases, confirming signals or submitting PSURs (§2.9). It can still re-open records administratively, send them back and run the system-restricted actions. |
+| **Administrator** | Full system access; the only role that manages user roles and system settings. A technical role: it does **not** take GMP decisions — accepting, approving, closing or certifying records, deciding on suppliers, approving reference data or pharmacovigilance cases, confirming signals or submitting PSURs, or any Batch Release workflow step (§2.9). It can still re-open records administratively, send them back and run the system-restricted actions. |
 | **Quality Manager** | Senior quality approver; can approve/close most quality records. |
 | **Quality User** | Quality staff; prepares and progresses records, but cannot give final approval on most workflows. |
 | **Regulatory Manager** | Senior regulatory approver (pharmacovigilance, registrations, licences). |
@@ -296,7 +296,8 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
   it under *Home → Coming Up*, and it starts — moves to their *My Tasks*, gets its due date and e-mails them — when
   the record reaches that step. For a later step the due date is a number of days to complete it (1–365), counted
   from when it starts. Choose *No one* to remove a person. **Who may assign and plan:** anyone who can do the step
-  the record is at, and Administrators, Quality Managers and Regulatory Managers.
+  the record is at, and Administrators, Quality Managers and Regulatory Managers in the modules their role can
+  open (for example, a Regulatory Manager cannot assign in Audits or Maintenance).
 - **While signing.** Each signature dialog has an optional **Assign the next step to** list. The person planned for
   that step is already chosen; change it to name someone else (the plan for the other person then ends), or leave
   it as it is.
@@ -316,11 +317,16 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
   time, who is e-mailed.
 - **It is not a lock.** Naming someone records who is responsible; anyone allowed to sign the step can still do
   it. When the record moves on — by that person or by someone else — the assignment ends and records who actually
-  did the step. Planned steps the record will no longer reach end automatically.
+  did the step. Planned steps the record will no longer reach end automatically. When the step is assigned to
+  someone else, its signature dialog says so (*This step is assigned to … You can still sign it, but check with
+  them first.*), and a step button without a dialog asks you to confirm first. It is a reminder only: you can
+  still go ahead.
 - **Everything is traced.** Every change is written to the record's own audit trail (*Task Assigned / Reassigned /
   Unassigned*, *Step Planned*, *Planned Step Changed / Removed*, *Task Started*, *Planned Step Not Started*, *Task
   Back to Planned*, with the person, due date and note). Assignments are never deleted, only ended. Deactivating a
-  user ends their open and planned assignments, with a note in each record (§11.1).
+  user ends their open and planned assignments, with a note in each record (§11.1). Taking a role away from a user
+  ends their open and planned assignments for steps their remaining roles cannot do (the others stay), also with a
+  note in each record.
 - **Keep the note short and free of confidential details** (no patient, customer or product specifics): it is
   included in the assignment e-mail.
 - **E-mail.** When *Send Assignment E-mails* is on (§11.2), the person receives an e-mail in the site language when
@@ -1024,13 +1030,16 @@ test data, and the AP makes the certification decision. Released records are loc
 | Action | Who can do it |
 |---|---|
 | Create / Edit; enter checklist, test results, specs, documents, cross-references | Admin, Quality Manager, Quality User, Authorised Person, **Operations User** |
-| Submit for review; submit to AP | Admin, Quality Manager, Quality User, Authorised Person |
-| Place on hold; lift hold | Admin, Quality Manager, Authorised Person |
-| **Certify; Reject; Override Rejection; Issue Certificate** | **Authorised Person only** |
-| Confirm release | Admin, Authorised Person, Quality Manager |
-| Close | Admin, Quality Manager, Quality User, Authorised Person |
-| Cancel | Admin, Quality Manager, Quality User |
+| Submit for review; submit to AP; return for rework (to Draft) | Quality Manager, Quality User, Authorised Person |
+| Place on hold; lift hold | Quality Manager, Authorised Person |
+| **Certify; Reject; Override Rejection; Return for rework (from Pending AP Decision); Issue Certificate** | **Authorised Person only** |
+| Confirm release | Authorised Person, Quality Manager |
+| Close | Quality Manager, Quality User, Authorised Person |
+| Cancel | Quality Manager, Quality User |
 | Administratively re-open | **Administrator** |
+
+The Administrator (a technical role) takes no Batch Release workflow step. Each button is shown only to the
+roles that may use it.
 
 **Record lifecycle.** `Draft → Under Review → Pending AP Decision → Certified → Released`, with branches **On
 Hold** and **Rejected**, and terminal states **Closed** and **Cancelled**. From *Pending AP Decision* the AP can
@@ -1038,11 +1047,11 @@ move the record to **On Hold**, **Certified**, **Rejected**, or back to **Under 
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for review | Draft → Under Review | Admin/QM/QU/AP |
-| Submit to AP | Under Review → Pending AP Decision | Admin/QM/QU/AP |
+| Submit for review | Draft → Under Review | QM/QU/AP |
+| Submit to AP | Under Review → Pending AP Decision | QM/QU/AP |
 | **Certify** | Pending AP Decision → Certified | **AP** |
 | **Reject** | Pending AP Decision → Rejected | **AP** |
-| Confirm release | Certified → Released | Admin/AP/QM |
+| Confirm release | Certified → Released | AP/QM |
 
 **Step-by-step walkthrough.**
 1. **Create the release record.** *Quality Operations → Release Register → Create.* It starts **Draft**.
@@ -1084,7 +1093,9 @@ is **Certified** (or **Released**):
   auditable.
 
 **Handling exceptions.**
-- **Hold:** **Place On Hold / Lift Hold** (Manager/AP) pauses and resumes the disposition (signed).
+- **Hold:** **Place On Hold / Lift Hold** (Manager/AP) pauses and resumes the disposition (signed). Lifting a hold
+  returns the record to *Under Review*, or — only for a hold placed at *Under Review* — to *Draft* for rework; a hold
+  placed at *Pending AP Decision* goes back to *Under Review* only (one step, as at every approval step).
 - **Send back:** **Return for Review** (Quality) or **Return to Under Review** (AP); a rejected batch can be
   re-entered to review via **Return From Rejection** (AP override).
 - **Cancel:** the record can be **Cancelled** (Quality), or **Administratively re-opened** by an Administrator.
@@ -1128,7 +1139,7 @@ CAPAs and periodic reports (PSURs). A case locks when it is approved.
 |---|---|---|
 | Submit for Review | Draft → Under Medical Review | Needs the four minimum case elements (below); serious cases also need Day 0 |
 | Complete Evaluation | Under Medical Review → Pending Approval | Needs the medical narrative; blocked if a reportable serious case has passed its reporting deadline with no submission date recorded. Records who completed the evaluation (cleared again by Send Back or Reject) |
-| Send Back | Under Medical Review or Pending Approval → Draft | Optional comment |
+| Send Back | Under Medical Review → Draft | Optional comment. A case awaiting approval goes back one step, with *Reject* |
 | Reject | Pending Approval → Under Medical Review | Optional comment |
 | Approve | Pending Approval → Approved | Locks the case; records the approver. **Four-eyes:** not by whoever completed the evaluation (§2.9) |
 | Close Case | Approved → Closed | |
@@ -1720,7 +1731,7 @@ records refer to — for example a deviation about a product, or a release again
 | Action | Who can do it |
 |---|---|
 | Create / Edit / Submit for review | Quality User, Quality Manager, Administrator |
-| Send back to draft | Quality Manager, Authorised Person, Administrator (Customers: Quality Manager, Administrator) |
+| Send back to draft | Quality Manager, Authorised Person, Administrator |
 | **Approve** (signed; the previous version becomes **Obsolete**) | **Quality Manager, Authorised Person** — not the person who submitted it for review or made the last change (four-eyes rule, §2.9) |
 | Upload / remove documents on the record | Quality User, Quality Manager, Administrator |
 | Delete record (early states) | Quality Manager, Administrator |

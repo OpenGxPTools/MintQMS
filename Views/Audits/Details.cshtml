@@ -118,6 +118,9 @@ else if (linkedCapa != null)
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.UnderReview && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "Approved"))
             {
                 <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approvedModal">@L["Approve"]</button>
+            }
+            @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.UnderReview && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "ReturnForRevision"))
+            {
                 <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnForRevisionModal">@L["Return for Revision"]</button>
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.Approved && isQM)

@@ -101,6 +101,27 @@ check("an Operations user may not (refused, nothing changes)", current("Deviatio
 s = login(RO)
 assign(s, "Deviations", dev, ids[QM2])
 check("a ReadOnly user may not", current("Deviations", dev)[0]["AssignedToUserId"] == ids[QU])
+am = module("Audits")
+aud = new_record(am["table"], am["uniq"], am["prefix"], am["init"])
+RMA = "as-rm@e2e.local"
+ids[RMA] = ensure_user(RMA, ["RegulatoryManager"], "Reg", "Manager")
+s = login(RMA)
+check("set-up: a Regulatory Manager cannot open audits", get(s, f"/Audits/Details/{aud}").status_code in (302, 403)
+      or "AccessDenied" in get(s, f"/Audits/Details/{aud}").url)
+r = assign(s, "Audits", aud, ids[QM1])
+check("…so they may not assign an audit's step either (refused, nothing saved)", not current("Audits", aud), r.status_code)
+
+# ── the step is someone else's: its forms warn (a notice, never a block) ─────────────────────────────
+_, _, nxt, _ = panel(login(QM2), "Deviations", dev)
+check("assigned to someone else: the page names them for the step's forms", nxt and nxt.get("assignedTo") == "Carl User"
+      and "/Deviations/SubmitEvaluation" in nxt.get("assignedActions", []) and "Carl User" in (nxt.get("assignedNotice") or "")
+      and "Carl User" in (nxt.get("assignedConfirm") or ""), nxt)
+check("…only the steps from the record's stage", all(a.startswith("/Deviations/") for a in nxt["assignedActions"])
+      and "/Deviations/AcceptDeviation" not in nxt["assignedActions"], nxt["assignedActions"])
+_, _, nxt, _ = panel(login(QU), "Deviations", dev)
+check("…no notice for the person it is assigned to", not (nxt or {}).get("assignedTo"), nxt)
+_, _, nxt, _ = panel(login(RO), "Deviations", dev)
+check("…no notice for a ReadOnly user (no step forms)", not (nxt or {}).get("assignedTo"), nxt)
 
 # ── not a lock: someone else signs; the assignment ends with who did it ──────────────────────────────
 s = login(QM2)
@@ -196,6 +217,36 @@ check("set-up: user deactivated", q1("select LockoutEnd l from AspNetUsers where
 t = q1("select * from TaskAssignments where Module='Deviations' and RecordId=? order by Id desc", (rec,))
 check("deactivation: the task is unassigned (UserDeactivated)", not t["IsCurrent"] and t["EndReason"] == "UserDeactivated", dict(t))
 check("deactivation: noted in the record's audit trail", audit_actions(rec)[-1] == "Task Unassigned")
+
+# ── a role taken away unassigns the tasks it no longer allows (and only those) ───────────────────────
+def set_roles(s, uid, roles):
+    page = f"/AppUsers/ManageRoles?userId={uid}"
+    fields = form_fields(get(s, page).text, "ManageRoles")
+    for k in [k for k in fields if k.endswith(".RoleName")]:
+        fields[k[:-len("RoleName")] + "IsSelected"] = "true" if fields[k] in roles else "false"
+    post_form(s, "/AppUsers/ManageRoles", page, fields)
+
+
+four_eyes(False)
+rec1 = new_record(m["table"], m["uniq"], m["prefix"], m["init"])
+rec2 = new_record(m["table"], m["uniq"], m["prefix"], m["init"])
+for r_ in (rec1, rec2):
+    sign(login(), m, r_, "SubmitForEvaluation", {}, ADMIN)
+four_eyes(True)
+MOVE, KEEP = f"as-move-{run}@e2e.local", f"as-keep-{run}@e2e.local"
+ids[MOVE] = ensure_user(MOVE, ["QualityUser"], "Jo", "Moving")
+ids[KEEP] = ensure_user(KEEP, ["QualityUser", "QualityManager"], "Kim", "Keeps")
+s = login()
+assign(s, "Deviations", rec1, ids[MOVE])
+assign(s, "Deviations", rec2, ids[KEEP])
+check("set-up: tasks assigned before the role change", current("Deviations", rec1) and current("Deviations", rec2))
+set_roles(s, ids[MOVE], ["OperationsUser"])
+set_roles(s, ids[KEEP], ["QualityManager"])
+check("set-up: roles changed", not q("select 1 from AspNetUserRoles ur join AspNetRoles r on r.Id=ur.RoleId where ur.UserId=? and r.Name='QualityUser'", (ids[MOVE],)))
+t = q1("select * from TaskAssignments where Module='Deviations' and RecordId=? order by Id desc", (rec1,))
+check("role taken away: the task it no longer allows is unassigned (NotAllowed)", not t["IsCurrent"] and t["EndReason"] == "NotAllowed", dict(t))
+check("…noted in the record's audit trail", audit_actions(rec1)[-1] == "Task Unassigned")
+check("…a task another of their roles still allows stays", current("Deviations", rec2) and current("Deviations", rec2)[0]["AssignedToUserId"] == ids[KEEP])
 
 # ── stages added 2026-11-16: supplier suspension / cancellation decisions ─────────────────────────────
 sm = module("Suppliers")

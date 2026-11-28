@@ -85,10 +85,10 @@ namespace OpenQMS.Services
                     break;
 
                 case AdverseEvent.AEStatus.Draft:
-                    // Send back from UnderMedicalReview
-                    if (ae.Status != AdverseEvent.AEStatus.UnderMedicalReview &&
-                        ae.Status != AdverseEvent.AEStatus.PendingApproval)
-                        return TransitionResult.Fail("Can only send back from Under Medical Review or Pending Approval.");
+                    // Send back from UnderMedicalReview only. A case awaiting approval goes back one step, with Reject
+                    // (to Under Medical Review), as every module's approval step does (1.3.0).
+                    if (ae.Status != AdverseEvent.AEStatus.UnderMedicalReview)
+                        return TransitionResult.Fail("Can only send back from Under Medical Review.");
                     break;
 
                 case AdverseEvent.AEStatus.Voided:

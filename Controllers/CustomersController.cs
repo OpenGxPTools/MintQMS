@@ -305,7 +305,7 @@ namespace OpenQMS.Controllers
         // POST: Customers/SendBackToDraft/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityManager,Administrator")]
+        [Authorize(Roles = "QualityManager,Administrator,AuthorisedPerson")]
         public async Task<IActionResult> SendBackToDraft(int id)
         {
             var customer = await _context.Customer.FirstOrDefaultAsync(x => x.Id == id);

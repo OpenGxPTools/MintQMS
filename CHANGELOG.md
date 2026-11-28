@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## MintQMS 1.3.0 (2026-11-29)
 
 **Task assignment in Batch Release, adverse events and periodic reports**
 
@@ -11,6 +11,12 @@
   reporting deadline when the step has none of its own; lists and e-mails never show the case description.
 - Signal reviews keep their own *Assigned To* field; Regulatory Intelligence, Licences & Certifications, Training
   and reference data have no task assignment.
+- When the step a record is at is assigned to someone else, its signature dialog says so, and a step button
+  without a dialog asks to confirm first (in every module with task assignment). A reminder only: anyone allowed
+  can still sign.
+- Taking a role away from a user now ends their tasks for steps their remaining roles cannot do, with a note in
+  each record's audit trail (before, only deactivating the user did this).
+- Quality Managers and Regulatory Managers can assign and plan only in the modules their role can open.
 
 **The Administrator no longer takes GMP decisions**
 
@@ -25,6 +31,31 @@
   obsolete documents, and run the system-restricted actions.
 - **Before you upgrade:** if your Administrator account has been approving records, give the person concerned
   the Quality Manager (or the relevant) role.
+
+**Batch Release: who may take each step**
+
+- *Submit for Review*, *Submit to AP* and *Return for Rework* (Under Review → Draft): Quality Manager, Quality
+  User and Authorised Person (the Authorised Person can now also return a record to Draft).
+- The Administrator no longer takes any Batch Release workflow step (submit, hold, lift hold, return, confirm
+  transfer to saleable stock, close, cancel). The administrative re-open stays.
+- The record page now shows each button only to the roles that may use it. Before, the Authorised Person did
+  not see some buttons it was allowed to use, and some roles saw buttons that were then refused.
+- Settings → Security Policy shows which modules each four-eyes switch applies to.
+
+**Screens match the role rules in every module**
+
+- Every record page now shows each workflow button only to the roles that may use it (checked by a new
+  automatic test for every module, status and role). Fixed: adverse-event, signal and periodic-report step
+  buttons were shown to every role that could open the page (and then refused); Risk *Submit* buttons were shown
+  to Read-Only users; the Administrator had no *Return for Revision* button in Audits or *Return* buttons in Risk,
+  and the Auditor had no *Submit* buttons in CAPA, although both were allowed.
+- Customers: the Authorised Person can now send a record back to Draft, as in the other reference-data modules
+  (the page already showed the button, but it was refused).
+- Adverse events: a case awaiting approval can no longer be sent straight back to Draft (there was no button,
+  but the server accepted it). As at every module's approval step, it goes back one step, with *Reject* (to Under
+  Medical Review); from there it can be sent back to Draft.
+- Batch Release: a hold placed at *Pending AP Decision* can be lifted only to *Under Review* (before, also straight
+  to Draft). A hold placed at *Under Review* can still be lifted to Draft for rework.
 
 **Signal review: the decision is electronically signed**
 
