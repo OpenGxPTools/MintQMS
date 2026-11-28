@@ -1,5 +1,21 @@
 # Changelog
 
+## MintQMS 1.3.1 (2026-11-29)
+
+A small update to 1.3.0: a security update of one bundled library, and wording.
+
+**Security update**
+
+- Image library SixLabors.ImageSharp updated from 3.1.12 to 3.2.1. This fixes six published weaknesses in how
+  the library reads and writes some image formats (TIFF, ICC colour profiles) and in a filter MintQMS does not use.
+  MintQMS only reads PNG, JPEG and GIF images (to watermark downloads) and saves PNG or JPEG, so these weaknesses
+  were not reachable, but the update removes them. Same licence as before.
+
+**Other**
+
+- README: MintQMS is described as for pharmaceutical, biotech and life-science companies (no longer "small").
+- Tests: the planned-step due-date check counts from the site date, not the test computer's date.
+
 ## MintQMS 1.3.0 (2026-11-29)
 
 **Task assignment in Batch Release, adverse events and periodic reports**

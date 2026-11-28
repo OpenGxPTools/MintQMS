@@ -28,7 +28,11 @@ admin = login()
 get(admin, "/Settings")
 exec_sql("update SystemSettings set SendAssignmentEmails=1, SmtpHost='localhost', SmtpPort=2599, EmailFromAddress='qms@e2e.local', "
          "SiteWebAddress='http://localhost:5099'")
-TODAY = q1("select date('now','localtime') d")["d"]
+# Due dates count from the SITE date (System Settings time zone, UTC when not set), not this computer's.
+import datetime as _dt, zoneinfo as _zi
+_row = q1("select TimeZoneId from SystemSettings")
+_zone = (_row["TimeZoneId"] if _row else None) or "UTC"
+TODAY = _dt.datetime.now(_zi.ZoneInfo(_zone)).date().isoformat()
 
 
 def new_dev():

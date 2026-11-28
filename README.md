@@ -1,6 +1,6 @@
 # MintQMS
 
-**A free, open-source Quality Management System for small pharmaceutical and life-science companies.**
+**A free, open-source Quality Management System for pharmaceutical and life-science companies.**
 
 MintQMS keeps your quality records in one place: deviations, complaints, CAPA, change control, audits, risk,
 suppliers, batch release, pharmacovigilance, regulatory submissions, licences, controlled documents and
@@ -54,7 +54,7 @@ tamper-resistant history. It runs in an ordinary web browser and you host it you
 
 ## Who it is for
 
-Small pharmaceutical, biotech and life-science companies that want a capable QMS without a subscription.
+Pharmaceutical, biotech and life-science companies that want a capable QMS without a subscription.
 They need someone who can run a Linux server (or a virtual machine) and a quality team prepared to validate
 and control the system themselves.
 

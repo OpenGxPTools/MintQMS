@@ -70,13 +70,10 @@
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="ClosedXML" Version="0.102.3" />
     <!-- Stays on 3.x: ImageSharp 4 needs SixLabors.Fonts 3, which ClosedXML (Fonts < 3) cannot load.
-         Advisories fixed only in 4.1.2 were assessed (2026-10) as not reachable from MintQMS:
-         GHSA-gwg2-r3hj-4w44 ICC parsing - 3.x path is Metadata.IccProfile.Entries, never read;
-         GHSA-j3p4-wp97-rph4 HistogramEqualization - not used;
-         GHSA-j9gm-c75j-xc9q / GHSA-jjfr-hcj7-qf5w TIFF CCITT encoders - images are saved as PNG/JPEG only;
-         GHSA-wmxv-xphr-5c9g BigTIFF decoder loop - WatermarkService decodes PNG/JPEG/GIF only.
+         3.2.x fixes the 2026-10/11 advisories (ICC parsing, HistogramEqualization, TIFF CCITT encoders,
+         BigTIFF loop, tiled fax TIFF) on the 3.x line; same licence as 3.1.x.
          Re-check when ClosedXML supports SixLabors.Fonts 3, then move to ImageSharp 4. -->
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
     <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
     <PackageReference Include="itext7" Version="8.0.4" />
     <PackageReference Include="itext7.bouncy-castle-adapter" Version="8.0.4" />
