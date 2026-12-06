@@ -116,19 +116,29 @@ short.
 
 Every user is assigned one or more **roles**. Roles decide what you can see and do. The twelve roles are:
 
-| Role | In plain terms |
+| Role | What it does in MintQMS |
 |---|---|
-| **Administrator** | Full system access; the only role that manages user roles and system settings. A technical role: it does **not** take GMP decisions — accepting, approving, closing or certifying records, deciding on suppliers, approving reference data or pharmacovigilance cases, confirming signals or submitting PSURs, or any Batch Release workflow step (§2.9). It can still re-open records administratively, send them back and run the system-restricted actions. |
-| **Quality Manager** | Senior quality approver; can approve/close most quality records. |
-| **Quality User** | Quality staff; prepares and progresses records, but cannot give final approval on most workflows. |
-| **Regulatory Manager** | Senior regulatory approver (pharmacovigilance, registrations, licences). |
-| **Regulatory User** | Regulatory staff; prepares and progresses regulatory records. |
-| **Authorised Person (AP)** | Legally defined role that **certifies batch release**; also a senior quality approver. |
-| **Auditor** | Plans and conducts audits; has view access across many modules; cannot give final approvals. |
-| **Trainer** | Manages training and confirms competency assessments. |
-| **Operations User** | Operations/shop-floor staff; executes maintenance and enters batch test data. |
-| **Commercial User** | Commercial staff; can raise certain records (e.g. complaints, supplier requests). |
-| **Read Only** | Can view records across the system but **cannot create or change anything** (see below). |
+| **Administrator** | Technical system role: manages users, their roles and system settings, and can read every module. Does no GMP work: does not create, edit, submit, send back, accept, approve, reject, close or certify records, author documents, or run trainings. Only at the Quality Manager's written request: deletes records, re-opens closed records and disposes of data. |
+| **Quality Manager** | Senior quality approver. Raises, progresses and approves or closes quality records (deviations, complaints, CAPAs, changes, risks, audits, maintenance, suppliers, reference data); approves documents and issues or obsoletes them; approves training-requirement changes and confirms trainings; prepares batch releases for the Authorised Person; takes part in pharmacovigilance signal reviews and periodic reports. Cannot delete records. |
+| **Quality User** | Quality staff. Raises and progresses quality records (deviations, complaints, CAPAs, changes, risks, maintenance work, suppliers, reference data), raises audits and prepares batch releases. Cannot approve, accept or close quality records. |
+| **Regulatory Manager** | Senior regulatory role. Manages regulatory intelligence, licences and certifications (including issuing, suspending and withdrawing them) and pharmacovigilance (adverse events, literature, signals, periodic reports), including approving adverse-event cases; manages training records; raises risks. Views quality records and suppliers; no access to maintenance. |
+| **Regulatory User** | Regulatory and pharmacovigilance staff. Works on regulatory intelligence and pharmacovigilance records (adverse events, literature, signals, periodic reports), including approving adverse-event cases; raises risks. Views licences and certifications but cannot issue, suspend or withdraw them. Views quality records and suppliers; no access to maintenance. |
+| **Authorised Person (AP)** | The person legally responsible for certifying batches for release under the applicable GMP rules (called, for example, Authorised Person or Qualified Person, depending on the country). The only role that certifies or rejects batches and issues release certificates. Also a senior quality approver with the same approval rights as a Quality Manager for quality records (except approving audits), documents, suppliers, reference data and training. |
+| **Auditor** | Plans and conducts audits up to Under Review, and raises and edits CAPAs and risks from findings. Views quality, regulatory and training records, reports and settings. Cannot approve or close audits or any other record. |
+| **Trainer** | Manages training: creates and assigns trainings, verifies competency, prepares training requirements and proposed trainings, asks for retraining, and uses the Training Matrix. A Quality Manager or Authorised Person approves requirement changes and confirms trainings. Takes no approval steps on other records. |
+| **Operations User** | Operations and shop-floor staff. Raises deviations, complaints, CAPAs and changes; performs and records maintenance work; enters draft batch-release records; manages supplier details. Cannot approve anything, or move deviations, complaints, CAPAs, changes or batch releases forward. No access to regulatory modules, risks, audits, reports or settings. |
+| **Commercial User** | Commercial and customer-facing staff. Raises deviations, complaints, CAPAs and changes, and manages supplier details. Cannot approve or advance any workflow. No access to batch release, maintenance, regulatory modules, risks, audits, reports or settings. |
+| **Read Only** | Views registers, dashboards and records in the modules it can open. Cannot create, change, submit, upload, approve or delete anything. |
+
+Every role except the Administrator can write a document as its author, and everyone completes their own trainings.
+The same descriptions are on *Settings → Roles*, in each user's **My roles** (Profile) and beside each role (ⓘ) in a
+document's Training Requirements. **The Administrator does no GMP work** (since 1.4.0): in no module does it create,
+edit, submit, send back, upload to, assign, accept, approve, reject, close or certify a record; it does not author
+documents, prepare or approve reference data, run trainings or take any Batch Release, pharmacovigilance or regulatory
+step, and it is not offered as a trainer or a regulatory assignee. It manages users, roles and settings, reads every
+module and its reports, and — **only at the Quality Manager's written request** (Administrative Action Request) —
+deletes records, administratively re-opens closed records and disposes of data. A person who also holds a GMP role
+(for example a Quality Manager who is also Administrator) does GMP work through that role.
 
 **Read-Only is enforced everywhere.** A user in the Read-Only role is blocked from every create, edit, approve
 or delete action across the entire system, automatically — regardless of any other permission. Read-Only means
@@ -207,7 +217,7 @@ There are three ways to handle a mistake or a change of circumstance:
 - **Edit (correction)** — records can be edited **only in their early, in-progress states**; once submitted for
   approval or approved, editing is blocked. Each module states which states are editable.
 - **Administrative re-open** — an **Administrator** can re-open a completed/approved record when something must
-  be revisited. This requires the Administrator's electronic signature and a documented reason, and it is
+  be revisited, at the Quality Manager's written request. This requires the Administrator's electronic signature and a documented reason, and it is
   logged. The original approval is **never erased** — it stays in the audit trail.
 
 ### 2.7 Retention & disposal
@@ -296,8 +306,8 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
   it under *Home → Coming Up*, and it starts — moves to their *My Tasks*, gets its due date and e-mails them — when
   the record reaches that step. For a later step the due date is a number of days to complete it (1–365), counted
   from when it starts. Choose *No one* to remove a person. **Who may assign and plan:** anyone who can do the step
-  the record is at, and Administrators, Quality Managers and Regulatory Managers in the modules their role can
-  open (for example, a Regulatory Manager cannot assign in Audits or Maintenance).
+  the record is at, and Quality Managers and Regulatory Managers in the modules their role can
+  open (not the Administrator) (for example, a Regulatory Manager cannot assign in Audits or Maintenance).
 - **While signing.** Each signature dialog has an optional **Assign the next step to** list. The person planned for
   that step is already chosen; change it to name someone else (the plan for the other person then ends), or leave
   it as it is.
@@ -362,8 +372,8 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
 
 ## 3. Roles & access reference
 
-This section summarises **who can approve what**. "Create/prepare" generally includes Administrator plus the
-relevant operational roles; final approval is more tightly restricted. Read-Only can view but never change.
+This section summarises **who can approve what**. "Create/prepare" means the relevant operational roles (never the
+Administrator, which does no GMP work); final approval is more tightly restricted. Read-Only can view but never change.
 
 | Module | Typically prepared by | Final approval / key decision by |
 |---|---|---|
@@ -371,16 +381,16 @@ relevant operational roles; final approval is more tightly restricted. Read-Only
 | Complaints | Quality, AP, Ops, Commercial | **Quality Manager / AP** (accept & close) |
 | CAPA | Quality, AP, Auditor, Ops, Commercial | **Quality Manager / AP** (accept & approve) |
 | Change Control | Quality, AP, Ops, Commercial | **Quality Manager / AP** (accept & approve) |
-| Audits | Quality, Auditor | **Quality Manager** (approve); Admin / QM (close) |
+| Audits | Quality, Auditor | **Quality Manager** (approve, close) |
 | Risk | Quality, Regulatory, AP, Auditor, Trainer | **Quality Manager / AP** (accept & close) |
 | Suppliers | Quality, AP, Ops, Commercial | **Quality Manager / AP** (approve, qualify, suspend, cancel) |
 | Maintenance | Quality, AP, **Operations** | **Quality Manager / AP** (review) |
 | Batch Release | Quality, AP, Operations | **Authorised Person** (certify) |
 | Disposal | — | **Administrator** (dispose) |
 | Pharmacovigilance / RI / Licences | Regulatory (RU/RM) | **Regulatory Manager / Regulatory User** (case approval; signal decisions and PSUR submission also Quality Manager) |
-| Documents | any user (author) | **Quality Manager / Authorised Person** (approve); QM / AP / Admin (issue) |
-| Training | Admin/QM/RegM/Trainer/AP (assign); trainees (acknowledge) | Trainer/QM/Admin (verify competency) |
-| Reference data (Products, etc.) | Quality User / QM / Admin | **Quality Manager / Authorised Person** (approve, four-eyes) |
+| Documents | any user except the Administrator (author) | **Quality Manager / Authorised Person** (approve); QM / AP (issue) |
+| Training | QM/RegM/Trainer/AP (assign); trainees (acknowledge) | Trainer/QM (verify competency) |
+| Reference data (Products, etc.) | Quality User / QM | **Quality Manager / Authorised Person** (approve, four-eyes) |
 | Users / Roles / Settings | view: Admin/QM/RegM/Auditor | **Administrator only** (manage) |
 
 Operations User and Commercial User cannot open the Regulatory modules (Pharmacovigilance, Regulatory
@@ -403,11 +413,11 @@ deviation can raise a linked **CAPA**.
 
 | Action | Who can do it |
 |---|---|
-| Create / record a deviation | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
-| Submit for evaluation; submit evaluation; submit for approval | Admin, Quality Manager, Quality User, Authorised Person |
+| Create / record a deviation | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Edit (early states only) | Quality Manager, Quality User, Authorised Person |
+| Submit for evaluation; submit evaluation; submit for approval | Quality Manager, Quality User, Authorised Person |
 | **Accept; Approve** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
-| Return (send back) | Admin, Quality Manager, Authorised Person |
+| Return (send back) | Quality Manager, Authorised Person |
 | Delete (early states only) | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -416,10 +426,10 @@ deviation can raise a linked **CAPA**.
 
 | Step | Move | Who | Requirements |
 |---|---|---|---|
-| Submit for evaluation | Identification → Evaluation | Admin/QM/QU/AP | Event type and identification description completed |
-| Submit evaluation | Evaluation → Pending Acceptance | Admin/QM/QU/AP | Evaluation, investigation, root-cause category and corrective action completed |
+| Submit for evaluation | Identification → Evaluation | QM/QU/AP | Event type and identification description completed |
+| Submit evaluation | Evaluation → Pending Acceptance | QM/QU/AP | Evaluation, investigation, root-cause category and corrective action completed |
 | Accept | Pending Acceptance → Accepted | **QM/AP** | — |
-| Submit for approval | Accepted → Resolution | Admin/QM/QU/AP | Resolution documented |
+| Submit for approval | Accepted → Resolution | QM/QU/AP | Resolution documented |
 | Approve | Resolution → Approved | **QM/AP** | Resolution documented |
 
 **Step-by-step walkthrough.**
@@ -471,11 +481,11 @@ acceptance, resolution and closure. Complaints can be linked to the relevant **C
 
 | Action | Who can do it |
 |---|---|
-| Create / log a complaint | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
-| Send for evaluation; submit for acceptance; submit for resolution | Admin, Quality Manager, Quality User, Authorised Person |
+| Create / log a complaint | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Edit (early states only) | Quality Manager, Quality User, Authorised Person |
+| Send for evaluation; submit for acceptance; submit for resolution | Quality Manager, Quality User, Authorised Person |
 | **Accept; Close** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
-| Return (send back) | Admin, Quality Manager, Authorised Person |
+| Return (send back) | Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -483,10 +493,10 @@ acceptance, resolution and closure. Complaints can be linked to the relevant **C
 
 | Step | Move | Who |
 |---|---|---|
-| Send for evaluation | Received → Evaluation | Admin/QM/QU/AP |
-| Submit for acceptance | Evaluation → Pending Acceptance | Admin/QM/QU/AP |
+| Send for evaluation | Received → Evaluation | QM/QU/AP |
+| Submit for acceptance | Evaluation → Pending Acceptance | QM/QU/AP |
 | Accept | Pending Acceptance → Accepted | **QM/AP** |
-| Submit for resolution | Accepted → Resolution | Admin/QM/QU/AP |
+| Submit for resolution | Accepted → Resolution | QM/QU/AP |
 | **Close** | Resolution → Closed | **QM/AP** |
 
 **Step-by-step walkthrough.**
@@ -533,11 +543,11 @@ chain traceable.
 
 | Action | Who can do it |
 |---|---|
-| Create / raise a CAPA | Admin, Quality Manager, Quality User, Authorised Person, Auditor, Operations User, Commercial User |
-| Edit (status-permitting) | Admin, Quality Manager, Quality User, Authorised Person, Auditor |
-| Submit for acceptance; submit for approval | Admin, Quality Manager, Quality User, Authorised Person, Auditor |
+| Create / raise a CAPA | Quality Manager, Quality User, Authorised Person, Auditor, Operations User, Commercial User |
+| Edit (status-permitting) | Quality Manager, Quality User, Authorised Person, Auditor |
+| Submit for acceptance; submit for approval | Quality Manager, Quality User, Authorised Person, Auditor |
 | **Accept; Approve** | **Quality Manager, Authorised Person** |
-| Return | Admin, Quality Manager, Authorised Person |
+| Return | Quality Manager, Authorised Person |
 | Delete | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -545,9 +555,9 @@ chain traceable.
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for acceptance | Determination → Pending Assessment | Admin/QM/QU/AP/Auditor |
+| Submit for acceptance | Determination → Pending Assessment | QM/QU/AP/Auditor |
 | Accept | Pending Assessment → Implementation | **QM/AP** |
-| Submit for approval | Implementation → Pending Approval | Admin/QM/QU/AP/Auditor |
+| Submit for approval | Implementation → Pending Approval | QM/QU/AP/Auditor |
 | Approve | Pending Approval → Approved | **QM/AP** |
 
 **Step-by-step walkthrough.**
@@ -575,7 +585,7 @@ default 30 days). The record and the **CAPA Dashboard** flag it as the target **
 **Four-eyes rule (§2.9).** Whoever submitted the assessment cannot accept the CAPA; whoever submitted the assessment or the implementation cannot approve it. Name or plan the next people with **Assign / plan** or in the signature dialog (§2.10).
 
 **Notes.** Quality Users and Auditors may raise and submit CAPAs but cannot Accept, Approve or Return — those are
-Manager/AP/Admin decisions. Because CAPAs link to their source records, an inspector can trace any action back to
+Manager/AP decisions. Because CAPAs link to their source records, an inspector can trace any action back to
 the event that triggered it.
 
 ---
@@ -594,11 +604,11 @@ closure until they are done. Supporting files can be attached and every edit is 
 
 | Action | Who can do it |
 |---|---|
-| Create / propose a change | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Edit (early states only) | Admin, Quality Manager, Quality User, Authorised Person |
-| Submit for assessment; submit for acceptance; submit for approval | Admin, Quality Manager, Quality User, Authorised Person |
+| Create / propose a change | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Edit (early states only) | Quality Manager, Quality User, Authorised Person |
+| Submit for assessment; submit for acceptance; submit for approval | Quality Manager, Quality User, Authorised Person |
 | **Accept; Approve** | **Quality Manager, Authorised Person** (Quality User and Administrator cannot) |
-| Return | Admin, Quality Manager, Authorised Person |
+| Return | Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 | Administratively re-open | **Administrator** |
 
@@ -606,10 +616,10 @@ closure until they are done. Supporting files can be attached and every edit is 
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for assessment | Proposal → Assessment | Admin/QM/QU/AP |
-| Submit for acceptance | Assessment → Pending Assessment | Admin/QM/QU/AP |
+| Submit for assessment | Proposal → Assessment | QM/QU/AP |
+| Submit for acceptance | Assessment → Pending Assessment | QM/QU/AP |
 | Accept | Pending Assessment → Implementation | **QM/AP** |
-| Submit for approval | Implementation → Pending Approval | Admin/QM/QU/AP |
+| Submit for approval | Implementation → Pending Approval | QM/QU/AP |
 | Approve | Pending Approval → Approved | **QM/AP** |
 
 **Step-by-step walkthrough.**
@@ -646,7 +656,7 @@ the tab.
 **Four-eyes rule (§2.9).** Whoever submitted the assessment cannot accept the change; whoever submitted the assessment or the implementation cannot approve it. Name or plan the next people with **Assign / plan** or in the signature dialog (§2.10).
 
 **Notes.** As elsewhere, a Quality User may prepare and submit but cannot Accept, Approve or Return — those are
-Manager/AP/Admin decisions. On the Create/Edit screen a change can be tagged with its **affected items**
+Manager/AP decisions. On the Create/Edit screen a change can be tagged with its **affected items**
 (products, processes, assets, materials, suppliers) and linked to the **CAPA(s)** it implements — see §2.8.
 
 ---
@@ -660,10 +670,10 @@ the CAPA raised from the audit.
 
 **Who can do what.**
 - **View:** Administrator, Quality Manager, Quality User, Authorised Person, Auditor, Read-Only.
-- **Create and edit an audit, add attachments, raise a CAPA:** Administrator, Quality Manager, Quality User,
-  Authorised Person, Auditor.
-- **Start, Submit Report Draft, Submit for Review:** Administrator, Quality Manager, Auditor.
-- **Approve:** Quality Manager. **Close, Return for Revision, Return to Review:** Administrator, Quality Manager. The Auditor cannot
+- **Create and edit an audit, add attachments, raise a CAPA:** Quality Manager, Quality User, Authorised Person,
+  Auditor.
+- **Start, Submit Report Draft, Submit for Review:** Quality Manager, Auditor.
+- **Approve, Close:** Quality Manager. **Return for Revision, Return to Review:** Quality Manager. The Auditor cannot
   approve their own audit.
 - **Administrative re-open, Delete:** Administrator.
 - **Electronically signed:** every workflow step.
@@ -672,13 +682,13 @@ the CAPA raised from the audit.
 
 | Step | Move | Who |
 |---|---|---|
-| Start | Scheduled → In Progress | Admin/QM/Auditor |
-| Submit Report Draft | In Progress → Report Draft | Admin/QM/Auditor |
-| Submit for Review | Report Draft → Under Review | Admin/QM/Auditor |
+| Start | Scheduled → In Progress | QM/Auditor |
+| Submit Report Draft | In Progress → Report Draft | QM/Auditor |
+| Submit for Review | Report Draft → Under Review | QM/Auditor |
 | Approve | Under Review → Approved | **QM** |
-| Return for Revision | Under Review → Report Draft (reason required) | **Admin/QM** |
-| Close | Approved → Closed | **Admin/QM** |
-| Return to Review | Approved → Under Review (reason required) | **Admin/QM** |
+| Return for Revision | Under Review → Report Draft (reason required) | **QM** |
+| Close | Approved → Closed | **QM** |
+| Return to Review | Approved → Under Review (reason required) | **QM** |
 | Re-open | Closed → Approved (justification required) | Administrator |
 
 **Step-by-step walkthrough.**
@@ -744,9 +754,9 @@ acceptance decision is documented with a justification.
 
 **Who can do what.**
 - **View:** every role except Operations User and Commercial User.
-- **Create and edit a risk, Submit for Assessment, Submit for Review:** Administrator, Quality Manager, Quality
-  User, Regulatory Manager, Regulatory User, Authorised Person, Auditor, Trainer.
-- **Accept assessment, Close:** Quality Manager, Authorised Person. **Return:** Administrator, Quality Manager, Authorised Person.
+- **Create and edit a risk, Submit for Assessment, Submit for Review:** Quality Manager, Quality User, Regulatory
+  Manager, Regulatory User, Authorised Person, Auditor, Trainer.
+- **Accept assessment, Close:** Quality Manager, Authorised Person. **Return:** Quality Manager, Authorised Person.
 - **Administrative re-open, Delete:** Administrator.
 - **Electronically signed:** every workflow step.
 
@@ -772,10 +782,10 @@ After mitigation, the same three factors are scored again to give the **residual
 |---|---|---|---|
 | Submit for Assessment | Identification → Pending Assessment | any role above | |
 | Accept Assessment | Pending Assessment → Mitigation | QM/AP | Optional assessment notes |
-| Return | Pending Assessment → Identification | Admin/QM/AP | |
+| Return | Pending Assessment → Identification | QM/AP | |
 | Submit for Review | Mitigation → Pending Review | any role above | Mitigation strategy, residual scores, acceptance decision and its justification |
 | Close | Pending Review → Closed | QM/AP | Review conclusion |
-| Return | Pending Review → Mitigation | Admin/QM/AP | |
+| Return | Pending Review → Mitigation | QM/AP | |
 | Re-open | Closed → Mitigation | Administrator | Justification |
 
 **Step-by-step walkthrough.**
@@ -837,13 +847,14 @@ supply chain.
 
 | Action | Who can do it |
 |---|---|
-| Create / Edit a supplier (Edit while *Pending*) | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Start assessment | Admin, Quality Manager, Quality User, Authorised Person |
-| Add / remove addresses (while *Pending*) | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Upload / remove supplier documents (assessment stages only) | Admin, Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
-| Link / unlink quality records (assessment stages only) | Admin, Quality Manager, Authorised Person |
+| Create / Edit a supplier (Edit while *Pending*) | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Start assessment | Quality Manager, Quality User, Authorised Person |
+| Add / remove addresses (while *Pending*) | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Upload / remove supplier documents (assessment stages only) | Quality Manager, Quality User, Authorised Person, Operations User, Commercial User |
+| Link / unlink quality records (assessment stages only) | Quality Manager, Authorised Person |
 | **Approve; Qualify; Suspend; Cancel** | **Quality Manager, Authorised Person** |
-| Reactivate; Return to assessment; Start New Review | Admin, Quality Manager, Authorised Person |
+| Reactivate | Quality Manager, Authorised Person (not the Administrator) |
+| Return to assessment; Start New Review | Quality Manager, Authorised Person |
 | Delete (early states) | **Administrator** |
 
 **Record lifecycle.** Main path: `Pending → Under Assessment → Approved → Qualified`. Exception/terminal states:
@@ -851,14 +862,14 @@ supply chain.
 
 | Step | Move | Who |
 |---|---|---|
-| Start assessment | Pending → Under Assessment (or → Pending Suspension / Pending Cancellation when recommending) | Admin/QM/QU/AP |
+| Start assessment | Pending → Under Assessment (or → Pending Suspension / Pending Cancellation when recommending) | QM/QU/AP |
 | Approve | Under Assessment → Approved | **QM/AP** |
 | Qualify | Approved → Qualified | **QM/AP** |
-| Return to assessment | Under Assessment / Pending Suspension / Pending Cancellation → Pending | **Admin/QM/AP** |
+| Return to assessment | Under Assessment / Pending Suspension / Pending Cancellation → Pending | **QM/AP** |
 | Suspend | Approved / Qualified / Pending Suspension → Suspended | **QM/AP** |
 | Cancel | Approved / Qualified / Pending Cancellation → Cancelled | **QM/AP** |
-| Reactivate | Suspended → Pending (approval cleared) | **Admin/QM/AP** |
-| Start New Review | Approved / Qualified / Suspended / Cancelled → Pending | **Admin/QM/AP** |
+| Reactivate | Suspended → Pending (approval cleared) | **QM/AP** |
+| Start New Review | Approved / Qualified / Suspended / Cancelled → Pending | **QM/AP** |
 
 The system accepts only these moves; any other transition is refused, whatever buttons are shown.
 
@@ -942,14 +953,14 @@ a job is reviewed, the next one is created automatically.
 **Who can do what.**
 - **View:** Administrator, Quality Manager, Quality User, Authorised Person, Auditor, Trainer, Read-Only,
   Operations User.
-- **Create (schedule) a job:** any of the above except Read-Only.
-- **Edit a job:** Administrator, Quality Manager, Authorised Person.
-- **Record Work** (work performed, parts used, cost, while the job is In Progress): Administrator, Quality
-  Manager, Quality User, Authorised Person, Operations User.
-- **Start Work, Complete Work, Send Back to Scheduled / In Progress:** Administrator, Quality Manager, Quality
-  User, Authorised Person, Operations User.
-- **Review Work:** Quality Manager, Authorised Person. **Send Back to Completed, Suspend, Reactivate:** Administrator, Quality Manager, Authorised
-  Person.
+- **Create (schedule) a job:** any of the above except Read-Only and the Administrator.
+- **Edit a job:** Quality Manager, Authorised Person.
+- **Record Work** (work performed, parts used, cost, while the job is In Progress): Quality Manager, Quality User,
+  Authorised Person, Operations User.
+- **Start Work, Complete Work, Send Back to Scheduled / In Progress:** Quality Manager, Quality User, Authorised
+  Person, Operations User.
+- **Review Work:** Quality Manager, Authorised Person. **Send Back to Completed, Suspend, Reactivate:** Quality
+  Manager, Authorised Person.
 - **Administratively re-open a reviewed job; Delete:** Administrator.
 - **Electronically signed:** every workflow step.
 
@@ -962,9 +973,9 @@ a job is reviewed, the next one is created automatically.
 | Send Back | In Progress → Scheduled | operations roles | Reason required |
 | Send Back | Completed → In Progress | operations roles | Reason required |
 | Review Work | Completed → Reviewed | QM/AP | Closes the job; schedules the next one |
-| Send Back to Completed | Reviewed → Completed | Admin/QM/AP | Reason required; cancels the auto-scheduled next job |
-| Suspend | Scheduled, In Progress or Completed → Suspended | Admin/QM/AP | Reason required |
-| Reactivate | Suspended → Scheduled | Admin/QM/AP | |
+| Send Back to Completed | Reviewed → Completed | QM/AP | Reason required; cancels the auto-scheduled next job |
+| Suspend | Scheduled, In Progress or Completed → Suspended | QM/AP | Reason required |
+| Reactivate | Suspended → Scheduled | QM/AP | |
 | Administrative re-open | Reviewed → Completed | Administrator | Reason required; clears the review and cancels the auto-scheduled next job |
 
 **Step-by-step walkthrough.**
@@ -1029,7 +1040,7 @@ test data, and the AP makes the certification decision. Released records are loc
 
 | Action | Who can do it |
 |---|---|
-| Create / Edit; enter checklist, test results, specs, documents, cross-references | Admin, Quality Manager, Quality User, Authorised Person, **Operations User** |
+| Create / Edit; enter checklist, test results, specs, documents, cross-references | Quality Manager, Quality User, Authorised Person, **Operations User** |
 | Submit for review; submit to AP; return for rework (to Draft) | Quality Manager, Quality User, Authorised Person |
 | Place on hold; lift hold | Quality Manager, Authorised Person |
 | **Certify; Reject; Override Rejection; Return for rework (from Pending AP Decision); Issue Certificate** | **Authorised Person only** |
@@ -1038,8 +1049,8 @@ test data, and the AP makes the certification decision. Released records are loc
 | Cancel | Quality Manager, Quality User |
 | Administratively re-open | **Administrator** |
 
-The Administrator (a technical role) takes no Batch Release workflow step. Each button is shown only to the
-roles that may use it.
+The Administrator (a technical role) takes no Batch Release workflow step and enters no data. Each button is shown
+only to the roles that may use it.
 
 **Record lifecycle.** `Draft → Under Review → Pending AP Decision → Certified → Released`, with branches **On
 Hold** and **Rejected**, and terminal states **Closed** and **Cancelled**. From *Pending AP Decision* the AP can
@@ -1109,7 +1120,7 @@ Reject** a batch (or override a rejection) — not even the Administrator, a tec
 
 > **Access pattern for the whole Regulatory group.** Every role except Operations User and Commercial User can
 > view the regulatory modules. **Creating, editing and moving records through their workflow is restricted to
-> the regulatory roles: Administrator, Regulatory Manager and Regulatory User.** Quality Manager can also move
+> the regulatory roles: Regulatory Manager and Regulatory User** (not the Administrator, a technical role). Quality Manager can also move
 > Signal Reviews and Periodic Reports through their workflow. Read-Only can view but never change. Each module
 > section states which steps are electronically signed.
 >
@@ -1128,8 +1139,8 @@ CAPAs and periodic reports (PSURs). A case locks when it is approved.
 **Who can do what.**
 - **View** the register, dashboard and cases: every role except Operations User and Commercial User.
 - **Create, edit, move through the workflow, record the submission to the authority, link complaints, create follow-ups and
-  void cases:** Administrator, Regulatory Manager, Regulatory User. **Approve** a case: Regulatory Manager, Regulatory
-  User (not the Administrator, a technical role).
+  void cases:** Regulatory Manager, Regulatory User. **Approve, Reject** and **Close** a case: Regulatory Manager,
+  Regulatory User. Not the Administrator, a technical role.
 - **Electronically signed:** every workflow move (Submit for Review, Complete Evaluation, Send Back, Approve,
   Reject, Close) and Create Follow-up.
 
@@ -1226,7 +1237,7 @@ frequency your procedures require. It is a register, with no approval workflow.
 
 **Who can do what.**
 - **View:** every role except Operations User and Commercial User.
-- **Create and edit entries:** Administrator, Regulatory Manager, Regulatory User.
+- **Create and edit entries:** Regulatory Manager, Regulatory User.
 
 Entries cannot be deleted; correct them by editing. Every change is audit-logged.
 
@@ -1257,8 +1268,8 @@ records the term, the date it was detected and the number of cases.
 
 **Who can do what.**
 - **View:** every role except Operations User and Commercial User.
-- **Edit** (assignee, assessment notes, conclusion): Administrator, Regulatory Manager, Regulatory User.
-- **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User. Moves are
+- **Edit** (assignee, assessment notes, conclusion): Regulatory Manager, Regulatory User.
+- **Move through the workflow:** Quality Manager, Regulatory Manager, Regulatory User. Moves are
   audit-logged; the **decision** — Confirm or Refute — is **electronically signed** and taken by a Quality
   Manager, Regulatory Manager or Regulatory User (not the Administrator).
 - **Four-eyes (§2.9):** whoever did the assessment cannot Confirm or Refute the signal. MintQMS records the assessor
@@ -1304,9 +1315,10 @@ reporting period, linking the adverse-event cases it covers, review, submission 
 
 **Who can do what.**
 - **View:** every role except Operations User and Commercial User.
-- **Create, edit, link cases, and add or remove attachments:** Administrator, Regulatory Manager, Regulatory User.
-- **Move through the workflow:** Administrator, Quality Manager, Regulatory Manager, Regulatory User; **Submit
-  Report** (to the authority): Quality Manager, Regulatory Manager, Regulatory User (not the Administrator).
+- **Create, edit, link cases, and add or remove attachments:** Regulatory Manager, Regulatory User.
+- **Move through the workflow:** Quality Manager, Regulatory Manager, Regulatory User; **Submit
+  Report** (to the authority) and **Accept Report**: Quality Manager, Regulatory Manager, Regulatory User (not the
+  Administrator).
 - **Electronically signed:** Submit and Accept.
 
 **Record lifecycle.**
@@ -1351,8 +1363,8 @@ variations, special-access pathways and their six-monthly supply reports, and su
 **Who can do what.**
 - **View** the register, dashboard and records: every role except Operations User and Commercial User.
 - **Create, edit, move through the workflow, and manage milestones, conditions, variations, access pathways,
-  reports and documents:** Administrator, Regulatory Manager, Regulatory User.
-- **Delete** a record: Administrator only.
+  reports and documents:** Regulatory Manager, Regulatory User.
+- **Delete** a record: Administrator only, at the Quality Manager's written request.
 - **Electronically signed:** Approve, Reject, Withdraw and Suspend. Other moves (e.g. Advance to Preparation,
   Mark Submitted, Clock Stop) are recorded in the audit log but not signed.
 
@@ -1474,8 +1486,8 @@ linked to a supplier). Issued records are locked; changes go through a variation
 **Who can do what.**
 - **View** the register, dashboard, calendar and records: every role except Operations User and Commercial User.
 - **Create, edit, move through the workflow, and manage conditions, documents and dependencies:**
-  Administrator, Regulatory Manager, Regulatory User.
-- **Delete** a record: Administrator only.
+  Regulatory Manager, Regulatory User.
+- **Delete** a record: Administrator only, at the Quality Manager's written request.
 - **Electronically signed:** Issue, Suspend and Withdraw. Other moves are recorded in the audit log but not
   signed.
 
@@ -1587,40 +1599,59 @@ download is watermarked with the document's status.
 
 | Action | Who can do it |
 |---|---|
-| Create a document | Any signed-in user (you become the document's **author**) |
-| Edit a document | The document's **author**, or an Administrator |
-| Submit for review | The author / Administrator |
+| Create a document | Any signed-in user except the Administrator (you become the document's **author**) |
+| Edit a document | The document's **author** |
+| Submit for review | The author |
 | **Approve** | **Quality Manager or Authorised Person** |
-| Reject; Issue | Quality Manager, Authorised Person or Administrator |
-| Return for rework | Quality Manager / Authorised Person / Administrator |
-| Obsolete | Quality Manager / Authorised Person / Administrator |
-| Initiate periodic review | The document's author, Quality Manager, Authorised Person or Administrator |
-| Reassign author (in-progress drafts) | Quality Manager / Authorised Person / Administrator |
-| Delete | Administrator |
+| Reject | Quality Manager or Authorised Person |
+| **Issue manually; Obsolete** | **Quality Manager or Authorised Person** (GMP decisions — not the Administrator) |
+| Return for rework | Quality Manager / Authorised Person |
+| Edit the **training requirements** of a draft | The author, Trainer, Quality Manager or Authorised Person |
+| Prepare a change to the training requirements of an approved/effective document | Trainer, Quality Manager or Authorised Person |
+| **Approve / reject that change** (signed) | **Quality Manager or Authorised Person** |
+| Initiate periodic review | The document's author, Quality Manager or Authorised Person |
+| Reassign author (in-progress drafts) | Quality Manager / Authorised Person |
+| Delete | Administrator, at the Quality Manager's written request |
 
 **Record lifecycle.** `Draft → Under Review → Approved → Effective`, plus **Rejected** and **Obsolete**.
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for review | Draft → Under Review | Author/Admin |
+| Submit for review | Draft → Under Review | Author |
 | Approve (assigns training) | Under Review → Approved | **QM/AP** |
-| Return for rework | Under Review → Draft | QM/AP/Admin |
-| Reject | Under Review → Rejected | **QM/AP/Admin** |
-| Issue (manual) | Approved → Effective | **QM/AP/Admin** |
+| Return for rework | Under Review → Draft | QM/AP |
+| Reject | Under Review → Rejected | **QM/AP** |
+| Issue (manual) | Approved → Effective | **QM/AP** |
 | Becomes effective automatically | Approved → Effective when all assigned training is complete | system |
-| Initiate periodic review | Effective → new draft version | Author/QM/AP/Admin |
-| Obsolete | Approved/Effective → Obsolete | QM/AP/Admin |
+| Previous version replaced | Effective → Obsolete, when the new version becomes Effective | system |
+| Initiate periodic review | Effective → new draft version | Author/QM/AP |
+| Obsolete | Approved/Effective → Obsolete | **QM/AP** |
+
+**In-house and external documents.** A document is either written in-house or **external** (ticked *This is an
+externally-sourced document* when it is created, for example a supplier's or an authority's document; this cannot be
+changed later). The Document Register marks an external document with an **External** badge next to its number; its
+**Source** column (shown with *Column visibility*) says **In-house** or **External** for every document, and the
+*External Only* button lists only the external ones. The Excel export of the register has the same **Source** column;
+cells with no value show **—**, never a blank.
 
 **Step-by-step walkthrough.**
 1. **Draft.** *Documents → Document Register → Create.* Author the document and upload the file. It starts in
-   **Draft**; as its author you can edit it.
+   **Draft**; as its author you can edit it. If **Training Required** is ticked, fill in the **Training
+   Requirements** box on the document's page: for each role that must be trained, its **full training type**
+   (Read & Acknowledge, or Competency Assessment — the training a person new to the document receives). The
+   author, a Trainer, Quality Manager or Authorised Person can edit it while the document is a draft; during
+   review it is read-only, so the reviewer checks the training needs with the content.
 2. **Submit for review** and sign → **Under Review**.
 3. **Approve.** A Quality Manager or Authorised Person **Approves** the document and signs. During approval, **training
    is assigned** to the relevant groups (by role or named users), as read-and-understand or competency
-   assessment, with a due date. The document moves to **Approved**.
+   assessment, with a due date. The groups are **filled in from the training requirements** (one group per
+   training type, the roles ticked); for this version the approver can still change the training type (for
+   example Read & Acknowledge for a minor change), add people or groups and set due dates. The approval signature
+   puts the training requirements **in force**. If the table was left empty, the roles chosen in the groups, with
+   their training type, become the document's requirements. The document moves to **Approved**.
 4. **Training completes.** As assigned people complete their training (see §8.2), the document **automatically
-   becomes Effective**. A Quality Manager can also **Issue** it manually to make it Effective despite
-   outstanding training.
+   becomes Effective**. A Quality Manager or Authorised Person can also **Issue** it manually (with a
+   justification, signed) to make it Effective despite outstanding training.
 5. **Use.** Effective documents appear in the **Document Library** for everyone to read; downloads are
    watermarked "Approved copy — valid at time of download".
 
@@ -1632,21 +1663,38 @@ and you can always see what was effective at any point.
 - **How a review is prompted.** If a document is marked for **periodic review**, a **review-due date** is set
   when it is approved. The home dashboard then flags documents whose review is **overdue** or **due within 30
   days**, so the cycle is prompted rather than relying on memory.
-- **Running a review / revision.** The document's author, a Quality Manager, an Authorised Person or an Administrator uses **Initiate periodic review** on the
-  Effective document (available once its review-due date has passed). This opens a **new version** as a draft
+- **Running a review / revision.** The document's author, a Quality Manager or an Authorised Person uses **Initiate periodic review** on the
+  Effective document (available once its review-due date has passed); to revise an Approved or Effective document
+  at any other time, use **New Version** at the bottom of its page (a reason for change is required). Either way a
+  **new version** is opened as a draft
   and runs it through Draft → Under Review → Approved/Effective again. While in draft the new version carries a
-  minor number; on approval it is rounded up to the next whole version, the newly effective version supersedes
-  the previous one, and the previous version is kept in the history. Whoever initiates the review becomes the
+  minor number; on approval it is rounded up to the next whole version. **The previous version stays Effective
+  (and in the Library) until the new version becomes Effective** — when its training is complete, or when it is
+  issued manually. At that moment the previous version becomes **Obsolete** (obsolete date and retention period
+  set), its trainings still open are cancelled (the new version's training replaces them), and it is kept in
+  the history. While a new version is in progress the previous one is locked: it cannot be revised again until
+  the new version takes over, is deleted as a draft, or is made obsolete before taking over (the previous one is
+  then unlocked). The new version starts with a **copy of the training requirements**. Whoever initiates the review becomes the
   author of the new version; a manager can hand the drafting to someone else with **Reassign author**.
 
 **Handling exceptions.**
 - **Return for rework:** a reviewer can send the document back to Draft for revision (signed).
 - **Reject:** a document can be rejected during review.
 - **Periodic review:** see *Versions, periodic review & history* above.
-- **Obsolete:** supersede or retire a document; this cancels any outstanding training for it.
-- **Author unavailable (e.g. left the company).** A draft is editable only by its author or a Quality
-  Manager/Administrator, so work never becomes stranded. To hand a draft over cleanly, a Quality Manager or
-  Administrator uses **Reassign Author** on the document (*Workflow Actions*): pick the new author, give a
+- **Obsolete:** retire a document (Quality Manager or Authorised Person, with a reason, signed); this cancels any
+  outstanding training for it. Only an Approved or Effective version that is not being revised can be made
+  obsolete. Obsolete is final: the version cannot be edited, revised or made Effective again.
+- **Changing the training requirements of an approved or effective document** (no new version needed):
+  *Change training requirements* in the Training Requirements box. A Trainer, Quality Manager or Authorised Person
+  prepares the change with a reason; it takes effect only when a **Quality Manager or Authorised Person approves
+  it with an electronic signature** (or it is rejected with a reason, or withdrawn). The previous lines are kept,
+  so the box shows which requirements applied from which date (*Earlier changes*). Approving it proposes the
+  trainings now needed (§8.2). While a change waits, Quality Managers, Authorised Persons and Trainers see it on
+  **Home** and in *Training → Trainings to confirm* (document, proposed requirements, reason, who prepared it, with
+  a link to the document); when assignment e-mails are on (§2.10), Quality Managers and Authorised Persons other
+  than the person who prepared it get an e-mail (a link only — no document or reason).
+- **Author unavailable (e.g. left the company).** A draft is editable only by its author, so work could become stranded. To hand a draft
+  over cleanly, a Quality Manager or Authorised Person uses **Reassign Author** on the document (*Workflow Actions*): pick the new author, give a
   reason, and sign. Only **in-progress** documents (Draft or Under Review) can be reassigned — an
   approved/effective version's authorship is fixed — and the handover is recorded in the audit log
   (*"Author reassigned from … to …"*). Reassign to someone **other than** the intended approver to preserve
@@ -1655,8 +1703,9 @@ and you can always see what was effective at any point.
 
 **Four-eyes rule (§2.9).** A document's author cannot approve it (the approval form does not open for them). Name or plan the next people with **Assign / plan** or in the signature dialog (§2.10).
 
-**Notes.** Approval is reserved for the Quality Manager / Authorised Person, issue for them and the Administrator; authors manage their own
-drafts. Coupling effectiveness to training completion is the core control of this module.
+**Notes.** Approval, manual issue and making a document obsolete are reserved for the Quality Manager / Authorised
+Person; authors manage their own drafts. Coupling effectiveness to training completion is the core control of this
+module.
 
 ---
 
@@ -1665,17 +1714,33 @@ drafts. Coupling effectiveness to training completion is the core control of thi
 **Purpose & intent.** Manages training — both **read-and-understand** acknowledgements and **competency
 assessments** — most often created automatically when a document is approved. Each assigned person's progress is
 tracked individually and acknowledged with an electronic signature; a personal **My Training** view shows
-everyone what they owe, and compliance views let managers see who is outstanding.
+everyone what they owe, and compliance views let managers see who is outstanding. The **Training Register**
+lists each training's **Trainees** (a cancelled trainee is marked *Cancelled*); type a person's name in its
+**Search** box to list every training they are or were in. People who see only their own trainings see no other
+names.
 
 **Who can do what** (Read-Only views only):
 
 | Action | Who can do it |
 |---|---|
-| Create / Edit / Complete / Cancel a training | Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person |
+| Create / Edit / Cancel a training; upload evidence for a trainee | Quality Manager, Regulatory Manager, Trainer, Authorised Person (not the Administrator) |
+| Completion of a training | **By itself**, when its last trainee completes (no separate step) |
 | **Acknowledge reading** (sign off your own training) | The **assigned trainee** (own record only) |
-| **Verify competency** (confirm a competency assessment) | **Admin, Quality Manager, Trainer** |
-| Delete | **Administrator** |
-| Administratively re-open | **Administrator** |
+| **Verify competency** (confirm a competency assessment) | **Quality Manager, Trainer** (not the Administrator) — never for their own competency |
+| See *Trainings to confirm*; prepare a proposal; ask for a **retraining** | Trainer, Quality Manager, Authorised Person |
+| **Confirm or decline** a proposed training (signed) | **Quality Manager, Authorised Person** — never their own training |
+| See the **Training Matrix** | Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person, Auditor |
+| Delete | **Administrator**, at the Quality Manager's written request |
+| Administratively re-open | **Administrator**, at the Quality Manager's written request |
+
+**Editing a training** (*Edit*, while it is not completed or cancelled): the name, description, due date and
+trainer can be changed; the **document cannot** (if it is wrong, cancel the training and create a new one). The
+trainee list shows each active person with their **roles**, with a role filter. **Ticking** a person adds them;
+**unticking** cancels their part with a **reason** — their row stays in the record — and a person who completed the
+training cannot be removed. Every addition and removal is in the training's audit trail. If everyone is removed,
+the training stays open (it is not counted as completed, and its document does not become Effective by itself). A person's roles are also
+shown in the training's trainee list, in *Ask for retraining*, in the approval form's *Assign Specific Users* and in
+the task-assignment lists.
 
 **Two lifecycles.**
 - **Each trainee's record:** `Scheduled → In Progress → [Pending Trainer Confirmation] → Completed` (or *Failed*,
@@ -1688,7 +1753,7 @@ everyone what they owe, and compliance views let managers see who is outstanding
 2. **Acknowledge (read-and-understand).** The trainee opens their assignment, reads the material and
    **Acknowledges Reading**, signing electronically. Their record moves to **Completed**.
 3. **Competency assessment.** For competency-type training, acknowledging moves the record to **Pending Trainer
-   Confirmation**; a **Trainer** (or Quality Manager/Administrator) then **Verifies Competency**, marking it
+   Confirmation**; a **Trainer** (or Quality Manager) then **Verifies Competency**, marking it
    **Completed** or **Failed**.
 4. **Roll-up.** When all assigned people are **Completed**, the overall training is **Completed** — and any linked
    document automatically becomes **Effective**.
@@ -1696,8 +1761,10 @@ everyone what they owe, and compliance views let managers see who is outstanding
 **Handling exceptions.**
 - **Cancel:** a training can be cancelled (→ Cancelled).
 - **Failed:** a competency assessment can be recorded as not met.
-- **Re-opening:** an Administrator can re-open a completed training (it returns to Scheduled and the completion
-  is cleared, but the prior completion remains in the audit trail).
+- **Re-opening:** an Administrator can re-open a completed training, at the Quality Manager's written request (it
+  returns to Scheduled and the completion is cleared, but the prior completion remains in the audit trail). Make the
+  correction with *Edit* (for example add a trainee) and save: once every trainee has completed, the training
+  completes again by itself, with a new attendance list.
 
 **Training certificates and attendance lists.** A trainee's **training certificate** (*My Certificate*) is issued
 the moment that trainee's training is completed — when they acknowledge reading, or when the trainer confirms
@@ -1708,8 +1775,62 @@ checksum, and always shown from that copy: renaming a trainee, changing the orga
 the language never alters them. If an Administrator re-opens the training, its attendance list is marked
 superseded (kept, never deleted) and a new one is fixed when the training is completed again.
 
+**Proposed trainings (Training → Trainings to confirm).** MintQMS proposes a training for a person and a document
+when the person is active, holds a role the document's training requirements list, and has no training (completed,
+running or proposed) on the document's current version — for example when a user is given a role, or a role is
+added to a document's requirements. The proposed type is the requirement's full training type for a person new to
+the document, or the type of the version's approval training for someone trained on an earlier version. A
+**Competency Assessment** is also proposed when the person's role requires one, they have only read the current
+version (Read & Acknowledge) and never completed a Competency Assessment on the document, and nothing is running —
+for example after a requirement change from Read & Acknowledge to Competency Assessment — so such a gap always has
+a next step waiting. Nothing starts by itself:
+- the list shows **one line per document** (how many people wait, how many are prepared, the roles involved and
+  since when); **Open** shows that document's proposals, to prepare and confirm its people together;
+- a **Trainer**, Quality Manager or Authorised Person can **prepare** a proposal (training type, trainer, due date,
+  note), one at a time or with **Prepare selected** for all ticked rows at once;
+- a **Quality Manager or Authorised Person confirms** the selected proposals with an electronic signature — one
+  training record is created per document, training type, trainer and due date — or **declines** them with a
+  reason (a declined proposal is not proposed again for that version). The same person may prepare and confirm.
+- A Competency Assessment needs a trainer before it can be confirmed.
+- Quality Managers, Authorised Persons and Trainers see on **Home** how many are waiting; when assignment e-mails
+  are on (§2.10), Quality Managers and Authorised Persons get one e-mail per batch of new proposals (how many and a
+  link only — no names or documents).
+- Trainings started from proposals do not hold back the document's Effective status (only the approval training
+  does).
+
+**Retraining.** In the Training Matrix (↻ in a person's cell), a Trainer, Quality Manager or Authorised Person can
+**ask for a retraining** of one person on one document — for example after a deviation, a CAPA or a long absence:
+training type (Competency Assessment by default), a reason, an optional linked record number, trainer and due date.
+It appears in *Trainings to confirm* and starts once confirmed.
+
+**Role changes and deactivation.** When a role is taken away from a person, their open trainings that came
+through that role (and that no remaining role requires) are cancelled, with a note in the training's audit trail;
+trainings they were chosen for by name stay. When an account is **deactivated**, all of that person's open
+trainings and proposals end (they can no longer complete them, and they do not hold back a document becoming
+Effective); if the account is reactivated, MintQMS proposes the role-based trainings again.
+
+**Training Matrix (Training → Training Matrix).** Built from the live data, for audits and day-to-day follow-up:
+- **By role:** every role against each document, with the full training type it requires (R&A / Competency), or
+  **—** where the role needs no training on that document.
+- **By person:** each active person against each document that has training requirements (its newest Approved or
+  Effective version), with a coloured status: **Trained** (completed on the current version, and the full
+  training type at least once), **Competency assessment needed** (the current version was read, but the
+  Competency Assessment the role requires has not been done and nothing is arranged — red), **Waiting for
+  confirmation** (a proposed training not yet confirmed), **In progress**, **Waiting for trainer** (read; the
+  trainer has not yet confirmed competency), **Overdue**, **No training arranged** (required, nothing arranged or
+  proposed — red) or **—** (not required for the person's roles; never left blank). Cells link to the training.
+- Filters: role, person, document category, **document type**, a **single document** (who must be trained on it and
+  where each person stands), only people with training outstanding, and **hide roles and people with nothing
+  required**. Column headings show the document number, version and title, with a list of the
+  documents shown below the table; the headings and the first column stay in place while scrolling.
+  **Print / PDF** from the browser, or
+  **Export to Excel** (role × document, person × document, a detail list, and an export-info sheet with who
+  exported it and when, in the site time zone).
+
 **Notes.** A trainee can only act on **their own** assignment — no one can acknowledge training on someone else's
-behalf. Trainers and managers confirm competency; administrators manage exceptions.
+behalf. Trainers and Quality Managers confirm competency (never their own); a training completes by itself when its
+last trainee completes — there is no separate completion step. The Administrator only deletes or re-opens a training
+at the Quality Manager's written request.
 
 **Dashboard.** *Training → Training Dashboard* lists overdue trainings and trainings due within the **training
 warning period** (*Settings → System Settings*, 30 days by default), together with recently completed trainings.
@@ -1730,19 +1851,19 @@ records refer to — for example a deviation about a product, or a release again
 
 | Action | Who can do it |
 |---|---|
-| Create / Edit / Submit for review | Quality User, Quality Manager, Administrator |
-| Send back to draft | Quality Manager, Authorised Person, Administrator |
+| Create / Edit / Submit for review | Quality User, Quality Manager |
+| Send back to draft | Quality Manager, Authorised Person |
 | **Approve** (signed; the previous version becomes **Obsolete**) | **Quality Manager, Authorised Person** — not the person who submitted it for review or made the last change (four-eyes rule, §2.9) |
-| Upload / remove documents on the record | Quality User, Quality Manager, Administrator |
-| Delete record (early states) | Quality Manager, Administrator |
+| Upload / remove documents on the record | Quality User, Quality Manager |
+| Delete record (early states) | Administrator, at the Quality Manager's written request |
 
 **Record lifecycle.** `Draft → Under Review → Approved → Obsolete`.
 
 | Step | Move | Who |
 |---|---|---|
-| Submit for review | Draft → Under Review (records who submitted it) | QU/QM/Admin |
+| Submit for review | Draft → Under Review (records who submitted it) | QU/QM |
 | Approve | Under Review → Approved (locks) | **QM/AP**, signed |
-| Send back to draft | Under Review → Draft | QM/AP/Admin |
+| Send back to draft | Under Review → Draft | QM/AP |
 | Previous version | Approved → Obsolete, when its new revision is approved | automatic |
 
 **Step-by-step walkthrough.**
@@ -1805,7 +1926,11 @@ report offers it.
 awaiting action — and the **Home** page aggregates highlights across the system. Dashboards are read-only.
 
 **Who can do what.** Each dashboard follows its module's view access; the **Training dashboard** is limited to
-Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person and Auditor.
+Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person and Auditor. On **Home**, each module's cards
+appear only to people who can open that module (the *Regulatory Overview* only to those with a regulatory module);
+*Documents for Review* lists your own drafts (all drafts for Quality Managers, Authorised Persons and the
+Administrator) and *Scheduled Trainings* the trainings you are in (all trainings for those who see the whole Training
+Register). Throughout MintQMS a button or link is shown only if you may use it — none leads to "access denied".
 
 **How to use.** Open a module and choose its **Dashboard** view, or start from **Home** for the cross-module
 summary; the Home page starts with your own work (*My Tasks*, *Available Tasks*, *Coming Up*, *Raised by me* — §2.10). Use the figures to find work needing attention, then click through to the records.
@@ -1827,6 +1952,8 @@ user holds.
 - **View** the user list and a user's history: Administrator, Quality Manager, Regulatory Manager, Auditor.
 - **Create a user** and **manage a user's roles** (assign/remove): **Administrator only**.
 - The **Roles** list is view-only (roles are pre-defined in the system, not created through the interface).
+- **Every user can see their own roles**: click your name at the top right (*Profile*) — the **My roles** box
+  lists them with a short description. Only an Administrator can change them.
 
 **How to use.** *Settings → Users.*
 1. **Create a user.** Choose **Create New User**, enter the person's first and last name, a user name, their
@@ -1979,7 +2106,10 @@ before anyone else uses it:
 5. **Reference data** (*Reference Data*): enter your products, materials, processes, assets, services and
    customers, so quality records can be linked to them (§9).
 6. **Check** that a test user can sign in, that a password-reset e-mail arrives, and that a test document
-   approval produces a signed PDF.
+   approval produces a signed PDF. *Settings → Document Signing Certificate* should say the certificate is in
+   place; if it is missing, has the wrong password or has expired, the Administrator sees a red bar on Home
+   (yellow from 60 days before it expires) and PDF documents cannot be approved until it is fixed (setup guide,
+   section 3.4).
 
 ---
 
@@ -1993,10 +2123,11 @@ Points of behaviour that are deliberate and worth knowing when you write procedu
 |---|---|
 | Independent approval (four-eyes rule) | Enforced on the signed steps listed in §2.9 while *Enforce Four-Eyes Rule* is on (the default). The person who raised a record may approve it when someone else signed its acceptance. Pharmacovigilance follows its own switch. Batch Release (Authorised Person only), Regulatory Intelligence, Licences & Certifications and Training are not covered by this rule: there, enforce independence through role assignment and review. |
 | Task assignment | Information for accountability, never a permission: it does not change who may sign. The roles offered for each step come from the same rules file as the four-eyes rule (`Resources/Workflow/workflow-rules.json`, built into the program), which the automated tests check against the real role checks. |
-| Regulatory modules (PV, Regulatory Intelligence, Licences & Certifications) | Most roles can view these records; workflow actions are limited to Administrator, Regulatory Manager and Regulatory User. |
+| Regulatory modules (PV, Regulatory Intelligence, Licences & Certifications) | Most roles can view these records; workflow actions are limited to the Regulatory Manager and Regulatory User (Quality Manager also in signal reviews and periodic reports). |
 | Supplier approval | Approve, Qualify, Suspend and Cancel are limited to the Quality Manager and Authorised Person. |
 | Data disposal | Viewing and setting holds: Administrator, Quality Manager, Regulatory Manager. Removing a hold and disposing: Administrator only, with an electronic signature. |
 | Users and roles | Creating users and changing roles is Administrator-only; other senior roles can view. |
+| The Administrator | A technical role: it does no GMP work in any module (enforced on the server for a person who holds only the Administrator role). It deletes records, re-opens closed records and disposes of data only at the Quality Manager's written request. |
 | Older status values | A few status values (e.g. CAPA "Assessment"/"Accepted", Change "Accepted") exist only on records created before the current workflows. They are kept so those records still display, and are not part of the workflows described in this guide. |
 
 ### Appendix B — State-transition reference
@@ -2061,8 +2192,9 @@ Variation Required→{Under Assessment, Issued/Active}; Renewal Due→{Applied, 
 Expired→Applied; Suspended→Applied; Withdrawn→Draft; Not Applicable→Draft.
 
 **Documents (state machine):** Draft → Under Review → Approved → Effective; plus Rejected and Obsolete.
-Approved→Effective is automatic on training completion, or manual via Issue. Effective→Under Review (periodic
-review). Approved/Effective→Obsolete.
+Approved→Effective is automatic on training completion, or manual via Issue (QM/AP). When a new version becomes
+Effective, the previous one goes Effective→Obsolete. Effective→new draft version (periodic review / new version).
+Approved/Effective→Obsolete (QM/AP).
 
 **Reference data (Products, Materials, Processes, Assets, Services, Customers):** Draft → Under Review → Approved
 → Obsolete. Send back: Under Review→Draft.

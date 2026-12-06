@@ -91,6 +91,7 @@ builder.Services.AddSingleton<Microsoft.Extensions.Options.IPostConfigureOptions
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add<OpenQMS.Authorization.ReadOnlyActionFilter>();
+    options.Filters.Add<OpenQMS.Authorization.AdministratorNoGmpWorkFilter>();   // the Administrator does no GMP work (1.4.0)
     options.Filters.Add<OpenQMS.Services.Workflow.AssignmentFilter>();   // ends / sets task assignments after workflow steps
 })
     .AddViewLocalization()
@@ -152,6 +153,8 @@ builder.Services.AddHsts(options =>
 // Email sender
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
 builder.Services.AddSingleton<OpenQMS.Services.Email.SmtpSecret>();
+// Certificate that signs approved PDF documents: checked at start-up, warned to the Administrator (Home, Settings)
+builder.Services.AddSingleton<OpenQMS.Services.SigningCertificate>();
 builder.Services.AddTransient<OpenQMS.Services.Email.SmtpTransport>();
 builder.Services.AddHostedService<OpenQMS.Services.Email.EmailOutboxSender>();
 
@@ -179,6 +182,7 @@ builder.Services.AddHostedService<RenewalLeadTimeMonitorService>();
 // Release Services
 builder.Services.AddScoped<ReleaseWorkflowService>();
 builder.Services.AddScoped<DocumentWorkflowService>();
+builder.Services.AddScoped<OpenQMS.Services.Trainings.TrainingRequirementService>();
 
 // Gap 6: password expiry and reuse prevention
 builder.Services.AddScoped<PasswordPolicyService>();
@@ -199,6 +203,13 @@ builder.Services.AddSingleton<IAuthorizationHandler,
                       ManagerAuthorizationHandler>();
 
 var app = builder.Build();
+
+{   // tell the operator at start-up if approved documents cannot be signed (also shown to Administrators in the app)
+    var signing = app.Services.GetRequiredService<OpenQMS.Services.SigningCertificate>().Current;
+    var startLog = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+    if (signing.State != OpenQMS.Services.SigningCertificate.State.Ready)
+        startLog.LogWarning("Signing certificate: {State}. {Text}", signing.State, OpenQMS.Services.SigningCertificate.AdminText(signing.State));
+}
 
 // Text in generated records (exports, download stamps) — see Localization/RecordText.cs.
 RecordText.Init(app.Services);

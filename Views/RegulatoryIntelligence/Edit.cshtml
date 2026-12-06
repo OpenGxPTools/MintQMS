@@ -405,7 +405,7 @@
                                 <td>@doc.UploadedAt.ToSite().ToString("dd MMM yyyy", DisplayDates.Culture) <span class="text-muted small">@doc.UploadedBy</span></td>
                                 <td class="text-end text-nowrap">
                                     <a asp-action="DownloadDocument" asp-route-id="@doc.Id" class="btn btn-sm btn-outline-secondary py-0">@L["Download"]</a>
-                                    <form asp-action="DeleteDocument" asp-route-id="@doc.Id" method="post" class="d-inline" data-delete-reason="document">
+                                    <form mint-only-if-allowed asp-action="DeleteDocument" asp-route-id="@doc.Id" method="post" class="d-inline" data-delete-reason="document">
                                         @Html.AntiForgeryToken()
                                         <button type="submit" class="btn btn-sm btn-outline-danger py-0 ms-1">@L["Delete"]</button>
                                     </form>
@@ -417,7 +417,7 @@
             }
             <div class="border rounded p-3 bg-light">
                 <h6><i class="fas fa-upload me-1"></i>@L["Upload Document"]</h6>
-                <form asp-action="UploadDocument" method="post" enctype="multipart/form-data">
+                <form mint-only-if-allowed asp-action="UploadDocument" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="applicationId" value="@Model.Id" />
                     <div class="row g-2 align-items-end">

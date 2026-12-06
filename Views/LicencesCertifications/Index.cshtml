@@ -6,7 +6,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0"><i class="fas fa-id-card me-2 text-primary"></i>@L["Licences & Certifications Register"]</h4>
-    @if (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"))
+    @if (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"))
     {
         <a asp-action="Create" class="btn btn-primary btn-sm">
             <i class="fas fa-plus me-1"></i>@L["New Record"]
@@ -130,7 +130,7 @@
                         LCStatus.NotApplicable    => "bg-secondary",
                         _                         => "bg-secondary"
                     };
-                    var canEdit = !r.IsLocked && (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"));
+                    var canEdit = !r.IsLocked && (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"));
                     <tr>
                         <td><a asp-action="Details" asp-route-id="@r.Id" class="fw-bold text-decoration-none">@r.LCNumber</a></td>
                         <td>

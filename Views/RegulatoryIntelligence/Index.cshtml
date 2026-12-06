@@ -15,7 +15,7 @@
         <a asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">@L["Dashboard"]</a>
         <a asp-action="ExportApplications" class="btn btn-outline-success btn-sm">@L["Export Register"]</a>
         <a asp-action="ExportAccessPathways" class="btn btn-outline-success btn-sm">@L["Export Pathways"]</a>
-        @if (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"))
+        @if (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"))
         {
             <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Application"]</a>
         }
@@ -127,7 +127,7 @@
                 <td class="@expiryClass">@app.ExpiryDate?.ToString("dd MMM yyyy", DisplayDates.Culture)</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@app.Id">@L["Details"]</a>
-                    @if (!app.IsLocked && (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser")))
+                    @if (!app.IsLocked && (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser")))
                     {
                         <text> | </text>
                         <a asp-action="Edit" asp-route-id="@app.Id">@L["Edit"]</a>

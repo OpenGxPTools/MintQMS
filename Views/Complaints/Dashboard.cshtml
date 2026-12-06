@@ -15,7 +15,7 @@
     <div class="d-flex gap-2">
         <a asp-action="ExportRegister" class="btn btn-outline-success btn-sm">@L["Export Excel"]</a>
         <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@L["Register"]</a>
-        @if (User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("QualityUser"))
+        @if (User.IsInRole("QualityManager") || User.IsInRole("QualityUser"))
         {
             <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Complaint"]</a>
         }

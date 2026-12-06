@@ -539,7 +539,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,Auditor")]
+        [Authorize(Roles = "QualityManager,Auditor")]
         public async Task<IActionResult> InProgress(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -603,7 +603,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,Auditor")]
+        [Authorize(Roles = "QualityManager,Auditor")]
         public async Task<IActionResult> UnderReview(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -673,7 +673,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager")]
+        [Authorize(Roles = "QualityManager")]   // closing an audit is a GMP decision: not the Administrator
         public async Task<IActionResult> Closed(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -708,7 +708,7 @@ namespace OpenQMS.Controllers
         // POST: Audits/ReturnForRevision — QM rejects Under Review, sends back to Report Draft
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager")]
+        [Authorize(Roles = "QualityManager")]
         public async Task<IActionResult> ReturnForRevision(int id, string email, string pwd, string returnReason, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -748,7 +748,7 @@ namespace OpenQMS.Controllers
         // POST: Audits/ReturnToReview — QM revokes approval, sends back to Under Review
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager")]
+        [Authorize(Roles = "QualityManager")]
         public async Task<IActionResult> ReturnToReview(int id, string email, string pwd, string returnReason, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

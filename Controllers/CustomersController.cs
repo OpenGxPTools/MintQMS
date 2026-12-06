@@ -280,7 +280,7 @@ namespace OpenQMS.Controllers
         // POST: Customers/SubmitForReview/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> SubmitForReview(int id)
         {
             var customer = await _context.Customer.FirstOrDefaultAsync(x => x.Id == id);
@@ -305,13 +305,13 @@ namespace OpenQMS.Controllers
         // POST: Customers/SendBackToDraft/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityManager,Administrator,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> SendBackToDraft(int id)
         {
             var customer = await _context.Customer.FirstOrDefaultAsync(x => x.Id == id);
             if (customer == null) return NotFound();
 
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
             if (!isAuthorized)
             {
                 TempData["WorkflowError"] = this.T("You do not have permission to send back for rework.");
@@ -333,7 +333,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Customers/Create
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public IActionResult Create()
         {
             PopulateCustomerRelatedDocsViewData();
@@ -343,7 +343,7 @@ namespace OpenQMS.Controllers
         // POST: Customers/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Create(
             [Bind("LegalName,TradingName,CustomerType,Industry,LegalId,Website,Street,City,State,PostCode,Country,ContactName,ContactEmail,ContactPhone,AccountNumber,ContractReference,ContractExpiryDate,SpecialRequirements")] Customer customer, int[]? selectedRelatedDocs)
         {
@@ -386,7 +386,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Customers/Edit/5
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Customer == null)
@@ -415,7 +415,7 @@ namespace OpenQMS.Controllers
         // POST: Customers/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int id,
             [Bind("Id,CustomerId,GeneratedFrom,LegalName,TradingName,CustomerType,Industry,LegalId,Website,Street,City,State,PostCode,Country,ContactName,ContactEmail,ContactPhone,AccountNumber,ContractReference,ContractExpiryDate,SpecialRequirements,Version,EditedBy,EditedOn,ApprovedBy,ApprovedOn,IsLocked,Status")] Customer customer, int[]? selectedRelatedDocs)
         {
@@ -548,6 +548,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Customers/Delete/5
+        [Authorize(Roles = "Administrator")]   // Delete: Administrator only, at the Quality Manager's request
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || _context.Customer == null)
@@ -575,6 +576,7 @@ namespace OpenQMS.Controllers
         // POST: Customers/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             if (_context.Customer == null)
@@ -655,7 +657,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> UploadDocument(int customerId, IFormFile file, string? description, DateTime? issueDate, DateTime? expiryDate)
         {
             if (file == null || file.Length == 0)
@@ -760,7 +762,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> DeleteDocument(int id, int customerId, string? deletionReason)
         {
             var doc = await _context.CustomerDocument.FindAsync(id);

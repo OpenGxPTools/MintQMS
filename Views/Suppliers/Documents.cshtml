@@ -38,7 +38,7 @@
     <div class="card mb-4">
         <div class="card-header fw-semibold">@L["Upload Document"]</div>
         <div class="card-body">
-            <form asp-action="UploadDocument" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadDocument" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="supplierId" value="@Model.Id" />
                 <div class="row g-3">
@@ -122,7 +122,7 @@ else
                         @if (!isLocked)
                         {
                             <span> | </span>
-                            <form asp-action="DeleteDocument" method="post" style="display:inline;" data-delete-reason="document">
+                            <form mint-only-if-allowed asp-action="DeleteDocument" method="post" style="display:inline;" data-delete-reason="document">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@doc.Id" />
                                 <input type="hidden" name="supplierId" value="@Model.Id" />

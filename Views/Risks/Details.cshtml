@@ -34,7 +34,7 @@
     var canSubmitReview  = isMitigation || isLegacyAssessment;
     var awaitingQMAssess = isPendingAssessment;
     var awaitingQMClose  = isPendingReview || isLegacyReview;
-    var isQM             = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
+    var isQM             = User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
 
     // Progressive-disclosure: show a section once this stage (or beyond) has been reached
     var atOrPastPendingAssessment = isPendingAssessment || isMitigation || isLegacyReview || isPendingReview || isClosed;
@@ -411,7 +411,7 @@ else if (isApproaching)
         <div class="card mb-3">
             <div class="card-header">@L["Upload Attachment"]</div>
             <div class="card-body">
-                <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+                <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="riskId" value="@Model.Id" />
                     <div class="row g-2 align-items-end">
@@ -451,7 +451,7 @@ else if (isApproaching)
                             <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                             @if (!isClosed && !awaitingQMAssess && !awaitingQMClose)
                             {
-                                <form asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
+                                <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@att.Id" />
                                     <input type="hidden" name="riskId" value="@Model.Id" />

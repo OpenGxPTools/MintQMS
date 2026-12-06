@@ -39,8 +39,10 @@ namespace OpenQMS.Authorization
                 return Task.CompletedTask;
             }
 
-            // Administrators can do anything.
-            if (context.User.IsInRole(Constants.AdministratorsRole))
+            // The Administrator is a technical role (1.4.0): it may read every document and delete one (at the
+            // Quality Manager's written request), but not create, edit, submit, approve or reject — GMP work.
+            if (context.User.IsInRole(Constants.AdministratorsRole)
+                && (requirement.Name == Constants.ReadOperationName || requirement.Name == Constants.DeleteOperationName))
             {
                 context.Succeed(requirement);
             }

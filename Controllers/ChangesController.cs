@@ -301,10 +301,10 @@ namespace OpenQMS.Controllers
         };
 
         // GET: Changes/Create
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]   // same roles as the check in the code below: lets screens hide links to it
         public IActionResult Create()
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.OperationsUserRole)
@@ -322,8 +322,7 @@ namespace OpenQMS.Controllers
             int[]? selectedProducts, int[]? selectedProcesses, int[]? selectedAssets,
             int[]? selectedMaterials, int[]? selectedSuppliers, int[]? selectedCapas)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.OperationsUserRole)
@@ -436,8 +435,7 @@ namespace OpenQMS.Controllers
             int[]? selectedProducts, int[]? selectedProcesses, int[]? selectedAssets,
             int[]? selectedMaterials, int[]? selectedSuppliers, int[]? selectedCapas)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
@@ -566,7 +564,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitForAssessment(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);
@@ -614,7 +612,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitForAcceptance(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);
@@ -727,7 +725,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitForApproval(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);
@@ -861,7 +859,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ReturnChange(int id, string email, string pwd, string? notes)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             var change = await _context.Change.FindAsync(id);
@@ -947,7 +945,7 @@ namespace OpenQMS.Controllers
             int[]? itemId, int[]? rowStatus, string[]? action, string[]? owner,
             string[]? targetDate, string[]? evidence, string[]? completedDate)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole)
+            if (!(User.IsInRole(Constants.QualityManagerRole)
                   || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 

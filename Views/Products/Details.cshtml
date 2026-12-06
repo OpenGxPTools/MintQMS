@@ -1,5 +1,6 @@
 @model OpenQMS.Models.Product
 @using OpenQMS.Models
+@{ var canWriteRef = User.IsInRole(OpenQMS.Authorization.Constants.QualityUserRole) || User.IsInRole(OpenQMS.Authorization.Constants.QualityManagerRole); /* as the controller: Create/Edit */ }
 
 @{
     ViewData["Title"] = L["Product Details"].Value;
@@ -63,7 +64,7 @@
 }
 
 @if (Model.Status == OpenQMS.Models.Product.ProductStatus.Draft
-     && (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
+     && (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
@@ -77,7 +78,7 @@
         </div>
     </div>
 }
-@if ((User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) && Model.Status == OpenQMS.Models.Product.ProductStatus.UnderReview)
+@if ((User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) && Model.Status == OpenQMS.Models.Product.ProductStatus.UnderReview)
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
@@ -260,7 +261,7 @@
     <div class="tab-pane fade" id="pane-specs" role="tabpanel">
         @if (canEditSpecs)
         {
-            <form asp-action="AddSpecLine" asp-route-productId="@Model.Id" method="post" class="card mb-4 p-3 bg-light">
+            <form mint-only-if-allowed asp-action="AddSpecLine" asp-route-productId="@Model.Id" method="post" class="card mb-4 p-3 bg-light">
                 @Html.AntiForgeryToken()
                 <h6 class="mb-3">@L["Add Specification Line"]</h6>
                 <div class="row g-2">
@@ -340,7 +341,7 @@
                                         <i class="bi bi-pencil"></i>
                                     </button>
                                     <button type="button" class="btn btn-xs btn-outline-primary btn-sm me-1 save-spec" data-id="@s.Id">@L["Save"]</button>
-                                    <form asp-action="DeleteSpecLine" asp-route-specLineId="@s.Id" method="post" style="display:inline" onsubmit="return confirm('Delete this specification line?')">
+                                    <form mint-only-if-allowed asp-action="DeleteSpecLine" asp-route-specLineId="@s.Id" method="post" style="display:inline" onsubmit="return confirm('Delete this specification line?')">
                                         @Html.AntiForgeryToken()
                                         <button type="submit" class="btn btn-xs btn-outline-danger btn-sm">@L["Del"]</button>
                                     </form>
@@ -547,7 +548,7 @@
 </div>
 
 <div class="mt-3 d-flex gap-3">
-    @if (!isLocked && Model.Status != OpenQMS.Models.Product.ProductStatus.UnderReview)
+    @if (canWriteRef && !isLocked && Model.Status != OpenQMS.Models.Product.ProductStatus.UnderReview)
     {
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="fas fa-edit me-1"></i>@L["Edit"]</a>
     }

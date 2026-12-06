@@ -167,7 +167,7 @@ namespace OpenQMS.Controllers
         // POST: Services/SubmitForReview/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> SubmitForReview(int id)
         {
             var service = await _context.Service.FirstOrDefaultAsync(x => x.Id == id);
@@ -197,7 +197,7 @@ namespace OpenQMS.Controllers
             var service = await _context.Service.FirstOrDefaultAsync(x => x.Id == id);
             if (service == null) return NotFound();
 
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
             if (!isAuthorized)
             {
                 TempData["WorkflowError"] = this.T("You do not have permission to send back for rework.");
@@ -219,7 +219,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Services/Create
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public IActionResult Create()
         {
             PopulateServiceRelatedDocsViewData();
@@ -229,7 +229,7 @@ namespace OpenQMS.Controllers
         // POST: Services/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Create([Bind("ServiceId,Name,Description,Category")] Service service, int[]? selectedRelatedDocs)
         {
             try
@@ -271,7 +271,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Services/Edit/5
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Service == null)
@@ -300,7 +300,7 @@ namespace OpenQMS.Controllers
         // POST: Services/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,ServiceId,GeneratedFrom,Name,Description,Category,Version,EditedBy,EditedOn,ApprovedBy,ApprovedOn,IsLocked,Status")] Service service, int[]? selectedRelatedDocs)
         {
             if (id != service.Id)
@@ -394,6 +394,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Services/Delete/5
+        [Authorize(Roles = "Administrator")]   // Delete: Administrator only, at the Quality Manager's request
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || _context.Service == null)
@@ -421,6 +422,7 @@ namespace OpenQMS.Controllers
         // POST: Services/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             if (_context.Service == null)
@@ -505,7 +507,7 @@ namespace OpenQMS.Controllers
         // POST: Services/UploadDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> UploadDocument(int serviceId, IFormFile file, string? description, DateTime? issueDate, DateTime? expiryDate)
         {
             if (file == null || file.Length == 0)
@@ -611,7 +613,7 @@ namespace OpenQMS.Controllers
         // POST: Services/DeleteDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> DeleteDocument(int id, int serviceId, string? deletionReason)
         {
             var doc = await _context.ServiceDocument.FindAsync(id);

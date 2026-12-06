@@ -26,7 +26,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 @{
     ViewData["Title"] = L["Edit"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
-    var policies = (List<AppDocument>)ViewData["Policies"];
+    var document = ViewData["Document"] as AppDocument;
+    var people = (List<OpenQMS.Models.ViewModels.AssignedTrainees>)ViewData["Trainees"];
     var trainer = (List<AppUser>)ViewData["Trainer"];
 }
 
@@ -40,9 +41,6 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <form asp-action="Edit" enctype="multipart/form-data">
     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
     <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="PolicyTitle" />
-    <input type="hidden" asp-for="TrainerEmail" />
-    <input type="hidden" asp-for="Trainees" />
     <input type="hidden" asp-for="TrainingId" />
 
     <div class="card mb-4">
@@ -65,10 +63,15 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
                     <small class="form-text text-muted">@L["Optional — deadline for trainees to complete this training."]</small>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">@L["Policy"]</label>
-                    <select asp-for="PolicyId" class="form-select" asp-items='new SelectList(policies,"Id","Title")'>
-                    </select>
-                    <span asp-validation-for="PolicyId" class="text-danger small"></span>
+                    <label class="form-label">@L["Document"]</label>
+                    <div class="form-control-plaintext" id="trainingDocument">
+                        @if (document != null)
+                        {
+                            <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@document.Id">@document.DocumentId</a> @document.Title
+                        }
+                        else { @Model.PolicyTitle }
+                    </div>
+                    <small class="form-text text-muted">@L["The document cannot be changed. If it is wrong, cancel this training and create a new one."]</small>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">@L["Trainer"]</label>
@@ -78,28 +81,44 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
                 </div>
                 <div class="col-12">
                     <label class="form-label">@L["Trainees"]</label>
-                    <table>
-                        <tr>
-                            @{
-                                int cnt = 0;
-                                List<OpenQMS.Models.ViewModels.AssignedTrainees> assignedTrainees = ViewBag.Trainees;
-
-                                foreach (var trainee in assignedTrainees)
-                                {
+                    <p class="small text-muted mb-2">@L["Tick to add a person; untick to remove them. Removing cancels their part in this training (it stays in the record and the audit trail) and needs a reason. A person who completed the training cannot be removed."]</p>
+                    <div class="d-flex gap-2 align-items-center mb-2">
+                        <label class="small text-muted" for="roleFilter">@L["Show role"]</label>
+                        <select id="roleFilter" class="form-select form-select-sm" style="max-width:260px">
+                            <option value="">@L["All"]</option>
+                            @foreach (var r in people.SelectMany(x => x.Roles).Distinct().OrderBy(x => x)) { <option value="@r">@L.Role(r)</option> }
+                        </select>
+                        <label class="small ms-3"><input type="checkbox" id="onlyAssigned" class="form-check-input me-1" />@L["Only trainees"]</label>
+                    </div>
+                    <table class="table table-sm align-middle" id="traineePicker">
+                        <thead><tr><th></th><th>@L["Person"]</th><th>@L["Roles"]</th><th>@L["Training Status"]</th></tr></thead>
+                        <tbody>
+                        @foreach (var p in people)
+                        {
+                            <tr data-roles="|@string.Join("|", p.Roles)|" data-assigned="@(p.Assigned ? "1" : "0")">
+                                <td>
+                                    @if (p.Completed)
                                     {
-                                        @:</tr><tr>
+                                        <input type="checkbox" class="form-check-input" checked disabled title="@L["Completed — cannot be removed"]" />
+                                        <input type="hidden" name="selectedTrainees" value="@p.UserID" />
                                     }
-                                    @:<td>
-                                        <input type="checkbox"
-                                            name="selectedTrainees"
-                                            value="@trainee.UserID"
-                                            @(Html.Raw(trainee.Assigned ? "checked=\"checked\"" : "")) />
-                                            @:  @trainee.Email
-                                    @:</td>
-                                }
-                                @:</tr>
-                            }
+                                    else
+                                    {
+                                        <input type="checkbox" class="form-check-input trainee-pick" name="selectedTrainees" value="@p.UserID"
+                                               data-was="@(p.Assigned ? "1" : "0")" @(p.Assigned ? "checked" : "") @(p.Inactive && !p.Assigned ? "disabled" : "") />
+                                    }
+                                </td>
+                                <td>@p.Name<br /><small class="text-muted">@p.Email</small>@if (p.Inactive) { <span class="badge bg-secondary ms-1">@L["Deactivated"]</span> }</td>
+                                <td class="small">@if (p.Roles.Count == 0) { <span class="text-muted">@L["No role"]</span> } else { @string.Join(", ", p.Roles.Select(r => L.Role(r))) }</td>
+                                <td class="small">@(p.Status == null ? "" : L.Enum(Enum.Parse<OpenQMS.Models.Navigation.UserTrainingStatus>(p.Status)))</td>
+                            </tr>
+                        }
+                        </tbody>
                     </table>
+                    <div id="removalBox" class="mb-2" style="display:none">
+                        <label class="form-label" for="removalReason">@L["Reason for removing trainees"] <span class="text-danger">*</span></label>
+                        <textarea name="removalReason" id="removalReason" class="form-control" rows="2">@ViewData["RemovalReason"]</textarea>
+                    </div>
                 </div>
             </div>
         </div>
@@ -114,4 +133,24 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (function () {
+            var rows = document.querySelectorAll('#traineePicker tbody tr');
+            function filter() {
+                var role = document.getElementById('roleFilter').value, only = document.getElementById('onlyAssigned').checked;
+                rows.forEach(function (tr) {
+                    var show = (!role || tr.dataset.roles.indexOf('|' + role + '|') >= 0) && (!only || tr.dataset.assigned === '1');
+                    tr.style.display = show ? '' : 'none';
+                });
+            }
+            function removals() {
+                var any = Array.from(document.querySelectorAll('.trainee-pick')).some(function (c) { return c.dataset.was === '1' && !c.checked; });
+                document.getElementById('removalBox').style.display = any ? '' : 'none';
+            }
+            document.getElementById('roleFilter').addEventListener('change', filter);
+            document.getElementById('onlyAssigned').addEventListener('change', filter);
+            document.querySelectorAll('.trainee-pick').forEach(function (c) { c.addEventListener('change', removals); });
+            removals();
+        })();
+    </script>
 }

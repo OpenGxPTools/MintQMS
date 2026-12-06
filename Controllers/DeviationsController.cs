@@ -259,10 +259,10 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Deviations/Create
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]   // same roles as the check in the code below: lets screens hide links to it
         public IActionResult Create()
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.OperationsUserRole)
@@ -281,8 +281,7 @@ namespace OpenQMS.Controllers
             int[]? selectedProducts, int[]? selectedProcesses, int[]? selectedAssets,
             int[]? selectedMaterials, int[]? selectedSuppliers)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.OperationsUserRole)
@@ -415,7 +414,6 @@ namespace OpenQMS.Controllers
             if (deviation.Status == DeviationStatus.Accepted
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.QualityManagerRole)
-                && !User.IsInRole(Constants.AdministratorsRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
 
@@ -527,8 +525,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitForEvaluation(int id, string email, string pwd, string? notes)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
@@ -584,8 +581,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitEvaluation(int id, string email, string pwd, string? notes)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
@@ -659,8 +655,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SubmitForResolution(int id, string email, string pwd, string? notes)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
@@ -764,7 +759,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ReturnDeviation(int id, string email, string pwd, string reason)
         {
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
                 return Forbid();
 
             if (string.IsNullOrWhiteSpace(reason))

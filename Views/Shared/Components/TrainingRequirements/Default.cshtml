@@ -1,0 +1,132 @@
+@model OpenQMS.ViewComponents.TrainingRequirementsViewComponent.Model
+@using OpenQMS.Services.Trainings
+@using OpenQMS.Services
+@{
+    var d = Model.Document;
+    var draft = TrainingRequirementService.IsDraft(d) || d.Status == AppDocument.DocumentStatus.UnderReview;
+}
+<div class="card border-0 bg-light mb-3" id="trainingRequirementsBox">
+    <div class="card-body py-2">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-semibold small">
+                @L["Roles that must be trained"]
+                @if (draft)
+                {
+                    <span class="badge bg-secondary ms-1">@L["Goes into force with the approval"]</span>
+                }
+            </span>
+            @if (Model.MayEdit)
+            {
+                <a asp-controller="TrainingRequirements" asp-action="Edit" asp-route-id="@d.Id" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-edit me-1"></i>@(TrainingRequirementService.IsDraft(d) ? L["Edit"] : L["Change training requirements"])
+                </a>
+            }
+        </div>
+        @if (Model.Lines.Count == 0)
+        {
+            <p class="text-muted small mb-1">
+                @(draft ? L["No roles listed yet. The roles chosen in the approval training groups will become the requirements."] : L["No roles listed."])
+            </p>
+        }
+        else
+        {
+            <table class="table table-sm mb-1 small">
+                <thead><tr><th>@L["Role"]</th><th>@L["Full training type"]</th>@if (!draft){<th>@L["In force since"]</th>}</tr></thead>
+                <tbody>
+                @foreach (var l in Model.Lines)
+                {
+                    <tr>
+                        <td>@L.Role(l.RoleName)</td>
+                        <td>@L.Enum(l.TrainingType)</td>
+                        @if (!draft){<td>@(l.InForceFrom.ToSite()?.ToString("dd MMM yyyy HH:mm"))</td>}
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+
+        @if (Model.Pending is { } p)
+        {
+            <div class="alert alert-warning small mt-2 mb-1" id="pendingRequirementChange">
+                <div class="fw-semibold mb-1"><i class="fas fa-hourglass-half me-1"></i>@L["Change waiting for approval"]</div>
+                <div>@L["Proposed"]:
+                    @if (Model.PendingLines.Count == 0) { <em>@L["No roles listed."]</em> }
+                    @string.Join("; ", Model.PendingLines.Select(x => $"{L.Role(x.RoleName)}: {L.Enum(x.TrainingType)}"))
+                </div>
+                <div>@L["Reason"]: @p.Reason</div>
+                <div class="text-muted">@L["Prepared by {0} on {1}", p.PreparedBy?.Email ?? "", p.PreparedOn.ToSite().ToString("dd MMM yyyy HH:mm")]</div>
+                <div class="mt-2 d-flex gap-2">
+                    @if (Model.MayDecide)
+                    {
+                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#reqDecideModal" data-approve="true">@L["Approve"]</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#reqDecideModal" data-approve="false">@L["Reject"]</button>
+                    }
+                    @if (Model.MayWithdraw)
+                    {
+                        <form method="post" asp-controller="TrainingRequirements" asp-action="Withdraw" asp-route-id="@p.Id" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">@L["Withdraw"]</button>
+                        </form>
+                    }
+                </div>
+            </div>
+            @if (Model.MayDecide)
+            {
+                <div class="modal fade" id="reqDecideModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form method="post" asp-controller="TrainingRequirements" asp-action="Decide" asp-route-id="@p.Id">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="approve" id="reqDecideApprove" value="true" />
+                                <div class="modal-header"><h5 class="modal-title" id="reqDecideTitle">@L["Approve the change to the training requirements"]</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">@L["Note"] <span class="text-muted small" id="reqDecideNoteHint">@L["(optional when approving, required when rejecting)"]</span></label>
+                                        <textarea name="note" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <partial name="_SignFields" />
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                                    <button type="submit" class="btn btn-primary">@L["Sign"]</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    document.getElementById('reqDecideModal').addEventListener('show.bs.modal', function (e) {
+                        var approve = e.relatedTarget && e.relatedTarget.getAttribute('data-approve') === 'true';
+                        document.getElementById('reqDecideApprove').value = approve ? 'true' : 'false';
+                        document.getElementById('reqDecideTitle').textContent = approve
+                            ? '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Approve the change to the training requirements"]))'
+                            : '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Reject the change to the training requirements"]))';
+                    });
+                </script>
+            }
+        }
+
+        @if (Model.Past.Count > 0)
+        {
+            <details class="small mt-2">
+                <summary>@L["Earlier changes ({0})", Model.Past.Count]</summary>
+                <table class="table table-sm small mt-1 mb-0">
+                    <thead><tr><th>@L["Prepared"]</th><th>@L["Proposed"]</th><th>@L["Reason"]</th><th>@L["Decision"]</th></tr></thead>
+                    <tbody>
+                    @foreach (var c in Model.Past)
+                    {
+                        <tr>
+                            <td>@c.PreparedBy?.Email<br /><span class="text-muted">@c.PreparedOn.ToSite().ToString("dd MMM yyyy HH:mm")</span></td>
+                            <td>@string.Join("; ", TrainingRequirementService.Parse(c.ProposedJson).Select(x => $"{L.Role(x.RoleName)}: {L.Enum(x.TrainingType)}"))</td>
+                            <td>@c.Reason</td>
+                            <td>@L.Enum(c.Status)@if (c.DecidedOn.HasValue){<br /><span class="text-muted">@c.DecidedBy?.Email, @c.DecidedOn.ToSite()?.ToString("dd MMM yyyy HH:mm")</span>}
+                                @if (!string.IsNullOrWhiteSpace(c.DecisionNote)){<br /><span>@c.DecisionNote</span>}</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </details>
+        }
+    </div>
+</div>

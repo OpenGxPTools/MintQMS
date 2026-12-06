@@ -1,5 +1,209 @@
 # Changelog
 
+## MintQMS 1.4.0 (2026-12-06)
+
+Training requirements per document and role, proposed trainings, and a Training Matrix usable as audit evidence. The
+Administrator becomes a purely technical role, and every screen offers only what the signed-in person may do. This
+version changes the database: back it up before upgrading (DEPLOYMENT.md); the upgrade keeps all existing data.
+
+**Training requirements per document**
+
+- Each document has a **Training Requirements** box: the roles that must be trained on it and, for each, the full
+  training type (Read & Acknowledge or Competency Assessment). The author, a Trainer, Quality Manager or Authorised
+  Person fills it in while the document is a draft; it is read-only during review.
+- The approval form is filled in from it (one group per training type, roles ticked); the approver can still
+  change the type for this version (e.g. Read & Acknowledge for a minor change), add people and set due dates.
+  The approval signature puts the requirements in force; if the table was empty, the roles chosen in the groups
+  become the requirements. A new version starts with a copy.
+- On an approved or effective document, *Change training requirements*: a Trainer, Quality Manager or Authorised
+  Person prepares the change with a reason; it takes effect only when a Quality Manager or Authorised Person
+  approves it with an electronic signature. Earlier lines are kept, so it shows which requirements applied when.
+  A change waiting for approval shows on Home and in *Training → Trainings to confirm*, and (with assignment
+  e-mails on) Quality Managers and Authorised Persons get an e-mail with a link only.
+
+**Proposed trainings and retraining**
+
+- MintQMS proposes a training when an active person holds a role a document requires and has no training on its
+  current version (e.g. a user is given a role, or a role is added to a document's requirements). *Training →
+  Trainings to confirm*: a Trainer, Quality Manager or Authorised Person can prepare it (type, trainer, due date);
+  a Quality Manager or Authorised Person confirms or declines it with an electronic signature. Nothing starts by
+  itself. The list shows one line per document; opening a document lists its people, who can be prepared together
+  (*Prepare selected*: trainer, due date, type, note) and confirmed together. A Competency Assessment is also proposed when a person's role requires one but they have only read the
+  current version (for example after the requirement changed from Read & Acknowledge). Home shows how many are waiting; with assignment e-mails on, Quality Managers and Authorised Persons get
+  an e-mail (count and link only).
+- **Retraining** of one person on one document (e.g. after a deviation or CAPA), with a reason and an optional
+  linked record, through the same confirmation.
+- Taking a role away cancels the person's open trainings that came through that role (not those they were chosen
+  for by name); deactivating an account ends all of the person's open trainings and proposals.
+
+**Training Matrix**
+
+- *Training → Training Matrix*: by role (which training each role needs on each document) and by person (Trained,
+  Competency assessment needed, Waiting for confirmation, In progress, Waiting for trainer, Overdue, No training
+  arranged), with filters, print/PDF and Excel export —
+  from the live data, as audit evidence.
+
+**Documents: the previous version stays Effective until the new one takes over**
+
+- Approving a new version no longer makes the previous version Obsolete straight away: the previous version stays
+  Effective (and in the Library) until the new one becomes Effective — after its training, or when it is issued
+  manually. It then becomes Obsolete, with its obsolete date and retention period set (before, superseded versions
+  had neither, so they never reached disposal), and its trainings still open are cancelled.
+- Deleting the draft of a new version, or making an approved new version obsolete before it took over, now unlocks
+  the previous version so it can be revised again (before, it stayed locked).
+
+**The Administrator does no GMP work**
+
+- The Administrator is now purely a technical role: it manages users, roles and settings and reads every module, but
+  in no module does it create, edit, submit, send back, upload to, assign or decide on a record. It no longer
+  authors documents, prepares or approves reference data, runs trainings (create, edit, cancel, upload evidence), is
+  offered as a trainer or regulatory assignee, or takes any Batch Release, pharmacovigilance, regulatory,
+  maintenance, audit or risk step. This goes further than 1.3.0, which removed only the decisions.
+- It still deletes records, administratively re-opens closed records and disposes of data — only at the Quality
+  Manager's written request.
+- Enforced on the server for a person who holds only the Administrator role (like the Read Only role), as well as
+  in each module's role rules; a person who also holds a GMP role works through that role.
+- In particular: issuing a document manually or making it obsolete, closing an approved audit, deciding on
+  adverse-event cases, recording a periodic report's acceptance, reactivating a supplier, completing a training and
+  verifying competency are no longer open to the Administrator (the roles that took these steps before keep them).
+- Screens now offer only what the person may do: the Training list no longer shows *Delete* to Quality Managers,
+  Regulatory Managers and Trainers, nor the Maintenance list to Quality Managers (both are refused; Delete is the
+  Administrator's); the Authorised Person now sees *New Training*, *Edit* and *Cancel Training*, which it was already
+  allowed to use; reference data (Products, Materials, Processes, Assets, Services, Customers) shows *New* and *Edit*
+  only to Quality Users and Quality Managers.
+- Every screen offers only what the person may open or do: a link to a page the person is refused is no longer
+  shown (a record number keeps its text without the link), and upload / remove-attachment boxes and similar action
+  forms are shown only to those allowed. Home shows each module's cards only to people who can open that module (the
+  Regulatory overview only to those with a regulatory module), its *Documents for Review* lists only the person's own
+  drafts unless they see all documents, and *Scheduled Trainings* only the trainings the person is in unless they
+  see all trainings. Before, for example, a Regulatory User was offered *New CAPA* and *New Change*, Quality roles
+  *New adverse event* and *Edit* on licences, and Operations and Commercial users Home cards for audits and
+  regulatory records they cannot open — each refused when clicked.
+- Reference data: *Delete* (early states) had no role check at all — any signed-in person could delete a draft. It is
+  now the Administrator's, at the Quality Manager's request. Fixed since 1.0.0.
+- Database change: three tables (training requirements, requirement changes, proposed trainings) and one column on
+  trainee rows (the role they came through).
+
+**Document-signing certificate checked when MintQMS starts**
+
+- MintQMS checks the certificate that signs approved PDF documents (`cert.pfx` and its password, `CertPassword`)
+  when it starts. If the file is missing, the password is not set or wrong, or the certificate has expired, the
+  Administrator sees a red bar on Home and *Settings → Document Signing Certificate* says why, in plain words, with
+  the section of the setup guide to follow; 60 days before it expires the bar is yellow. The server log says the
+  same at start-up. Before, nothing showed until the first document approval, which then failed with a technical
+  message.
+- Approving a PDF document while signing is not possible is refused before anything changes, with a plain message
+  ("tell your Administrator"). Documents that are not PDFs are approved as before (nothing to sign).
+
+**Finding people's trainings and your own roles**
+
+- Training Register: a **Trainees** column names the people in each training (cancelled ones marked); the Search
+  box finds every training of a person. Shown to those who see all trainings only.
+- Profile (click your name): a **My roles** box lists your roles with a short description; only an Administrator
+  can change them.
+
+**Role descriptions rewritten**
+
+- The description of each role (*Settings → Roles*, *My roles*) now says in plain words what the role does in
+  MintQMS and what it cannot do, checked against the permissions. Several were out of date: the Administrator
+  takes no GMP approval decisions; the Authorised Person approves documents and training like a Quality Manager
+  and is described without naming one country's rules; the Regulatory User approves adverse-event cases; the
+  Trainer verifies competency and prepares training requirements. No permission changed.
+- In a document's Training Requirements, **ⓘ** next to each role shows its description, to help choose the roles
+  that need training (with a link to all role descriptions for those who may open the Roles page).
+
+**Editing a training made safe; people's roles shown where people are picked**
+
+- *Edit Training*: the document can no longer be changed (cancel the training and create a new one instead);
+  unticking a trainee now cancels their part with a required reason instead of deleting their row (before, a
+  completed acknowledgement or competency could be lost, and nothing was recorded); a trainee who completed the
+  training cannot be removed; every addition and removal is in the audit trail; cancelled trainings cannot be
+  edited; deactivated accounts are no longer offered. The list shows names and roles, with a role filter.
+- People's roles are shown in a training's trainee list, *Ask for retraining*, the approval form's *Assign Specific
+  Users* and the task-assignment lists.
+
+**Training Matrix: clearer and ready for large numbers**
+
+- *By role* lists every role, as *By person* lists every person; a cell that does not apply shows **—** (with
+  "Not required…" on hover) instead of being blank, also in the Excel export. A tick box hides roles and people
+  with nothing required.
+- New filters: **document type** and **single document**. Each document heading shows its number, version and title,
+  with a list of the documents shown under the table; headings and names stay visible while scrolling.
+- Faster: the check that proposes trainings, run when Quality Managers, Authorised Persons and Trainers open Home,
+  now takes well under a second with 300 documents and 200 people (it took over 6 seconds).
+
+**Fixes**
+
+- Only one version of a document is ever Effective: when a version becomes Effective, every older Approved or
+  Effective version is superseded (before, an Effective v1 could stay Effective when its Approved v2 was revised
+  into v3).
+- A new version made obsolete before it took over puts the previous version's training requirements back in force
+  (they were left closed), and every training still open on it is cancelled.
+- Proposed trainings on a version that is no longer in force are withdrawn and cannot be confirmed; a requirement
+  change still waiting when a new version is started is withdrawn (it would have been lost).
+- A training whose trainees were all removed stays open (it no longer counts as completed and no longer makes its
+  document Effective with nobody trained); removed trainees no longer count towards completion or appear as overdue.
+- The proposal check runs one at a time, so two people opening Home together cannot create duplicate proposals.
+- Documents can only be approved through the Approve page (an older approval route, not used by any screen, is
+  closed).
+
+- Rejecting a document under review: the server took the status sent by the form, so a tampered request could move
+  the document to Effective, Draft or Obsolete under a "Rejected" audit line; the route now only rejects. Rejecting a
+  revision of an Effective document now unlocks that document (before, only an Approved one), so it can be revised
+  again. Fixed since 1.0.0.
+- Deleting or withdrawing a revision puts back in force only the training requirements that the revision's approval
+  had closed — never requirements removed by an approved change.
+- Removing a role or deactivating an account keeps a failed competency attempt as Failed (evidence); the new
+  attempt after a failure, and people added to a training through a role, now belong to that role, so removing the
+  role ends them. Deactivated accounts are no longer added as trainees when a document is approved or a training
+  is created for a role.
+- Proposed trainings: when an approved change removes every role from a document, its open role proposals are
+  withdrawn; a declined retraining request no longer stops the proposal the person's role requires.
+- After a document approval, a failure while proposing trainings no longer shows "Approval failed" for an approval
+  that was saved; Home brings proposals up to date at most every 10 minutes (the events that change them do it at
+  once).
+- *Mark as Completed* is removed: a training completes by itself when its last trainee has acknowledged or been
+  verified competent (each of those steps is already signed). The button could only fail (trainees outstanding) or
+  complete a training with nobody on it. A training re-opened by the Administrator completes again when it is saved
+  with *Edit* once every trainee has completed (the page says so).
+- Nobody verifies their own competency, or confirms or declines a proposed training for themselves — always,
+  whatever the four-eyes setting (another Trainer, Quality Manager or Authorised Person does it); the own row shows
+  no Pass/Fail and the own proposal cannot be selected.
+- A training that completes by itself when its last trainee completes (the usual way) now gets its retention date
+  and a *Completed* line in its audit trail — before, only *Mark as Completed* recorded them, so such trainings never
+  reached the end of their retention period. Fixed since 1.0.0.
+- A cancelled training no longer shows an Edit button; a document's Trainings tab links only to trainings the
+  person may open.
+- Document approval: after a wrong password (or another refusal) the approval form posted to a document that does
+  not exist, so the next try showed "404 Not Found". Fixed since 1.0.0.
+- *Trainings to confirm*: pressing *Sign* in the Confirm or Decline dialog could do nothing, because the other
+  dialog's empty fields stopped the browser from sending.
+- *New Version* on an Effective document opened a form titled "Edit" with a "Save Changes" button and an optional
+  reason; it now reads as a new version, like on an Approved document, and the reason for change is required (it is
+  no longer pre-filled with the previous version's reason). Fixed since 1.0.0.
+- Document audit trail: *New version drafted* always said "from Approved" (also when the version was Effective) and
+  named the document's author even when the Administrator started it; it now records the real status and person.
+- Document Register: the hidden *IsExternal* column, when shown with *Column visibility*, had a technical heading and
+  empty cells; it is now **Source** with **In-house** or **External** for every document. The register's Excel export
+  gains the same column, shows **—** instead of blank cells, and gives *Generated From* as the earlier version's
+  number and version (it showed an internal id). Fixed since 1.0.0.
+- Training Matrix: the status colours (green, yellow, red) and the lines between rows were not shown; they now
+  show on screen and in print.
+- Maintenance, Regulatory Intelligence and Licences & Certifications details: a card border and the "Renewal Due"
+  warning text were shown without their colour. Fixed since 1.0.0.
+
+**Tests**
+
+- New browser tests (`tests/browser`): the 1.4.0 checks clicked through the real screens, and every menu page
+  opened as a Quality Manager and as the Administrator. They catch what the end-to-end tests cannot: buttons that
+  send nothing, script errors, and error pages reached through the screens.
+- The whole end-to-end suite now passes with the site in Spanish or Portuguese set before every test file: checks
+  that looked for English words accept the text in any installed language (new `has()` / `is_any()` helpers), and
+  pages are decoded before comparing (accented letters are written as HTML entities).
+- New end-to-end test `test_admin_no_gmp.py`: crawls every page as a person who is only Administrator (no GMP button
+  or form anywhere; the server refuses its GMP work in every module) and as each other role (no link shown may lead
+  to "access denied").
+
 ## MintQMS 1.3.1 (2026-11-29)
 
 A small update to 1.3.0: a security update of one bundled library, and wording.

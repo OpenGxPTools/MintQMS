@@ -25,6 +25,9 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 @{
     ViewData["Title"] = L["Home"].Value;
 
+    // A card for a module is shown only to people who may open that module (its register and records)
+    bool CanOpen(string module) => OpenQMS.Services.Workflow.TaskAssignmentService.CanOpenModule(User, module);
+    var anyRegulatory = CanOpen("Pharmacovigilance") || CanOpen("LicencesCertifications") || CanOpen("RegulatoryIntelligence") || CanOpen("PVSignalReview");
     string Badge(string cls) => cls == "warning" ? "bg-warning text-dark" : "bg-" + cls;
 }
 
@@ -45,6 +48,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
     var firstTab = myCount > 0 || waitCount == 0 ? "tasks" : "waiting";
     var today = SiteTime.Today;
 }
+@await Component.InvokeAsync("SigningCertificateNotice")
+@await Component.InvokeAsync("TrainingProposalsNotice")
 <div class="card border-0 shadow-sm mb-5" id="my-work">
     <div class="card-header bg-transparent pb-0">
         <ul class="nav nav-tabs card-header-tabs" role="tablist">
@@ -296,6 +301,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <p class="text-uppercase text-muted fw-semibold small mb-2">@L["Quality Events"]</p>
 <div class="row g-3 mb-4">
 
+    @if (CanOpen("Capas"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #fd7e14 !important;">
             <div class="card-body pb-2">
@@ -307,7 +314,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("Deviations"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #fd7e14 !important;">
             <div class="card-body pb-2">
@@ -319,7 +329,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("Complaints"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #dc3545 !important;">
             <div class="card-body pb-2">
@@ -331,7 +344,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("Changes"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #0d6efd !important;">
             <div class="card-body pb-2">
@@ -343,6 +359,7 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
 </div>
 
@@ -353,6 +370,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <p class="text-uppercase text-muted fw-semibold small mb-2">@L["Quality Systems"]</p>
 <div class="row g-3 mb-4">
 
+    @if (CanOpen("Audits"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #0dcaf0 !important;">
             <div class="card-body pb-2">
@@ -364,7 +383,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("Risks"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #dc3545 !important;">
             <div class="card-body pb-2">
@@ -376,7 +398,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("Trainings"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #198754 !important;">
             <div class="card-body pb-2">
@@ -388,7 +413,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("AppDocuments"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #6c757d !important;">
             <div class="card-body pb-2">
@@ -400,7 +428,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("AppDocuments"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid @(Model.DocsReviewOverdue > 0 ? "#dc3545" : "#6c757d") !important;">
             <div class="card-body pb-2">
@@ -416,6 +447,7 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
 </div>
 
@@ -426,6 +458,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <p class="text-uppercase text-muted fw-semibold small mb-2">@L["Record Attachments"]</p>
 <div class="row g-3 mb-5">
 
+    @if (CanOpen("Reports"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid @(Model.SupportingDocsExpired > 0 ? "#dc3545" : "#6c757d") !important;">
             <div class="card-body pb-2">
@@ -441,6 +475,7 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
 </div>
 
@@ -452,6 +487,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <div class="row g-4 mb-5">
 
     @* Open CAPAs *@
+    @if (CanOpen("Capas"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -477,8 +514,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Open Deviations *@
+    @if (CanOpen("Deviations"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -504,8 +544,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Open Complaints *@
+    @if (CanOpen("Complaints"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -531,8 +574,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Open Risks *@
+    @if (CanOpen("Risks"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -558,8 +604,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Active Audits *@
+    @if (CanOpen("Audits"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -584,8 +633,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Documents for Review *@
+    @if (CanOpen("AppDocuments"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -610,8 +662,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Scheduled Trainings *@
+    @if (CanOpen("Trainings"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -636,9 +691,12 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
 </div>
 
+@if (anyRegulatory)
+{
 <hr class="my-5" />
 
 @* ══════════════════════════════════════════════════════════════════
@@ -652,6 +710,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <p class="text-uppercase text-muted fw-semibold small mb-2">@L["Key Metrics"]</p>
 <div class="row g-3 mb-5">
 
+    @if (CanOpen("Pharmacovigilance"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #dc3545 !important;">
             <div class="card-body pb-2">
@@ -663,7 +723,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("LicencesCertifications"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #ffc107 !important;">
             <div class="card-body pb-2">
@@ -675,7 +738,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("RegulatoryIntelligence"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #0d6efd !important;">
             <div class="card-body pb-2">
@@ -687,7 +753,10 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
+    @if (CanOpen("PVSignalReview"))
+    {
     <div class="col-sm-6 col-lg-3">
         <div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #6f42c1 !important;">
             <div class="card-body pb-2">
@@ -699,6 +768,7 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             </div>
         </div>
     </div>
+    }
 
 </div>
 
@@ -710,6 +780,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
 <div class="row g-4">
 
     @* Open Adverse Events *@
+    @if (CanOpen("Pharmacovigilance"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -734,8 +806,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* LC Expiring Soon *@
+    @if (CanOpen("LicencesCertifications"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -760,8 +835,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Active RI Applications *@
+    @if (CanOpen("RegulatoryIntelligence"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -786,8 +864,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
     @* Open Signal Reviews *@
+    @if (CanOpen("PVSignalReview"))
+    {
     <div class="col-md-6">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
@@ -812,5 +893,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             }
         </div>
     </div>
+    }
 
 </div>
+
+}

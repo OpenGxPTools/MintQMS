@@ -428,7 +428,7 @@ namespace OpenQMS.Controllers
         // ── CREATE ────────────────────────────────────────────────────────────
 
         // GET /RegulatoryIntelligence/Create
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create()
         {
             await PopulateCreateEditViewData();
@@ -438,7 +438,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create(RegulatoryApplication model)
         {
             // Remove nav-property validation errors — only scalar fields matter
@@ -484,7 +484,7 @@ namespace OpenQMS.Controllers
         // ── EDIT ──────────────────────────────────────────────────────────────
 
         // GET /RegulatoryIntelligence/Edit/5
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -515,7 +515,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id, RegulatoryApplication model)
         {
             if (id != model.Id) return NotFound();
@@ -706,7 +706,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/UploadDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UploadDocument(int applicationId, IFormFile file, string? documentType)
         {
             if (file == null || file.Length == 0)
@@ -787,7 +787,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteDocument/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteDocument(int id, string? deletionReason)
         {
             var doc = await _context.RIDocuments.FindAsync(id);
@@ -898,7 +898,7 @@ namespace OpenQMS.Controllers
                 "Id", "Name", selectedProductId);
 
             // Internal RA Lead — only users with regulatory module access (mirrors LC pattern).
-            var regulatoryRoles = new[] { "Administrator", "RegulatoryManager", "RegulatoryUser" };
+            var regulatoryRoles = new[] { "RegulatoryManager", "RegulatoryUser" };   // not the Administrator (technical role)
             var regulatoryUsers = new List<AppUser>();
             foreach (var role in regulatoryRoles)
                 regulatoryUsers.AddRange(await _userManager.GetUsersInRoleAsync(role));
@@ -986,7 +986,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/Transition — non-password-gated transitions
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Transition(int id, RIApplicationStatus newStatus)
         {
             var app = await _context.RegulatoryApplications
@@ -1015,7 +1015,7 @@ namespace OpenQMS.Controllers
         // reminders, capturing a justification for the audit trail.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> InitiateRenewal(int id, string reason)
         {
             var app = await _context.RegulatoryApplications
@@ -1055,7 +1055,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/ApproveApplication — password-gated
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> ApproveApplication(int id, string email, string pwd)
         {
             // If conditional approval flag is set, transition to ConditionsActive instead
@@ -1075,21 +1075,21 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/RejectApplication — password-gated, reason required
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> RejectApplication(int id, string email, string pwd, string reason)
             => await TransitionWithCredentials(id, email, pwd, RIApplicationStatus.Rejected, reason);
 
         // POST /RegulatoryIntelligence/WithdrawApplication — password-gated, reason required
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> WithdrawApplication(int id, string email, string pwd, string reason)
             => await TransitionWithCredentials(id, email, pwd, RIApplicationStatus.Withdrawn, reason);
 
         // POST /RegulatoryIntelligence/SuspendApplication — password-gated, reason required
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> SuspendApplication(int id, string email, string pwd, string reason)
             => await TransitionWithCredentials(id, email, pwd, RIApplicationStatus.Suspended, reason);
 
@@ -1134,7 +1134,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/AddCondition
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddCondition(
             int applicationId, string conditionDescription,
             RIConditionType conditionType, DateTime? dueDate)
@@ -1162,7 +1162,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/UpdateCondition
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UpdateCondition(
             int id, string conditionDescription,
             RIConditionType conditionType, DateTime? dueDate,
@@ -1186,7 +1186,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/CloseCondition
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CloseCondition(int id, string? completionNotes)
         {
             var condition = await _context.RIConditionsOfApproval.FindAsync(id);
@@ -1230,7 +1230,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteCondition
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteCondition(int id)
         {
             var condition = await _context.RIConditionsOfApproval.FindAsync(id);
@@ -1273,7 +1273,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/CreateCAPAFromCondition
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CreateCAPAFromCondition(int conditionId)
         {
             var condition = await _context.RIConditionsOfApproval
@@ -1321,7 +1321,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/AddMilestone
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddMilestone(
             int applicationId, string milestoneName,
             DateTime? plannedDate, bool isClockStop, string? notes)
@@ -1349,7 +1349,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/UpdateMilestone
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UpdateMilestone(
             int id, string milestoneName,
             DateTime? plannedDate, DateTime? actualDate,
@@ -1382,7 +1382,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteMilestone
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteMilestone(int id)
         {
             var milestone = await _context.RIMilestones.FindAsync(id);
@@ -1400,7 +1400,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/ApplyMilestoneTemplate
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> ApplyMilestoneTemplate(int applicationId)
         {
             var app = await _context.RegulatoryApplications
@@ -1451,7 +1451,7 @@ namespace OpenQMS.Controllers
         // ── ACCESS PATHWAYS ───────────────────────────────────────────────────
 
         // GET /RegulatoryIntelligence/CreateAccessPathway?applicationId=5
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CreateAccessPathway(int applicationId)
         {
             var app = await _context.RegulatoryApplications
@@ -1473,7 +1473,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/CreateAccessPathway
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CreateAccessPathway(RIAccessPathwayRecord model)
         {
             ModelState.Remove("Application");
@@ -1498,7 +1498,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET /RegulatoryIntelligence/EditAccessPathway/5
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> EditAccessPathway(int id)
         {
             var ap = await _context.RIAccessPathwayRecords
@@ -1517,7 +1517,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/EditAccessPathway
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> EditAccessPathway(RIAccessPathwayRecord model)
         {
             ModelState.Remove("Application");
@@ -1555,7 +1555,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteAccessPathway
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteAccessPathway(int id)
         {
             var ap = await _context.RIAccessPathwayRecords.FindAsync(id);
@@ -1591,7 +1591,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/AddSixMonthlyReport
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddSixMonthlyReport(
             int accessPathwayId,
             DateTime periodStart, DateTime periodEnd,
@@ -1628,7 +1628,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/UpdateSixMonthlyReport
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UpdateSixMonthlyReport(
             int id,
             DateTime periodStart, DateTime periodEnd,
@@ -1657,7 +1657,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteSixMonthlyReport
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteSixMonthlyReport(int id)
         {
             var report = await _context.RISixMonthlySupplyReports.FindAsync(id);
@@ -1694,7 +1694,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/AddVariation
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddVariation(
             int applicationId, string variationDescription,
             RIVariationType variationType, DateTime? submissionDate, string? notes)
@@ -1738,7 +1738,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/UpdateVariation
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UpdateVariation(
             int id, string variationDescription,
             RIVariationType variationType, RIApplicationStatus status,
@@ -1764,7 +1764,7 @@ namespace OpenQMS.Controllers
         // POST /RegulatoryIntelligence/DeleteVariation
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteVariation(int id)
         {
             var variation = await _context.RIVariations.FindAsync(id);

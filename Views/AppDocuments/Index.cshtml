@@ -46,7 +46,7 @@
                     { visible: false }, // Approved By
                     { visible: false }, // Approved On
                     null,               // Status
-                    { visible: false }, // IsExternal (filter col)
+                    { visible: false }, // Source: In-house / External (also the "External only" filter; shown with Column visibility)
                     null,               // Assigned to
                     null                // Action
                 ],
@@ -68,7 +68,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">@L["Documents"]</h4>
-    @if (!User.IsInRole(Constants.ReadOnlyRole))
+    @if (!User.IsInRole(Constants.ReadOnlyRole) && OpenQMS.Authorization.GmpRoles.DoesGmpWork(User))
     {
         <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Document"]</a>
     }
@@ -103,7 +103,7 @@
             <th>@L["Approved By"]</th>
             <th>@L["Approved On"]</th>
             <th>@L["Status"]</th>
-            <th>@L["IsExternal"]</th>
+            <th>@L["Source"]</th>
             <th>@L["Assigned to"]</th>
             <th>@L["Action"]</th>
         </tr>
@@ -150,7 +150,7 @@
                 <td>@(item.ApprovedBy ?? "-")</td>
                 <td>@(item.ApprovedOn.HasValue ? item.ApprovedOn.Value.ToSite().ToString("dd/MM/yyyy") : "-")</td>
                 <td>@L.Enum(item.Status)</td>
-                <td style="display:none">@item.IsExternal.ToString().ToLower()</td>
+                <td data-search="@item.IsExternal.ToString().ToLower()">@(item.IsExternal ? L["External"] : L["In-house"])</td>
                 <partial name="_AssignedToCell" model="@(OpenQMS.Services.Workflow.TaskAssignmentService.For(assignedMap, item.Id, (int)item.Status))" />
                 <td>
                     <a asp-action="Details" asp-route-id="@item.Id">@L["Details"]</a>

@@ -1,4 +1,5 @@
 @model IEnumerable<OpenQMS.Models.Customer>
+@{ var canWriteRef = User.IsInRole(OpenQMS.Authorization.Constants.QualityUserRole) || User.IsInRole(OpenQMS.Authorization.Constants.QualityManagerRole); /* as the controller: Create/Edit */ }
 
 @{
     ViewData["Title"] = L["Customers"].Value;
@@ -59,7 +60,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">@L["Customers"]</h4>
-    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Customer"]</a>
+    @if (canWriteRef)
+    {
+        <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Customer"]</a>
+    }
 </div>
 <hr />
 
@@ -126,12 +130,12 @@
                 <td>@(item.ApprovedOn.HasValue ? item.ApprovedOn.Value.ToSite().ToString("dd/MM/yyyy") : "")</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@item.Id">@L["Details"]</a>
-                    @if (item.IsLocked != true)
+                    @if (canWriteRef && item.IsLocked != true)
                     {
                         <text> | </text>
                         <a asp-action="Edit" asp-route-id="@item.Id">@L["Edit"]</a>
                     }
-                    @if (item.Status != OpenQMS.Models.Customer.CustomerStatus.Approved && item.Status != OpenQMS.Models.Customer.CustomerStatus.Obsolete)
+                    @if (User.IsInRole(OpenQMS.Authorization.Constants.AdministratorsRole) && item.Status != OpenQMS.Models.Customer.CustomerStatus.Approved && item.Status != OpenQMS.Models.Customer.CustomerStatus.Obsolete)
                     {
                         <text> | </text>
                         <a asp-action="Delete" asp-route-id="@item.Id">@L["Delete"]</a>

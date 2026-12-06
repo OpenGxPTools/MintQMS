@@ -161,6 +161,31 @@ def shows(html, english, *args):
     return False
 
 
+def has(text, english, *args):
+    """True when `text` (page HTML, page text, a cell, an e-mail…) holds the message `english` — a translations.json
+    key — in English or any installed language. With args, {0}-style placeholders are filled (each arg itself
+    translated when it is a key); without args, every literal part of a template (4+ characters) must appear.
+    HTML entities are decoded first (Razor writes "ã" as "&#xE3;")."""
+    import html as _h, json, re as _re
+    t = _h.unescape(text or "")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Resources", "Localization", "translations.json")
+    data = json.load(open(path, encoding="utf-8"))
+    for lang in ("en", "es", "pt-BR"):
+        tmpl = english if lang == "en" else data.get(english, {}).get(lang) or english
+        if args:
+            vals = [a if lang == "en" or not isinstance(a, str) else data.get(a, {}).get(lang) or a for a in args]
+            if tmpl.format(*vals) in t:
+                return True
+        elif all(part in t for part in _re.split(r"\{\d+\}", tmpl) if len(part.strip()) >= 4) and tmpl.strip():
+            return True
+    return False
+
+
+def is_any(value, english):
+    """`value` equals `english` or one of its translations."""
+    return (value or "").strip() in any_language(english)
+
+
 # Since 1.3.0 the Administrator (a technical role) does not take GMP decisions (accept, approve, close, certify…).
 # The test Administrator account therefore also holds the Quality Manager and Regulatory Manager roles, so the
 # workflow walks can still be signed by one account; PURE_ADMIN holds only the Administrator role and is the one

@@ -61,6 +61,21 @@ namespace OpenQMS.Controllers
         private readonly ILogger<AppDocumentsController> _logger;
         private readonly IConfiguration _configuration;
 
+        private OpenQMS.Services.SigningCertificate Signing =>
+            HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.SigningCertificate>();
+
+        /// <summary>True when this approval would sign a PDF but signing is not possible (message already set).</summary>
+        private bool CannotSign(AppDocument document)
+        {
+            if (document.FileExtension != ".pdf" || document.Content == null || Signing.Current.CanSign) return false;
+            _logger.LogWarning("Approval of document {Id} refused: signing certificate {State}", document.Id, Signing.Current.State);
+            TempData["WorkflowError"] = this.T(OpenQMS.Services.SigningCertificate.ApproverText);
+            return true;
+        }
+
+        private OpenQMS.Services.Trainings.TrainingRequirementService Requirements =>
+            HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.Trainings.TrainingRequirementService>();
+
         public AppDocumentsController
         (
             ApplicationDbContext context,
@@ -434,9 +449,11 @@ namespace OpenQMS.Controllers
                 return NotFound();
             }
 
-            var documentOperation = (status == AppDocument.DocumentStatus.Approved)
-                                                        ? DocumentOperations.Approve
-                                                        : DocumentOperations.Reject;
+            // Approval only through the Approve page (training groups, requirements in force, proposals, roles
+            // Quality Manager / Authorised Person); this older route is kept for rejection only.
+            if (status == AppDocument.DocumentStatus.Approved)
+                return RedirectToAction(nameof(Approve), new { id });
+            var documentOperation = DocumentOperations.Reject;
             var isAuthorized = await _authorizationService.AuthorizeAsync(User, document, documentOperation);
             if (!isAuthorized.Succeeded)
             {
@@ -464,6 +481,8 @@ namespace OpenQMS.Controllers
                     TempData["WorkflowError"] = this.T("Invalid email or password.");
                     return RedirectToAction(nameof(Details), new { id });
                 }
+
+                if (CannotSign(document)) return RedirectToAction(nameof(Details), new { id });
 
                 document.Version = Math.Ceiling(document.Version);
                 document.ApprovedBy = _userManager.GetUserName(User);
@@ -526,43 +545,28 @@ namespace OpenQMS.Controllers
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
+                // This route only rejects: the posted status is never trusted (it could otherwise move a document
+                // under review straight to Effective, Draft or Obsolete under a "Rejected" audit line).
+                if (status != AppDocument.DocumentStatus.Rejected)
+                    return BadRequest();
                 var fromStatus = document.Status.ToString();
-                document.Status = status;
+                document.Status = AppDocument.DocumentStatus.Rejected;
                 _context.AppDocument.Update(document);
                 _context.DocumentAuditLog.Add(new DocumentAuditLog
                 {
                     AppDocumentId = document.Id,
                     Action = "Rejected",
                     FromStatus = fromStatus,
-                    ToStatus = status.ToString(),
+                    ToStatus = AppDocument.DocumentStatus.Rejected.ToString(),
                     PerformedBy = _userManager.GetUserName(User),
                     PerformedOn = DateTime.UtcNow,
                     Notes = RejectionReason
                 });
 
-                // Restore the original approved document if this was a new-version draft
-                if (!string.IsNullOrEmpty(document.GeneratedFrom))
-                {
-                    var originalDoc = await _context.AppDocument.FirstOrDefaultAsync(
-                        m => m.Id.ToString() == document.GeneratedFrom
-                          && m.Status == AppDocument.DocumentStatus.Approved
-                          && m.IsLocked);
-                    if (originalDoc != null)
-                    {
-                        originalDoc.IsLocked = false;
-                        _context.AppDocument.Update(originalDoc);
-                        _context.DocumentAuditLog.Add(new DocumentAuditLog
-                        {
-                            AppDocumentId = originalDoc.Id,
-                            Action        = "Restored",
-                            FromStatus    = "Approved",
-                            ToStatus      = "Approved",
-                            PerformedBy   = _userManager.GetUserName(User) ?? "System",
-                            PerformedOn   = DateTime.UtcNow,
-                            Notes         = $"Unlocked: revision v{document.Version:0.00} was rejected."
-                        });
-                    }
-                }
+                // A rejected revision will not take over: the version it came from (Approved or Effective) is unlocked
+                // so it can be revised again (it closed no requirements: it was never approved)
+                await _docWorkflow.ReleasePredecessorAsync(document, _userManager.GetUserName(User) ?? "System",
+                    $"Unlocked: revision v{document.Version:0.00} was rejected.");
             }
 
             await _context.SaveChangesAsync();
@@ -579,9 +583,10 @@ namespace OpenQMS.Controllers
             return RedirectToAction(nameof(Details), new { id });
         }
 
-        // POST: Documents/ObsoleteDocument/5
+        // POST: Documents/ObsoleteDocument/5 — a GMP decision: Quality Manager or Authorised Person (not the Administrator)
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ObsoleteDocument(int id, string InputEmail, string InputPassword, string? ObsoleteReason = null)
         {
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
@@ -640,6 +645,14 @@ namespace OpenQMS.Controllers
                 }
             }
 
+            await _docWorkflow.EndOpenTrainingOnAsync(document, _userManager.GetUserName(User),
+                $"Document {document.DocumentId} v{document.Version:0.00} made obsolete.");
+
+            // An Approved revision withdrawn before it took over: the Effective version it would have replaced
+            // can be revised again.
+            if (fromStatus == nameof(AppDocument.DocumentStatus.Approved))
+                await _docWorkflow.ReleasePredecessorAsync(document, _userManager.GetUserName(User) ?? "System",
+                    "The new version was made obsolete before it became Effective; this version stays Effective and can be revised again.");
             document.Status = AppDocument.DocumentStatus.Obsolete;
             document.IsLocked = true;
             document.ObsoletedOn = DateTime.UtcNow;
@@ -667,7 +680,7 @@ namespace OpenQMS.Controllers
         // author leaves the company or can no longer work on the document. Controlled, signed and logged.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReassignAuthor(int id, string? NewAuthorId, string? ReassignReason,
                                                          string InputEmail, string InputPassword)
         {
@@ -830,6 +843,7 @@ namespace OpenQMS.Controllers
             _context.Update(document);
             // Save here to materialise newDoc.Id before it is referenced in the audit log entries below.
             await _context.SaveChangesAsync();
+            await Requirements.CopyToNewVersionAsync(document, newDoc, _userManager.GetUserName(User) ?? "System");
 
             _context.DocumentAuditLog.Add(new DocumentAuditLog
             {
@@ -985,14 +999,20 @@ namespace OpenQMS.Controllers
             }
 
             await PopulateApproveViewData(document);
-            var vm = new ApproveDocumentViewModel
-            {
-                DocumentId = id,
-                TrainingGroups = new List<TrainingGroupViewModel>
+            // The groups start from the document's training requirements (one group per training type); when the
+            // table is empty the approver picks roles as before, and those roles become the requirements.
+            var reqLines = await Requirements.LinesAsync(document);
+            var groupName = $"Training — {document.Title} v{Math.Ceiling(document.Version):0.0}";
+            var groups = reqLines.GroupBy(l => l.TrainingType).OrderByDescending(g => g.Key)
+                .Select(g => new TrainingGroupViewModel
                 {
-                    new TrainingGroupViewModel { Name = $"Training — {document.Title} v{Math.Ceiling(document.Version):0.0}" }
-                }
-            };
+                    Name = reqLines.Select(l => l.TrainingType).Distinct().Count() > 1
+                        ? $"{groupName} ({OpenQMS.Services.Trainings.TrainingRequirementService.TypeName(g.Key)})" : groupName,
+                    TrainingType = g.Key,
+                    SelectedRoles = g.Select(l => l.RoleName).ToList()
+                }).ToList();
+            if (groups.Count == 0) groups.Add(new TrainingGroupViewModel { Name = groupName });
+            var vm = new ApproveDocumentViewModel { DocumentId = id, TrainingGroups = groups };
             return View(vm);
         }
 
@@ -1002,6 +1022,7 @@ namespace OpenQMS.Controllers
         [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Approve(int id, ApproveDocumentViewModel vm)
         {
+            vm.DocumentId = id;   // the form posts no DocumentId: a re-shown form (wrong password etc.) must still post to this document
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
             if (document == null) return NotFound();
 
@@ -1065,7 +1086,7 @@ namespace OpenQMS.Controllers
                     {
                         foreach (var role in group.SelectedRoles ?? new List<string>())
                         {
-                            var usersInRole = await _userManager.GetUsersInRoleAsync(role);
+                            var usersInRole = (await _userManager.GetUsersInRoleAsync(role)).Where(TaskAssignmentService.IsActive).ToList();
                             if (usersInRole.Count > 0) { hasTrainees = true; break; }
                         }
                     }
@@ -1077,6 +1098,12 @@ namespace OpenQMS.Controllers
                         return View(vm);
                     }
                 }
+            }
+
+            if (CannotSign(document))
+            {
+                await PopulateApproveViewData(document);
+                return View(vm);
             }
 
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -1095,18 +1122,8 @@ namespace OpenQMS.Controllers
                     document.FileHash = OpenQMS.Services.FileHashHelper.ComputeSha256(document.Content);
                 }
 
-                // Obsolete predecessor document if this is a revision
-                if (!string.IsNullOrEmpty(document.GeneratedFrom))
-                {
-                    var oldDocument = await _context.AppDocument
-                        .FirstOrDefaultAsync(m => m.Id.ToString() == document.GeneratedFrom);
-                    if (oldDocument != null)
-                    {
-                        oldDocument.IsLocked = false;
-                        oldDocument.Status   = AppDocument.DocumentStatus.Obsolete;
-                        _context.AppDocument.Update(oldDocument);
-                    }
-                }
+                // The version this one replaces stays Effective until this one becomes Effective (after its training,
+                // or by manual issue): DocumentWorkflowService.ApplyEffectiveTransition makes it Obsolete then.
 
                 _context.AppDocument.Update(document);
                 _context.DocumentAuditLog.Add(new DocumentAuditLog
@@ -1145,15 +1162,22 @@ namespace OpenQMS.Controllers
                             trainerEmail = trainer?.Email;
                         }
 
-                        // Resolve trainees: union of role-based + individually selected (deduplicated within group)
+                        // Resolve trainees: union of role-based + individually selected (deduplicated within group).
+                        // viaRole remembers the role a person came in through (not for people picked by name), so the
+                        // row can end if that role is taken away later.
                         var traineeIds = new HashSet<int>();
+                        var viaRole = new Dictionary<int, string>();
                         foreach (var role in group.SelectedRoles ?? new List<string>())
                         {
-                            var usersInRole = await _userManager.GetUsersInRoleAsync(role);
-                            foreach (var u in usersInRole) traineeIds.Add(u.Id);
+                            // deactivated accounts are not trainees (they could never complete, so the training would stay open)
+                            var usersInRole = (await _userManager.GetUsersInRoleAsync(role)).Where(TaskAssignmentService.IsActive);
+                            foreach (var u in usersInRole) { traineeIds.Add(u.Id); viaRole.TryAdd(u.Id, role); }
                         }
                         foreach (var uid in group.SelectedUserIds ?? new List<int>())
+                        {
                             traineeIds.Add(uid);
+                            viaRole.Remove(uid);
+                        }
 
                         var training = new Training
                         {
@@ -1181,9 +1205,10 @@ namespace OpenQMS.Controllers
                         {
                             training.Trainees.Add(new UserTraining
                             {
-                                TraineeId  = tid,
-                                TrainingId = training.Id,
-                                Status     = UserTrainingStatus.Scheduled
+                                TraineeId       = tid,
+                                TrainingId      = training.Id,
+                                Status          = UserTrainingStatus.Scheduled,
+                                AssignedViaRole = viaRole.TryGetValue(tid, out var vr) ? vr : null
                             });
                             hasAnyTrainees = true;
                         }
@@ -1201,6 +1226,14 @@ namespace OpenQMS.Controllers
                     }
                 }
 
+                // The training requirements go into force with the approval signature (from the groups when the
+                // table was left empty); the previous version's requirements close.
+                await Requirements.PutInForceAsync(document,
+                    (vm.TrainingGroups ?? new()).Where(g => !string.IsNullOrWhiteSpace(g.Name))
+                        .SelectMany(g => (g.SelectedRoles ?? new()).Select(r => new OpenQMS.Services.Trainings.RequirementLine(r, g.TrainingType))),
+                    _userManager.GetUserName(User) ?? "System");
+                await _context.SaveChangesAsync();
+
                 // If no training required, or all groups resolved to zero trainees → auto-Effective
                 if (!document.TrainingRequired || !hasAnyTrainees)
                 {
@@ -1209,8 +1242,6 @@ namespace OpenQMS.Controllers
                 }
 
                 await transaction.CommitAsync();
-                TempData["Success"] = this.T("Document approved successfully.");
-                return RedirectToAction(nameof(Details), new { id });
             }
             catch (Exception ex)
             {
@@ -1220,12 +1251,19 @@ namespace OpenQMS.Controllers
                 await PopulateApproveViewData(document);
                 return View(vm);
             }
+
+            // The approval is saved. Proposing trainings is a follow-up: if it fails it is logged and runs again the
+            // next time a Quality Manager, Authorised Person or Trainer opens Home — the approval is not reported failed.
+            try { await Requirements.SyncProposalsAsync(_userManager.GetUserName(User) ?? "System"); }
+            catch (Exception ex) { _logger.LogError(ex, "Proposing trainings after approving document {DocumentId} failed", id); }
+            TempData["Success"] = this.T("Document approved successfully.");
+            return RedirectToAction(nameof(Details), new { id });
         }
 
         // POST: AppDocuments/IssueDocument/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]   // a GMP decision: not the Administrator
         public async Task<IActionResult> IssueDocument(int id, string InputEmail, string InputPassword, string? Commentary)
         {
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
@@ -1319,10 +1357,10 @@ namespace OpenQMS.Controllers
 
         private async Task PopulateApproveViewData(AppDocument document)
         {
+            ViewBag.RequirementLines = await Requirements.LinesAsync(document);
             var allUsers = _userManager.Users.OrderBy(u => u.UserName).ToList();
             var trainerUsers = (await _userManager.GetUsersInRoleAsync(Constants.TrainerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.AdministratorsRole))
+                .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))   // not the Administrator (technical role)
                 .DistinctBy(u => u.Id)
                 .OrderBy(u => u.UserName)
                 .ToList();
@@ -1336,6 +1374,7 @@ namespace OpenQMS.Controllers
             ViewBag.Document       = document;
             ViewBag.AllRoles       = roles;
             ViewBag.AllUsers       = allUsers;
+            ViewBag.UserRoles      = await OpenQMS.Services.Workflow.PeopleRoles.OfAllAsync(_context);   // roles beside each name
             ViewBag.TrainerUsers   = trainerUsers;
             ViewBag.RoleUserCounts = roleCounts;
         }
@@ -1423,6 +1462,7 @@ namespace OpenQMS.Controllers
         // GET: Documents/Create
         public IActionResult Create()
         {
+            if (!OpenQMS.Authorization.GmpRoles.DoesGmpWork(User)) return Forbid();   // authoring is GMP work
             PopulateViewData();
             return View();
         }
@@ -1564,6 +1604,10 @@ namespace OpenQMS.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            // A new version needs its own reason: do not pre-fill the previous version's (display only, never saved here)
+            if (document.Status == AppDocument.DocumentStatus.Approved || document.Status == AppDocument.DocumentStatus.Effective)
+                document.ReasonForChange = null;
+
             PopulateViewData(document.Category);
             return View(document);
         }
@@ -1596,6 +1640,15 @@ namespace OpenQMS.Controllers
                     {
                         TempData["Error"] = this.T("This document is currently under review and cannot be edited.");
                         return RedirectToAction(nameof(Details), new { id });
+                    }
+
+                    if ((dbDoc.Status == AppDocument.DocumentStatus.Approved || dbDoc.Status == AppDocument.DocumentStatus.Effective)
+                        && string.IsNullOrWhiteSpace(document.ReasonForChange))
+                    {
+                        ModelState.AddModelError(nameof(AppDocument.ReasonForChange), this.T("Give the reason for change: it is required for a new version."));
+                        document.Status = dbDoc.Status;
+                        PopulateViewData(document.Category);
+                        return View(document);
                     }
 
                     // Preserve DB-controlled fields that must not be overridden by form submission
@@ -1718,6 +1771,7 @@ namespace OpenQMS.Controllers
                         oldDoc.IsLocked = true;
                         _context.Update(oldDoc);
                         await _context.SaveChangesAsync();
+                        await Requirements.CopyToNewVersionAsync(oldDoc, newDoc, _userManager.GetUserName(User) ?? "System");
 
                         var notesText = $"Based on v{oldDoc.Version:0.00}";
                         if (!string.IsNullOrWhiteSpace(document.ReasonForChange))
@@ -1729,9 +1783,9 @@ namespace OpenQMS.Controllers
                         {
                             AppDocumentId = newDoc.Id,
                             Action = "New version drafted",
-                            FromStatus = "Approved",
+                            FromStatus = dbDoc.Status.ToString(),   // Approved or Effective
                             ToStatus = "Draft",
-                            PerformedBy = document.AuthoredBy,
+                            PerformedBy = _userManager.GetUserName(User),   // who started it (document.AuthoredBy is the old version's author)
                             PerformedOn = DateTime.UtcNow,
                             Notes = notesText
                         });
@@ -1838,6 +1892,9 @@ namespace OpenQMS.Controllers
                 document.DeletedBy = _userManager.GetUserName(User);
                 document.DeletedOn = DateTime.UtcNow;
                 _context.AppDocument.Update(document);
+                // A deleted draft revision no longer blocks revising the version it came from.
+                await _docWorkflow.ReleasePredecessorAsync(document, _userManager.GetUserName(User) ?? "System",
+                    "The draft of the next version was deleted; this version can be revised again.");
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
@@ -1881,6 +1938,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: AppDocuments/Dashboard
+        [Authorize(Roles = "QualityManager,Administrator,QualityUser,AuthorisedPerson")]   // same roles as the check in the code below: lets screens hide links to it
         public async Task<IActionResult> Dashboard()
         {
             if (!User.IsInRole(Constants.QualityManagerRole)
@@ -1947,6 +2005,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: AppDocuments/ReviewRegister
+        [Authorize(Roles = "QualityManager,Administrator,QualityUser,AuthorisedPerson")]   // same roles as the check in the code below: lets screens hide links to it
         public async Task<IActionResult> ReviewRegister()
         {
             if (!User.IsInRole(Constants.QualityManagerRole)
@@ -1985,6 +2044,10 @@ namespace OpenQMS.Controllers
                 .Where(d => !d.IsDeleted)
                 .OrderBy(d => d.DocumentId)
                 .ToListAsync();
+            // "Generated From" stores the earlier version's internal id: show its document number and version instead
+            var byId = await _context.AppDocument.ToDictionaryAsync(d => d.Id.ToString(), d => $"{d.DocumentId} v{d.Version:0.00}");
+            const string none = "—";   // no blank cells (an empty cell could be read as missing data)
+            static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? none : v;
 
             using var workbook = new XLWorkbook();
             var ws = workbook.Worksheets.Add(Sheet(R("Documents")));
@@ -1994,7 +2057,7 @@ namespace OpenQMS.Controllers
                 R("Document ID"), R("Title"), R("Category"), R("Document Type"), R("Description"), R("Version"), R("Status"),
                 R("File Type"), R("Is Locked"), R("Generated From"),
                 R("Authored By"), R("Authored On"), R("Approved By"), R("Approved On"), R("Issued On"), R("Reason for Change"),
-                R("Next Review Date")
+                R("Next Review Date"), R("Source")
             };
             for (int i = 0; i < headers.Length; i++)
             {
@@ -2009,21 +2072,22 @@ namespace OpenQMS.Controllers
             {
                 ws.Cell(row, 1).Value = d.DocumentId;
                 ws.Cell(row, 2).Value = d.Title;
-                ws.Cell(row, 3).Value = d.Category.HasValue ? R(GetCategoryDisplayName(d.Category.Value)) : string.Empty;
-                ws.Cell(row, 4).Value = d.DocType.HasValue ? R(GetDocTypeDisplayName(d.DocType.Value)) : string.Empty;
-                ws.Cell(row, 5).Value = d.Description ?? string.Empty;
+                ws.Cell(row, 3).Value = d.Category.HasValue ? R(GetCategoryDisplayName(d.Category.Value)) : none;
+                ws.Cell(row, 4).Value = d.DocType.HasValue ? R(GetDocTypeDisplayName(d.DocType.Value)) : none;
+                ws.Cell(row, 5).Value = Or(d.Description);
                 ws.Cell(row, 6).Value = d.Version.ToString("0.00");
                 ws.Cell(row, 7).Value = RE(d.Status);
-                ws.Cell(row, 8).Value = d.FileExtension?.TrimStart('.').ToUpperInvariant() ?? string.Empty;
+                ws.Cell(row, 8).Value = Or(d.FileExtension?.TrimStart('.').ToUpperInvariant());
                 ws.Cell(row, 9).Value = d.IsLocked ? R("Yes") : R("No");
-                ws.Cell(row, 10).Value = d.GeneratedFrom ?? string.Empty;
-                ws.Cell(row, 11).Value = d.AuthoredBy ?? string.Empty;
+                ws.Cell(row, 10).Value = d.GeneratedFrom != null && byId.TryGetValue(d.GeneratedFrom, out var from) ? from : Or(d.GeneratedFrom);
+                ws.Cell(row, 11).Value = Or(d.AuthoredBy);
                 ws.Cell(row, 12).Value = d.AuthoredOn.ToSite().ToString("dd/MM/yyyy");
-                ws.Cell(row, 13).Value = d.ApprovedBy ?? string.Empty;
-                ws.Cell(row, 14).Value = d.ApprovedOn.HasValue ? d.ApprovedOn.Value.ToSite().ToString("dd/MM/yyyy") : string.Empty;
-                ws.Cell(row, 15).Value = d.IssuedOn.HasValue ? d.IssuedOn.Value.ToSite().ToString("dd/MM/yyyy") : string.Empty;
-                ws.Cell(row, 16).Value = d.ReasonForChange ?? string.Empty;
-                ws.Cell(row, 17).Value = d.ReviewDueDate.HasValue ? d.ReviewDueDate.Value.ToString("dd/MM/yyyy") : string.Empty;
+                ws.Cell(row, 13).Value = Or(d.ApprovedBy);
+                ws.Cell(row, 14).Value = d.ApprovedOn.HasValue ? d.ApprovedOn.Value.ToSite().ToString("dd/MM/yyyy") : none;
+                ws.Cell(row, 15).Value = d.IssuedOn.HasValue ? d.IssuedOn.Value.ToSite().ToString("dd/MM/yyyy") : none;
+                ws.Cell(row, 16).Value = Or(d.ReasonForChange);
+                ws.Cell(row, 17).Value = d.ReviewDueDate.HasValue ? d.ReviewDueDate.Value.ToString("dd/MM/yyyy") : none;
+                ws.Cell(row, 18).Value = d.IsExternal ? R("External") : R("In-house");
 
                 if (row % 2 == 0)
                     ws.Row(row).Style.Fill.BackgroundColor = XLColor.FromHtml("#F2F2F2");

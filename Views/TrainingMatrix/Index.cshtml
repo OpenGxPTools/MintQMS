@@ -1,0 +1,180 @@
+@model OpenQMS.Controllers.TrainingMatrixController.MatrixData
+@using OpenQMS.Services.Workflow
+@using OpenQMS.Services
+@{
+    ViewData["Title"] = L["Training Matrix"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var view = (string)ViewBag.View;
+    var mayRetrain = (bool)ViewBag.MayRetrain;
+    string Css(MatrixCell c) => c switch
+    {
+        MatrixCell.Trained => "cell-ok",
+        MatrixCell.Overdue or MatrixCell.NotAssigned or MatrixCell.FullTrainingMissing => "cell-gap",
+        MatrixCell.InProgress or MatrixCell.WaitingForTrainer or MatrixCell.Proposed => "cell-open",
+        _ => "na"
+    };
+    var shownRoles = Model.ShownRoles;
+    object Route(string v) => new { view = v, role = Model.Role, personId = Model.PersonId, category = Model.Category, gapsOnly = Model.GapsOnly,
+                                    docType = Model.DocType, documentId = Model.DocumentId, hideEmpty = Model.HideEmpty };
+}
+<style>
+    .matrix-wrap { max-height: 75vh; overflow: auto; }
+    .matrix { border-collapse: separate; border-spacing: 0; }
+    /* separate borders (needed for the sticky header) do not draw Bootstrap's row lines: draw every cell's own lines */
+    .matrix > :not(caption) > * > * { border-width: 0 1px 1px 0; border-style: solid; border-color: #adb5bd; }
+    .matrix > thead > tr > th { border-top-width: 1px; }
+    .matrix > * > tr > :first-child { border-left-width: 1px; }
+    .matrix th.doc { min-width: 7rem; max-width: 11rem; font-weight: 600; font-size: .8rem; vertical-align: bottom; white-space: normal; }
+    .matrix th.doc .doc-title { display: block; font-weight: normal; font-size: .75rem; line-height: 1.15; }
+    /* own colours: the bundled Bootstrap 5.1 has no bg-*-subtle classes */
+    .matrix td.cell-ok   { background-color: #d1e7dd !important; }
+    .matrix td.cell-gap  { background-color: #f8d7da !important; }
+    .matrix td.cell-open { background-color: #fff3cd !important; }
+    .matrix td { font-size: .8rem; text-align: center; }
+    .matrix td.name, .matrix th.name { text-align: left; white-space: nowrap; }
+    .matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--bs-body-bg); }
+    .matrix .name { position: sticky; left: 0; z-index: 1; background: var(--bs-body-bg); }
+    .matrix thead th.name { z-index: 3; }
+    .matrix td.na { color: #6c757d; }
+    @@media print {
+        nav, footer, .no-print { display: none !important; }
+        .matrix { font-size: 8pt; }
+        .matrix-wrap, .table-responsive { overflow: visible !important; max-height: none !important; }
+        .matrix thead th, .matrix .name { position: static; }
+        .matrix td.cell-ok, .matrix td.cell-gap, .matrix td.cell-open { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">@L["Training Matrix"]</h4>
+    <div class="d-flex gap-2 no-print">
+        <a asp-controller="TrainingProposals" asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="fas fa-user-check me-1"></i>@L["Trainings to confirm"]</a>
+        <a href="@Url.Action("Export", new { role = Model.Role, personId = Model.PersonId, category = Model.Category, gapsOnly = Model.GapsOnly, docType = Model.DocType, documentId = Model.DocumentId, hideEmpty = Model.HideEmpty })" class="btn btn-outline-success btn-sm" id="exportMatrix"><i class="fas fa-file-excel me-1"></i>@L["Export to Excel"]</a>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>@L["Print / PDF"]</button>
+    </div>
+</div>
+<p class="small text-muted mb-2" id="matrixGenerated">@L["Generated {0} by {1}, from the live data. Documents: Approved or Effective versions with training requirements.", (string)ViewBag.Generated, (string)ViewBag.GeneratedBy]</p>
+
+<form method="get" class="row g-2 align-items-end mb-3 no-print">
+    <input type="hidden" name="view" value="@view" />
+    <div class="col-md-3"><label class="form-label small">@L["Role"]</label>
+        <select name="role" class="form-select form-select-sm"><option value="">@L["All"]</option>
+            @foreach (var r in Model.Roles) { <option value="@r" selected="@(r == Model.Role)">@L.Role(r)</option> }
+        </select></div>
+    <div class="col-md-3"><label class="form-label small">@L["Person"]</label>
+        <select name="personId" class="form-select form-select-sm"><option value="">@L["All"]</option>
+            @foreach (var u in Model.AllPeople) { <option value="@u.Id" selected="@(u.Id == Model.PersonId)">@TaskAssignmentService.DisplayName(u)</option> }
+        </select></div>
+    <div class="col-md-2"><label class="form-label small">@L["Category"]</label>
+        <select name="category" class="form-select form-select-sm"><option value="">@L["All"]</option>
+            @foreach (var c in Enum.GetValues<AppDocument.DocumentCategory>()) { <option value="@c" selected="@(c.ToString() == Model.Category)">@L.Enum(c)</option> }
+        </select></div>
+    <div class="col-md-2"><label class="form-label small">@L["Document Type"]</label>
+        <select name="docType" class="form-select form-select-sm" id="docTypeFilter"><option value="">@L["All"]</option>
+            @foreach (var t in Model.AllDocuments.Where(d => d.DocType != null).Select(d => d.DocType!.Value).Distinct().OrderBy(t => t)) { <option value="@t" selected="@(t.ToString() == Model.DocType)">@L.Enum(t)</option> }
+        </select></div>
+    <div class="col-md-4"><label class="form-label small">@L["Document"]</label>
+        <select name="documentId" class="form-select form-select-sm" id="documentFilter"><option value="">@L["All"]</option>
+            @foreach (var d in Model.AllDocuments) { <option value="@d.Id" selected="@(d.Id == Model.DocumentId)">@d.DocumentId — @d.Title</option> }
+        </select></div>
+    <div class="col-md-4 form-check ms-2"><input type="checkbox" class="form-check-input" name="gapsOnly" value="true" id="gapsOnly" checked="@Model.GapsOnly" />
+        <label class="form-check-label small" for="gapsOnly">@L["Only people with training outstanding"]</label></div>
+    <div class="col-md-4 form-check ms-2"><input type="checkbox" class="form-check-input" name="hideEmpty" value="true" id="hideEmpty" checked="@Model.HideEmpty" />
+        <label class="form-check-label small" for="hideEmpty">@L["Hide roles and people with nothing required"]</label></div>
+    <div class="col-md-1"><button type="submit" class="btn btn-primary btn-sm">@L["Filter"]</button></div>
+</form>
+
+<ul class="nav nav-tabs mb-2 no-print">
+    <li class="nav-item"><a class="nav-link @(view == "people" ? "active" : "")" href="@Url.Action("Index", Route("people"))">@L["By person"]</a></li>
+    <li class="nav-item"><a class="nav-link @(view == "roles" ? "active" : "")" href="@Url.Action("Index", Route("roles"))">@L["By role"]</a></li>
+</ul>
+
+@if (Model.Documents.Count == 0)
+{
+    <div class="alert alert-light border" id="matrixEmpty">@L["No Approved or Effective document lists training requirements yet. Add them on each document's page (Training Requirements)."]</div>
+}
+else if (view == "roles")
+{
+    <div class="table-responsive matrix-wrap">
+    <table class="table table-sm table-bordered matrix" id="roleMatrix">
+        <thead><tr><th class="name">@L["Role"]</th>
+            @foreach (var d in Model.Documents) { <th class="doc" title="@d.Title"><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@d.Id">@d.DocumentId</a> <span class="fw-normal">v@(d.Version.ToString("0.00"))</span><span class="doc-title">@d.Title</span></th> }
+        </tr></thead>
+        <tbody>
+        @foreach (var r in shownRoles)
+        {
+            <tr><td class="name">@L.Role(r)</td>
+                @foreach (var d in Model.Documents)
+                {
+                    var l = Model.Lines[d.Id].FirstOrDefault(x => x.RoleName == r);
+                    @if (l == null)
+                    {
+                        <td class="na" data-role="@r" data-doc="@d.Id" title="@L["Not required for this role"]">—</td>
+                    }
+                    else
+                    {
+                        <td data-role="@r" data-doc="@d.Id">@(l.TrainingType == TrainingType.CompetencyAssessment ? L["Competency"].Value : L["R&A"].Value)</td>
+                    }
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+    <p class="small text-muted">@L["R&A: Read & Acknowledge. Competency: Competency Assessment (the full training for a person new to the document)."] @L["—: not required for this role."]</p>
+}
+else
+{
+    <div class="table-responsive matrix-wrap">
+    <table class="table table-sm table-bordered matrix" id="personMatrix">
+        <thead><tr><th class="name">@L["Person"]</th>
+            @foreach (var d in Model.Documents) { <th class="doc" title="@d.Title"><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@d.Id">@d.DocumentId</a> <span class="fw-normal">v@(d.Version.ToString("0.00"))</span><span class="doc-title">@d.Title</span></th> }
+        </tr></thead>
+        <tbody>
+        @foreach (var u in Model.People)
+        {
+            <tr><td class="name">@TaskAssignmentService.DisplayName(u)<br /><span class="text-muted">@string.Join(", ", (Model.RolesOf.TryGetValue(u.Id, out var ur) ? ur : new()).OrderBy(x => x).Select(x => L.Role(x)))</span></td>
+                @foreach (var d in Model.Documents)
+                {
+                    var s = Model.States[(u.Id, d.Id)];
+                    <td class="@Css(s.Cell)" data-user="@u.Id" data-doc="@d.Id" data-cell="@s.Cell">
+                        @if (s.Cell != MatrixCell.NotRequired)
+                        {
+                            @if (s.TrainingId.HasValue)
+                            {
+                                <a asp-controller="Trainings" asp-action="Details" asp-route-id="@s.TrainingId">@L.Enum(s.Cell)</a>
+                            }
+                            else
+                            {
+                                @L.Enum(s.Cell)
+                            }
+                            @if (s.CompletedOn.HasValue) { <br /><span class="text-muted">@(s.CompletedOn.ToSite()?.ToString("dd MMM yyyy"))</span> }
+                            else if (s.DueDate.HasValue) { <br /><span class="text-muted">@L["due {0}", s.DueDate.Value.ToString("dd MMM yyyy")]</span> }
+                        }
+                        else
+                        {
+                            <span title="@L["Not required for this person's roles"]">—</span>
+                        }
+                        @if (mayRetrain && s.Cell is MatrixCell.Trained or MatrixCell.FullTrainingMissing or MatrixCell.Overdue or MatrixCell.InProgress or MatrixCell.WaitingForTrainer)
+                        {
+                            <br /><a class="no-print small" asp-controller="TrainingProposals" asp-action="Retrain" asp-route-userId="@u.Id" asp-route-documentId="@d.Id" title="@L["Ask for retraining"]"><i class="fas fa-redo"></i></a>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+    <p class="small text-muted">@L["Trained: completed on the current version (and the full training type at least once). Competency assessment needed: the current version was read, but the Competency Assessment the role requires has not been done and nothing is arranged. Waiting for confirmation: a training is proposed and waits for a Quality Manager or Authorised Person (Training → Trainings to confirm). In progress: a training is running. Waiting for trainer: the person has read the document; the trainer has not yet confirmed their competency. Overdue: the training's due date has passed. No training arranged: required, with no training or proposal yet. —: not required for the person's roles."]</p>
+}
+
+@if (Model.Documents.Count > 0)
+{
+    <div class="small mt-2" id="documentKey">
+        <strong>@L["Documents shown"]</strong>
+        <ul class="list-unstyled mb-0 doc-key">
+            @foreach (var d in Model.Documents) { <li>@d.DocumentId v@(d.Version.ToString("0.00")) — @d.Title</li> }
+        </ul>
+    </div>
+}

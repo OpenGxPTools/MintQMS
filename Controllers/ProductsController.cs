@@ -211,7 +211,7 @@ namespace OpenQMS.Controllers
         // POST: Products/SubmitForReview/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> SubmitForReview(int id)
         {
             var product = await _context.Product.FirstOrDefaultAsync(x => x.Id == id);
@@ -241,7 +241,7 @@ namespace OpenQMS.Controllers
             var product = await _context.Product.FirstOrDefaultAsync(x => x.Id == id);
             if (product == null) return NotFound();
 
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
             if (!isAuthorized)
             {
                 TempData["WorkflowError"] = this.T("You do not have permission to send back for rework.");
@@ -263,7 +263,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Products/Create
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public IActionResult Create()
         {
             PopulateProductRelatedDocsViewData();
@@ -273,7 +273,7 @@ namespace OpenQMS.Controllers
         // POST: Products/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Create([Bind("ProductId,Name,ProductType,InnName,BrandName,DosageForm,ArtgReference,Description,InciName,PresentationForm,DeviceTypeCategory,ModelVersion,StandardScientificName,RawMaterialTypeCategory,Grade")] Product product, int[]? selectedRelatedDocs)
         {
             try
@@ -314,7 +314,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Products/Edit/5
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Product == null)
@@ -352,7 +352,7 @@ namespace OpenQMS.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,ProductId,GeneratedFrom,Name,ProductType,InnName,BrandName,DosageForm,ArtgReference,Description,InciName,PresentationForm,DeviceTypeCategory,ModelVersion,StandardScientificName,RawMaterialTypeCategory,Grade,Version,EditedBy,EditedOn,ApprovedBy,ApprovedOn,IsLocked,Status")] Product product, int[]? selectedRelatedDocs)
         {
             if (id != product.Id)
@@ -462,6 +462,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Products/Delete/5
+        [Authorize(Roles = "Administrator")]   // Delete: Administrator only, at the Quality Manager's request
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || _context.Product == null)
@@ -500,6 +501,7 @@ namespace OpenQMS.Controllers
         // POST: Products/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             if (_context.Product == null)
@@ -593,7 +595,7 @@ namespace OpenQMS.Controllers
         // POST: Products/UploadDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> UploadDocument(int productId, IFormFile file, string? description, DateTime? issueDate, DateTime? expiryDate)
         {
             if (file == null || file.Length == 0)
@@ -703,7 +705,7 @@ namespace OpenQMS.Controllers
         // POST: Products/DeleteDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> DeleteDocument(int id, int productId, string? deletionReason)
         {
             var doc = await _context.ProductDocument.FindAsync(id);
@@ -745,7 +747,7 @@ namespace OpenQMS.Controllers
         // POST: Products/AddStrength
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> AddStrength(int productId, string value)
         {
             var product = await _context.Product.FindAsync(productId);
@@ -772,7 +774,7 @@ namespace OpenQMS.Controllers
         // POST: Products/RemoveStrength
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> RemoveStrength(int strengthId)
         {
             var strength = await _context.ProductStrengths
@@ -796,7 +798,7 @@ namespace OpenQMS.Controllers
         // ── Product Specifications ─────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> AddSpecLine(int productId, string testParameter, string? method,
             string acceptanceCriterion, string? comments)
         {
@@ -841,7 +843,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> UpdateSpecLine(int specLineId, string? testParameter,
             string? method, string? acceptanceCriterion, string? comments)
         {
@@ -869,7 +871,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> DeleteSpecLine(int specLineId)
         {
             var line = await _context.ProductSpecLines

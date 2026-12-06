@@ -161,6 +161,12 @@ shred -u signing.key
 Put the password you chose in `CertPassword` (3.3). Keep a copy of `cert.pfx` and its password in a safe
 place — upgrades (section 6) must put it back.
 
+MintQMS checks the certificate when it starts. If it is missing, the password is not set or wrong, or the
+certificate has expired, the Administrator sees a red bar on Home and *Settings → Document Signing Certificate*
+says what is wrong (the server log says it too); PDF documents cannot be approved until it is fixed. From 60 days
+before the expiry date the bar is yellow: replace the certificate in time (create a new one as above, install it,
+update `CertPassword` if it changed, restart MintQMS). Documents signed earlier keep their signature.
+
 ### 3.5 Run MintQMS as a service
 
 Create `/etc/systemd/system/mintqms.service`:

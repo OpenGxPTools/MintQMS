@@ -364,8 +364,7 @@ namespace OpenQMS.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, int[]? selectedDeviations, int[]? selectedCapas)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole))
                 return Forbid();
             var snap        = await _context.Maintenance.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
@@ -386,7 +385,7 @@ namespace OpenQMS.Controllers
                 m => m.ReviewComments);
 
             // Only Admin/QualityManager/AuthorisedPerson may update review comments
-            if (!User.IsInRole(Constants.AdministratorsRole) && !User.IsInRole(Constants.QualityManagerRole) && !User.IsInRole(Constants.AuthorisedPersonRole))
+            if (!User.IsInRole(Constants.QualityManagerRole) && !User.IsInRole(Constants.AuthorisedPersonRole))
                 maintenance.ReviewComments = previousReviewComments;
 
             if (updated && maintenance.Status == Maintenance.MaintenanceStatus.Scheduled
@@ -528,7 +527,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> StartWork(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -565,7 +564,7 @@ namespace OpenQMS.Controllers
         // (work performed, parts used, cost). Other fields stay with Edit (QM/AP/Admin).
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> RecordWork(int id, string? workPerformed, string? partsUsed, decimal? cost)
         {
             var maintenance = await _context.Maintenance.FindAsync(id);
@@ -604,7 +603,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> CompleteWork(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -722,7 +721,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> SendBackToScheduled(int id, string email, string pwd, string notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -759,7 +758,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> SendBackToInProgress(int id, string email, string pwd, string notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -797,7 +796,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> SendBackToCompleted(int id, string email, string pwd, string notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -860,7 +859,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Suspend(int id, string email, string pwd, string reason)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -906,7 +905,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> Reactivate(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

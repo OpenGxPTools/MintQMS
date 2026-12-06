@@ -169,7 +169,7 @@
                 }
                 else if (target == LCStatus.Expired)
                 {
-                    <form asp-action="Transition" method="post" class="d-inline"
+                    <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline"
                           data-confirm="@L["Mark this record as Expired? It will be locked."]" onsubmit="return confirm(this.dataset.confirm);">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@Model.Id" />
@@ -179,7 +179,7 @@
                 }
                 else
                 {
-                    <form asp-action="Transition" method="post" class="d-inline">
+                    <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@Model.Id" />
                         <input type="hidden" name="newStatus" value="@target" />
@@ -494,7 +494,7 @@
                                     </button>
                                     @if (!cond.LinkedCAPAId.HasValue)
                                     {
-                                        <form asp-action="CreateCAPAFromCondition" method="post" class="d-inline ms-1"
+                                        <form mint-only-if-allowed asp-action="CreateCAPAFromCondition" method="post" class="d-inline ms-1"
                                               data-confirm="@L["Create a CAPA from this condition?"]" onsubmit="return confirm(this.dataset.confirm)">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="conditionId" value="@cond.Id" />
@@ -504,7 +504,7 @@
                                             </button>
                                         </form>
                                     }
-                                    <form asp-action="DeleteCondition" method="post" class="d-inline ms-1"
+                                    <form mint-only-if-allowed asp-action="DeleteCondition" method="post" class="d-inline ms-1"
                                           data-confirm="@L["Delete this condition?"]" onsubmit="return confirm(this.dataset.confirm)">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="conditionId" value="@cond.Id" />
@@ -566,7 +566,7 @@
                             <td><small>@(doc.FileSizeBytes > 1024 ? $"{doc.FileSizeBytes / 1024:N0} KB" : $"{doc.FileSizeBytes} B")</small></td>
                             <td class="text-nowrap">
                                 <a asp-action="DownloadDocument" asp-route-id="@doc.Id" class="btn btn-sm btn-outline-secondary"><i class="fas fa-download me-1"></i>@L["Download"]</a>
-                                <form asp-action="DeleteDocument" method="post" class="d-inline ms-1" data-delete-reason="document">
+                                <form mint-only-if-allowed asp-action="DeleteDocument" method="post" class="d-inline ms-1" data-delete-reason="document">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="docId" value="@doc.Id" />
                                     <input type="hidden" name="recordId" value="@Model.Id" />
@@ -658,7 +658,7 @@
                             <td class="text-center">
                                 @if (!Model.IsLocked)
                                 {
-                                    <form asp-action="RemoveDependency" method="post" class="d-inline"
+                                    <form mint-only-if-allowed asp-action="RemoveDependency" method="post" class="d-inline"
                                           data-confirm="@L["Remove this dependency link?"]" onsubmit="return confirm(this.dataset.confirm)">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="dependencyId" value="@dep.Id" />
@@ -812,7 +812,7 @@
 <div class="modal fade" id="addConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="AddCondition" method="post">
+            <form mint-only-if-allowed asp-action="AddCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <div class="modal-header bg-warning">
@@ -844,7 +844,7 @@
 <div class="modal fade" id="editConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="UpdateCondition" method="post">
+            <form mint-only-if-allowed asp-action="UpdateCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <input type="hidden" name="conditionId" id="editConditionId" />
@@ -875,7 +875,7 @@
 <div class="modal fade" id="completeConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="CompleteCondition" method="post">
+            <form mint-only-if-allowed asp-action="CompleteCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <input type="hidden" name="conditionId" id="completeConditionId" />
@@ -903,7 +903,7 @@
 <div class="modal fade" id="waiveConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="WaiveCondition" method="post">
+            <form mint-only-if-allowed asp-action="WaiveCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <input type="hidden" name="conditionId" id="waiveConditionId" />
@@ -932,7 +932,7 @@
 <div class="modal fade" id="uploadDocModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-action="UploadDocument" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadDocument" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <div class="modal-header bg-primary text-white">
@@ -974,7 +974,7 @@
 <div class="modal fade" id="addDependencyModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-action="AddDependency" method="post">
+            <form mint-only-if-allowed asp-action="AddDependency" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <div class="modal-header bg-primary text-white">
@@ -1010,7 +1010,7 @@
 <div class="modal fade" id="initiateRenewalModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="InitiateRenewal" method="post">
+            <form mint-only-if-allowed asp-action="InitiateRenewal" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-warning">
@@ -1042,7 +1042,7 @@
 <div class="modal fade" id="issueModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="IssueRecord" method="post">
+            <form mint-only-if-allowed asp-action="IssueRecord" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-success text-white">
@@ -1075,7 +1075,7 @@
 <div class="modal fade" id="suspendModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="SuspendRecord" method="post">
+            <form mint-only-if-allowed asp-action="SuspendRecord" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-danger text-white">
@@ -1111,7 +1111,7 @@
 <div class="modal fade" id="withdrawModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="WithdrawRecord" method="post">
+            <form mint-only-if-allowed asp-action="WithdrawRecord" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-dark text-white">
@@ -1146,7 +1146,7 @@
 <div class="modal fade" id="notApplicableModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="Transition" method="post">
+            <form mint-only-if-allowed asp-action="Transition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <input type="hidden" name="newStatus" value="NotApplicable" />

@@ -225,6 +225,13 @@ namespace OpenQMS.Controllers
 
             await _context.SaveChangesAsync();
 
+            // Trainings: what the person's new roles no longer need ends, what they now need is proposed
+            // (Training → Trainings to confirm); a deactivated account's open trainings end.
+            if (toAdd.Any() || toRemove.Any() || vm.IsActive != currentlyActive)
+                await HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.Trainings.TrainingRequirementService>()
+                    .AfterUserChangeAsync(user, performedBy, !vm.IsActive,
+                        HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentWorkflowService>());
+
             TempData["Success"] = this.T("User {0} updated.", user.UserName);
             return RedirectToAction(nameof(Index));
         }

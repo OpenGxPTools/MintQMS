@@ -1,0 +1,38 @@
+@using OpenQMS.Services.Workflow
+@{
+    var d = (AppDocument)ViewBag.Document;
+    var u = (AppUser)ViewBag.Trainee;
+    var trainers = (List<AppUser>)ViewBag.Trainers;
+    ViewData["Title"] = L["Ask for retraining"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h4>@L["Ask for retraining"]</h4>
+<hr />
+@if (TempData["WorkflowError"] is string err) { <div class="alert alert-danger">@err</div> }
+<p>@L["Person"]: <strong>@TaskAssignmentService.DisplayName(u)</strong> (@u.Email)<br />
+   @L["Roles"]: <span id="traineeRoles">@{ var tr = (IList<string>)ViewBag.TraineeRoles; } @(tr.Count == 0 ? L["No role"].Value : string.Join(", ", tr.OrderBy(x => x).Select(r => L.Role(r))))</span><br />
+   @L["Document"]: <strong>@d.DocumentId v@(d.Version.ToString("0.00"))</strong> — @d.Title</p>
+<p class="text-muted small">@L["The retraining is proposed; a Quality Manager or Authorised Person confirms it with an electronic signature under Training → Trainings to confirm."]</p>
+<form method="post" asp-action="Retrain" style="max-width:640px">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="userId" value="@u.Id" />
+    <input type="hidden" name="documentId" value="@d.Id" />
+    <div class="mb-3"><label class="form-label">@L["Training Type"]</label>
+        <select name="trainingType" class="form-select">
+            <option value="2" selected>@L["Competency Assessment"]</option>
+            <option value="1">@L["Read & Acknowledge"]</option>
+        </select></div>
+    <div class="mb-3"><label class="form-label">@L["Reason for the retraining"] <span class="text-danger">*</span></label>
+        <textarea name="reason" class="form-control" rows="3" required></textarea></div>
+    <div class="mb-3"><label class="form-label">@L["Linked record (optional, e.g. a deviation or CAPA number)"]</label>
+        <input type="text" name="linkedRecord" class="form-control" maxlength="64" /></div>
+    <div class="row g-2 mb-3">
+        <div class="col"><label class="form-label">@L["Trainer"]</label>
+            <select name="trainerId" class="form-select"><option value="">@L["— None —"]</option>
+                @foreach (var t in trainers) { <option value="@t.Id">@TaskAssignmentService.DisplayName(t)</option> }
+            </select></div>
+        <div class="col"><label class="form-label">@L["Due Date"]</label><input type="date" name="dueDate" class="form-control" /></div>
+    </div>
+    <button type="submit" class="btn btn-primary">@L["Propose retraining"]</button>
+    <a asp-controller="TrainingMatrix" asp-action="Index" class="btn btn-outline-secondary">@L["Cancel"]</a>
+</form>

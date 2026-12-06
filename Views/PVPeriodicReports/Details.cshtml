@@ -57,7 +57,7 @@
         {
             @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "Transition", (int)PVPeriodicReport.PSURStatus.UnderReview))
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
@@ -75,7 +75,7 @@
             }
             @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "PVPeriodicReports", "Transition", (int)PVPeriodicReport.PSURStatus.InPreparation))
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="InPreparation" />
@@ -227,7 +227,7 @@
                             <td>@Html.Raw(ae.IsSerious ? "<span class=\"badge bg-danger\">Yes</span>" : "No")</td>
                             <td><span class="badge bg-secondary">@L.Enum(ae.Status)</span></td>
                             <td>
-                                <form asp-action="LinkCase" method="post" class="d-inline">
+                                <form mint-only-if-allowed asp-action="LinkCase" method="post" class="d-inline">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="psurId" value="@Model.Id" />
                                     <input type="hidden" name="aeRegId" value="@ae.RegulatoryReport!.Id" />
@@ -261,7 +261,7 @@
 
     <div class="collapse" id="uploadCollapse">
         <div class="card-body border-bottom bg-light">
-            <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+            <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="psurId" value="@Model.Id" />
                 <div class="col-md-5">
@@ -308,7 +308,7 @@
                                 </a>
                                 @if (Model.Status != PVPeriodicReport.PSURStatus.Accepted)
                                 {
-                                    <form asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
+                                    <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@att.Id" />
                                         <input type="hidden" name="psurId" value="@Model.Id" />

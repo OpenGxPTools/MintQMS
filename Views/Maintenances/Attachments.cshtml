@@ -34,7 +34,7 @@
     <div class="card mb-4">
         <div class="card-header fw-semibold">@L["Upload New Attachment"]</div>
         <div class="card-body">
-            <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="maintenanceId" value="@Model.Id" />
                 <div class="row g-3">
                     <div class="col-md-8">
@@ -87,7 +87,7 @@ else
                         <a asp-action="DownloadAttachment" asp-route-id="@attachment.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                         @if (Model.Status != OpenQMS.Models.Maintenance.MaintenanceStatus.Approved)
                         {
-                            <form asp-action="DeleteAttachment" method="post" style="display:inline" data-delete-reason="attachment">
+                            <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" style="display:inline" data-delete-reason="attachment">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@attachment.Id" />
                                 <input type="hidden" name="maintenanceId" value="@Model.Id" />

@@ -60,7 +60,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">@L["Complaints"]</h4>
-    @if (User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("QualityUser"))
+    @if (User.IsInRole("QualityManager") || User.IsInRole("QualityUser"))
     {
         <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Complaint"]</a>
     }
@@ -128,7 +128,7 @@
                          && item.Status != OpenQMS.Models.Complaint.ComplaintStatus.Resolution
                          && item.Status != OpenQMS.Models.Complaint.ComplaintStatus.Closed
                          && !User.IsInRole(OpenQMS.Authorization.Constants.ReadOnlyRole)
-                         && (User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("QualityUser")))
+                         && (User.IsInRole("QualityManager") || User.IsInRole("QualityUser")))
                     {
                         <text> | </text>
                         <a asp-action="Edit" asp-route-id="@item.Id">@L["Edit"]</a>

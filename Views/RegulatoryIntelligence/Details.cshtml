@@ -98,7 +98,7 @@
 
             @if (Model.Status == RIApplicationStatus.Strategy)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Preparation" />
@@ -110,7 +110,7 @@
 
             @if (Model.Status == RIApplicationStatus.Preparation)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Strategy" />
@@ -118,7 +118,7 @@
                         <i class="fas fa-arrow-left me-1"></i>@L["Back to Strategy"]
                     </button>
                 </form>
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Submitted" />
@@ -130,7 +130,7 @@
 
             @if (Model.Status == RIApplicationStatus.Submitted)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Preparation" />
@@ -138,7 +138,7 @@
                         <i class="fas fa-arrow-left me-1"></i>@L["Back to Preparation"]
                     </button>
                 </form>
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
@@ -153,7 +153,7 @@
 
             @if (Model.Status == RIApplicationStatus.UnderReview)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="ClockStop" />
@@ -174,7 +174,7 @@
 
             @if (Model.Status == RIApplicationStatus.ClockStop)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
@@ -186,7 +186,7 @@
 
             @if (Model.Status == RIApplicationStatus.Approved)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="VariationRequired" />
@@ -223,7 +223,7 @@
 
             @if (Model.Status == RIApplicationStatus.Suspended)
             {
-                <form asp-action="Transition" method="post" class="d-inline"
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline"
                       data-confirm="@L["Reinstate {0} and re-open it for review?", Model.RINumber]" onsubmit="return confirm(this.dataset.confirm);">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
@@ -239,7 +239,7 @@
 
             @if (Model.Status == RIApplicationStatus.VariationRequired)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
@@ -251,7 +251,7 @@
 
             @if (Model.Status == RIApplicationStatus.RenewalDue)
             {
-                <form asp-action="Transition" method="post" class="d-inline">
+                <form mint-only-if-allowed asp-action="Transition" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Submitted" />
@@ -268,7 +268,7 @@
 <div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="ApproveApplication" method="post">
+            <form mint-only-if-allowed asp-action="ApproveApplication" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-success text-white">
@@ -306,7 +306,7 @@
 <div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="RejectApplication" method="post">
+            <form mint-only-if-allowed asp-action="RejectApplication" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-danger text-white">
@@ -341,7 +341,7 @@
 <div class="modal fade" id="withdrawModal" tabindex="-1" aria-labelledby="withdrawModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="WithdrawApplication" method="post">
+            <form mint-only-if-allowed asp-action="WithdrawApplication" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-dark text-white">
@@ -376,7 +376,7 @@
 <div class="modal fade" id="suspendModal" tabindex="-1" aria-labelledby="suspendModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="SuspendApplication" method="post">
+            <form mint-only-if-allowed asp-action="SuspendApplication" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-danger text-white">
@@ -411,7 +411,7 @@
 <div class="modal fade" id="initiateRenewalModal" tabindex="-1" aria-labelledby="initiateRenewalModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="InitiateRenewal" method="post">
+            <form mint-only-if-allowed asp-action="InitiateRenewal" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="modal-header bg-warning">
@@ -773,7 +773,7 @@
                                     }
                                     @if (!c.LinkedCAPAId.HasValue)
                                     {
-                                        <form asp-action="CreateCAPAFromCondition" method="post" class="d-inline ms-1"
+                                        <form mint-only-if-allowed asp-action="CreateCAPAFromCondition" method="post" class="d-inline ms-1"
                                               data-confirm="@L["Create a CAPA from this condition?"]" onsubmit="return confirm(this.dataset.confirm);">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="conditionId" value="@c.Id" />
@@ -782,7 +782,7 @@
                                             </button>
                                         </form>
                                     }
-                                    <form asp-action="DeleteCondition" method="post" class="d-inline ms-1"
+                                    <form mint-only-if-allowed asp-action="DeleteCondition" method="post" class="d-inline ms-1"
                                           data-confirm="@L["Delete this condition?"]" onsubmit="return confirm(this.dataset.confirm);">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@c.Id" />
@@ -856,7 +856,7 @@
                                 <a asp-action="DownloadDocument" asp-route-id="@doc.Id" class="btn btn-sm btn-outline-secondary">
                                     <i class="fas fa-download me-1"></i>@L["Download"]
                                 </a>
-                                <form asp-action="DeleteDocument" method="post" class="d-inline" data-delete-reason="document">
+                                <form mint-only-if-allowed asp-action="DeleteDocument" method="post" class="d-inline" data-delete-reason="document">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@doc.Id" />
                                     <button type="submit" class="btn btn-sm btn-outline-danger ms-1"><i class="fas fa-trash me-1"></i>@L["Delete"]</button>
@@ -900,7 +900,7 @@
         {
         <div class="border rounded p-3 bg-light">
             <h6><i class="fas fa-upload me-1"></i>@L["Upload Document"]</h6>
-            <form asp-action="UploadDocument" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadDocument" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="applicationId" value="@Model.Id" />
                 <div class="row g-2 align-items-end">
@@ -1004,7 +1004,7 @@
                                                 data-notes="@(v.Notes ?? "")">
                                             <i class="fas fa-edit me-1"></i>@L["Edit"]
                                         </button>
-                                        <form asp-action="DeleteVariation" method="post" class="d-inline ms-1"
+                                        <form mint-only-if-allowed asp-action="DeleteVariation" method="post" class="d-inline ms-1"
                                               data-confirm="@L["Delete variation {0}?", v.VariationNumber]" onsubmit="return confirm(this.dataset.confirm);">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@v.Id" />
@@ -1089,7 +1089,7 @@
                                     <a asp-action="EditAccessPathway" asp-route-id="@ap.Id" class="btn btn-sm btn-outline-secondary">
                                         <i class="fas fa-edit me-1"></i>@L["Edit"]
                                     </a>
-                                    <form asp-action="DeleteAccessPathway" method="post" class="d-inline"
+                                    <form mint-only-if-allowed asp-action="DeleteAccessPathway" method="post" class="d-inline"
                                           data-confirm="@L["Delete access pathway {0}?", ap.AccessNumber]" onsubmit="return confirm(this.dataset.confirm);">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@ap.Id" />
@@ -1221,7 +1221,7 @@
                                             data-notes="@(m.Notes ?? "")">
                                         <i class="fas fa-edit me-1"></i>@L["Edit"]
                                     </button>
-                                    <form asp-action="DeleteMilestone" method="post" class="d-inline ms-1"
+                                    <form mint-only-if-allowed asp-action="DeleteMilestone" method="post" class="d-inline ms-1"
                                           data-confirm="@L["Delete this milestone?"]" onsubmit="return confirm(this.dataset.confirm);">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@m.Id" />
@@ -1419,7 +1419,7 @@
 <div class="modal fade" id="addConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="AddCondition" method="post">
+            <form mint-only-if-allowed asp-action="AddCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="applicationId" value="@Model.Id" />
                 <div class="modal-header">
@@ -1461,7 +1461,7 @@
 <div class="modal fade" id="editConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="UpdateCondition" method="post">
+            <form mint-only-if-allowed asp-action="UpdateCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" id="editConditionId" />
                 <div class="modal-header">
@@ -1511,7 +1511,7 @@
 <div class="modal fade" id="closeConditionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="CloseCondition" method="post">
+            <form mint-only-if-allowed asp-action="CloseCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" id="closeConditionId" />
                 <div class="modal-header bg-success text-white">
@@ -1546,7 +1546,7 @@
 <div class="modal fade" id="addVariationModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-action="AddVariation" method="post">
+            <form mint-only-if-allowed asp-action="AddVariation" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="applicationId" value="@Model.Id" />
                 <div class="modal-header">
@@ -1593,7 +1593,7 @@
 <div class="modal fade" id="editVariationModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-action="UpdateVariation" method="post">
+            <form mint-only-if-allowed asp-action="UpdateVariation" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" id="editVariationId" />
                 <div class="modal-header">
@@ -1651,7 +1651,7 @@
 <div class="modal fade" id="addMilestoneModal" tabindex="-1" aria-labelledby="addMilestoneModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="AddMilestone" method="post">
+            <form mint-only-if-allowed asp-action="AddMilestone" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="applicationId" value="@Model.Id" />
                 <div class="modal-header">
@@ -1693,7 +1693,7 @@
 <div class="modal fade" id="editMilestoneModal" tabindex="-1" aria-labelledby="editMilestoneModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form asp-action="UpdateMilestone" method="post">
+            <form mint-only-if-allowed asp-action="UpdateMilestone" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" id="editMilestoneId" />
                 <div class="modal-header">
@@ -1755,7 +1755,7 @@
 <div class="modal fade" id="applyTemplateModal" tabindex="-1" aria-labelledby="applyTemplateModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="ApplyMilestoneTemplate" method="post">
+            <form mint-only-if-allowed asp-action="ApplyMilestoneTemplate" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="applicationId" value="@Model.Id" />
                 <div class="modal-header">

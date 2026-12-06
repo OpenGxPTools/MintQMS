@@ -42,6 +42,9 @@ namespace OpenQMS.Data
         public DbSet<OpenQMS.Models.Training> Training { get; set; }
         public DbSet<UserTraining> UserTraining { get; set; }
         public DbSet<DocumentTrainingRequirement> DocumentTrainingRequirement { get; set; }
+        public DbSet<TrainingRoleRequirement> TrainingRoleRequirement { get; set; }
+        public DbSet<TrainingRequirementChange> TrainingRequirementChange { get; set; }
+        public DbSet<TrainingProposal> TrainingProposal { get; set; }
         public DbSet<TrainingAttachment> TrainingAttachment { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -103,6 +106,25 @@ namespace OpenQMS.Data
                 .WithMany()
                 .HasForeignKey(r => r.TrainingId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TrainingRoleRequirement>()
+                .HasOne(r => r.Document).WithMany().HasForeignKey(r => r.AppDocumentId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingRoleRequirement>().HasIndex(r => new { r.AppDocumentId, r.RoleName });
+            modelBuilder.Entity<TrainingRequirementChange>()
+                .HasOne(c => c.Document).WithMany().HasForeignKey(c => c.AppDocumentId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingRequirementChange>()
+                .HasOne(c => c.PreparedBy).WithMany().HasForeignKey(c => c.PreparedById).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingRequirementChange>()
+                .HasOne(c => c.DecidedBy).WithMany().HasForeignKey(c => c.DecidedById).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingProposal>()
+                .HasOne(p => p.Document).WithMany().HasForeignKey(p => p.AppDocumentId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingProposal>()
+                .HasOne(p => p.Trainee).WithMany().HasForeignKey(p => p.TraineeId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingProposal>()
+                .HasOne(p => p.DecidedBy).WithMany().HasForeignKey(p => p.DecidedById).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingProposal>()
+                .HasOne(p => p.Training).WithMany().HasForeignKey(p => p.TrainingId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<TrainingProposal>().HasIndex(p => new { p.AppDocumentId, p.TraineeId, p.Status });
 
             // Supplier junction table composite keys
             modelBuilder.Entity<SupplierMaterial>().HasKey(t => new { t.SupplierId, t.MaterialId });

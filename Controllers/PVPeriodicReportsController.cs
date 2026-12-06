@@ -86,7 +86,7 @@ namespace OpenQMS.Controllers
         // POST: PVPeriodicReports/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create(PVPeriodicReport report)
         {
             if (!ModelState.IsValid)
@@ -121,7 +121,7 @@ namespace OpenQMS.Controllers
         // POST: PVPeriodicReports/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id, PVPeriodicReport report)
         {
             if (id != report.Id) return NotFound();
@@ -178,7 +178,7 @@ namespace OpenQMS.Controllers
         // POST: PVPeriodicReports/LinkCase
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> LinkCase(int psurId, int aeRegId)
         {
             var reg = await _context.AERegulatoryReport.FindAsync(aeRegId);
@@ -376,7 +376,7 @@ namespace OpenQMS.Controllers
         // ── Attachments ───────────────────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UploadAttachment(int psurId, IFormFile file, string? description)
         {
             if (file == null || file.Length == 0)
@@ -472,7 +472,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteAttachment(int id, int psurId, string? deletionReason)
         {
             var attachment = await _context.PSURAttachments.FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted);
@@ -510,7 +510,7 @@ namespace OpenQMS.Controllers
         // POST: one-click steps that do not require an e-signature (InPreparation ⇄ UnderReview)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Transition(int id, PVPeriodicReport.PSURStatus newStatus)
         {
             var report = await _context.PVPeriodicReport.FindAsync(id);
@@ -541,7 +541,7 @@ namespace OpenQMS.Controllers
         // POST: Mark accepted by authority (password-gated e-signature; locks the report)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,RegulatoryUser")]   // a GMP decision: not the Administrator
         public Task<IActionResult> AcceptReport(int id, string email, string pwd)
             => GatedTransition(id, email, pwd,
                 PVPeriodicReport.PSURStatus.Submitted, PVPeriodicReport.PSURStatus.Accepted);

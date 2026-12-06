@@ -108,7 +108,7 @@
                         <text> | </text>
                         <a asp-action="Edit" asp-route-id="@item.Id">@L["Edit"]</a>
                     }
-                    @if ((User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole))
+                    @if (User.IsInRole(Constants.AdministratorsRole)   /* Delete: Administrator only, at the Quality Manager's request */
                          && item.Status != OpenQMS.Models.Maintenance.MaintenanceStatus.InProgress
                          && item.Status != OpenQMS.Models.Maintenance.MaintenanceStatus.Completed
                          && item.Status != OpenQMS.Models.Maintenance.MaintenanceStatus.Reviewed

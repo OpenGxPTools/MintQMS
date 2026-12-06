@@ -24,7 +24,7 @@ namespace OpenQMS.Controllers
         // Builds the "Assigned To" dropdown — only users with regulatory module access (mirrors LC/RI pattern).
         private async Task PopulateAssigneeList(string? selectedId)
         {
-            var regulatoryRoles = new[] { "Administrator", "RegulatoryManager", "RegulatoryUser" };
+            var regulatoryRoles = new[] { "RegulatoryManager", "RegulatoryUser" };   // not the Administrator (technical role)
             var regulatoryUsers = new List<AppUser>();
             foreach (var role in regulatoryRoles)
                 regulatoryUsers.AddRange(await _userManager.GetUsersInRoleAsync(role));
@@ -106,7 +106,7 @@ namespace OpenQMS.Controllers
         // POST: PVSignalReview/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id, PVSignalReview signal)
         {
             if (id != signal.Id) return NotFound();
@@ -154,7 +154,7 @@ namespace OpenQMS.Controllers
         // ── Workflow transition (one-click; stamps reviewer on conclusion) ───
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Transition(int id, PVSignalReview.SignalStatus newStatus, string? email = null, string? pwd = null)
         {
             var signal = await _context.PVSignalReview.FindAsync(id);

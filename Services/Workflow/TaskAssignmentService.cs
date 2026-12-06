@@ -190,8 +190,8 @@ namespace OpenQMS.Services.Workflow
             map.TryGetValue(recordId, out var list) ? list.FirstOrDefault(t => t.Stage == state) : null;
 
         /// <summary>
-        /// Who may assign, unassign and plan: anyone who may do a task of the current stage, and Administrators, Quality
-        /// Managers and Regulatory Managers (who distribute work). ReadOnly users never.
+        /// Who may assign, unassign and plan: anyone who may do a task of the current stage, and Quality Managers and
+        /// Regulatory Managers (who distribute work). ReadOnly users never; not the Administrator (a technical role).
         /// </summary>
         public async Task<bool> CanAssignAsync(string module, object record, ClaimsPrincipal principal)
         {
@@ -200,8 +200,7 @@ namespace OpenQMS.Services.Workflow
             var tasks = WorkflowRules.TasksFrom(module, StateOf(record), record);
             if (tasks.Count == 0)
                 return false;
-            if (principal.IsInRole(Constants.AdministratorsRole) || principal.IsInRole(Constants.QualityManagerRole)
-                || principal.IsInRole(Constants.RegulatoryManagerRole))
+            if (principal.IsInRole(Constants.QualityManagerRole) || principal.IsInRole(Constants.RegulatoryManagerRole))
                 return true;
             var user = await _users.GetUserAsync(principal);
             return user != null && tasks.Any(t => t.Roles.Any(principal.IsInRole)

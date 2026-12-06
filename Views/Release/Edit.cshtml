@@ -518,7 +518,7 @@
     <div class="tab-pane fade" id="tabLinked">
         @if (!Model.IsLocked && !allLocked)
         {
-            <form asp-action="AddCrossReference" asp-route-releaseRecordId="@Model.Id" method="post" class="card mb-3 p-3 bg-light">
+            <form mint-only-if-allowed asp-action="AddCrossReference" asp-route-releaseRecordId="@Model.Id" method="post" class="card mb-3 p-3 bg-light">
                 @Html.AntiForgeryToken()
                 <h6 class="mb-3">@L["Add Cross-Reference"]</h6>
                 <div class="row g-2">
@@ -563,7 +563,7 @@
                             <td>
                                 @if (!Model.IsLocked && !allLocked)
                                 {
-                                    <form asp-action="DeleteCrossReference" asp-route-id="@x.Id" method="post" style="display:inline" data-confirm="@L["Remove this link?"]" onsubmit="return confirm(this.dataset.confirm);">
+                                    <form mint-only-if-allowed asp-action="DeleteCrossReference" asp-route-id="@x.Id" method="post" style="display:inline" data-confirm="@L["Remove this link?"]" onsubmit="return confirm(this.dataset.confirm);">
                                         @Html.AntiForgeryToken()
                                         <button type="submit" class="btn btn-sm btn-outline-danger">@L["Remove"]</button>
                                     </form>

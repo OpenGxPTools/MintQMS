@@ -2,6 +2,7 @@
 @model OpenQMS.Models.SystemSettings
 
 @inject OpenQMS.Localization.Languages Languages
+@inject OpenQMS.Services.SigningCertificate SigningCertificateCheck
 @functions {
     // The modules whose four-eyes rule follows the general switch (pv=false) or the pharmacovigilance one (pv=true),
     // read from workflow-rules.json so the list always matches what the program enforces.
@@ -580,6 +581,24 @@
     string fileSize        = FormatSize(backup?.FileSizeBytes ?? 0);
     string uploadsFileSize = FormatSize(backup?.UploadsFileSizeBytes ?? 0);
 }
+
+@{
+    var signing = SigningCertificateCheck.Current;
+}
+<div class="card mb-4 @(signing.State == OpenQMS.Services.SigningCertificate.State.Ready ? "border-success" : signing.CanSign ? "border-warning" : "border-danger")" id="signingCertificateStatus">
+    <div class="card-header fw-semibold @(signing.State == OpenQMS.Services.SigningCertificate.State.Ready ? "bg-success text-white" : signing.CanSign ? "bg-warning text-dark" : "bg-danger text-white")">
+        <i class="fas fa-file-signature me-2"></i>@L["Document Signing Certificate"]
+        <span class="float-end small fw-normal">@(signing.State == OpenQMS.Services.SigningCertificate.State.Ready ? L["OK"] : signing.CanSign ? L["Expires soon"] : L["Not working"])</span>
+    </div>
+    <div class="card-body">
+        <p class="mb-0">@L[OpenQMS.Services.SigningCertificate.AdminText(signing.State)]
+            @if (signing.ExpiresOn.HasValue)
+            {
+                <span class="ms-1">@L["Expiry date: {0}.", OpenQMS.SiteTime.ToSite(signing.ExpiresOn.Value).ToString("dd MMM yyyy")]</span>
+            }
+        </p>
+    </div>
+</div>
 
 <div class="card mb-4 @cardClass">
     <div class="card-header fw-semibold @headerClass">

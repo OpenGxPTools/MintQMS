@@ -231,7 +231,7 @@ log = q("select OldValue, NewValue from SettingsAuditLog where FieldName='Enforc
 check("the change is in the settings audit trail", len(log) == before + 1 and log[-1]["NewValue"] == "False", log[-1:])
 html = get(s, "/Settings").text
 check("with the PV switch off, the page shows the GVP note",
-      any(w.lower() in html.lower() for w in any_language("GVP note: with this rule off, one person can do and approve the same pharmacovigilance work.")))
+      any(w.lower() in __import__("html").unescape(html).lower() for w in any_language("GVP note: with this rule off, one person can do and approve the same pharmacovigilance work.")))
 pv_switch(True)
 ensure_user("pv-qm@e2e.local", ["QualityManager"], "Pv", "QM")
 s = login("pv-qm@e2e.local")

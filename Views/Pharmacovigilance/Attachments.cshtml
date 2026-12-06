@@ -23,7 +23,7 @@
     <div class="card mb-4">
         <div class="card-header"><strong>@L["Upload New Attachment"]</strong></div>
         <div class="card-body">
-            <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="aeId" value="@Model.Id" />
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -91,7 +91,7 @@
                                 <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                                 @if (!Model.IsLocked)
                                 {
-                                    <form asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
+                                    <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
                                         <input type="hidden" name="id" value="@att.Id" />
                                         <input type="hidden" name="aeId" value="@Model.Id" />
                                         <button type="submit" class="btn btn-sm btn-outline-danger">@L["Delete"]</button>

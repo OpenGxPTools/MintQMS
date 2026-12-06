@@ -69,7 +69,7 @@ namespace OpenQMS.Controllers
         {
             var trainings = await _context.Training
                 .Where(t => !t.IsDeleted)
-                .Include(t => t.Trainees)
+                .Include(t => t.Trainees).ThenInclude(x => x.Trainee)
                 .ToListAsync();
 
             var isAuthorized = User.IsInRole(Constants.AdministratorsRole) ||
@@ -88,6 +88,7 @@ namespace OpenQMS.Controllers
                 trainings = trainings.Where(t => userTrainingIds.Contains(t.Id)).ToList();
             }
 
+            ViewBag.ShowTrainees = isAuthorized;
             var policyIds = trainings.Where(t => t.PolicyId > 0).Select(t => t.PolicyId).Distinct().ToList();
             ViewBag.PolicyDocs = await _context.AppDocument
                 .Where(d => policyIds.Contains(d.Id))
@@ -162,11 +163,12 @@ namespace OpenQMS.Controllers
                     .FirstOrDefaultAsync(d => d.Id == currentTraining.PolicyId)
                 : null;
 
+            ViewBag.RolesOf = await OpenQMS.Services.Workflow.PeopleRoles.OfAllAsync(_context);   // roles beside each trainee
             return View(currentTraining);
         }
 
         // GET: Trainings/Create
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,Trainer,AuthorisedPerson"   /* not Administrator: a technical role (1.4.0) */)]
         public async Task<IActionResult> Create()
         {
             ViewData["Policies"] = await _context.AppDocument
@@ -176,7 +178,6 @@ namespace OpenQMS.Controllers
             var trainers = (await _userManager.GetUsersInRoleAsync(Constants.TrainerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.RegulatoryManagerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.AdministratorsRole))
                 .DistinctBy(u => u.Id).ToList();
             ViewData["Trainer"] = trainers;
             ViewData["Roles"]   = _roleManager.Roles.ToList();
@@ -186,7 +187,7 @@ namespace OpenQMS.Controllers
         // POST: Trainings/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,Trainer,AuthorisedPerson"   /* not Administrator: a technical role (1.4.0) */)]
         public async Task<IActionResult> Create([Bind("Id,TrainingId,Name,Description,DueDate,PolicyId,PolicyTitle,TrainerId,TrainerEmail,TrainingType")] Training training, string roles)
         {
             try
@@ -219,13 +220,16 @@ namespace OpenQMS.Controllers
                     training.TrainerEmail = trainer?.Email ?? string.Empty;
                     training.Trainees     = new List<UserTraining>();
 
-                    var usersInRole = await _userManager.GetUsersInRoleAsync(roles);
+                    // active people in the role only; each row remembers the role it came through (so taking the role
+                    // away later ends it)
+                    var usersInRole = (await _userManager.GetUsersInRoleAsync(roles)).Where(OpenQMS.Services.Workflow.TaskAssignmentService.IsActive);
                     foreach (var user in usersInRole)
                     {
                         training.Trainees.Add(new UserTraining
                         {
                             TraineeId  = user.Id,
                             TrainingId = training.Id,
+                            AssignedViaRole = roles,
                         });
                     }
 
@@ -248,7 +252,6 @@ namespace OpenQMS.Controllers
             var trainers = (await _userManager.GetUsersInRoleAsync(Constants.TrainerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.RegulatoryManagerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.AdministratorsRole))
                 .DistinctBy(u => u.Id).ToList();
             ViewData["Trainer"]  = trainers;
             ViewData["Roles"]    = _roleManager.Roles.ToList();
@@ -256,7 +259,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Trainings/Edit/5
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,Trainer,AuthorisedPerson"   /* not Administrator: a technical role (1.4.0) */)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -267,41 +270,56 @@ namespace OpenQMS.Controllers
                 .FirstOrDefaultAsync(m => m.Id == id);
 
             if (training == null) return NotFound();
-            if (training.Status == Training.TrainingStatus.Completed) return Forbid();
+            if (training.Status is Training.TrainingStatus.Completed or Training.TrainingStatus.Cancelled) return Forbid();
 
-            ViewData["Policies"] = _context.AppDocument.ToList();
+            ViewData["Document"] = await _context.AppDocument.FirstOrDefaultAsync(d => d.Id == training.PolicyId);
             var trainersEdit = (await _userManager.GetUsersInRoleAsync(Constants.TrainerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.RegulatoryManagerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.AdministratorsRole))
                 .DistinctBy(u => u.Id).ToList();
             ViewData["Trainer"]  = trainersEdit;
-            PopulateAssignedTrainees(training);
+            await PopulateAssignedTrainees(training);
             return View(training);
         }
 
-        private void PopulateAssignedTrainees(Training training)
+        /// <summary>The people who can be trainees: active accounts, plus anyone already on the training. Each with their
+        /// name, roles and the state of their latest row; someone who completed it cannot be removed.</summary>
+        private async Task PopulateAssignedTrainees(Training training)
         {
-            var allUsers       = _userManager.Users;
-            var assignedSet    = new HashSet<int>(training.Trainees.Select(t => t.TraineeId));
-            var viewModel      = new List<AssignedTrainees>();
-            foreach (var user in allUsers)
+            var latest = training.Trainees.GroupBy(t => t.TraineeId).ToDictionary(g => g.Key, g => g.OrderByDescending(x => x.Id).First());
+            var roles = await (from ur in _context.UserRoles join r in _context.Roles on ur.RoleId equals r.Id select new { ur.UserId, r.Name })
+                .ToListAsync();
+            var rolesOf = roles.GroupBy(x => x.UserId).ToDictionary(g => g.Key, g => g.Select(x => x.Name!).OrderBy(n => n).ToList());
+            var viewModel = new List<AssignedTrainees>();
+            foreach (var user in (await _userManager.Users.ToListAsync()).OrderBy(u => u.LastName).ThenBy(u => u.FirstName))
             {
+                latest.TryGetValue(user.Id, out var row);
+                var assigned = row != null && row.Status != UserTrainingStatus.Cancelled;
+                var active = OpenQMS.Services.Workflow.TaskAssignmentService.IsActive(user);
+                if (!active && !assigned) continue;
                 viewModel.Add(new AssignedTrainees
                 {
-                    UserID   = user.Id,
-                    Email    = user.Email,
-                    Assigned = assignedSet.Contains(user.Id)
+                    UserID    = user.Id,
+                    Email     = user.Email ?? "",
+                    Name      = OpenQMS.Services.Workflow.TaskAssignmentService.DisplayName(user),
+                    Roles     = rolesOf.TryGetValue(user.Id, out var rl) ? rl : new(),
+                    Assigned  = assigned,
+                    Status    = row?.Status.ToString(),
+                    Completed = row?.Status == UserTrainingStatus.Completed,
+                    Inactive  = !active,
                 });
             }
             ViewData["Trainees"] = viewModel;
         }
 
         // POST: Trainings/Edit/5
+        // Name, description, due date and trainer can be changed; the document cannot (cancel the training and create a
+        // new one instead). Trainees can be added; removing one cancels their row with a reason (never deletes it), and a
+        // trainee who completed the training cannot be removed. Every addition and removal is in the audit trail.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
-        public async Task<IActionResult> Edit(int? id, string[] selectedTrainees)
+        [Authorize(Roles = "QualityManager,RegulatoryManager,Trainer,AuthorisedPerson"   /* not Administrator: a technical role (1.4.0) */)]
+        public async Task<IActionResult> Edit(int? id, string[] selectedTrainees, string? removalReason)
         {
             if (id == 0) return NotFound();
 
@@ -309,23 +327,30 @@ namespace OpenQMS.Controllers
                 .Include(t => t.Trainees).ThenInclude(t => t.Trainee)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (trainingToUpdate == null) return NotFound();
-
-            if (trainingToUpdate.Status == Training.TrainingStatus.Completed) return Forbid();
+            if (trainingToUpdate.Status is Training.TrainingStatus.Completed or Training.TrainingStatus.Cancelled) return Forbid();
 
             var snap = await _context.Training.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
+            var selected = new HashSet<int>((selectedTrainees ?? Array.Empty<string>()).Select(x => int.TryParse(x, out var n) ? n : 0).Where(n => n > 0));
+            var latest = trainingToUpdate.Trainees.GroupBy(t => t.TraineeId).ToDictionary(g => g.Key, g => g.OrderByDescending(x => x.Id).First());
+            var removed = latest.Values.Where(r => r.Status != UserTrainingStatus.Cancelled && !selected.Contains(r.TraineeId)).ToList();
+            var added = selected.Where(uid => !latest.TryGetValue(uid, out var r) || r.Status == UserTrainingStatus.Cancelled).ToList();
 
-            if (await TryUpdateModelAsync<Training>(trainingToUpdate, "",
-                t => t.Name, t => t.Description, t => t.DueDate,
-                t => t.PolicyId, t => t.PolicyTitle, t => t.TrainerId, t => t.TrainerEmail))
+            if (removed.FirstOrDefault(r => r.Status == UserTrainingStatus.Completed) is { } done)
+                ModelState.AddModelError("", this.T("{0} has completed this training and cannot be removed from it.",
+                    OpenQMS.Services.Workflow.TaskAssignmentService.DisplayName(done.Trainee)));
+            if (removed.Count > 0 && string.IsNullOrWhiteSpace(removalReason))
+                ModelState.AddModelError("", this.T("A reason is required to remove a trainee."));
+            var addUsers = await _userManager.Users.Where(u => added.Contains(u.Id)).ToListAsync();
+            if (addUsers.Count != added.Count || addUsers.Any(u => !OpenQMS.Services.Workflow.TaskAssignmentService.IsActive(u)))
+                ModelState.AddModelError("", this.T("Only active people can be added as trainees."));
+
+            if (ModelState.ErrorCount == 0 && await TryUpdateModelAsync<Training>(trainingToUpdate, "",
+                t => t.Name, t => t.Description, t => t.DueDate, t => t.TrainerId))
             {
-                UpdateAssignedTrainees(selectedTrainees, trainingToUpdate);
                 try
                 {
-                    var policy  = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == trainingToUpdate.PolicyId);
-                    var trainer = await _userManager.FindByIdAsync(trainingToUpdate.TrainerId);
-                    if (policy == null) return NotFound();
-                    trainingToUpdate.PolicyTitle  = policy.Title;
-                    trainingToUpdate.TrainerEmail = trainer!.Email!;
+                    var trainer = string.IsNullOrEmpty(trainingToUpdate.TrainerId) ? null : await _userManager.FindByIdAsync(trainingToUpdate.TrainerId);
+                    trainingToUpdate.TrainerEmail = trainer?.Email;
 
                     var diff = new List<string>();
                     if (snap != null)
@@ -333,11 +358,38 @@ namespace OpenQMS.Controllers
                         AuditDiffHelper.Track(diff,     "Name",        snap.Name,         trainingToUpdate.Name);
                         AuditDiffHelper.Track(diff,     "Description", snap.Description,  trainingToUpdate.Description);
                         AuditDiffHelper.TrackDate(diff, "Due Date",    snap.DueDate,      trainingToUpdate.DueDate);
-                        AuditDiffHelper.Track(diff,     "Document",    snap.PolicyTitle,  trainingToUpdate.PolicyTitle);
                         AuditDiffHelper.Track(diff,     "Trainer",     snap.TrainerEmail, trainingToUpdate.TrainerEmail);
                     }
                     if (diff.Count > 0) AddAuditLog(trainingToUpdate.Id, "Edited", null, null, AuditDiffHelper.Build(diff));
+
+                    foreach (var r in removed)
+                    {
+                        var from = r.Status.ToString();
+                        r.Status = UserTrainingStatus.Cancelled;
+                        AddAuditLog(trainingToUpdate.Id, "Trainee Removed", from, "Cancelled",
+                            $"{OpenQMS.Services.Workflow.TaskAssignmentService.DisplayName(r.Trainee)} ({r.Trainee.Email}): {removalReason!.Trim()}");
+                    }
+                    foreach (var u in addUsers)
+                    {
+                        trainingToUpdate.Trainees.Add(new UserTraining { TrainingId = trainingToUpdate.Id, TraineeId = u.Id, Status = UserTrainingStatus.Scheduled });
+                        AddAuditLog(trainingToUpdate.Id, "Trainee Added", null, "Scheduled",
+                            $"{OpenQMS.Services.Workflow.TaskAssignmentService.DisplayName(u)} ({u.Email})");
+                    }
                     await _context.SaveChangesAsync();
+
+                    // Saving always re-checks the status: a removal may leave only completed trainees, an addition
+                    // reopens it, and a training re-opened by the Administrator completes again here once every trainee
+                    // has completed (there is no separate "Mark as Completed" step: a training completes by itself).
+                    var before = trainingToUpdate.Status;
+                    await RecalculateTrainingStatus(trainingToUpdate);
+                    await _context.SaveChangesAsync();
+                    await _docWorkflow.CheckAndAutoEffective(trainingToUpdate.Id, User.Identity?.Name);
+                    await _context.SaveChangesAsync();
+                    if (before != trainingToUpdate.Status)
+                    {
+                        await _issuedDocs.SyncTrainingAsync(trainingToUpdate.Id, User.Identity?.Name, HttpContext);
+                        await _context.SaveChangesAsync();
+                    }
                     TempData["Success"] = this.T("Training updated successfully.");
                     return RedirectToAction(nameof(Details), new { id });
                 }
@@ -347,43 +399,15 @@ namespace OpenQMS.Controllers
                 }
             }
 
-            PopulateAssignedTrainees(trainingToUpdate);
-            ViewData["Policies"] = _context.AppDocument.ToList();
+            await PopulateAssignedTrainees(trainingToUpdate);
+            ViewData["Document"] = await _context.AppDocument.FirstOrDefaultAsync(d => d.Id == trainingToUpdate.PolicyId);
             var trainersEditPost = (await _userManager.GetUsersInRoleAsync(Constants.TrainerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.QualityManagerRole))
                 .Union(await _userManager.GetUsersInRoleAsync(Constants.RegulatoryManagerRole))
-                .Union(await _userManager.GetUsersInRoleAsync(Constants.AdministratorsRole))
                 .DistinctBy(u => u.Id).ToList();
             ViewData["Trainer"]  = trainersEditPost;
+            ViewData["RemovalReason"] = removalReason;
             return View(trainingToUpdate);
-        }
-
-        private void UpdateAssignedTrainees(string[] selectedTrainees, Training trainingToUpdate)
-        {
-            if (selectedTrainees == null)
-            {
-                trainingToUpdate.Trainees = new List<UserTraining>();
-                return;
-            }
-
-            var selectedSet  = new HashSet<string>(selectedTrainees);
-            var assignedSet  = new HashSet<int>(trainingToUpdate.Trainees.Select(t => t.TraineeId));
-            foreach (var user in _userManager.Users)
-            {
-                if (selectedSet.Contains(user.Id.ToString()))
-                {
-                    if (!assignedSet.Contains(user.Id))
-                        trainingToUpdate.Trainees.Add(new UserTraining { TrainingId = trainingToUpdate.Id, TraineeId = user.Id });
-                }
-                else
-                {
-                    if (assignedSet.Contains(user.Id))
-                    {
-                        var toRemove = trainingToUpdate.Trainees.FirstOrDefault(t => t.TraineeId == user.Id);
-                        if (toRemove != null) trainingToUpdate.Trainees.Remove(toRemove);
-                    }
-                }
-            }
         }
 
         // GET: Trainings/Delete/5
@@ -420,95 +444,6 @@ namespace OpenQMS.Controllers
             _context.Training.Update(training);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        // POST: Trainings/Complete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
-        public async Task<IActionResult> Complete(int id, string InputEmail, string InputPassword, string? CompletionNotes)
-        {
-            var training = await _context.Training.FirstOrDefaultAsync(x => x.Id == id);
-            if (training == null) return NotFound();
-
-            if (training.Status != Training.TrainingStatus.Scheduled)
-            {
-                TempData["WorkflowError"] = this.T("Training is not in Scheduled status.");
-                return RedirectToAction(nameof(Details), new { id });
-            }
-
-            if (string.IsNullOrWhiteSpace(CompletionNotes))
-            {
-                TempData["WorkflowError"] = this.T("Competency Verification Notes are required.");
-                return RedirectToAction(nameof(Details), new { id });
-            }
-
-            // 21 CFR Part 11 §11.100(a): signature must be from the currently logged-in user
-            var currentUser = await _userManager.GetUserAsync(User);
-            if (currentUser == null || !string.Equals(currentUser.Email, InputEmail, StringComparison.OrdinalIgnoreCase))
-            {
-                TempData["WorkflowError"] = this.T("Electronic signature must use your own credentials.");
-                return RedirectToAction(nameof(Details), new { id });
-            }
-            if (_passwordHasher.VerifyHashedPassword(currentUser, currentUser.PasswordHash ?? string.Empty, InputPassword) != PasswordVerificationResult.Success)
-            {
-                TempData["WorkflowError"] = this.T("Email or password is incorrect.");
-                return RedirectToAction(nameof(Details), new { id });
-            }
-
-            // Enforce that all trainees have completed required steps before closing out
-            var utRows = await _context.UserTraining
-                .Include(ut => ut.Trainee)
-                .Where(ut => ut.TrainingId == id)
-                .OrderByDescending(ut => ut.Id)
-                .ToListAsync();
-
-            var latestPerTrainee = utRows
-                .GroupBy(ut => ut.TraineeId)
-                .Select(g => g.First())
-                .ToList();
-
-            if (latestPerTrainee.Any())
-            {
-                var notAcknowledged = latestPerTrainee
-                    .Where(ut => ut.ReadAcknowledgedOn == null)
-                    .Select(ut => ut.Trainee?.UserName ?? "unknown")
-                    .ToList();
-
-                if (notAcknowledged.Any())
-                {
-                    TempData["WorkflowError"] = this.T("Cannot complete: the following trainee(s) have not yet acknowledged reading the document: {0}.", string.Join(", ", notAcknowledged));
-                    return RedirectToAction(nameof(Details), new { id });
-                }
-
-                var notCompleted = latestPerTrainee
-                    .Where(ut => ut.Status != UserTrainingStatus.Completed)
-                    .Select(ut => ut.Trainee?.UserName ?? "unknown")
-                    .ToList();
-
-                if (notCompleted.Any())
-                {
-                    var reason = training.TrainingType == TrainingType.CompetencyAssessment
-                        ? "competency assessment has not been trainer-verified as passed"
-                        : "acknowledgement is not yet fully recorded";
-                    TempData["WorkflowError"] = this.T("Cannot complete: the following trainee(s) have outstanding requirements ({0}): {1}.", reason, string.Join(", ", notCompleted));
-                    return RedirectToAction(nameof(Details), new { id });
-                }
-            }
-
-            training.Status          = Training.TrainingStatus.Completed;
-            training.CompletedBy     = currentUser.Id;
-            training.CompletedOn     = DateTime.UtcNow;
-            training.CompletionNotes = CompletionNotes.Trim();
-            var _trainSets = await _context.SystemSettings.FindAsync(1) ?? new OpenQMS.Models.SystemSettings();
-            training.RetainUntil = training.CompletedOn.Value.AddYears(_trainSets.TrainingRetentionYears);
-            AddAuditLog(training.Id, "Completed", "Scheduled", "Completed",
-                $"Completed by: {currentUser.UserName}; Notes: {CompletionNotes.Trim()}");
-            await _issuedDocs.SyncTrainingAsync(training.Id, currentUser.UserName, HttpContext);
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = this.T("Training {0} competency verified and marked as Completed.", training.TrainingId);
-            return RedirectToAction(nameof(Details), new { id });
         }
 
         // GET: Trainings/ExportRegister
@@ -628,7 +563,7 @@ namespace OpenQMS.Controllers
 
         // POST: Trainings/Cancel
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,RegulatoryManager,Trainer,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,RegulatoryManager,Trainer,AuthorisedPerson"   /* not Administrator: a technical role (1.4.0) */)]
         public async Task<IActionResult> Cancel(int id, string email, string pwd, string reason)
         {
             var training = await _context.Training.FindAsync(id);
@@ -862,7 +797,7 @@ namespace OpenQMS.Controllers
         // POST: Trainings/VerifyCompetency
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,Trainer")]
+        [Authorize(Roles = "QualityManager,Trainer")]
         public async Task<IActionResult> VerifyCompetency(int userTrainingId, bool passed, string? Notes, string InputEmail, string InputPassword)
         {
             var row = await _context.UserTraining
@@ -883,6 +818,13 @@ namespace OpenQMS.Controllers
                 _passwordHasher.VerifyHashedPassword(currentUser, currentUser.PasswordHash ?? string.Empty, InputPassword) != PasswordVerificationResult.Success)
             {
                 TempData["WorkflowError"] = this.T("Invalid email or password.");
+                return RedirectToAction(nameof(Details), new { id = row.TrainingId });
+            }
+
+            // Nobody verifies their own competency (always, whatever the four-eyes setting)
+            if (row.TraineeId == currentUser.Id)
+            {
+                TempData["WorkflowError"] = this.T("You cannot verify your own competency: another Trainer or Quality Manager must do it.");
                 return RedirectToAction(nameof(Details), new { id = row.TrainingId });
             }
 
@@ -911,7 +853,8 @@ namespace OpenQMS.Controllers
                 {
                     TraineeId  = row.TraineeId,
                     TrainingId = row.TrainingId,
-                    Status     = UserTrainingStatus.Scheduled
+                    Status     = UserTrainingStatus.Scheduled,
+                    AssignedViaRole = row.AssignedViaRole   // the new attempt belongs to the same role as the failed one
                 };
                 _context.UserTraining.Add(newAttempt);
             }
@@ -955,8 +898,8 @@ namespace OpenQMS.Controllers
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null) return Forbid();
 
-            bool isManagerOrTrainer = User.IsInRole(Constants.AdministratorsRole)
-                                   || User.IsInRole(Constants.QualityManagerRole)
+            // Uploading evidence is GMP work: not the Administrator (a technical role)
+            bool isManagerOrTrainer = User.IsInRole(Constants.QualityManagerRole)
                                    || User.IsInRole(Constants.TrainerRole)
                                    || User.IsInRole(Constants.AuthorisedPersonRole);
             bool isOwnRecord = currentUser.Id == row.TraineeId;
@@ -1090,7 +1033,8 @@ namespace OpenQMS.Controllers
             if (overdueOnly)
                 query = query.Where(ut => ut.Training != null && ut.Training.DueDate.HasValue
                                         && ut.Training.DueDate.Value.Date < SiteTime.Today
-                                        && ut.Status != UserTrainingStatus.Completed);
+                                        && ut.Status != UserTrainingStatus.Completed
+                                        && ut.Status != UserTrainingStatus.Cancelled && ut.Status != UserTrainingStatus.Failed);
 
             var rows = await query.OrderByDescending(ut => ut.Id).Take(500).ToListAsync();
 
@@ -1109,44 +1053,9 @@ namespace OpenQMS.Controllers
             return View(rows);
         }
 
-        // Recalculate Training aggregate status based on latest UserTraining row per trainee
-        private async Task RecalculateTrainingStatus(Training training, int? completedById = null)
-        {
-            var allRows = await _context.UserTraining
-                .Where(ut => ut.TrainingId == training.Id)
-                .OrderByDescending(ut => ut.Id)
-                .ToListAsync();
-
-            var latestPerTrainee = allRows
-                .GroupBy(ut => ut.TraineeId)
-                .Select(g => g.First())
-                .ToList();
-
-            Training.TrainingStatus newStatus;
-            if (latestPerTrainee.Count == 0)
-                newStatus = Training.TrainingStatus.Completed;
-            else if (latestPerTrainee.All(r => r.Status == UserTrainingStatus.Completed))
-                newStatus = Training.TrainingStatus.Completed;
-            else if (latestPerTrainee.All(r => r.Status == UserTrainingStatus.Completed
-                                            || r.Status == UserTrainingStatus.PendingTrainerConfirmation))
-                newStatus = Training.TrainingStatus.PendingTrainerConfirmation;
-            else if (latestPerTrainee.All(r => r.Status == UserTrainingStatus.Scheduled))
-                newStatus = Training.TrainingStatus.Scheduled;
-            else
-                newStatus = Training.TrainingStatus.InProgress;
-
-            if (training.Status != Training.TrainingStatus.Cancelled)
-            {
-                training.Status = newStatus;
-                // Capture completion metadata when auto-completing so the Overview tab is never blank
-                if (newStatus == Training.TrainingStatus.Completed && training.CompletedOn == null)
-                {
-                    training.CompletedOn = DateTime.UtcNow;
-                    training.CompletedBy = completedById; // null = system/auto; trainer id when CA verifier triggers it
-                }
-            }
-            _context.Training.Update(training);
-        }
+        // Recalculate Training aggregate status based on latest UserTraining row per trainee (shared with role changes)
+        private Task RecalculateTrainingStatus(Training training, int? completedById = null) =>
+            _docWorkflow.RecalculateTrainingStatusAsync(training, completedById);
 
         private void AddAuditLog(int parentId, string action, string? fromStatus, string? toStatus, string? notes = null)
         {

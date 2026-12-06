@@ -89,7 +89,7 @@ sa = login(AP)
 home = get(sa, "/").text
 check("Release: in the AP's My Tasks", f"/Release/Details/{rel}" in home)
 reg = soup_of(sa, "/Release")
-check("Release: register shows Assigned to", "Assigned to" in reg.get_text() and "Ar AuthorisedPerson" in reg.get_text())
+check("Release: register shows Assigned to", has(reg.get_text(), "Assigned to") and "Ar AuthorisedPerson" in reg.get_text())
 
 # ── Adverse events ──────────────────────────────────────────────────────────────────────────────────
 num = f"AE-AR-{run}"

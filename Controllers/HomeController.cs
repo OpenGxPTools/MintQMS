@@ -91,7 +91,7 @@ namespace OpenQMS.Controllers
             }
 
             // Regulatory items outside the workflow rules stay in "Available Tasks" for Regulatory Managers.
-            var isRM = User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.AdministratorsRole);
+            var isRM = User.IsInRole(Constants.RegulatoryManagerRole);   // the Administrator takes no regulatory work
             vm.IsRegulatoryManager = isRM;
 
             if (isRM)
@@ -364,10 +364,16 @@ namespace OpenQMS.Controllers
                     Date = a.ScheduledOn
                 }).ToList();
 
+            // Drafts and documents under review: everyone sees their own; Quality Managers, Authorised Persons and the
+            // Administrator see all (the same rule as the Document Register) — no link to a document the person cannot open
+            var seesAllDocs = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)
+                              || User.IsInRole(Constants.AdministratorsRole);
+            var myName = User.Identity?.Name;
             vm.RecentDocuments = (await _context.AppDocument
                 .Where(d => !d.IsDeleted
                          && (d.Status == AppDocument.DocumentStatus.Draft
-                          || d.Status == AppDocument.DocumentStatus.UnderReview))
+                          || d.Status == AppDocument.DocumentStatus.UnderReview)
+                         && (seesAllDocs || d.AuthoredBy == myName))
                 .OrderByDescending(d => d.AuthoredOn)
                 .Take(5).ToListAsync())
                 .Select(d => new HomeActivityItem
@@ -383,8 +389,15 @@ namespace OpenQMS.Controllers
                     Date = d.AuthoredOn
                 }).ToList();
 
+            // Scheduled trainings: people who see every training (as in the Training Register) see all; others see the
+            // ones they are a trainee in (they can open only those)
+            var seesAllTrainings = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole)
+                                   || User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.TrainerRole)
+                                   || User.IsInRole(Constants.AuthorisedPersonRole) || User.IsInRole(Constants.AuditorRole);
+            var myId = currentUser?.Id;
             vm.RecentTrainings = (await _context.Training
-                .Where(t => !t.IsDeleted && t.Status == Training.TrainingStatus.Scheduled)
+                .Where(t => !t.IsDeleted && t.Status == Training.TrainingStatus.Scheduled
+                         && (seesAllTrainings || t.Trainees.Any(ut => ut.TraineeId == myId && ut.Status != OpenQMS.Models.Navigation.UserTrainingStatus.Cancelled)))
                 .OrderBy(t => t.DueDate)
                 .Take(5).ToListAsync())
                 .Select(t => new HomeActivityItem

@@ -18,10 +18,22 @@
     string? currentUserName = User.Identity?.Name;
 
     int traineeCount = Model.Trainees?.Count ?? 0;
-    bool isManagerOrAdmin = User.IsInRole(Constants.AdministratorsRole) ||
-                            User.IsInRole(Constants.QualityManagerRole) ||
-                            User.IsInRole(Constants.RegulatoryManagerRole) ||
-                            User.IsInRole(Constants.TrainerRole);
+    // Who runs trainings (edit, cancel, upload evidence) — the same roles as the controller; not the Administrator
+    bool canManage = User.IsInRole(Constants.QualityManagerRole) ||
+                     User.IsInRole(Constants.RegulatoryManagerRole) ||
+                     User.IsInRole(Constants.TrainerRole) ||
+                     User.IsInRole(Constants.AuthorisedPersonRole);
+    // Reading the completion record (export) stays open to the Administrator, as in the controller
+    bool canExport = canManage || User.IsInRole(Constants.AdministratorsRole);
+    // A training completes by itself when its last trainee completes (there is no separate completion step).
+    // Verifying competency is a GMP decision: not for the Administrator (a technical role).
+    // Re-opened by the Administrator with every trainee already completed: saving it (Edit) completes it again
+    var latestRows = (Model.Trainees ?? new List<OpenQMS.Models.Navigation.UserTraining>())
+        .GroupBy(t => t.TraineeId).Select(g => g.OrderByDescending(t => t.Id).First())
+        .Where(t => t.Status != UserTrainingStatus.Cancelled).ToList();
+    bool reopenedAllDone = Model.Status == Training.TrainingStatus.Scheduled && latestRows.Count > 0
+                           && latestRows.All(t => t.Status == UserTrainingStatus.Completed);
+    bool canVerify = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.TrainerRole);
     bool isTrainingLocked = Model.Status == Training.TrainingStatus.Completed
                          || Model.Status == Training.TrainingStatus.Cancelled;
 }
@@ -50,14 +62,15 @@
     </div>
 }
 
-@if (isManagerOrAdmin && Model.Status == Training.TrainingStatus.Scheduled)
+@if (canManage && Model.Status == Training.TrainingStatus.Scheduled)
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
         <div class="card-body d-flex gap-2 flex-wrap">
-            <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#completeModal">
-                <i class="fas fa-check-circle me-1"></i>@L["Mark as Completed"]
-            </button>
+            @if (reopenedAllDone)
+            {
+                <div class="small text-muted" id="reopenedNotice">@L["Every trainee has completed this re-opened training. Make the correction with Edit and save: it then completes again."]</div>
+            }
             <button class="btn btn-outline-danger btn-sm ms-auto" data-bs-toggle="modal" data-bs-target="#cancelModal">
                 <i class="fas fa-ban me-1"></i>@L["Cancel Training"]
             </button>
@@ -191,7 +204,7 @@
         </div>
 
         <div class="mt-3 d-flex gap-2">
-            @if (isManagerOrAdmin)
+            @if (canExport)
             {
                 <a asp-action="ExportTrainingAttendance" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm">
                     <i class="fas fa-file-pdf me-1"></i>@L["Completion Record"]
@@ -232,7 +245,7 @@
                         <th>@(isCA ? L["Verified On"] : L["Acknowledged On"])</th>
                         @if (isCA) { <th>@L["Notes"]</th> }
                         <th>@L["Attachments"]</th>
-                        @if (isManagerOrAdmin && isCA) { <th>@L["Actions"]</th> }
+                        @if (canVerify && isCA) { <th>@L["Actions"]</th> }
                     </tr>
                 </thead>
                 <tbody>
@@ -253,6 +266,10 @@
                             <td>
                                 <strong>@(ut.Trainee.UserName)</strong><br />
                                 <small class="text-muted">@ut.Trainee.Email</small>
+                                @if ((ViewBag.RolesOf as Dictionary<int, List<string>>)?.TryGetValue(ut.TraineeId, out var trRoles) == true && trRoles.Count > 0)
+                                {
+                                    <br /><small class="trainee-roles">@string.Join(", ", trRoles.Select(r => L.Role(r)))</small>
+                                }
                             </td>
                             <td><span class="badge @utBadge">@L.Enum(ut.Status)</span></td>
                             @if (isCA)
@@ -289,7 +306,7 @@
                                         }
                                     </ul>
                                 }
-                                @if (!isTrainingLocked && (isManagerOrAdmin || ut.Trainee.UserName == currentUserName))
+                                @if (!isTrainingLocked && (canManage || ut.Trainee.UserName == currentUserName))
                                 {
                                     <button class="btn btn-outline-secondary btn-sm upload-btn"
                                             data-bs-toggle="modal" data-bs-target="#uploadModal"
@@ -302,10 +319,14 @@
                                     <span class="text-muted">—</span>
                                 }
                             </td>
-                            @if (isManagerOrAdmin && isCA)
+                            @if (canVerify && isCA)
                             {
                                 <td>
-                                    @if (ut.Status == UserTrainingStatus.PendingTrainerConfirmation)
+                                    @if (ut.Status == UserTrainingStatus.PendingTrainerConfirmation && ut.Trainee.UserName == currentUserName)
+                                    {
+                                        <span class="small text-muted">@L["Another trainer verifies your competency"]</span>
+                                    }
+                                    else if (ut.Status == UserTrainingStatus.PendingTrainerConfirmation)
                                     {
                                         <button class="btn btn-success btn-sm me-1"
                                                 data-bs-toggle="modal" data-bs-target="#verifyModal"
@@ -347,55 +368,12 @@
 </div>
 
 <div class="mt-3 d-flex gap-3">
-    @if (isManagerOrAdmin && Model.Status != Training.TrainingStatus.Completed)
+    @if (canManage && !isTrainingLocked)   @* Edit refuses Completed and Cancelled trainings *@
     {
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="fas fa-edit me-1"></i>@L["Edit"]</a>
     }
     <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>@L["Back to List"]</a>
 </div>
-
-<!-- Complete Modal -->
-@if (isManagerOrAdmin && Model.Status == Training.TrainingStatus.Scheduled)
-{
-    <div class="modal fade" id="completeModal" tabindex="-1" aria-labelledby="completeModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form method="post" asp-action="Complete" asp-route-id="@Model.Id" novalidate>
-                    @Html.AntiForgeryToken()
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title" id="completeModalLabel">@L["Mark Training as Completed"]</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>@H["You are marking <strong>{0} — {1}</strong> as Completed.", Model.TrainingId, Model.Name]</p>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">@L["Completion Notes"] <span class="text-danger">*</span></label>
-                            <textarea name="CompletionNotes" class="form-control" rows="4" required
-                                      placeholder="@L["Describe the training conducted, outcomes, and any relevant observations…"]"></textarea>
-                            <div class="invalid-feedback">@L["Completion Notes are required."]</div>
-                        </div>
-                        <hr />
-                        <p class="text-muted small mb-2">@L["Enter your credentials to sign this action."]</p>
-                        <div class="mb-3">
-                            <label class="form-label">@L["Email"] <span class="text-danger">*</span></label>
-                            <input type="email" name="InputEmail" class="form-control" required autocomplete="email" />
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">@L["Password"] <span class="text-danger">*</span></label>
-                            <input type="password" name="InputPassword" class="form-control" required autocomplete="current-password" />
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success" id="completeSubmitBtn">
-                            <i class="fas fa-check-circle me-1"></i>@L["Confirm Completion"]
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-}
 
 @if (User.IsInRole(Constants.AdministratorsRole) && Model.Status == Training.TrainingStatus.Completed)
 {
@@ -442,7 +420,7 @@
 }
 
 @* Verify Competency Modal *@
-@if (isManagerOrAdmin && isCA)
+@if (canVerify && isCA)
 {
     <div class="modal fade" id="verifyModal" tabindex="-1">
         <div class="modal-dialog">
@@ -484,7 +462,7 @@
 }
 
 @* Cancel Modal *@
-@if (isManagerOrAdmin && Model.Status == Training.TrainingStatus.Scheduled)
+@if (canManage && Model.Status == Training.TrainingStatus.Scheduled)
 {
     <div class="modal fade" id="cancelModal" tabindex="-1">
         <div class="modal-dialog">
@@ -602,22 +580,5 @@ if (uploadModal) {
     });
 }
 
-var completeModal = document.getElementById('completeModal');
-if (completeModal) {
-    completeModal.addEventListener('hidden.bs.modal', function () {
-        this.querySelector('form').reset();
-        this.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
-    });
-    completeModal.querySelector('#completeSubmitBtn')?.addEventListener('click', function (e) {
-        var form  = completeModal.querySelector('form');
-        var notes = form.querySelector('[name="CompletionNotes"]');
-        if (!notes.value.trim()) {
-            notes.classList.add('is-invalid');
-            e.preventDefault();
-        } else {
-            notes.classList.remove('is-invalid');
-        }
-    });
-}
 </script>
 }

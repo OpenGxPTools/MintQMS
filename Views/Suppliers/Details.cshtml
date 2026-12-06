@@ -136,7 +136,7 @@
 
 <!-- Workflow Action Card -->
 @{
-    bool canApprove     = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
+    bool canApprove     = User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
     bool canAssess      = canApprove || User.IsInRole("QualityUser");
     // GMP decisions (approve, qualify, suspend, cancel): Quality Manager / Authorised Person, not the Administrator
     bool canDecide      = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Suppliers", "Approve");
@@ -155,7 +155,7 @@
             {
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#startAssessmentModal">@L["Submit Assessment"]</button>
             }
-            @if (isSuspended && canApprove)
+            @if (isSuspended && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Suppliers", "Reactivate"))
             {
                 <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#reactivateModal">@L["Reactivate"]</button>
             }
@@ -402,7 +402,7 @@
                                     <td class="text-end">
                                         @if (isPending && canManageAddresses)
                                         {
-                                            <form asp-action="DeleteAddress" method="post" class="d-inline"
+                                            <form mint-only-if-allowed asp-action="DeleteAddress" method="post" class="d-inline"
                                                   data-confirm="@L["Remove this address?"]" onsubmit="return confirm(this.dataset.confirm);">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@addr.Id" />
@@ -424,7 +424,7 @@
             @if (isPending && canManageAddresses)
             {
             <div class="card-footer">
-                <form asp-action="AddAddress" method="post">
+                <form mint-only-if-allowed asp-action="AddAddress" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="supplierId" value="@Model.Id" />
                     <div class="row g-2">

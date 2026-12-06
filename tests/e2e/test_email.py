@@ -96,9 +96,10 @@ check("assigning queues one e-mail", len(rows) == 1 and rows[0]["Status"] == "Pe
 mail = rows[0] if rows else {"Subject": "", "HtmlBody": ""}
 num = row(m["table"], dev)["DeviationId"]
 body = mail["HtmlBody"]
-check("e-mail: record type and number, the task", num in mail["Subject"] and "Deviations" in mail["Subject"]
-      and "Evaluate" in mail["Subject"] and "Evaluate" in body, mail["Subject"])
-check("e-mail: due date, who assigned it, the note", "24 Dec 2026" in body and "Elsa Manager" in body and "see batch 7" in body)
+check("e-mail: record type and number, the task", num in mail["Subject"] and has(mail["Subject"], "Deviations")
+      and has(mail["Subject"], "Evaluate") and has(body, "Evaluate"), mail["Subject"])
+check("e-mail: due date, who assigned it, the note", any(f"24 {m} 2026" in body for m in ("Dec", "dic", "dic.", "dez", "dez."))   # en / es / pt-BR month forms
+      and "Elsa Manager" in body and "see batch 7" in body)
 check("e-mail: link to the record", f"http://localhost:5099/Deviations/Details/{dev}" in body)
 check("e-mail: no record content (title, description)", "SECRET-TITLE" not in body + mail["Subject"] and "SECRET-DESCRIPTION" not in body)
 dev2 = new_dev()

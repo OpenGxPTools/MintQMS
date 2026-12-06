@@ -27,6 +27,7 @@ OTHER = "someone-else@e2e.local"
 for u in (X, Y):
     ensure_user(u, ["QualityManager"], "FourEyes", u[3])
 WORDS = [w.lower() for w in any_language("Four-eyes rule")]
+from html import unescape as _h_unescape
 
 
 def as_user(email):
@@ -200,7 +201,7 @@ r = get(s, f"/AppDocuments/Approve/{doc}", allow_redirects=False)
 check("document author: the approval form is not shown (back to the document)",
       r.status_code in (301, 302) and f"/AppDocuments/Details/{doc}" in r.headers.get("Location", ""), r.status_code)
 page = get(s, f"/AppDocuments/Details/{doc}").text
-check("document author: the page says why", any(w in page.lower() for w in WORDS))
+check("document author: the page says why", any(w in _h_unescape(page).lower() for w in WORDS))
 s = as_user(Y)
 check("another approver opens the approval form", get(s, f"/AppDocuments/Approve/{doc}").status_code == 200)
 
@@ -237,7 +238,7 @@ check("the change is in the settings audit trail",
       len(log) == before + 1 and log[-1]["OldValue"] == "True" and log[-1]["NewValue"] == "False" and log[-1]["ChangedBy"],
       log[-1:] )
 html = get(s, "/Settings").text
-check("with the rule off, the page shows the GMP note", any(w.lower() in html.lower() for w in any_language("GMP note: with the four-eyes rule off, one person can do and approve the same work.")))
+check("with the rule off, the page shows the GMP note", any(w.lower() in _h_unescape(html).lower() for w in any_language("GMP note: with the four-eyes rule off, one person can do and approve the same work.")))
 four_eyes(True)
 s = as_user(X)
 r = post_form(s, "/Settings/Save", "/Settings", {**fields, "EnforceFourEyes": "false"})

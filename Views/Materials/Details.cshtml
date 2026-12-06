@@ -1,4 +1,5 @@
 @model OpenQMS.Models.Material
+@{ var canWriteRef = User.IsInRole(OpenQMS.Authorization.Constants.QualityUserRole) || User.IsInRole(OpenQMS.Authorization.Constants.QualityManagerRole); /* as the controller: Create/Edit */ }
 
 @{
     ViewData["Title"] = L["Material Details"].Value;
@@ -45,7 +46,7 @@
 }
 
 @if (Model.Status == OpenQMS.Models.Material.MaterialStatus.Draft
-     && (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
+     && (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
@@ -59,7 +60,7 @@
         </div>
     </div>
 }
-@if ((User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) && Model.Status == OpenQMS.Models.Material.MaterialStatus.UnderReview)
+@if ((User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)) && Model.Status == OpenQMS.Models.Material.MaterialStatus.UnderReview)
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
@@ -312,7 +313,7 @@
 </div>
 
 <div class="mt-3 d-flex gap-3">
-    @if (!isLocked && Model.Status != OpenQMS.Models.Material.MaterialStatus.UnderReview)
+    @if (canWriteRef && !isLocked && Model.Status != OpenQMS.Models.Material.MaterialStatus.UnderReview)
     {
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="fas fa-edit me-1"></i>@L["Edit"]</a>
     }

@@ -16,6 +16,8 @@ exec_sql("update SystemSettings set EnforceFourEyesPV=0")   # likewise in pharma
 
 def says(text, english):
     """The page text holds this message in the site's language (English or a translation)."""
+    import html as _h
+    text = _h.unescape(text)   # Razor writes accented letters as entities
     return any(t.split("{")[0].strip()[:40] in text for t in any_language(english))
 
 

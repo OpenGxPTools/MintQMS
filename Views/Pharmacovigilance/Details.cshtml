@@ -322,7 +322,7 @@
                         <strong><i class="fas fa-paper-plane me-1"></i>@L["Log Authority Submission"]</strong>
                     </div>
                     <div class="card-body">
-                        <form method="post" asp-action="LogTGASubmission" asp-route-id="@Model.Id">
+                        <form mint-only-if-allowed method="post" asp-action="LogTGASubmission" asp-route-id="@Model.Id">
                             @Html.AntiForgeryToken()
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-3">
@@ -373,7 +373,7 @@
             <div class="card mb-3">
                 <div class="card-header bg-light"><strong><i class="fas fa-upload me-1"></i>@L["Upload Document"]</strong></div>
                 <div class="card-body">
-                    <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+                    <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                         <input type="hidden" name="aeId" value="@Model.Id" />
                         <div class="row g-2 align-items-end">
                             <div class="col-md-4">
@@ -443,7 +443,7 @@
                                     <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>@L["Download"]</a>
                                     @if (!Model.IsLocked)
                                     {
-                                        <form asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
+                                        <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline ms-1" data-delete-reason="attachment">
                                             <input type="hidden" name="id" value="@att.Id" />
                                             <input type="hidden" name="aeId" value="@Model.Id" />
                                             <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i>@L["Delete"]</button>
@@ -605,7 +605,7 @@
         <div class="card-header bg-info text-white"><strong>@L["Create Follow-up Report"]</strong></div>
         <div class="card-body">
             <p class="text-muted small">@L["Creates a new AE record linked to this case with suffix /F1, /F2, etc."]</p>
-            <form method="post" asp-action="CreateFollowUp" asp-route-id="@Model.Id">
+            <form mint-only-if-allowed method="post" asp-action="CreateFollowUp" asp-route-id="@Model.Id">
                 <div class="row g-2">
                     <div class="col-md-4"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
                     <div class="col-md-4"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
@@ -626,7 +626,7 @@
         <strong><i class="fas fa-comment-medical me-1"></i>@L["Linked Complaint"]</strong>
         @if (Model.LinkedComplaint != null && canEditLinks)
         {
-            <form asp-action="UnlinkComplaint" method="post" class="d-inline"
+            <form mint-only-if-allowed asp-action="UnlinkComplaint" method="post" class="d-inline"
                   data-confirm="@L["Remove the link to complaint {0}?", Model.LinkedComplaint.ComplaintId]" onsubmit="return confirm(this.dataset.confirm);">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="aeId" value="@Model.Id" />
@@ -657,7 +657,7 @@
 {
     <div class="modal fade" id="linkComplaintModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
-            <form asp-action="LinkComplaint" method="post">
+            <form mint-only-if-allowed asp-action="LinkComplaint" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="aeId" value="@Model.Id" />
                 <div class="modal-header bg-info text-white">
@@ -744,7 +744,7 @@
 
 <!-- Delete (void) -->
 @if (Model.Status == AdverseEvent.AEStatus.Draft
-     && (User.IsInRole("Administrator") || User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser")))
+     && (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser")))
 {
     <details class="mt-3">
         <summary class="text-danger" style="cursor:pointer">@L["Void this record"]</summary>

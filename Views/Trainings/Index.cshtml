@@ -1,7 +1,12 @@
 @model IEnumerable<OpenQMS.Models.Training>
 @using OpenQMS.Authorization
+@using OpenQMS.Models.Navigation
 @{
     var policyDocs = ViewBag.PolicyDocs as Dictionary<int, OpenQMS.Models.AppDocument> ?? new();
+    var showTrainees = ViewBag.ShowTrainees as bool? ?? false;   // people who see every training; others see only their own trainings
+    // Who runs trainings (create, edit) — the same roles as the controller; not the Administrator (a technical role)
+    bool canManage = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.RegulatoryManagerRole)
+                     || User.IsInRole(Constants.TrainerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
 }
 
 @{
@@ -18,7 +23,7 @@
                         $('.status-filter').removeClass('active');
                         $(this).addClass('active');
                         var val = $(this).data('status');
-                        table.column(8).search(val ? '^' + val + '$' : '', true, false).draw();
+                        table.column(9).search(val ? '^' + val + '$' : '', true, false).draw();
                     });
                     $('.status-filter[data-status=""]').addClass('active');
                 },
@@ -29,6 +34,7 @@
                     null,  // Date
                     { visible: false }, // Source Document
                     { visible: false }, // Trainer
+                    null,  // Trainees (searchable: type a person's name)
                     null,  // Due Date
                     null,  // Completed On
                     null,  // Status
@@ -52,12 +58,15 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">@L["Trainings"]</h4>
-    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.TrainerRole))
+    @if (canManage || User.IsInRole(Constants.AdministratorsRole))
     {
         <div class="d-flex gap-2">
             <a asp-action="ExportRegister" class="btn btn-outline-success btn-sm"><i class="fas fa-file-excel me-1"></i>@L["Export Register"]</a>
             <a asp-action="Dashboard" class="btn btn-outline-secondary btn-sm"><i class="fas fa-tachometer-alt me-1"></i>@L["Dashboard"]</a>
-            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Training"]</a>
+            @if (canManage)
+            {
+                <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Training"]</a>
+            }
         </div>
     }
 </div>
@@ -85,6 +94,7 @@
             <th>@L["Date Created"]</th>
             <th>@L["Source Document"]</th>
             <th>@L["Trainer"]</th>
+            <th>@L["Trainees"]</th>
             <th>@L["Due Date"]</th>
             <th>@L["Completed On"]</th>
             <th>@L["Status"]</th>
@@ -131,6 +141,16 @@
                     else { <span class="text-muted">—</span> }
                 </td>
                 <td>@(item.TrainerEmail ?? "—")</td>
+                <td class="small trainees">
+                    @if (showTrainees)
+                    {
+                        @foreach (var ut in item.Trainees.Where(x => x.Trainee != null).OrderBy(x => x.Trainee.LastName).ThenBy(x => x.Trainee.FirstName))
+                        {
+                            <div class="@(ut.Status == UserTrainingStatus.Cancelled ? "text-muted" : "")"
+                                 title="@L.Enum(ut.Status)">@ut.Trainee.FirstName @ut.Trainee.LastName@(ut.Status == UserTrainingStatus.Cancelled ? $" ({L["Cancelled"].Value})" : "")</div>
+                        }
+                    }
+                </td>
                 <td class="@(isOverdue ? "text-danger fw-semibold" : "")">
                     @if (item.DueDate.HasValue) { @item.DueDate.Value.ToString("dd/MM/yyyy") }
                     else { <span class="text-muted">—</span> }
@@ -142,14 +162,14 @@
                 </td>
                 <td><span class="badge @badge">@L.Enum(item.Status)</span></td>
                 <td>
-                    @if ((User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.TrainerRole))
+                    @if (canManage
                          && item.Status != Training.TrainingStatus.Completed
                          && item.Status != Training.TrainingStatus.Cancelled)
                     {
                         <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">@L["Edit"]</a>
                     }
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">@L["Details"]</a>
-                    @if ((User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.TrainerRole))
+                    @if (User.IsInRole(Constants.AdministratorsRole)   /* Delete: Administrator only, at the Quality Manager's request */
                          && item.Status == Training.TrainingStatus.Scheduled)
                     {
                         <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">@L["Delete"]</a>

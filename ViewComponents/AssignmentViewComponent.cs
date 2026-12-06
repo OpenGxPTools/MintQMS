@@ -23,7 +23,7 @@ namespace OpenQMS.ViewComponents
             _users = users;
         }
 
-        public sealed record Person(int Id, string Name, string Email);
+        public sealed record Person(int Id, string Name, string Email, List<string> Roles);   // roles shown beside the name
 
         /// <summary>One step of the record's route.</summary>
         public sealed class Row
@@ -80,7 +80,8 @@ namespace OpenQMS.ViewComponents
                 return Content("");
             var state = TaskAssignmentService.StateOf(record);
             var me = await _users.GetUserAsync(HttpContext.User);
-            static Person P(AppUser u) => new(u.Id, TaskAssignmentService.DisplayName(u), u.Email ?? "");
+            var rolesOf = await PeopleRoles.OfAllAsync(HttpContext.RequestServices.GetRequiredService<OpenQMS.Data.ApplicationDbContext>());
+            Person P(AppUser u) => new(u.Id, TaskAssignmentService.DisplayName(u), u.Email ?? "", rolesOf.TryGetValue(u.Id, out var rl) ? rl : new());
             var plan = await _svc.PlanAsync(module, recordId);
 
             var next = new Dictionary<string, List<Person>>();

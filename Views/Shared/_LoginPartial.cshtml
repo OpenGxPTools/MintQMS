@@ -156,6 +156,11 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
                                 @if (Can("TrainingDashboard"))
                                 {
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Trainings" asp-action="Dashboard"><i class="bi bi-speedometer2 me-1 text-muted"></i>@L["Training Dashboard"]</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="TrainingMatrix" asp-action="Index"><i class="bi bi-grid-3x3 me-1 text-muted"></i>@L["Training Matrix"]</a></li>
+                                }
+                                @if (InAny("QualityManager", "AuthorisedPerson", "Trainer"))
+                                {
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="TrainingProposals" asp-action="Index"><i class="bi bi-person-check-fill me-1 text-muted"></i>@L["Trainings to confirm"]</a></li>
                                 }
                                 <li><hr class="dropdown-divider" /></li>
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Trainings" asp-action="MyTraining"><i class="bi bi-person-check me-1"></i>@L["My Training"]</a></li>

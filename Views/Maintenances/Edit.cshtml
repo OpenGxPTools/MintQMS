@@ -243,7 +243,7 @@
                 <div class="card-body">
                     <div class="col-12">
                         <label asp-for="ReviewComments" class="form-label"></label>
-                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole))
+                        @if (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole))
                         {
                             <textarea asp-for="ReviewComments" class="form-control" rows="3"></textarea>
                         }

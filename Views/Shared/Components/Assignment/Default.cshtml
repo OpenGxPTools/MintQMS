@@ -129,7 +129,7 @@
                                             <option value="0">@L["No one — anyone allowed can do it"]</option>
                                             @foreach (var p in r.Eligible)
                                             {
-                                                <option value="@p.Id" selected="@(a?.AssignedToUserId == p.Id)">@p.Name (@p.Email)</option>
+                                                <option value="@p.Id" selected="@(a?.AssignedToUserId == p.Id)">@p.Name (@p.Email)@(p.Roles.Count > 0 ? " — " + string.Join(", ", p.Roles.Select(r => L.Role(r))) : "")</option>
                                             }
                                         </select>
                                         <div class="invalid-feedback plan-clash"></div>
@@ -184,7 +184,7 @@
         label = L["Assign the next step to (optional)"].Value,
         none = L["No one — anyone allowed can do it"].Value,
         field = AssignmentFilter.NextField,
-        actions = Model.Next.ToDictionary(kv => kv.Key, kv => kv.Value.Select(p => new { id = p.Id, name = $"{p.Name} ({p.Email})" })),
+        actions = Model.Next.ToDictionary(kv => kv.Key, kv => kv.Value.Select(p => new { id = p.Id, name = $"{p.Name} ({p.Email})" + (p.Roles.Count > 0 ? " — " + string.Join(", ", p.Roles.Select(r => L.Role(r))) : "") })),
         planned = Model.Planned,
         modal = Model.CanAssign ? modalId : null,
         assignedTo = Model.AssignedToOther,

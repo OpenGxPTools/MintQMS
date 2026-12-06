@@ -1,0 +1,77 @@
+@using OpenQMS.Services.Trainings
+@{
+    var d = (AppDocument)ViewBag.Document;
+    var roles = (List<string>)ViewBag.Roles;
+    var lines = (Dictionary<string, TrainingType>)ViewBag.Lines;
+    var descriptions = ViewBag.RoleDescriptions as Dictionary<string, string> ?? new();
+    var mayOpenRoles = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("RegulatoryManager") || User.IsInRole("Auditor");
+    var isDraft = TrainingRequirementService.IsDraft(d);
+    ViewData["Title"] = L["Training Requirements"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">@L["Training Requirements"] — @d.DocumentId @d.Title v@(d.Version.ToString("0.00"))</h4>
+    <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@d.Id" class="btn btn-outline-secondary btn-sm">@L["Back to Document"]</a>
+</div>
+<hr />
+@if (TempData["WorkflowError"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+<p class="text-muted">
+    @if (isDraft)
+    {
+        @L["Choose which roles must be trained on this document and their full training type. The table goes into force with the approval signature and is copied to each new version."]
+    }
+    else
+    {
+        @L["The change takes effect only when a Quality Manager or Authorised Person approves it with an electronic signature."]
+    }
+</p>
+
+<p class="small text-muted" id="roleHelp">
+    <i class="fas fa-info-circle me-1"></i>@L["Click ⓘ next to a role to see what that role does in MintQMS. Training needs depend on the person's work, in MintQMS and outside it."]
+    @L["Every role can write a document as its author and complete its own trainings."]
+    @if (mayOpenRoles) { <a asp-controller="AppRoles" asp-action="Index" target="_blank">@L["All role descriptions"]</a> }
+</p>
+
+<form method="post" asp-action="Edit" asp-route-id="@d.Id">
+    @Html.AntiForgeryToken()
+    <table class="table table-sm align-middle" style="max-width:640px">
+        <thead><tr><th>@L["Role"]</th><th>@L["Full training type"]</th></tr></thead>
+        <tbody>
+        @foreach (var r in roles)
+        {
+            var cur = lines.TryGetValue(r, out var t) ? (int)t : 0;
+            <tr>
+                <td>
+                    @L.Role(r)
+                    @if (descriptions.TryGetValue(r, out var desc) && !string.IsNullOrEmpty(desc))
+                    {
+                        var rid = "roleDesc-" + r;
+                        <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline role-info" data-bs-toggle="collapse" data-bs-target="#@rid"
+                                aria-expanded="false" aria-controls="@rid" title="@L["What does this role do?"]" aria-label="@L["What does this role do?"]">ⓘ</button>
+                        <div class="collapse small text-muted mt-1" id="@rid">@L.Message(desc)</div>
+                    }
+                </td>
+                <td>
+                    <select name="req[@r]" class="form-select form-select-sm" aria-label="@L.Role(r)">
+                        <option value="0" selected="@(cur == 0)">@L["Not required"]</option>
+                        <option value="1" selected="@(cur == 1)">@L["Read & Acknowledge"]</option>
+                        <option value="2" selected="@(cur == 2)">@L["Competency Assessment"]</option>
+                    </select>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (!isDraft)
+    {
+        <div class="mb-3" style="max-width:640px">
+            <label class="form-label fw-semibold">@L["Reason for the change"] <span class="text-danger">*</span></label>
+            <textarea name="reason" class="form-control" rows="3" required></textarea>
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">@(isDraft ? L["Save"] : L["Submit for Approval"])</button>
+</form>

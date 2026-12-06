@@ -34,6 +34,28 @@
             <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">@L["Save"]</button>
         </form>
     </div>
+    <div class="col-md-6">
+        <div class="card" id="myRoles">
+            <div class="card-header fw-semibold"><i class="bi bi-person-badge me-1"></i>@L["My roles"]</div>
+            <div class="card-body">
+                @if (Model.MyRoles.Count == 0)
+                {
+                    <p class="text-muted mb-2">@L["You have no role yet. Ask your Administrator if you need one."]</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-2">
+                        @foreach (var r in Model.MyRoles)
+                        {
+                            <li class="mb-2"><strong>@L.Role(r.Name)</strong>@if (!string.IsNullOrEmpty(r.Description)) {<br /><span class="small text-muted">@L.Message(r.Description)</span>}</li>
+                        }
+                    </ul>
+                }
+                <p class="small text-muted mb-1">@L["Every role can write a document as its author and complete its own trainings."]</p>
+                <p class="small text-muted mb-0">@L["Roles decide what you can see and do in MintQMS. If a role is missing or wrong, ask your Administrator."]</p>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {

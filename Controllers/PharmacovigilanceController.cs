@@ -153,7 +153,7 @@ namespace OpenQMS.Controllers
         // POST: Pharmacovigilance/LinkComplaint — associate this case with an existing complaint
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> LinkComplaint(int aeId, int complaintId)
         {
             var ae = await _context.AdverseEvent.FindAsync(aeId);
@@ -207,7 +207,7 @@ namespace OpenQMS.Controllers
         // POST: Pharmacovigilance/UnlinkComplaint — remove the complaint association
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UnlinkComplaint(int aeId)
         {
             var ae = await _context.AdverseEvent.FindAsync(aeId);
@@ -255,7 +255,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Pharmacovigilance/Create
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public IActionResult Create(int? complaintId)
         {
             ViewData["ProductId"] = new SelectList(_context.Product.Where(p => !p.IsDeleted && p.Status == Product.ProductStatus.Approved).OrderBy(p => p.Name), "Id", "Name");
@@ -299,7 +299,7 @@ namespace OpenQMS.Controllers
         // POST: Pharmacovigilance/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create(
             AdverseEvent ae,
             AEReporter reporter,
@@ -418,7 +418,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Pharmacovigilance/Edit/5
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -445,7 +445,7 @@ namespace OpenQMS.Controllers
         // POST: Pharmacovigilance/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(
             int id,
             AdverseEvent ae,
@@ -683,7 +683,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UploadAttachment(int aeId, IFormFile file, string? documentType, string? description)
         {
             if (file == null || file.Length == 0)
@@ -831,7 +831,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteAttachment(int id, int aeId, string? deletionReason)
         {
             var attachment = await _context.AEAttachment.FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted);
@@ -885,21 +885,21 @@ namespace OpenQMS.Controllers
         // POST: Submit for Medical Review (Draft → UnderMedicalReview)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> SubmitForReview(int id, string email, string pwd)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.UnderMedicalReview, null);
 
         // POST: Complete Evaluation (UnderMedicalReview → PendingApproval)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CompleteEvaluation(int id, string email, string pwd)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.PendingApproval, null);
 
         // POST: Send Back to Draft
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> SendBack(int id, string email, string pwd, string? comment)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.Draft, comment);
 
@@ -913,21 +913,21 @@ namespace OpenQMS.Controllers
         // POST: Reject back to Medical Review
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]   // a GMP decision: not the Administrator
         public async Task<IActionResult> Reject(int id, string email, string pwd, string? comment)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.UnderMedicalReview, comment);
 
         // POST: Close Case (Approved → Closed)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]   // a GMP decision: not the Administrator
         public async Task<IActionResult> CloseCase(int id, string email, string pwd)
             => await TransitionWithCredentials(id, email, pwd, AdverseEvent.AEStatus.Closed, null);
 
         // POST: Create Follow-up Report
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CreateFollowUp(int id, string email, string pwd)
         {
             // E-signature must be made with the signed-in user's own credentials
@@ -963,7 +963,7 @@ namespace OpenQMS.Controllers
         // POST: Pharmacovigilance/LogTGASubmission
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> LogTGASubmission(
             int id, string submissionDate, string? adrsRef, string? method)
         {

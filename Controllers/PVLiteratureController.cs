@@ -53,7 +53,7 @@ namespace OpenQMS.Controllers
         // POST: PVLiterature/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create(PVLiteratureSearch search)
         {
             if (!ModelState.IsValid) return View(search);
@@ -80,7 +80,7 @@ namespace OpenQMS.Controllers
         // POST: PVLiterature/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id, PVLiteratureSearch search)
         {
             if (id != search.Id) return NotFound();

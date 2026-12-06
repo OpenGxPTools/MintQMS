@@ -36,35 +36,35 @@ namespace OpenQMS.Data
             {
                 var roleManager = serviceProvider.GetService<RoleManager<AppRole>>();
 
-                // Canonical role definitions. Descriptions mirror the reviewed
-                // Role & Permissions Reference (MintQMS_RolePermissions_v2). On every
+                // Canonical role definitions: what each role does in MintQMS and what it cannot do (plain words,
+                // checked against the code; the same text is in the user guide's role table). On every
                 // startup each missing role is created, and each existing role whose
                 // description has drifted is reconciled to the canonical text below —
-                // so the Roles page always reflects the reference document.
+                // so the Roles page always shows the text below.
                 var roleDefinitions = new (string Name, string Description)[]
                 {
                     (Constants.AdministratorsRole,
-                        "Full, unrestricted access to every module, action, user, role and setting. Only role that can delete records, manage user roles, save system settings, and force-reopen closed records."),
+                        "Technical system role: manages users, their roles and system settings, and can read every module. Does no GMP work: does not create, edit, submit, send back, accept, approve, reject, close or certify records, author documents, or run trainings. Only at the Quality Manager's written request: deletes records, re-opens closed records and disposes of data."),
                     (Constants.QualityManagerRole,
-                        "Broad access across all quality modules. Can create, edit, manage and approve/reject/close records in Quality Events, Quality Assurance, Quality Operations and Release. Can view users and settings. Cannot delete records (Administrator only)."),
+                        "Senior quality approver. Raises, progresses and approves or closes quality records (deviations, complaints, CAPAs, changes, risks, audits, maintenance, suppliers, reference data); approves documents and issues or obsoletes them; approves training-requirement changes and confirms trainings; prepares batch releases for the Authorised Person; takes part in pharmacovigilance signal reviews and periodic reports. Cannot delete records."),
                     (Constants.QualityUserRole,
-                        "Can create, edit and advance workflow in Quality Events (Deviations, Complaints, CAPAs, Changes), Suppliers and Release. Cannot approve, accept or close records. Has access to Documents Dashboard and ReviewRegister."),
+                        "Quality staff. Raises and progresses quality records (deviations, complaints, CAPAs, changes, risks, maintenance work, suppliers, reference data), raises audits and prepares batch releases. Cannot approve, accept or close quality records."),
                     (Constants.RegulatoryManagerRole,
-                        "Full management of Regulatory Intelligence, Licences & Certifications, and all PV sub-modules. Can approve and close regulatory records. Can create and manage Training records. Can view Settings, Users and Roles. No access to Quality Event, Maintenance or Release workflows."),
+                        "Senior regulatory role. Manages regulatory intelligence, licences and certifications (including issuing, suspending and withdrawing them) and pharmacovigilance (adverse events, literature, signals, periodic reports), including approving adverse-event cases; manages training records; raises risks. Views quality records and suppliers; no access to maintenance."),
                     (Constants.RegulatoryUserRole,
-                        "Can create and edit records in Regulatory Intelligence, Licences & Certifications, and Pharmacovigilance. Can submit PV cases for review but cannot approve. No access to quality event workflows, Maintenances, Release or most quality-only modules."),
+                        "Regulatory and pharmacovigilance staff. Works on regulatory intelligence and pharmacovigilance records (adverse events, literature, signals, periodic reports), including approving adverse-event cases; raises risks. Views licences and certifications but cannot issue, suspend or withdraw them. Views quality records and suppliers; no access to maintenance."),
                     (Constants.AuthorisedPersonRole,
-                        "Legally defined batch release sign-off role (PIC/S Annex 16). Sole authority to certify and reject batch releases and issue release certificates. Participates in Quality Event workflows (create, edit, approve). Cannot author or approve documents. Cannot access Regulatory or PV modules."),
+                        "The person legally responsible for certifying batches for release under the applicable GMP rules (called, for example, Authorised Person or Qualified Person, depending on the country). The only role that certifies or rejects batches and issues release certificates. Also a senior quality approver with the same approval rights as a Quality Manager for quality records (except approving audits), documents, suppliers, reference data and training."),
                     (Constants.AuditorRole,
-                        "Access to Quality Events, Risks (create/edit/submit), Quality Operations, Release (view), Audits (create/manage up to UnderReview — cannot approve/close), Training Dashboard (view), Settings (view), User/Role/Login Audit (view). Can create and edit CAPAs to support audit findings."),
+                        "Plans and conducts audits up to Under Review, and raises and edits CAPAs and risks from findings. Views quality, regulatory and training records, reports and settings. Cannot approve or close audits or any other record."),
                     (Constants.TrainerRole,
-                        "Can create, assign, edit and complete Training records. Has view access to Maintenances and Release. Cannot access quality event workflows, approval steps or regulatory modules."),
+                        "Manages training: creates and assigns trainings, verifies competency, prepares training requirements and proposed trainings, asks for retraining, and uses the Training Matrix. A Quality Manager or Authorised Person approves requirement changes and confirms trainings. Takes no approval steps on other records."),
                     (Constants.ReadOnlyRole,
-                        "View-only access to registers, dashboards and record details across accessible modules. Cannot create, edit, submit, upload, delete or approve anything. Intended for internal auditors (view-only), authorised non-QA personnel or observers."),
+                        "Views registers, dashboards and records in the modules it can open. Cannot create, change, submit, upload, approve or delete anything."),
                     (Constants.OperationsUserRole,
-                        "Can create Deviations, Complaints, CAPAs, Changes, Suppliers. Can create/edit Suppliers and addresses. Can create and perform Maintenance tasks (StartWork, CompleteWork). Can create and edit draft Release records. Cannot approve or advance quality/release workflows. No access to Regulatory, Risks, Audits, Reports or Settings."),
+                        "Operations and shop-floor staff. Raises deviations, complaints, CAPAs and changes; performs and records maintenance work; enters draft batch-release records; manages supplier details. Cannot approve anything, or move deviations, complaints, CAPAs, changes or batch releases forward. No access to regulatory modules, risks, audits, reports or settings."),
                     (Constants.CommercialUserRole,
-                        "Can create Deviation, Complaint, CAPA, Change and Supplier records. Can view most quality module registers. No access to Release, Maintenances, Regulatory, Risks, Audits, Reports or Settings. Cannot approve or advance any workflow."),
+                        "Commercial and customer-facing staff. Raises deviations, complaints, CAPAs and changes, and manages supplier details. Cannot approve or advance any workflow. No access to batch release, maintenance, regulatory modules, risks, audits, reports or settings."),
                 };
 
                 foreach (var (name, description) in roleDefinitions)

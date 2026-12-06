@@ -27,5 +27,10 @@ namespace OpenQMS.Models.ViewModels
         public int UserID { get; set; }
         public string Email { get; set; }
         public bool Assigned { get; set; }
+        public string Name { get; set; } = "";
+        public List<string> Roles { get; set; } = new();
+        public string? Status { get; set; }          // latest trainee row on this training, if any
+        public bool Completed { get; set; }          // completed: cannot be removed
+        public bool Inactive { get; set; }           // deactivated account (listed only while assigned)
     }
 }

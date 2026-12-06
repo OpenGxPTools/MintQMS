@@ -273,7 +273,7 @@ namespace OpenQMS.Controllers
         // CREATE
         // ============================================================
 
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public IActionResult Create()
         {
             PopulateViewData();
@@ -282,7 +282,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> Create(
             [Bind("LegalName,TradingName,LegalId,Website,Street,City,State,PostCode,Country,ContactName,ContactEmail,ContactPhone,SupplierType,QualificationRequired,ReviewFrequency")] Supplier supplier,
             int[]? selectedProducts,
@@ -320,7 +320,7 @@ namespace OpenQMS.Controllers
         // EDIT
         // ============================================================
 
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -347,7 +347,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> Edit(
             int id,
             [Bind("Id,SupplierCode,LegalName,TradingName,LegalId,Website,Street,City,State,PostCode,Country,ContactName,ContactEmail,ContactPhone,SupplierType,QualificationRequired,ReviewFrequency,NextReviewDate,RiskLevel,RiskJustification,ApprovalComments,QualificationJustification")] Supplier supplier,
@@ -628,7 +628,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> StartAssessment(int? id, string email, string pwd,
             string? suspensionReason = null, string? cancellationReason = null)
         {
@@ -686,7 +686,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReturnToAssessment(int? id, string email, string pwd, string? notes = null)
         {
             if (id == null) return NotFound();
@@ -952,7 +952,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]   // reactivating a supplier is a GMP decision: not the Administrator
         public async Task<IActionResult> Reactivate(int? id, string email, string pwd, string? notes = null)
         {
             if (id == null) return NotFound();
@@ -1166,7 +1166,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> AddAddress(int supplierId, string? street, string? city, string? state, string? postCode, string? country, string? notes)
         {
             if (string.IsNullOrWhiteSpace(street) && string.IsNullOrWhiteSpace(city) &&
@@ -1205,7 +1205,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> DeleteAddress(int id, int supplierId)
         {
             var address = await _context.SupplierAddress.FindAsync(id);
@@ -1230,7 +1230,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> UploadDocument(int supplierId, IFormFile file,
             SupplierDocumentType documentType, string? description, DateTime? issueDate, DateTime? expiryDate)
         {
@@ -1338,7 +1338,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> DeleteDocument(int id, int supplierId, string? deletionReason)
         {
             var doc = await _context.SupplierDocument.FindAsync(id);
@@ -1430,7 +1430,7 @@ namespace OpenQMS.Controllers
             return View(supplier);
         }
 
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> CreateReview(int? id)
         {
             if (id == null) return NotFound();
@@ -1453,7 +1453,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> CreateReview(int supplierId,
             [Bind("ReviewTrigger,ReviewSummary")] SupplierReview review,
             int? linkedQRId = null, string? linkedQRCode = null, string? linkedQRTitle = null)
@@ -1570,7 +1570,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> LinkQualityRecord(int supplierId, QualityRecordType recordType,
             int? deviationId, int? capaId, int? changeId, int? complaintId, int? riskId, int? auditId, string? notes)
         {
@@ -1606,7 +1606,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> DeleteQualityRecord(int id, int supplierId)
         {
             var record = await _context.SupplierQualityRecord.FindAsync(id);

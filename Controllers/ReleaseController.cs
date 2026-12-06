@@ -240,15 +240,14 @@ namespace OpenQMS.Controllers
         private static string ReleaseStatusLabel(ReleaseStatus s) =>
             s == ReleaseStatus.Closed ? "Released" : EnumDisplayName(s);
 
+        // GMP work: not the Administrator (a technical role, 1.4.0)
         private bool IsPrivileged =>
-            User.IsInRole(Constants.AdministratorsRole) ||
             User.IsInRole(Constants.QualityManagerRole) ||
             User.IsInRole(Constants.AuthorisedPersonRole) ||
             User.IsInRole(Constants.QualityUserRole) ||
             User.IsInRole(Constants.OperationsUserRole);
 
         private bool IsAP =>
-            User.IsInRole(Constants.AdministratorsRole) ||
             User.IsInRole(Constants.AuthorisedPersonRole);
 
         // ── Dashboard ────────────────────────────────────────────────────────
@@ -356,7 +355,7 @@ namespace OpenQMS.Controllers
 
         // ── Create ───────────────────────────────────────────────────────────
 
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> Create()
         {
             ViewBag.ProductsList = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(
@@ -407,7 +406,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> Create([Bind(
             "ReleaseType,ProductName,ProductType,BrandName,InnName,DosageForm,Strength,ArtgReference," +
             "InciName,PresentationForm,DeviceTypeCategory,ModelVersion,StandardScientificName,RawMaterialTypeCategory,Grade," +
@@ -516,7 +515,7 @@ namespace OpenQMS.Controllers
 
         // ── Edit ─────────────────────────────────────────────────────────────
 
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -556,7 +555,7 @@ namespace OpenQMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> Edit(int id, [Bind(
             "Id,RecordNumber,ReleaseType,ProductName,ProductType,BrandName,InnName,DosageForm,Strength,ArtgReference," +
             "InciName,PresentationForm,DeviceTypeCategory,ModelVersion,StandardScientificName,RawMaterialTypeCategory,Grade," +
@@ -931,7 +930,7 @@ namespace OpenQMS.Controllers
         // ── Checklist ────────────────────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> UpdateChecklistItem(int itemId, ChecklistItemStatus status, string? comment)
         {
             try
@@ -973,7 +972,7 @@ namespace OpenQMS.Controllers
         // ── Test Results ─────────────────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> AddTestResult(int releaseRecordId,
             string testParameter, string? testMethod, string acceptanceCriterion,
             string? result, TestResultStatus status, string? comment)
@@ -1015,7 +1014,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> UpdateTestResult(int resultId, string? testParameter,
             string? testMethod, string? acceptanceCriterion, string? result,
             TestResultStatus status, string? comment)
@@ -1044,7 +1043,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> DeleteTestResult(int resultId)
         {
             var tr = await _context.ReleaseTestResults.FindAsync(resultId);
@@ -1070,7 +1069,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> ImportSpecsFromProduct(int releaseRecordId)
         {
             var record = await _context.ReleaseRecords
@@ -1140,7 +1139,7 @@ namespace OpenQMS.Controllers
         // ── Documents ────────────────────────────────────────────────────────
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> UploadDocument(int releaseRecordId, IFormFile? file,
             string? category, string? description)
         {
@@ -1212,7 +1211,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> DeleteDocument(int documentId, string? deletionReason)
         {
             var doc = await _context.ReleaseDocuments
@@ -1686,7 +1685,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> AddCrossReference(int releaseRecordId,
             string moduleType, int? linkedRecordId, string? linkedRecordNumber,
             string? linkedRecordTitle, string? notes)
@@ -1719,7 +1718,7 @@ namespace OpenQMS.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser")]
         public async Task<IActionResult> DeleteCrossReference(int id)
         {
             var xref = await _context.ReleaseCrossReferences

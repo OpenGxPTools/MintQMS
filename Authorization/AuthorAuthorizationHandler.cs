@@ -57,7 +57,8 @@ namespace OpenQMS.Authorization
                 return Task.CompletedTask;
             }
 
-            if (resource.AuthoredBy == _userManager.GetUserName(context.User))
+            // Authoring is GMP work: a person who is only Administrator (a technical role) is not an author (1.4.0)
+            if (resource.AuthoredBy == _userManager.GetUserName(context.User) && GmpRoles.DoesGmpWork(context.User))
             {
                 context.Succeed(requirement);
             }

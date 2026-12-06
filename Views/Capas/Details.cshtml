@@ -35,7 +35,7 @@ Copyright (C) 2022-2025  C-realize IT Services SRL (https://www.c-realize.com)
     bool isApproaching = !isOverdue && Model.TargetCompletionDate.HasValue
                         && Model.TargetCompletionDate.Value <= SiteTime.Today.AddDays(14) && !isLocked;
 
-    bool isQM = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+    bool isQM = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
     bool isQU = isQM || User.IsInRole(Constants.QualityUserRole);
 
     bool canSubmitForAcceptance = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Capas", "SubmitForAcceptance") && (Model.Status == Capa.CapaStatus.Determination || Model.Status == Capa.CapaStatus.Assessment);
@@ -282,8 +282,8 @@ else if (isApproaching)
                     <dd class="col-sm-8">
                         @{ var dAuds = Model.LinkedAudits?.Where(x => x.Audit != null).ToList(); }
                         @if (dAuds?.Any() == true)
-                        { foreach (var la in dAuds) { <a href="/Audits/Details/@la.AuditId" class="d-block">@la.Audit!.AuditId — @la.Audit.Title</a> } }
-                        else if (Model.Audit != null) { <a href="/Audits/Details/@Model.AuditId">@Model.Audit.AuditId — @Model.Audit.Title</a> }
+                        { foreach (var la in dAuds) { <a asp-controller="Audits" asp-action="Details" asp-route-id="@la.AuditId" class="d-block">@la.Audit!.AuditId — @la.Audit.Title</a> } }
+                        else if (Model.Audit != null) { <a asp-controller="Audits" asp-action="Details" asp-route-id="@Model.AuditId">@Model.Audit.AuditId — @Model.Audit.Title</a> }
                         else { <span class="text-muted">-</span> }
                     </dd>
                 </dl>
@@ -383,7 +383,7 @@ else if (isApproaching)
             <div class="card mb-3">
                 <div class="card-header">@L["Upload Attachment"]</div>
                 <div class="card-body">
-                    <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
+                    <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="capaId" value="@Model.Id" />
                         <div class="col-md-5">
@@ -423,7 +423,7 @@ else if (isApproaching)
                             <td>
                                 @if (!isLocked)
                                 {
-                                    <form asp-action="DeleteAttachment" method="post" style="display:inline" data-delete-reason="attachment">
+                                    <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" style="display:inline" data-delete-reason="attachment">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@att.Id" />
                                         <input type="hidden" name="capaId" value="@Model.Id" />

@@ -622,7 +622,7 @@ namespace OpenQMS.Controllers
         // POST: Risks/ReturnFromAssessment — Admin/QM returns the risk to Identification for revision
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReturnFromAssessment(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))
@@ -758,7 +758,7 @@ namespace OpenQMS.Controllers
         // POST: Risks/ReturnFromReview — Admin/QM returns the risk to Mitigation for further work
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReturnFromReview(int id, string email, string pwd, string? notes)
         {
             if (!await VerifyCredentials(email, pwd))

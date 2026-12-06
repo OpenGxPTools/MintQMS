@@ -10,6 +10,8 @@
     var g        = Model as TrainingGroupViewModel ?? new TrainingGroupViewModel();
     var roles    = ViewData["AllRoles"] as List<AppRole> ?? new();
     var users    = ViewData["AllUsers"] as List<AppUser> ?? new();
+    var userRoles = ViewData["UserRoles"] as Dictionary<int, List<string>> ?? new();
+    string Label(AppUser u) => (u.UserName ?? u.Email) + (userRoles.TryGetValue(u.Id, out var rl) && rl.Count > 0 ? " — " + string.Join(", ", rl.Select(r => L.Role(r))) : "");
     var trainers = ViewData["TrainerUsers"] as List<AppUser> ?? new();
     var rCounts  = ViewData["RoleUserCounts"] as Dictionary<string,int> ?? new();
 
@@ -118,11 +120,11 @@
                     {
                         @if (g.SelectedUserIds?.Contains(u.Id) == true)
                         {
-                            <option value="@u.Id" selected>@(u.UserName ?? u.Email)</option>
+                            <option value="@u.Id" selected>@Label(u)</option>
                         }
                         else
                         {
-                            <option value="@u.Id">@(u.UserName ?? u.Email)</option>
+                            <option value="@u.Id">@Label(u)</option>
                         }
                     }
                 </select>

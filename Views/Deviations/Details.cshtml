@@ -39,7 +39,7 @@
         _ => ""
     };
 
-    bool isQM = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+    bool isQM = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
     bool isQU = isQM || User.IsInRole(Constants.QualityUserRole);
 
     bool canForwardToEvaluation = isQU
@@ -451,7 +451,7 @@ else if (isApproaching)
             <div class="card mb-3">
                 <div class="card-header">@L["Upload Attachment"]</div>
                 <div class="card-body">
-                    <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
+                    <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="deviationId" value="@Model.Id" />
                         <div class="col-md-5">
@@ -492,7 +492,7 @@ else if (isApproaching)
                                 <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                                 @if (!isLocked)
                                 {
-                                    <form asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
+                                    <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@att.Id" />
                                         <input type="hidden" name="deviationId" value="@Model.Id" />

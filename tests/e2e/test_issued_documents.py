@@ -224,8 +224,15 @@ check("admin reopen: attendance list superseded, page live again",
       st == 0 and active("AttendanceList", ra) is None and copies("AttendanceList", ra)[0]["SupersededOn"] is not None
       and 'id="attendance-live"' in get(s, f"/Trainings/ExportTrainingAttendance/{ra}").text, st)
 check("…trainees' certificates stay in force (their training stays completed)", active("TrainingCertificate", ut_id(ra, u1)) is not None)
-post_form(s, f"/Trainings/Complete/{ra}", f"/Trainings/Details/{ra}",
-          {"id": ra, "InputEmail": ADMIN, "InputPassword": PW, "CompletionNotes": "E2E re-complete"})
+check("re-opened with every trainee done: the page says how to complete it again",
+      'id="reopenedNotice"' in get(s, f"/Trainings/Details/{ra}").text)
+_eh = get(s, f"/Trainings/Edit/{ra}").text
+_ef = form_fields(_eh, "/Trainings/Edit") or {}
+_ef["selectedTrainees"] = [i.get("value") for i in BeautifulSoup(_eh, "html.parser").select("input[name=selectedTrainees]")
+                           if i.get("type") == "hidden" or i.has_attr("checked")]   # every trainee kept, as the browser sends
+post_form(s, f"/Trainings/Edit/{ra}", f"/Trainings/Edit/{ra}", _ef)   # the correction is saved: it completes again
+check("re-opened training saved: completed again by itself", q1("select Status from Training where Id=?", (ra,))["Status"] == 1,
+      q1("select Status from Training where Id=?", (ra,))["Status"])
 al2 = active("AttendanceList", ra)
 check("completed again: a new attendance list is issued, the old one kept",
       al2 is not None and al and al2["Id"] != al["Id"] and len(copies("AttendanceList", ra)) == 2)

@@ -229,10 +229,10 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Capas/Create
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,Auditor,OperationsUser,CommercialUser")]   // same roles as the check in the code below: lets screens hide links to it
         public IActionResult Create(int? deviationId, int? complaintId, int? auditId, int? aeId, int? signalId)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.AuditorRole)
@@ -275,8 +275,7 @@ namespace OpenQMS.Controllers
             int[]? selectedDeviations, int[]? selectedComplaints, int[]? selectedAudits,
             int? signalId)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.AuditorRole)
@@ -464,8 +463,7 @@ namespace OpenQMS.Controllers
             int[]? selectedMaterials, int[]? selectedSuppliers,
             int[]? selectedDeviations, int[]? selectedComplaints, int[]? selectedAudits)
         {
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.AuditorRole))
@@ -874,8 +872,7 @@ namespace OpenQMS.Controllers
                 TempData["ActiveTab"] = "workflow";
                 return RedirectToAction(nameof(Details), new { id });
             }
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.AuditorRole))
@@ -948,8 +945,7 @@ namespace OpenQMS.Controllers
                 TempData["ActiveTab"] = "workflow";
                 return RedirectToAction(nameof(Details), new { id });
             }
-            if (!User.IsInRole(Constants.AdministratorsRole)
-                && !User.IsInRole(Constants.QualityManagerRole)
+            if (!User.IsInRole(Constants.QualityManagerRole)
                 && !User.IsInRole(Constants.QualityUserRole)
                 && !User.IsInRole(Constants.AuthorisedPersonRole)
                 && !User.IsInRole(Constants.AuditorRole))
@@ -1002,7 +998,7 @@ namespace OpenQMS.Controllers
             var capa = await _context.Capa.FindAsync(id);
             if (capa == null) return NotFound();
 
-            if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
+            if (!(User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole)))
             {
                 TempData["WorkflowError"] = this.T("Only Quality Managers, Administrators and Authorised Persons can return a CAPA.");
                 TempData["ActiveTab"] = "workflow";

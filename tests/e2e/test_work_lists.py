@@ -45,7 +45,7 @@ _, wait, raised, soup = home(QU)
 check("home: the old 'My Items' cards and managers' 'Pending' tables are gone",
       soup.select_one("#my-work") is not None and "Pending My Action" not in soup.get_text() and "My Open CAPAs" not in soup.get_text())
 check("waiting: unassigned evaluation listed for a Quality User", key in wait)
-check("…with its task in plain words", "Evaluate" in wait[key].get_text() if key in wait else False)
+check("…with its task in plain words", has(wait[key].get_text(), "Evaluate") if key in wait else False)
 check("raised by me: the deviation the Quality User raised", key in raised)
 check("waiting: listed for a Quality Manager too", key in home(QM1)[1])
 check("waiting: not for an Operations user (role cannot do it)", key not in home(OPS)[1])
@@ -114,7 +114,7 @@ for ctrl in ("Deviations", "Complaints", "Capas", "Changes", "Audits", "Risks", 
     rows_ok = all(len(tr.find_all("td", recursive=False)) == len(heads) for tr in soup.select("table tbody tr")
                   if tr.find_all("td", recursive=False))
     check(f"register {ctrl}: 'Assigned to' column and 'Assigned to me' filter",
-          "Assigned to" in heads and soup.select_one("#assigned-to-me-filter") is not None, heads)
+          any(is_any(h, "Assigned to") for h in heads) and soup.select_one("#assigned-to-me-filter") is not None, heads)
     check(f"register {ctrl}: every row has one cell per header", rows_ok)
     # The DataTables column list must have one entry per header, or the browser shows "Incorrect column count" and the
     # register stops working (found by a browser check on CAPA and Documents).

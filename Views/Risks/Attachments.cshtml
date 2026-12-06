@@ -17,7 +17,7 @@
     <div class="card mb-4">
         <div class="card-header fw-semibold">@L["Upload New Attachment"]</div>
         <div class="card-body">
-            <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="riskId" value="@Model.Id" />
                 <div class="row g-3">
                     <div class="col-md-8">
@@ -76,7 +76,7 @@ else
                         <a asp-action="DownloadAttachment" asp-route-id="@attachment.Id" class="btn btn-sm btn-primary">@L["Download"]</a>
                         @if (Model.Status != OpenQMS.Models.Risk.RiskStatus.Closed)
                         {
-                            <form asp-action="DeleteAttachment" method="post" style="display:inline;" data-delete-reason="attachment">
+                            <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" style="display:inline;" data-delete-reason="attachment">
                                 <input type="hidden" name="id" value="@attachment.Id" />
                                 <input type="hidden" name="riskId" value="@Model.Id" />
                                 <button type="submit" class="btn btn-sm btn-danger">@L["Delete"]</button>

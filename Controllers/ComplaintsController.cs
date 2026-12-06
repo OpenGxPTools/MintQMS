@@ -255,7 +255,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Complaints/Create
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public IActionResult Create()
         {
             PopulateViewData();
@@ -265,7 +265,7 @@ namespace OpenQMS.Controllers
         // POST: Complaints/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
         public async Task<IActionResult> Create(
             [Bind("Title,CustomerId,CustomerName,CustomerContact,CustomerReference,Description,Severity")] Complaint complaint,
             int[]? selectedProducts, int[]? selectedProcesses, int[]? selectedMaterials, int[]? selectedSuppliers)
@@ -309,7 +309,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Complaints/Edit/5
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Complaint == null)
@@ -358,7 +358,7 @@ namespace OpenQMS.Controllers
         // POST: Complaints/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> Edit(int id,
             [Bind("Id,Title,CustomerId,CustomerName,CustomerContact,CustomerReference,Description,Evaluation,Severity,Investigation,RootCauseCategory,CorrectiveAction,Resolution")] Complaint complaint,
             int[]? selectedProducts, int[]? selectedProcesses, int[]? selectedMaterials, int[]? selectedSuppliers)
@@ -512,7 +512,7 @@ namespace OpenQMS.Controllers
         // POST: Workflow — Send for Evaluation (Received → Evaluation)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> Evaluation(int id, string email, string pwd, string? notes)
         {
             var complaint = await _context.Complaint.FindAsync(id);
@@ -546,7 +546,7 @@ namespace OpenQMS.Controllers
         // POST: Workflow — Submit for Acceptance (Evaluation → PendingAcceptance)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> PendingAcceptance(int id, string email, string pwd, string? notes)
         {
             var complaint = await _context.Complaint.FindAsync(id);
@@ -639,7 +639,7 @@ namespace OpenQMS.Controllers
         // POST: Workflow — Submit for Resolution (Accepted → Resolution; QualityUser+)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson")]
         public async Task<IActionResult> SubmitForResolution(int id, string email, string pwd, string? notes)
         {
             var complaint = await _context.Complaint.FindAsync(id);
@@ -728,7 +728,7 @@ namespace OpenQMS.Controllers
         // POST: Workflow — Return for Rework
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,AuthorisedPerson")]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
         public async Task<IActionResult> ReturnComplaint(int id, string email, string pwd, string reason)
         {
             if (string.IsNullOrWhiteSpace(reason))

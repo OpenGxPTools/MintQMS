@@ -20,7 +20,7 @@
     var isApproved  = Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Reviewed
                    || Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Approved;
     var isSuspended = Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Suspended;
-    bool isQM = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
+    bool isQM = User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
     bool isQU = isQM || User.IsInRole("QualityUser") || User.IsInRole("OperationsUser");
     var isOverdue  = (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Scheduled
                    || Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Overdue)
@@ -235,7 +235,7 @@
     </dl>
 
     @if (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.InProgress
-         && (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole)
+         && (User.IsInRole(Constants.QualityManagerRole)
              || User.IsInRole(Constants.QualityUserRole) || User.IsInRole(Constants.AuthorisedPersonRole)
              || User.IsInRole(Constants.OperationsUserRole)))
     {
@@ -325,7 +325,7 @@
         <div class="card mb-3">
             <div class="card-header">@L["Upload Attachment"]</div>
             <div class="card-body">
-                <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+                <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="maintenanceId" value="@Model.Id" />
                     <div class="row g-2 align-items-end">
@@ -363,7 +363,7 @@
                             <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                             @if (!isApproved)
                             {
-                                <form asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
+                                <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@att.Id" />
                                     <input type="hidden" name="maintenanceId" value="@Model.Id" />

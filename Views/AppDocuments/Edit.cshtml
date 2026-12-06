@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = L["Edit"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
-    bool isNewVersion = Model.Status == AppDocument.DocumentStatus.Approved;
+    bool isNewVersion = Model.Status == AppDocument.DocumentStatus.Approved || Model.Status == AppDocument.DocumentStatus.Effective;
 }
 
 <div class="d-flex align-items-center justify-content-between mb-2">
@@ -21,7 +21,9 @@
         <small class="text-muted">
             @if (isNewVersion)
             {
-                <span class="text-warning"><i class="fas fa-info-circle me-1"></i>@L["Saving will create a new draft and lock the current approved version."]</span>
+                <span class="text-warning"><i class="fas fa-info-circle me-1"></i>@(Model.Status == AppDocument.DocumentStatus.Effective
+                    ? L["Saving will create a new draft version. The current version stays Effective until the new one takes over."]
+                    : L["Saving will create a new draft and lock the current approved version."])</span>
             }
             else
             {

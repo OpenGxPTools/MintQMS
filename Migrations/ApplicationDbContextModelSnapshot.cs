@@ -4376,6 +4376,10 @@ namespace OpenQMS.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("AssignedViaRole")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("CompetencyNotes")
                         .HasColumnType("TEXT");
 
@@ -8135,6 +8139,167 @@ namespace OpenQMS.Migrations
                     b.ToTable("Training");
                 });
 
+            modelBuilder.Entity("OpenQMS.Models.TrainingProposal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AppDocumentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("DecidedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("DecidedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DecisionNote")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LinkedRecord")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PreparedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("PreparedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("RaisedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RoleName")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TraineeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TrainerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TrainingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TrainingType")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DecidedById");
+
+                    b.HasIndex("TraineeId");
+
+                    b.HasIndex("TrainingId");
+
+                    b.HasIndex("AppDocumentId", "TraineeId", "Status");
+
+                    b.ToTable("TrainingProposal");
+                });
+
+            modelBuilder.Entity("OpenQMS.Models.TrainingRequirementChange", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AppDocumentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("DecidedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("DecidedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DecisionNote")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PreparedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("PreparedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProposedJson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppDocumentId");
+
+                    b.HasIndex("DecidedById");
+
+                    b.HasIndex("PreparedById");
+
+                    b.ToTable("TrainingRequirementChange");
+                });
+
+            modelBuilder.Entity("OpenQMS.Models.TrainingRoleRequirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AppDocumentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ChangeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("InForceFrom")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("InForceTo")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RoleName")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TrainingType")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppDocumentId", "RoleName");
+
+                    b.ToTable("TrainingRoleRequirement");
+                });
+
             modelBuilder.Entity("OpenQMS.Models.UserAuditLog", b =>
                 {
                     b.Property<int>("Id")
@@ -10277,6 +10442,76 @@ namespace OpenQMS.Migrations
                         .HasForeignKey("CompletedBy");
 
                     b.Navigation("CompletedByUser");
+                });
+
+            modelBuilder.Entity("OpenQMS.Models.TrainingProposal", b =>
+                {
+                    b.HasOne("OpenQMS.Models.AppDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("AppDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("OpenQMS.Models.AppUser", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("OpenQMS.Models.AppUser", "Trainee")
+                        .WithMany()
+                        .HasForeignKey("TraineeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("OpenQMS.Models.Training", "Training")
+                        .WithMany()
+                        .HasForeignKey("TrainingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DecidedBy");
+
+                    b.Navigation("Document");
+
+                    b.Navigation("Trainee");
+
+                    b.Navigation("Training");
+                });
+
+            modelBuilder.Entity("OpenQMS.Models.TrainingRequirementChange", b =>
+                {
+                    b.HasOne("OpenQMS.Models.AppDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("AppDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("OpenQMS.Models.AppUser", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("OpenQMS.Models.AppUser", "PreparedBy")
+                        .WithMany()
+                        .HasForeignKey("PreparedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DecidedBy");
+
+                    b.Navigation("Document");
+
+                    b.Navigation("PreparedBy");
+                });
+
+            modelBuilder.Entity("OpenQMS.Models.TrainingRoleRequirement", b =>
+                {
+                    b.HasOne("OpenQMS.Models.AppDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("AppDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Document");
                 });
 
             modelBuilder.Entity("OpenQMS.Models.UserAuditLog", b =>

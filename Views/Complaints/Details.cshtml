@@ -25,7 +25,7 @@
     };
     var statusLabel = L.Enum(Model.Status);
 
-    bool isQM = User.IsInRole("Administrator") || User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
+    bool isQM = User.IsInRole("QualityManager") || User.IsInRole("AuthorisedPerson");
     bool isQU = isQM || User.IsInRole("QualityUser");
     bool canSubmitResolution = isQU
         && Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Accepted;
@@ -475,7 +475,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             <div class="card mb-3">
                 <div class="card-header">@L["Upload Attachment"]</div>
                 <div class="card-body">
-                    <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
+                    <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data" class="row g-3">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="complaintId" value="@Model.Id" />
                         <div class="col-md-5">
@@ -510,7 +510,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
                                 <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                                 @if (!isLocked)
                                 {
-                                    <form asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
+                                    <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@att.Id" />
                                         <input type="hidden" name="complaintId" value="@Model.Id" />
@@ -771,7 +771,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
     var availableAEList = ViewData["AvailableAEs"] as System.Collections.IEnumerable;
     <div class="modal fade" id="linkAEModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
-            <form asp-action="LinkAdverseEvent" method="post">
+            <form mint-only-if-allowed asp-action="LinkAdverseEvent" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="complaintId" value="@Model.Id" />
                 <div class="modal-header bg-primary text-white">

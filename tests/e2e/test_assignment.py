@@ -64,14 +64,16 @@ check("not listed: Operations user, ReadOnly user, deactivated user", not ({ids[
 
 # ── assign, reassign, unassign ─────────────────────────────────────────────────────────────────────────
 rows_before = q1("select count(*) n from TaskAssignments")["n"]
-assign(admin, "Deviations", dev, ids[QU], "2026-12-01", "please look at batch 42")
+import datetime
+DUE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()   # always in the future
+assign(admin, "Deviations", dev, ids[QU], DUE, "please look at batch 42")
 cur = current("Deviations", dev)
 check("assign: one current row, for the stage", len(cur) == 1 and cur[0]["AssignedToUserId"] == ids[QU] and cur[0]["Stage"] == 1
-      and cur[0]["DueDate"].startswith("2026-12-01") and cur[0]["Note"] == "please look at batch 42" and cur[0]["AssignedBy"] == ADMIN, cur)
+      and cur[0]["DueDate"].startswith(DUE) and cur[0]["Note"] == "please look at batch 42" and cur[0]["AssignedBy"] == ADMIN, cur)
 check("assign: in the record's audit trail", audit_actions(dev)[-1] == "Task Assigned")
 note = audit_rows(m, dev)
 txt = q1(f'select Notes from "{m["audit"]}" where Id=?', (note[-1]["Id"],))["Notes"]
-check("…naming the person, due date and note", QU in txt and "2026-12-01" in txt and "batch 42" in txt, txt)
+check("…naming the person, due date and note", QU in txt and DUE in txt and "batch 42" in txt, txt)
 p, _, _, soup = panel(admin, "Deviations", dev)
 check("panel shows the person, the due date and the note", "Carl User" in soup.select_one("#assigned-to").get_text()
       and "batch 42" in (soup.select_one("#assignment-note").get_text() if soup.select_one("#assignment-note") else ""))
@@ -260,7 +262,7 @@ for state, action, extra, to, label in ((2, "Suspend", {"suspensionReason": "e2e
     check(f"…managers listed, but not whoever recommended it (four-eyes)", ids[QM2] in people and ids[QM1] not in people, people)
     check(f"…Quality Users are not listed (the decision needs a manager)", ids[QU] not in people)
     _, msg = sign(login(QM1), sm, sid, action, extra, QM1)
-    check(f"{label}: the person who recommended it cannot decide it", row("Supplier", sid)["Status"] == state and "our-eyes" in msg, msg)
+    check(f"{label}: the person who recommended it cannot decide it", row("Supplier", sid)["Status"] == state and has(msg, "Four-eyes rule: {0}, so another person must sign this step."), msg)
     assign(login(), "Suppliers", sid, ids[QM1])
     check(f"…and cannot be assigned to it", not current("Suppliers", sid))
     assign(login(), "Suppliers", sid, ids[QM2])
@@ -297,7 +299,7 @@ p, people, _, _ = panel(login(), "Risks", rk)
 check("risk in the old Review state: next-step panel (close), without who submitted it for review",
       p is not None and ids[QM2] in people and ids[QM1] not in people, people)
 _, msg = sign(login(QM1), rm, rk, "CloseRisk", {"reviewConclusion": "e2e"}, QM1)
-check("…and the four-eyes rule now applies there too", row("Risk", rk)["Status"] == 3 and "our-eyes" in msg, msg)
+check("…and the four-eyes rule now applies there too", row("Risk", rk)["Status"] == 3 and has(msg, "Four-eyes rule: {0}, so another person must sign this step."), msg)
 mm = module("Maintenance")
 mt = new_record(mm["table"], mm["uniq"], mm["prefix"], {**mm["init"], "Status": 5})
 p, people, _, _ = panel(login(), "Maintenances", mt)

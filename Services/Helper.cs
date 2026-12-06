@@ -49,9 +49,8 @@ namespace OpenQMS.Services
             string KEYSTORE = Directory.GetCurrentDirectory() + "/cert.pfx";
             if (string.IsNullOrEmpty(certPassword))
                 throw new InvalidOperationException(
-                    "Signing certificate password is not configured. Set 'CertPassword' via " +
-                    "user-secrets (dotnet user-secrets set CertPassword <password>) or the " +
-                    "CertPassword environment variable.");
+                    "The document-signing certificate is not set up: its password (CertPassword) is missing. " +
+                    "See the setup guide, section 3.4.");
             char[] PASSWORD = certPassword.ToCharArray();
 
             Pkcs12Store pk12 = new Pkcs12StoreBuilder().Build();

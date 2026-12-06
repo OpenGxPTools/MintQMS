@@ -15,7 +15,7 @@
     <div class="d-flex gap-2">
         <a asp-action="ExportRegister" class="btn btn-outline-success">@L["Export Excel"]</a>
         <a asp-action="Index" class="btn btn-outline-secondary">@L["Register"]</a>
-        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole))
+        @if (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole))
         {
             <a asp-action="Create" class="btn btn-primary">@L["+ New Deviation"]</a>
         }

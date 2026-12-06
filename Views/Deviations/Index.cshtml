@@ -61,7 +61,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">@L["Deviations"]</h4>
-    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole))
+    @if (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole))
     {
         <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>@L["New Deviation"]</a>
     }
@@ -142,7 +142,7 @@
                          && item.Status != OpenQMS.Models.Deviation.DeviationStatus.PendingAcceptance
                          && item.Status != OpenQMS.Models.Deviation.DeviationStatus.Resolution
                          && !User.IsInRole(Constants.ReadOnlyRole)
-                         && (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
+                         && (User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.QualityUserRole)))
                     {
                         <text> | </text>
                         <a asp-action="Edit" asp-route-id="@item.Id">@L["Edit"]</a>

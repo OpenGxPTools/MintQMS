@@ -28,6 +28,11 @@
   "es": "(abiertas >30 días)",
   "pt-BR": "(abertas >30 dias)"
  },
+ "(optional when approving, required when rejecting)": {
+  "es": "(opcional al aprobar, obligatoria al rechazar)",
+  "pt-BR": "(opcional ao aprovar, obrigatória ao rejeitar)",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "(optional — leave blank to keep existing file)": {
   "es": "(opcional: déjelo en blanco para conservar el archivo actual)",
   "pt-BR": "(opcional: deixe em branco para manter o arquivo atual)"
@@ -177,11 +182,11 @@
   "es": "-- Seleccione un activo --",
   "pt-BR": "-- Selecione um ativo --"
  },
- "-- Select category --": {
+ "-- Select Category --": {
   "es": "-- Seleccione una categoría --",
   "pt-BR": "-- Selecione uma categoria --"
  },
- "-- Select Category --": {
+ "-- Select category --": {
   "es": "-- Seleccione una categoría --",
   "pt-BR": "-- Selecione uma categoria --"
  },
@@ -511,6 +516,16 @@
   "es": "Se requiere una CAPA.",
   "pt-BR": "Uma CAPA é necessária."
  },
+ "A change to a document's training requirements is waiting for approval. It takes effect only when a Quality Manager or Authorised Person approves it.": {
+  "es": "Un cambio en los requisitos de capacitación de un documento está pendiente de aprobación. Solo entra en vigor cuando lo aprueba un Gerente de calidad o una Persona Autorizada.",
+  "pt-BR": "Uma alteração dos requisitos de treinamento de um documento está aguardando aprovação. Ela só entra em vigor quando um Gerente da qualidade ou uma Pessoa Autorizada a aprova.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "A change to the training requirements is already waiting for approval.": {
+  "es": "Ya hay un cambio de los requisitos de capacitación pendiente de aprobación.",
+  "pt-BR": "Já existe uma alteração dos requisitos de treinamento aguardando aprovação.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "A clear description of what is changing and why": {
   "es": "Una descripción clara de qué cambia y por qué",
   "pt-BR": "Uma descrição clara do que está mudando e por quê"
@@ -520,9 +535,19 @@
   "pt-BR": "Uma descrição clara e objetiva do desvio: o que ocorreu, quando e onde, como foi detectado e as ações imediatas tomadas. Anexe documentação de suporte e fotos, quando pertinente.",
   "note": "GUIDANCE — review"
  },
+ "A Competency Assessment needs a trainer. Prepare these proposals first: {0}": {
+  "es": "Una evaluación de competencia necesita un capacitador. Prepare primero estas propuestas: {0}",
+  "pt-BR": "Uma avaliação de competência precisa de um instrutor. Prepare primeiro estas propostas: {0}",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "A confirmation email has been sent to <strong>{0}</strong>. The user must click the link in that email before they can log in.": {
   "es": "Se envió un correo de confirmación a <strong>{0}</strong>. El usuario debe hacer clic en el enlace de ese correo antes de poder iniciar sesión.",
   "pt-BR": "Um e-mail de confirmação foi enviado para <strong>{0}</strong>. O usuário deve clicar no link desse e-mail antes de poder entrar."
+ },
+ "A declined proposal is not proposed again for this version of the document.": {
+  "es": "Una propuesta rechazada no se vuelve a proponer para esta versión del documento.",
+  "pt-BR": "Uma proposta recusada não é proposta novamente para esta versão do documento.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "A description of each action": {
   "es": "Una descripción de cada acción",
@@ -565,6 +590,16 @@
   "es": "Se requiere un motivo de devolución.",
   "pt-BR": "É necessário um motivo de devolução."
  },
+ "A reason for the change is required.": {
+  "es": "Se requiere un motivo para el cambio.",
+  "pt-BR": "É necessário um motivo para a alteração.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "A reason for the retraining is required.": {
+  "es": "Se requiere un motivo para la recapacitación.",
+  "pt-BR": "É necessário um motivo para o retreinamento.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "A reason is required for a time-limited approval (e.g. the condition or why the approval is time-limited).": {
   "es": "Se requiere un motivo para una aprobación con plazo limitado (p. ej., la condición o por qué la aprobación tiene plazo).",
   "pt-BR": "É necessário um motivo para uma aprovação com prazo limitado (p. ex., a condição ou por que a aprovação tem prazo)."
@@ -572,6 +607,11 @@
  "A reason is required to cancel a training.": {
   "es": "Se requiere un motivo para cancelar una capacitación.",
   "pt-BR": "É necessário um motivo para cancelar um treinamento."
+ },
+ "A reason is required to decline.": {
+  "es": "Se requiere un motivo para rechazar.",
+  "pt-BR": "É necessário um motivo para recusar.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "A reason is required to delete a document.": {
   "es": "Se requiere un motivo para eliminar un documento.",
@@ -588,6 +628,16 @@
  "A reason is required to override a rejection.": {
   "es": "Se requiere un motivo para anular un rechazo.",
   "pt-BR": "É necessário um motivo para anular uma rejeição."
+ },
+ "A reason is required to reject the change.": {
+  "es": "Se requiere un motivo para rechazar el cambio.",
+  "pt-BR": "É necessário um motivo para rejeitar a alteração.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "A reason is required to remove a trainee.": {
+  "es": "Se requiere un motivo para retirar a un participante.",
+  "pt-BR": "É necessário um motivo para remover um participante.",
+  "note": "1.4.0 — needs native review"
  },
  "A reason is required to return a complaint for rework.": {
   "es": "Se requiere un motivo para devolver una reclamación para retrabajo.",
@@ -608,6 +658,11 @@
  "A reason is required.": {
   "es": "Se requiere un motivo.",
   "pt-BR": "É obrigatório informar um motivo."
+ },
+ "A record has been sent back to a step you did before: the task is yours again in MintQMS.": {
+  "es": "Un registro se ha devuelto a un paso que usted realizó antes: la tarea vuelve a ser suya en MintQMS.",
+  "pt-BR": "Um registro foi devolvido a uma etapa que você realizou antes: a tarefa volta a ser sua no MintQMS.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "A rejection reason is required.": {
   "es": "Se requiere un motivo de rechazo.",
@@ -636,6 +691,11 @@
  "A suspension reason is required.": {
   "es": "Se requiere un motivo de suspensión.",
   "pt-BR": "É necessário um motivo de suspensão."
+ },
+ "A task {0} planned for you in MintQMS is ready for you now.": {
+  "es": "Una tarea que {0} planificó para usted en MintQMS ya está lista para usted.",
+  "pt-BR": "Uma tarefa que {0} planejou para você no MintQMS já está pronta para você.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "A trainer is required for Competency Assessment.": {
   "es": "Se requiere un capacitador para la evaluación de competencia.",
@@ -677,6 +737,11 @@
  "Academic / Research Institution": {
   "es": "Institución académica / de investigación",
   "pt-BR": "Instituição acadêmica / de pesquisa"
+ },
+ "Accept": {
+  "es": "Aceptar",
+  "pt-BR": "Aceitar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Accept Assessment": {
   "es": "Aceptar evaluación",
@@ -796,11 +861,6 @@
  "Access Pathways Expiring (≤ 60 days)": {
   "es": "Vías de acceso que vencen (≤ 60 días)",
   "pt-BR": "Vias de acesso a vencer (≤ 60 dias)"
- },
- "Access to Quality Events, Risks (create/edit/submit), Quality Operations, Release (view), Audits (create/manage up to UnderReview — cannot approve/close), Training Dashboard (view), Settings (view), User/Role/Login Audit (view). Can create and edit CAPAs to support audit findings.": {
-  "es": "Acceso a Eventos de calidad, Riesgos (crear/editar/enviar), Operaciones de calidad, Liberación (ver), Auditorías (crear/gestionar hasta En revisión; no puede aprobar/cerrar), panel de capacitación (ver), configuración (ver), usuarios/roles/historial de inicios de sesión (ver). Puede crear y editar CAPA para atender hallazgos de auditoría.",
-  "pt-BR": "Acesso a Eventos de qualidade, Riscos (criar/editar/enviar), Operações da qualidade, Liberação (ver), Auditorias (criar/gerenciar até Em revisão; não pode aprovar/encerrar), painel de treinamentos (ver), configurações (ver), usuários/funções/histórico de logins (ver). Pode criar e editar CAPAs para tratar constatações de auditoria.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
  },
  "Account Number": {
   "es": "Número de cuenta",
@@ -1358,6 +1418,11 @@
   "es": "Todas las condiciones se cumplen. La solicitud pasará automáticamente a <strong>Aprobada</strong> cuando se cierre la última condición.",
   "pt-BR": "Todas as condições foram atendidas. A solicitação passará automaticamente para <strong>Aprovada</strong> quando a última condição for encerrada."
  },
+ "All documents": {
+  "es": "Todos los documentos",
+  "pt-BR": "Todos os documentos",
+  "note": "1.4.0 — needs native review"
+ },
  "All Findings (excl. obs.)": {
   "es": "Todos los hallazgos (excl. obs.)",
   "pt-BR": "Todas as constatações (excl. obs.)"
@@ -1393,6 +1458,11 @@
  "All required training has been completed. This document is Effective.": {
   "es": "Se completó toda la capacitación requerida. Este documento está vigente.",
   "pt-BR": "Todo o treinamento exigido foi concluído. Este documento está vigente."
+ },
+ "All role descriptions": {
+  "es": "Descripciones de todos los roles",
+  "pt-BR": "Descrições de todos os perfis",
+  "note": "1.4.0 — needs native review"
  },
  "All specification lines already present in Analytical Results.": {
   "es": "Todas las líneas de especificación ya están en los resultados analíticos.",
@@ -1445,6 +1515,14 @@
  "Annual": {
   "es": "Anual",
   "pt-BR": "Anual"
+ },
+ "Another Quality Manager or Authorised Person decides on your own training": {
+  "es": "Otro Gerente de calidad o Persona Autorizada decide sobre su propia capacitación",
+  "pt-BR": "Outro Gerente da qualidade ou Pessoa Autorizada decide sobre o seu próprio treinamento"
+ },
+ "Another trainer verifies your competency": {
+  "es": "Otro capacitador verifica su competencia",
+  "pt-BR": "Outro instrutor verifica a sua competência"
  },
  "Any": {
   "es": "Cualquiera",
@@ -1573,6 +1651,11 @@
  "Applied {0} standard milestones for {1}.": {
   "es": "Se aplicaron {0} hitos estándar para {1}.",
   "pt-BR": "Foram aplicados {0} marcos padrão para {1}."
+ },
+ "Applies to every ticked row. Leave a field empty to keep each row's own value.": {
+  "es": "Se aplica a todas las filas marcadas. Deje un campo vacío para conservar el valor de cada fila.",
+  "pt-BR": "Aplica-se a todas as linhas marcadas. Deixe um campo vazio para manter o valor de cada linha.",
+  "note": "1.4.0 — needs native review"
  },
  "Applies to: {0}.": {
   "es": "Se aplica a: {0}.",
@@ -1754,6 +1837,16 @@
   "es": "Aprobar proveedor",
   "pt-BR": "Aprovar fornecedor"
  },
+ "Approve the change to the training requirements": {
+  "es": "Aprobar el cambio de los requisitos de capacitación",
+  "pt-BR": "Aprovar a alteração dos requisitos de treinamento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Approve the report": {
+  "es": "Aprobar el informe",
+  "pt-BR": "Aprovar o relatório",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Approved": {
   "es": "Aprobado",
   "pt-BR": "Aprovado",
@@ -1845,6 +1938,11 @@
  "As Needed": {
   "es": "Según necesidad",
   "pt-BR": "Conforme necessário"
+ },
+ "Ask for retraining": {
+  "es": "Solicitar recapacitación",
+  "pt-BR": "Solicitar retreinamento",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Assess": {
   "es": "Evaluar",
@@ -1969,6 +2067,11 @@
   "es": "Activos",
   "pt-BR": "Ativos"
  },
+ "Assign / plan": {
+  "es": "Asignar / planificar",
+  "pt-BR": "Atribuir / planejar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Assign by Role": {
   "es": "Asignar por rol",
   "pt-BR": "Atribuir por perfil"
@@ -1982,9 +2085,39 @@
   "pt-BR": "Atribuir a próxima etapa a (opcional)",
   "note": "task assignment (1.2.0)"
  },
+ "Assigned": {
+  "es": "Asignado",
+  "pt-BR": "Atribuído",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Assigned by": {
+  "es": "Asignado por",
+  "pt-BR": "Atribuído por",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "Assigned On": {
+  "es": "Asignado el",
+  "pt-BR": "Atribuído em",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
  "Assigned To": {
   "es": "Asignado a",
   "pt-BR": "Atribuído a"
+ },
+ "Assigned to": {
+  "es": "Asignado a",
+  "pt-BR": "Atribuído a",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Assigned to me": {
+  "es": "Asignados a mí",
+  "pt-BR": "Atribuídos a mim",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Assignment e-mails": {
+  "es": "Correos de asignación",
+  "pt-BR": "E-mails de atribuição",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Associate your {0} account.": {
   "es": "Asocie su cuenta de {0}.",
@@ -2077,6 +2210,11 @@
  "Attachments — {0}": {
   "es": "Adjuntos — {0}",
   "pt-BR": "Anexos — {0}"
+ },
+ "Attend training": {
+  "es": "Asistir a la capacitación",
+  "pt-BR": "Participar do treinamento",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "Attendance List — {0}": {
   "es": "Lista de asistencia — {0}",
@@ -2420,6 +2558,11 @@
   "es": "Cierra automáticamente la sesión de los usuarios tras estos minutos de inactividad. 0 = desactivado.",
   "pt-BR": "Encerra automaticamente a sessão dos usuários após estes minutos de inatividade. 0 = desativado."
  },
+ "Available Tasks": {
+  "es": "Tareas disponibles",
+  "pt-BR": "Tarefas disponíveis",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Awaiting Acceptance": {
   "es": "En espera de aceptación",
   "pt-BR": "Aguardando aceitação"
@@ -2489,9 +2632,19 @@
   "es": "Volver a la gestión de eliminación",
   "pt-BR": "Voltar à gestão de descarte"
  },
+ "Back to Document": {
+  "es": "Volver al documento",
+  "pt-BR": "Voltar ao documento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Back to List": {
   "es": "Volver a la lista",
   "pt-BR": "Voltar à lista"
+ },
+ "Back to log in": {
+  "es": "Volver a iniciar sesión",
+  "pt-BR": "Voltar para o login",
+  "note": "sign-in page (1.2.0)"
  },
  "Back to Maintenance": {
   "es": "Volver a mantenimiento",
@@ -2606,6 +2759,11 @@
   "es": "Número de lote",
   "pt-BR": "Número do lote"
  },
+ "Batch Release": {
+  "es": "Liberación de lotes",
+  "pt-BR": "Liberação de lotes",
+  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ },
  "Batch Release Checklist": {
   "es": "Lista de verificación de liberación del lote",
   "pt-BR": "Lista de verificação de liberação do lote",
@@ -2627,6 +2785,11 @@
  "Before submitting, confirm:": {
   "es": "Antes de enviar, confirme:",
   "pt-BR": "Antes de enviar, confirme:"
+ },
+ "Being named is for accountability: anyone allowed may still do the step. This message contains no record content; sign in to see it. Please do not reply.": {
+  "es": "Ser nombrado es para la rendición de cuentas: cualquier persona autorizada puede seguir realizando el paso. Este mensaje no contiene contenido del registro; inicie sesión para verlo. Por favor, no responda.",
+  "pt-BR": "Ser nomeado é para fins de responsabilização: qualquer pessoa autorizada ainda pode realizar a etapa. Esta mensagem não contém conteúdo do registro; entre no sistema para vê-lo. Por favor, não responda.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Benefit-Risk Conclusion": {
   "es": "Conclusión beneficio-riesgo",
@@ -2695,11 +2858,6 @@
   "es": "BRL",
   "pt-BR": "BRL"
  },
- "Broad access across all quality modules. Can create, edit, manage and approve/reject/close records in Quality Events, Quality Assurance, Quality Operations and Release. Can view users and settings. Cannot delete records (Administrator only).": {
-  "es": "Acceso amplio a todos los módulos de calidad. Puede crear, editar, gestionar y aprobar/rechazar/cerrar registros en Eventos de calidad, Aseguramiento de la calidad, Operaciones de calidad y Liberación. Puede ver usuarios y configuración. No puede eliminar registros (solo el administrador).",
-  "pt-BR": "Acesso amplo a todos os módulos da qualidade. Pode criar, editar, gerenciar e aprovar/rejeitar/encerrar registros em Eventos de qualidade, Garantia da qualidade, Operações da qualidade e Liberação. Pode ver usuários e configurações. Não pode excluir registros (somente o administrador).",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
  "Browser / User Agent": {
   "es": "Navegador / agente de usuario",
   "pt-BR": "Navegador / agente do usuário"
@@ -2720,6 +2878,16 @@
  "By Maintenance Type": {
   "es": "Por tipo de mantenimiento",
   "pt-BR": "Por tipo de manutenção"
+ },
+ "By person": {
+  "es": "Por persona",
+  "pt-BR": "Por pessoa",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "By role": {
+  "es": "Por rol",
+  "pt-BR": "Por função",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "By Session": {
   "es": "Por sesión",
@@ -2782,31 +2950,6 @@
  "Calibration": {
   "es": "Calibración",
   "pt-BR": "Calibração"
- },
- "Can create and edit records in Regulatory Intelligence, Licences & Certifications, and Pharmacovigilance. Can submit PV cases for review but cannot approve. No access to quality event workflows, Maintenances, Release or most quality-only modules.": {
-  "es": "Puede crear y editar registros en Inteligencia regulatoria, Licencias y certificaciones y Farmacovigilancia. Puede enviar casos de FV a revisión, pero no aprobarlos. Sin acceso a los flujos de eventos de calidad, Mantenimiento, Liberación ni a la mayoría de módulos solo de calidad.",
-  "pt-BR": "Pode criar e editar registros em Inteligência regulatória, Licenças e certificações e Farmacovigilância. Pode enviar casos de FV para revisão, mas não aprová-los. Sem acesso aos fluxos de eventos de qualidade, Manutenção, Liberação ou à maioria dos módulos exclusivos da qualidade.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
- "Can create Deviation, Complaint, CAPA, Change and Supplier records. Can view most quality module registers. No access to Release, Maintenances, Regulatory, Risks, Audits, Reports or Settings. Cannot approve or advance any workflow.": {
-  "es": "Puede crear registros de desviaciones, reclamaciones, CAPA, cambios y proveedores. Puede ver la mayoría de los registros de los módulos de calidad. Sin acceso a Liberación, Mantenimiento, Regulatorio, Riesgos, Auditorías, Informes ni Configuración. No puede aprobar ni avanzar ningún flujo de trabajo.",
-  "pt-BR": "Pode criar registros de desvios, reclamações, CAPAs, mudanças e fornecedores. Pode ver a maioria dos registros dos módulos da qualidade. Sem acesso a Liberação, Manutenção, Regulatório, Riscos, Auditorias, Relatórios ou Configurações. Não pode aprovar nem avançar nenhum fluxo de trabalho.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
- "Can create Deviations, Complaints, CAPAs, Changes, Suppliers. Can create/edit Suppliers and addresses. Can create and perform Maintenance tasks (StartWork, CompleteWork). Can create and edit draft Release records. Cannot approve or advance quality/release workflows. No access to Regulatory, Risks, Audits, Reports or Settings.": {
-  "es": "Puede crear desviaciones, reclamaciones, CAPA, cambios y proveedores. Puede crear/editar proveedores y direcciones. Puede crear y realizar tareas de mantenimiento (iniciar y completar trabajos). Puede crear y editar registros de liberación en borrador. No puede aprobar ni avanzar flujos de calidad/liberación. Sin acceso a Regulatorio, Riesgos, Auditorías, Informes ni Configuración.",
-  "pt-BR": "Pode criar desvios, reclamações, CAPAs, mudanças e fornecedores. Pode criar/editar fornecedores e endereços. Pode criar e executar tarefas de manutenção (iniciar e concluir trabalhos). Pode criar e editar registros de liberação em rascunho. Não pode aprovar nem avançar fluxos de qualidade/liberação. Sem acesso a Regulatório, Riscos, Auditorias, Relatórios ou Configurações.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
- "Can create, assign, edit and complete Training records. Has view access to Maintenances and Release. Cannot access quality event workflows, approval steps or regulatory modules.": {
-  "es": "Puede crear, asignar, editar y completar registros de capacitación. Tiene acceso de lectura a Mantenimiento y Liberación. No puede acceder a los flujos de eventos de calidad, pasos de aprobación ni módulos regulatorios.",
-  "pt-BR": "Pode criar, atribuir, editar e concluir registros de treinamento. Tem acesso de leitura a Manutenção e Liberação. Não pode acessar os fluxos de eventos de qualidade, etapas de aprovação nem módulos regulatórios.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
- "Can create, edit and advance workflow in Quality Events (Deviations, Complaints, CAPAs, Changes), Suppliers and Release. Cannot approve, accept or close records. Has access to Documents Dashboard and ReviewRegister.": {
-  "es": "Puede crear, editar y avanzar el flujo de trabajo en Eventos de calidad (desviaciones, reclamaciones, CAPA, cambios), Proveedores y Liberación. No puede aprobar, aceptar ni cerrar registros. Tiene acceso al panel de documentos y al registro de revisiones.",
-  "pt-BR": "Pode criar, editar e avançar o fluxo de trabalho em Eventos de qualidade (desvios, reclamações, CAPAs, mudanças), Fornecedores e Liberação. Não pode aprovar, aceitar nem encerrar registros. Tem acesso ao painel de documentos e ao registro de revisões.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
  },
  "Can only approve from Pending Approval status.": {
   "es": "Solo se puede aprobar desde el estado Pendiente de aprobación.",
@@ -3298,6 +3441,11 @@
   "es": "Certificados / Liberados (en el año)",
   "pt-BR": "Certificados / Liberados (no ano)"
  },
+ "Certify": {
+  "es": "Certificar",
+  "pt-BR": "Certificar",
+  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ },
  "Certify Batch": {
   "es": "Certificar lote",
   "pt-BR": "Certificar lote"
@@ -3309,6 +3457,11 @@
  "Change cannot be returned from its current status.": {
   "es": "El cambio no se puede devolver desde su estado actual.",
   "pt-BR": "A mudança não pode ser devolvida a partir do status atual."
+ },
+ "Change Control": {
+  "es": "Control de cambios",
+  "pt-BR": "Controle de mudanças",
+  "note": "task lists (1.2.0) — needs native regulatory review (dynamic: module display name)"
  },
  "Change Dashboard": {
   "es": "Panel de cambios",
@@ -3380,6 +3533,11 @@
   "es": "Conservación de cambios (años)",
   "pt-BR": "Retenção de mudanças (anos)"
  },
+ "Change training requirements": {
+  "es": "Cambiar los requisitos de capacitación",
+  "pt-BR": "Alterar os requisitos de treinamento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Change Type": {
   "es": "Tipo de cambio",
   "pt-BR": "Tipo de mudança"
@@ -3395,6 +3553,11 @@
  "Change updated successfully.": {
   "es": "Cambio actualizado correctamente.",
   "pt-BR": "Mudança atualizada com sucesso."
+ },
+ "Change waiting for approval": {
+  "es": "Cambio pendiente de aprobación",
+  "pt-BR": "Alteração aguardando aprovação",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Change your account settings": {
   "es": "Cambie la configuración de su cuenta",
@@ -3485,6 +3648,11 @@
   "es": "Comprimido masticable",
   "pt-BR": "Comprimido mastigável"
  },
+ "Choose which roles must be trained on this document and their full training type. The table goes into force with the approval signature and is copied to each new version.": {
+  "es": "Elija qué roles deben capacitarse en este documento y su tipo de capacitación completa. La tabla entra en vigor con la firma de aprobación y se copia a cada nueva versión.",
+  "pt-BR": "Escolha quais funções devem ser treinadas neste documento e o seu tipo de treinamento completo. A tabela entra em vigor com a assinatura de aprovação e é copiada para cada nova versão.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "CIOMS Form": {
   "es": "Formulario CIOMS",
   "pt-BR": "Formulário CIOMS"
@@ -3561,6 +3729,11 @@
  "Click to remove": {
   "es": "Haga clic para quitar",
   "pt-BR": "Clique para remover"
+ },
+ "Click ⓘ next to a role to see what that role does in MintQMS. Training needs depend on the person's work, in MintQMS and outside it.": {
+  "es": "Haga clic en ⓘ junto a un rol para ver lo que hace ese rol en MintQMS. Las necesidades de capacitación dependen del trabajo de la persona, dentro y fuera de MintQMS.",
+  "pt-BR": "Clique em ⓘ ao lado de um perfil para ver o que esse perfil faz no MintQMS. As necessidades de treinamento dependem do trabalho da pessoa, dentro e fora do MintQMS.",
+  "note": "1.4.0 — needs native review"
  },
  "Clinical Justification": {
   "es": "Justificación clínica",
@@ -3724,6 +3897,11 @@
   "es": "CoA + CoC combinados",
   "pt-BR": "CoA + CoC combinados"
  },
+ "Coming Up": {
+  "es": "Próximas",
+  "pt-BR": "Próximas",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Comment": {
   "es": "Comentario",
   "pt-BR": "Comentário"
@@ -3748,6 +3926,11 @@
   "es": "Comercial",
   "pt-BR": "Comercial"
  },
+ "Commercial and customer-facing staff. Raises deviations, complaints, CAPAs and changes, and manages supplier details. Cannot approve or advance any workflow. No access to batch release, maintenance, regulatory modules, risks, audits, reports or settings.": {
+  "es": "Personal comercial y de atención al cliente. Registra desviaciones, reclamaciones, CAPA y cambios, y gestiona los datos de proveedores. No puede aprobar ni hacer avanzar ningún flujo de trabajo. Sin acceso a liberación de lotes, mantenimiento, módulos regulatorios, riesgos, auditorías, informes ni configuración.",
+  "pt-BR": "Equipe comercial e de atendimento ao cliente. Registra desvios, reclamações, CAPAs e mudanças, e gerencia os dados de fornecedores. Não pode aprovar nem fazer avançar nenhum fluxo de trabalho. Sem acesso a liberação de lotes, manutenção, módulos regulatórios, riscos, auditorias, relatórios nem configurações.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
+ },
  "Commercial User": {
   "es": "Usuario comercial",
   "pt-BR": "Usuário comercial"
@@ -3768,6 +3951,11 @@
  "Competency Assessment": {
   "es": "Evaluación de competencia",
   "pt-BR": "Avaliação de competência"
+ },
+ "Competency assessment needed": {
+  "es": "Se necesita evaluación de competencia",
+  "pt-BR": "Avaliação de competência necessária",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Competency failed. A new training attempt has been created for the trainee.": {
   "es": "Competencia no superada. Se ha creado un nuevo intento de capacitación para el participante.",
@@ -3920,6 +4108,11 @@
   "es": "Complete todos los datos de mitigación: estrategia, puntuaciones del riesgo residual (G/P/D) y la decisión de aceptación del riesgo con su justificación. Después, envíelo al Gerente de calidad para su revisión y cierre.",
   "pt-BR": "Preencha todos os dados de mitigação: estratégia, pontuações do risco residual (G/P/D) e a decisão de aceitação do risco com a justificativa. Depois, envie ao Gerente da qualidade para revisão e encerramento."
  },
+ "Complete and submit": {
+  "es": "Completar y enviar",
+  "pt-BR": "Completar e enviar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Complete Evaluation": {
   "es": "Completar evaluación",
   "pt-BR": "Concluir avaliação"
@@ -3935,6 +4128,11 @@
  "Complete the risk identification and initial assessment, then submit for formal Quality Manager assessment.": {
   "es": "Complete la identificación del riesgo y la evaluación inicial y, después, envíelo al Gerente de calidad para su evaluación formal.",
   "pt-BR": "Conclua a identificação do risco e a avaliação inicial e, depois, envie ao Gerente da qualidade para avaliação formal."
+ },
+ "Complete the work": {
+  "es": "Completar el trabajo",
+  "pt-BR": "Concluir o trabalho",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Complete Work": {
   "es": "Completar trabajo",
@@ -3987,6 +4185,11 @@
  "Completed {0} by {1}": {
   "es": "Completada el {0} por {1}",
   "pt-BR": "Concluída em {0} por {1}"
+ },
+ "Completed — cannot be removed": {
+  "es": "Completado: no se puede retirar",
+  "pt-BR": "Concluído: não pode ser removido",
+  "note": "1.4.0 — needs native review"
  },
  "Completion": {
   "es": "Finalización",
@@ -4158,6 +4361,11 @@
   "es": "Condiciones de la licencia / certificación",
   "pt-BR": "Condições da licença / certificação"
  },
+ "Conduct the audit": {
+  "es": "Realizar la auditoría",
+  "pt-BR": "Realizar a auditoria",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Conducted By": {
   "es": "Realizada por",
   "pt-BR": "Realizada por"
@@ -4263,10 +4471,20 @@
   "es": "Confirmar liberación",
   "pt-BR": "Confirmar liberação"
  },
+ "Confirm release": {
+  "es": "Confirmar liberación",
+  "pt-BR": "Confirmar liberação",
+  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ },
  "Confirm Return": {
   "es": "Confirmar devolución",
   "pt-BR": "Confirmar devolução",
   "note": "WORKFLOW — review"
+ },
+ "Confirm selected": {
+  "es": "Confirmar seleccionadas",
+  "pt-BR": "Confirmar selecionadas",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Confirm Send Back": {
   "es": "Confirmar devolución",
@@ -4297,6 +4515,11 @@
   "es": "Confirmar suspensión",
   "pt-BR": "Confirmar suspensão",
   "note": "WORKFLOW — review"
+ },
+ "Confirm the selected trainings": {
+  "es": "Confirmar las capacitaciones seleccionadas",
+  "pt-BR": "Confirmar os treinamentos selecionados",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Confirm Transfer to Saleable Stock": {
   "es": "Confirmar transferencia a existencias vendibles",
@@ -4645,6 +4868,11 @@
  "Create Training Record": {
   "es": "Crear registro de capacitación",
   "pt-BR": "Criar registro de treinamento"
+ },
+ "Created": {
+  "es": "Creado",
+  "pt-BR": "Criado",
+  "note": "home lists (1.2.0): date the record was created in MintQMS"
  },
  "Created At": {
   "es": "Creado el",
@@ -5038,14 +5266,19 @@
   "es": "Días restantes",
   "pt-BR": "Dias restantes"
  },
- "Days to Expiry": {
-  "es": "Días hasta el vencimiento",
-  "pt-BR": "Dias até o vencimento"
+ "Days to complete (optional)": {
+  "es": "Días para completarlo (opcional)",
+  "pt-BR": "Dias para concluir (opcional)",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Days To Expiry": {
   "es": "Días hasta el vencimiento",
   "pt-BR": "Dias até o vencimento",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "Days to Expiry": {
+  "es": "Días hasta el vencimiento",
+  "pt-BR": "Dias até o vencimento"
  },
  "Days to wait after removing a Retention Hold before disposal is allowed.": {
   "es": "Días de espera tras retirar una retención antes de permitir la eliminación.",
@@ -5054,6 +5287,11 @@
  "Days Until Due": {
   "es": "Días hasta el vencimiento",
   "pt-BR": "Dias até o vencimento"
+ },
+ "Deactivated": {
+  "es": "Desactivado",
+  "pt-BR": "Desativado",
+  "note": "1.4.0 — needs native review"
  },
  "Deadline": {
   "es": "Plazo",
@@ -5084,9 +5322,44 @@
   "es": "Resultado de la retirada",
   "pt-BR": "Resultado da retirada"
  },
+ "Decide": {
+  "es": "Decidir",
+  "pt-BR": "Decidir",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
+ "Decide on cancellation": {
+  "es": "Decidir sobre la cancelación",
+  "pt-BR": "Decidir sobre o cancelamento",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Decide on suspension": {
+  "es": "Decidir sobre la suspensión",
+  "pt-BR": "Decidir sobre a suspensão",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Decision": {
+  "es": "Decisión",
+  "pt-BR": "Decisão",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Decision Rationale": {
   "es": "Justificación de la decisión",
   "pt-BR": "Justificativa da decisão"
+ },
+ "Decline selected": {
+  "es": "Rechazar seleccionadas",
+  "pt-BR": "Recusar selecionadas",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Decline the selected trainings": {
+  "es": "Rechazar las capacitaciones seleccionadas",
+  "pt-BR": "Recusar os treinamentos selecionados",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Declined": {
+  "es": "Rechazada",
+  "pt-BR": "Recusada",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Default CAPA Resolution (days)": {
   "es": "Resolución de CAPA por defecto (días)",
@@ -5805,6 +6078,10 @@
   "es": "Registro de revisión de documentos",
   "pt-BR": "Registro de revisão de documentos"
  },
+ "Document Signing Certificate": {
+  "es": "Certificado de firma de documentos",
+  "pt-BR": "Certificado de assinatura de documentos"
+ },
  "Document Status": {
   "es": "Estado del documento",
   "pt-BR": "Status do documento"
@@ -5948,6 +6225,11 @@
  "Documents Pending Approval": {
   "es": "Documentos pendientes de aprobación",
   "pt-BR": "Documentos pendentes de aprovação"
+ },
+ "Documents shown": {
+  "es": "Documentos mostrados",
+  "pt-BR": "Documentos mostrados",
+  "note": "1.4.0 — needs native review"
  },
  "Documents with status '{0}' cannot be deleted. Use the Obsolete workflow to retire active documents.": {
   "es": "No se pueden eliminar documentos en estado «{0}». Use el flujo de obsolescencia para retirar documentos activos.",
@@ -6141,6 +6423,21 @@
   "es": "vence el {0}",
   "pt-BR": "vence em {0}",
   "note": "task assignment (1.2.0)"
+ },
+ "due {0} day(s) after it starts": {
+  "es": "vence {0} día(s) después de iniciarse",
+  "pt-BR": "vence {0} dia(s) após o início",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "E-mail a person when a task is assigned to them: type of record, number, next step, due date, who assigned it, the note and a link — no record content. Turn on after a successful test e-mail.": {
+  "es": "Enviar un correo a la persona cuando se le asigna una tarea: tipo de registro, número, siguiente paso, fecha límite, quién la asignó, la nota y un enlace, sin contenido del registro. Actívelo después de un correo de prueba correcto.",
+  "pt-BR": "Enviar um e-mail à pessoa quando uma tarefa lhe for atribuída: tipo de registro, número, próxima etapa, data limite, quem atribuiu, a observação e um link, sem conteúdo do registro. Ative após um e-mail de teste bem-sucedido.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "E-mail outbox": {
+  "es": "Bandeja de salida de correo",
+  "pt-BR": "Caixa de saída de e-mail",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "E-Signature": {
   "es": "Firma electrónica",
@@ -6384,6 +6681,11 @@
  "Ear Drops": {
   "es": "Gotas óticas",
   "pt-BR": "Gotas otológicas"
+ },
+ "Earlier changes ({0})": {
+  "es": "Cambios anteriores ({0})",
+  "pt-BR": "Alterações anteriores ({0})",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "eCTD": {
   "es": "eCTD",
@@ -6659,6 +6961,11 @@
   "note": "four-eyes rule (1.2.0)",
   "pt-BR": "Aplicar o princípio dos quatro olhos"
  },
+ "Enforce Four-Eyes Rule in Pharmacovigilance": {
+  "es": "Aplicar la regla de los cuatro ojos en farmacovigilancia",
+  "pt-BR": "Aplicar a regra dos quatro olhos na farmacovigilância",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
  "Engineering / Technical Services": {
   "es": "Ingeniería / servicios técnicos",
   "pt-BR": "Engenharia / serviços técnicos"
@@ -6706,6 +7013,11 @@
  "Enter the full medical narrative for this case...": {
   "es": "Ingrese la narrativa médica completa de este caso...",
   "pt-BR": "Informe a narrativa médica completa deste caso..."
+ },
+ "Enter the full web address, e.g. https://qms.example.com": {
+  "es": "Introduzca la dirección web completa, p. ej. https://qms.example.com",
+  "pt-BR": "Informe o endereço web completo, por ex. https://qms.example.com",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Enter your credentials and rejection reason for <strong>{0}</strong>.": {
   "es": "Ingrese sus credenciales y el motivo del rechazo de <strong>{0}</strong>.",
@@ -6847,6 +7159,11 @@
   "es": "EUR",
   "pt-BR": "EUR"
  },
+ "Evaluate": {
+  "es": "Evaluar",
+  "pt-BR": "Avaliar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Evaluated By": {
   "es": "Evaluado por",
   "pt-BR": "Avaliado por"
@@ -6931,6 +7248,25 @@
   "pt-BR": "Tipo de evento: {0}",
   "note": "Exported record — wording needs native regulatory review."
  },
+ "Every open task has someone named.": {
+  "es": "Todas las tareas abiertas tienen un responsable.",
+  "pt-BR": "Todas as tarefas abertas têm um responsável.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Every role can write a document as its author and complete its own trainings.": {
+  "es": "Todos los roles pueden redactar un documento como autor y completar sus propias capacitaciones.",
+  "pt-BR": "Todos os perfis podem redigir um documento como autor e concluir seus próprios treinamentos.",
+  "note": "1.4.0 — needs native review"
+ },
+ "Every trainee has completed this re-opened training. Make the correction with Edit and save: it then completes again.": {
+  "es": "Todos los participantes han completado esta capacitación reabierta. Haga la corrección con Editar y guarde: entonces vuelve a completarse.",
+  "pt-BR": "Todos os participantes concluíram este treinamento reaberto. Faça a correção com Editar e salve: ele então volta a ser concluído."
+ },
+ "Every trainee was removed from this training: add trainees, or cancel the training.": {
+  "es": "Se retiraron todos los participantes de esta capacitación: añada participantes o cancele la capacitación.",
+  "pt-BR": "Todos os participantes foram removidos deste treinamento: adicione participantes ou cancele o treinamento.",
+  "note": "1.4.0 — needs native review"
+ },
  "Evidence / reference": {
   "es": "Evidencia / referencia",
   "pt-BR": "Evidência / referência"
@@ -6999,6 +7335,10 @@
   "es": "Contratos vencidos",
   "pt-BR": "Contratos vencidos"
  },
+ "Expires soon": {
+  "es": "Caduca pronto",
+  "pt-BR": "Expira em breve"
+ },
  "Expiring": {
   "es": "Por vencer",
   "pt-BR": "A vencer"
@@ -7065,6 +7405,10 @@
   "es": "Fecha de vencimiento:",
   "pt-BR": "Data de vencimento:",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "Expiry date: {0}.": {
+  "es": "Fecha de caducidad: {0}.",
+  "pt-BR": "Data de expiração: {0}."
  },
  "Expiry Reason": {
   "es": "Motivo del vencimiento",
@@ -7135,6 +7479,11 @@
  "Export Report": {
   "es": "Exportar informe",
   "pt-BR": "Exportar relatório"
+ },
+ "Export to Excel": {
+  "es": "Exportar a Excel",
+  "pt-BR": "Exportar para Excel",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "Exported By": {
   "es": "Exportado por",
@@ -7376,6 +7725,11 @@
   "es": "Filtros",
   "pt-BR": "Filtros"
  },
+ "Filters: role {0}; person {1}; category {2}; document type {3}; document {4}; only people with training outstanding {5}; hide roles and people with nothing required {6}": {
+  "es": "Filtros: rol {0}; persona {1}; categoría {2}; tipo de documento {3}; documento {4}; solo personas con capacitación pendiente {5}; ocultar roles y personas sin requisitos {6}",
+  "pt-BR": "Filtros: perfil {0}; pessoa {1}; categoria {2}; tipo de documento {3}; documento {4}; apenas pessoas com treinamento pendente {5}; ocultar perfis e pessoas sem requisitos {6}",
+  "note": "1.4.0 — needs native review"
+ },
  "Final product inspection and test results reviewed; all results comply with the approved product specification and acceptance criteria": {
   "es": "Resultados de inspección y ensayos del producto final revisados; todos conformes con la especificación aprobada y los criterios de aceptación",
   "pt-BR": "Resultados de inspeção e testes do produto final revisados; todos conformes com a especificação aprovada e os critérios de aceitação",
@@ -7492,6 +7846,11 @@
   "note": "four-eyes rule (1.2.0)",
   "pt-BR": "Princípio dos quatro olhos"
  },
+ "Four-eyes rule: not the person who does {0}.": {
+  "es": "Regla de los cuatro ojos: no la persona que realiza {0}.",
+  "pt-BR": "Regra dos quatro olhos: não a pessoa que realiza {0}.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Four-eyes rule: {0}, so another person must sign this step.": {
   "es": "Principio de los cuatro ojos: {0}, por lo que otra persona debe firmar este paso.",
   "note": "four-eyes rule (1.2.0)",
@@ -7525,11 +7884,6 @@
   "es": "BPM completas",
   "pt-BR": "BPF completas"
  },
- "Full management of Regulatory Intelligence, Licences & Certifications, and all PV sub-modules. Can approve and close regulatory records. Can create and manage Training records. Can view Settings, Users and Roles. No access to Quality Event, Maintenance or Release workflows.": {
-  "es": "Gestión completa de Inteligencia regulatoria, Licencias y certificaciones y todos los submódulos de FV. Puede aprobar y cerrar registros regulatorios. Puede crear y gestionar registros de capacitación. Puede ver configuración, usuarios y roles. Sin acceso a los flujos de Eventos de calidad, Mantenimiento ni Liberación.",
-  "pt-BR": "Gestão completa de Inteligência regulatória, Licenças e certificações e todos os submódulos de FV. Pode aprovar e encerrar registros regulatórios. Pode criar e gerenciar registros de treinamento. Pode ver configurações, usuários e funções. Sem acesso aos fluxos de Eventos de qualidade, Manutenção ou Liberação.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
- },
  "Full Registration": {
   "es": "Registro completo",
   "pt-BR": "Registro completo"
@@ -7538,10 +7892,10 @@
   "es": "Análisis completo",
   "pt-BR": "Análise completa"
  },
- "Full, unrestricted access to every module, action, user, role and setting. Only role that can delete records, manage user roles, save system settings, and force-reopen closed records.": {
-  "es": "Acceso completo y sin restricciones a todos los módulos, acciones, usuarios, roles y configuraciones. Único rol que puede eliminar registros, gestionar los roles de los usuarios, guardar la configuración del sistema y reabrir a la fuerza registros cerrados.",
-  "pt-BR": "Acesso total e irrestrito a todos os módulos, ações, usuários, funções e configurações. Única função que pode excluir registros, gerenciar as funções dos usuários, salvar as configurações do sistema e reabrir à força registros encerrados.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
+ "Full training type": {
+  "es": "Tipo de capacitación completa",
+  "pt-BR": "Tipo de treinamento completo",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Gel": {
   "es": "Gel",
@@ -7572,6 +7926,11 @@
   "pt-BR": "Gerado a partir de",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
  },
+ "Generated {0} by {1}, from the live data. Documents: Approved or Effective versions with training requirements.": {
+  "es": "Generado el {0} por {1}, a partir de los datos actuales. Documentos: versiones aprobadas o vigentes con requisitos de capacitación.",
+  "pt-BR": "Gerado em {0} por {1}, a partir dos dados atuais. Documentos: versões aprovadas ou vigentes com requisitos de treinamento.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Generated:": {
   "es": "Generado:",
   "pt-BR": "Gerado:",
@@ -7598,6 +7957,10 @@
  "Generic": {
   "es": "Genérico",
   "pt-BR": "Genérico"
+ },
+ "Give the reason for change: it is required for a new version.": {
+  "es": "Indique el motivo del cambio: es obligatorio para una nueva versión.",
+  "pt-BR": "Informe o motivo da alteração: é obrigatório para uma nova versão."
  },
  "Glass Bottle": {
   "es": "Frasco de vidrio",
@@ -7660,6 +8023,11 @@
   "es": "GMP: las reclamaciones de gravedad crítica requieren una resolución urgente (normalmente 7 días).",
   "pt-BR": "BPF: reclamações de gravidade crítica exigem resolução urgente (normalmente 7 dias)."
  },
+ "Goes into force with the approval": {
+  "es": "Entra en vigor con la aprobación",
+  "pt-BR": "Entra em vigor com a aprovação",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Government": {
   "es": "Gobierno",
   "pt-BR": "Governo"
@@ -7709,6 +8077,11 @@
   "es": "Guía",
   "pt-BR": "Guia"
  },
+ "GVP note: with this rule off, one person can do and approve the same pharmacovigilance work.": {
+  "es": "Nota GVP: con esta regla desactivada, una misma persona puede realizar y aprobar el mismo trabajo de farmacovigilancia.",
+  "pt-BR": "Nota de BPFV: com esta regra desativada, uma mesma pessoa pode realizar e aprovar o mesmo trabalho de farmacovigilância.",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
  "Has open conditions": {
   "es": "Tiene condiciones abiertas",
   "pt-BR": "Tem condições abertas"
@@ -7728,6 +8101,11 @@
  "Hello {0}!": {
   "es": "¡Hola, {0}!",
   "pt-BR": "Olá, {0}!"
+ },
+ "Hide roles and people with nothing required": {
+  "es": "Ocultar roles y personas sin requisitos",
+  "pt-BR": "Ocultar perfis e pessoas sem requisitos",
+  "note": "1.4.0 — needs native review"
  },
  "High": {
   "es": "Alta",
@@ -7981,6 +8359,11 @@
   "es": "Implante",
   "pt-BR": "Implante"
  },
+ "Implement": {
+  "es": "Implementar",
+  "pt-BR": "Implementar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Implementation": {
   "es": "Implementación",
   "pt-BR": "Implementação"
@@ -8023,6 +8406,11 @@
   "es": "Oportunidad de mejora",
   "pt-BR": "Oportunidade de melhoria"
  },
+ "In force since": {
+  "es": "En vigor desde",
+  "pt-BR": "Em vigor desde",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "In Preparation": {
   "es": "En preparación",
   "pt-BR": "Em preparação"
@@ -8038,6 +8426,11 @@
  "In Vitro Diagnostic (IVD)": {
   "es": "Diagnóstico in vitro (IVD)",
   "pt-BR": "Diagnóstico in vitro (IVD)"
+ },
+ "In-house": {
+  "es": "Interno",
+  "pt-BR": "Interno",
+  "note": "document source (documento — masculine); not the audit type 'Internal'"
  },
  "In-process control results reviewed and compliant": {
   "es": "Resultados de los controles en proceso revisados y conformes",
@@ -8512,6 +8905,16 @@
   "es": "La justificación es obligatoria al registrar una decisión de aceptación del riesgo.",
   "pt-BR": "A justificativa é obrigatória ao registrar uma decisão de aceitação do risco."
  },
+ "Keep each row's trainer": {
+  "es": "Mantener el capacitador de cada fila",
+  "pt-BR": "Manter o instrutor de cada linha",
+  "note": "1.4.0 — needs native review"
+ },
+ "Keep each row's type": {
+  "es": "Mantener el tipo de cada fila",
+  "pt-BR": "Manter o tipo de cada linha",
+  "note": "1.4.0 — needs native review"
+ },
  "Key Dates": {
   "es": "Fechas clave",
   "pt-BR": "Datas principais"
@@ -8608,6 +9011,11 @@
   "es": "Apellido",
   "pt-BR": "Sobrenome"
  },
+ "Last problem ({0}): {1}": {
+  "es": "Último problema ({0}): {1}",
+  "pt-BR": "Último problema ({0}): {1}",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "Last Review": {
   "es": "Última revisión",
   "pt-BR": "Última revisão"
@@ -8615,6 +9023,11 @@
  "Last Review Date": {
   "es": "Fecha de la última revisión",
   "pt-BR": "Data da última revisão"
+ },
+ "Later": {
+  "es": "Después",
+  "pt-BR": "Depois",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Lawyer": {
   "es": "Abogado",
@@ -8675,11 +9088,6 @@
  "Legal Name": {
   "es": "Razón social",
   "pt-BR": "Razão social"
- },
- "Legally defined batch release sign-off role (PIC/S Annex 16). Sole authority to certify and reject batch releases and issue release certificates. Participates in Quality Event workflows (create, edit, approve). Cannot author or approve documents. Cannot access Regulatory or PV modules.": {
-  "es": "Rol definido legalmente para firmar la liberación de lotes (PIC/S Anexo 16). Única autoridad para certificar y rechazar liberaciones de lotes y emitir certificados de liberación. Participa en los flujos de Eventos de calidad (crear, editar, aprobar). No puede redactar ni aprobar documentos. No puede acceder a los módulos regulatorios ni de FV.",
-  "pt-BR": "Função definida legalmente para assinar a liberação de lotes (PIC/S Anexo 16). Única autoridade para certificar e rejeitar liberações de lotes e emitir certificados de liberação. Participa dos fluxos de Eventos de qualidade (criar, editar, aprovar). Não pode elaborar nem aprovar documentos. Não pode acessar os módulos regulatórios nem de FV.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
  },
  "Let Users Choose Their Language": {
   "es": "Permitir que cada usuario elija su idioma",
@@ -8946,6 +9354,11 @@
   "es": "Registro de calidad vinculado",
   "pt-BR": "Registro da qualidade vinculado"
  },
+ "Linked record (optional, e.g. a deviation or CAPA number)": {
+  "es": "Registro vinculado (opcional, p. ej. un número de desviación o CAPA)",
+  "pt-BR": "Registro vinculado (opcional, p. ex. um número de desvio ou CAPA)",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Linked Record:": {
   "es": "Registro vinculado:",
   "pt-BR": "Registro vinculado:"
@@ -9039,11 +9452,11 @@
   "es": "Bloqueado",
   "pt-BR": "Bloqueado"
  },
- "Locked out": {
+ "Locked Out": {
   "es": "Cuenta bloqueada",
   "pt-BR": "Conta bloqueada"
  },
- "Locked Out": {
+ "Locked out": {
   "es": "Cuenta bloqueada",
   "pt-BR": "Conta bloqueada"
  },
@@ -9335,6 +9748,11 @@
  "Management Review Input Report": {
   "es": "Informe de entrada para la revisión por la dirección",
   "pt-BR": "Relatório de entrada para a análise crítica pela direção"
+ },
+ "Manages training: creates and assigns trainings, verifies competency, prepares training requirements and proposed trainings, asks for retraining, and uses the Training Matrix. A Quality Manager or Authorised Person approves requirement changes and confirms trainings. Takes no approval steps on other records.": {
+  "es": "Gestiona la capacitación: crea y asigna capacitaciones, verifica la competencia, prepara requisitos de capacitación y capacitaciones propuestas, solicita recapacitaciones y usa la Matriz de capacitación. Un Gerente de calidad o una Persona Autorizada aprueba los cambios de requisitos y confirma las capacitaciones. No realiza pasos de aprobación en otros registros.",
+  "pt-BR": "Gerencia o treinamento: cria e atribui treinamentos, verifica a competência, prepara requisitos de treinamento e treinamentos propostos, solicita retreinamentos e usa a Matriz de treinamento. Um Gerente da qualidade ou uma Pessoa Autorizada aprova as alterações de requisitos e confirma os treinamentos. Não realiza etapas de aprovação em outros registros.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
  },
  "Manufacturing": {
   "es": "Fabricación",
@@ -9703,6 +10121,11 @@
   "es": "Acta de reunión",
   "pt-BR": "Ata de reunião"
  },
+ "Messages are retried after 1, 5, 15, 60 and 240 minutes, then marked failed.": {
+  "es": "Los mensajes se reintentan después de 1, 5, 15, 60 y 240 minutos; luego se marcan como fallidos.",
+  "pt-BR": "As mensagens são reenviadas após 1, 5, 15, 60 e 240 minutos; depois são marcadas como com falha.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "Metal Component": {
   "es": "Componente metálico",
   "pt-BR": "Componente metálico"
@@ -9797,10 +10220,51 @@
   "es": "Variación menor",
   "pt-BR": "Alteração menor"
  },
+ "MintQMS cannot sign approved documents: the password of the signing certificate (CertPassword) is not set. Approving PDF documents will fail until it is set. See the setup guide, sections 3.3 and 3.4.": {
+  "es": "MintQMS no puede firmar los documentos aprobados: no se ha configurado la contraseña del certificado de firma (CertPassword). La aprobación de documentos PDF fallará hasta que se configure. Consulte la guía de instalación, secciones 3.3 y 3.4.",
+  "pt-BR": "O MintQMS não consegue assinar os documentos aprovados: a senha do certificado de assinatura (CertPassword) não está configurada. A aprovação de documentos PDF falhará até que seja configurada. Consulte o guia de instalação, seções 3.3 e 3.4."
+ },
+ "MintQMS cannot sign approved documents: the signing certificate (cert.pfx) is missing from the program folder. Approving PDF documents will fail until it is put back. See the setup guide, section 3.4.": {
+  "es": "MintQMS no puede firmar los documentos aprobados: falta el certificado de firma (cert.pfx) en la carpeta del programa. La aprobación de documentos PDF fallará hasta que se reponga. Consulte la guía de instalación, sección 3.4.",
+  "pt-BR": "O MintQMS não consegue assinar os documentos aprovados: o certificado de assinatura (cert.pfx) não está na pasta do programa. A aprovação de documentos PDF falhará até que seja reposto. Consulte o guia de instalação, seção 3.4."
+ },
+ "MintQMS cannot sign approved documents: the signing certificate cannot be opened with the password set in CertPassword (wrong password or damaged file). Approving PDF documents will fail until this is corrected. See the setup guide, section 3.4.": {
+  "es": "MintQMS no puede firmar los documentos aprobados: el certificado de firma no se puede abrir con la contraseña configurada en CertPassword (contraseña incorrecta o archivo dañado). La aprobación de documentos PDF fallará hasta que se corrija. Consulte la guía de instalación, sección 3.4.",
+  "pt-BR": "O MintQMS não consegue assinar os documentos aprovados: o certificado de assinatura não pode ser aberto com a senha configurada em CertPassword (senha incorreta ou arquivo danificado). A aprovação de documentos PDF falhará até que isso seja corrigido. Consulte o guia de instalação, seção 3.4."
+ },
+ "MintQMS cannot sign approved documents: the signing certificate has expired. Approving PDF documents will fail until it is replaced. See the setup guide, section 3.4.": {
+  "es": "MintQMS no puede firmar los documentos aprobados: el certificado de firma ha caducado. La aprobación de documentos PDF fallará hasta que se sustituya. Consulte la guía de instalación, sección 3.4.",
+  "pt-BR": "O MintQMS não consegue assinar os documentos aprovados: o certificado de assinatura expirou. A aprovação de documentos PDF falhará até que seja substituído. Consulte o guia de instalação, seção 3.4."
+ },
+ "MintQMS has proposed {0} new training(s) from the documents' training requirements. They start only when a Quality Manager or Authorised Person confirms them.": {
+  "es": "MintQMS ha propuesto {0} nueva(s) capacitación(es) a partir de los requisitos de capacitación de los documentos. Comienzan solo cuando un Gerente de calidad o una Persona Autorizada las confirma.",
+  "pt-BR": "O MintQMS propôs {0} novo(s) treinamento(s) a partir dos requisitos de treinamento dos documentos. Eles só começam quando um Gerente da qualidade ou uma Pessoa Autorizada os confirma.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "MintQMS proposes a training when a person holds a role that a document's training requirements list and has no training on its current version. Retrainings asked for also appear here. Nothing starts until a Quality Manager or Authorised Person confirms it with an electronic signature.": {
+  "es": "MintQMS propone una capacitación cuando una persona tiene un rol que figura en los requisitos de capacitación de un documento y no tiene capacitación en su versión actual. Las recapacitaciones solicitadas también aparecen aquí. Nada comienza hasta que un Gerente de calidad o una Persona Autorizada lo confirma con una firma electrónica.",
+  "pt-BR": "O MintQMS propõe um treinamento quando uma pessoa tem uma função listada nos requisitos de treinamento de um documento e não tem treinamento na versão atual. Os retreinamentos solicitados também aparecem aqui. Nada começa até que um Gerente da qualidade ou uma Pessoa Autorizada o confirme com uma assinatura eletrônica.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "MintQMS — Electronic Quality Management System": {
   "es": "MintQMS — Sistema electrónico de gestión de la calidad",
   "pt-BR": "MintQMS — Sistema eletrônico de gestão da qualidade",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "MintQMS: a training requirement change to approve": {
+  "es": "MintQMS: un cambio de requisitos de capacitación por aprobar",
+  "pt-BR": "MintQMS: uma alteração de requisitos de treinamento para aprovar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "MintQMS: {0} new training(s) to confirm": {
+  "es": "MintQMS: {0} nueva(s) capacitación(es) por confirmar",
+  "pt-BR": "MintQMS: {0} novo(s) treinamento(s) a confirmar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "MintQMS: {0} {1} — {2}": {
+  "es": "MintQMS: {0} {1} — {2}",
+  "pt-BR": "MintQMS: {0} {1} — {2}",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "minutes": {
   "es": "minutos",
@@ -9813,6 +10277,11 @@
  "Mist": {
   "es": "Bruma",
   "pt-BR": "Bruma"
+ },
+ "Mitigate": {
+  "es": "Mitigar",
+  "pt-BR": "Mitigar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Mitigated By": {
   "es": "Mitigado por",
@@ -10019,9 +10488,19 @@
   "es": "Mis riesgos abiertos",
   "pt-BR": "Meus riscos abertos"
  },
+ "My roles": {
+  "es": "Mis roles",
+  "pt-BR": "Meus perfis",
+  "note": "1.4.0 — needs native review"
+ },
  "My Scheduled Trainings": {
   "es": "Mis capacitaciones programadas",
   "pt-BR": "Meus treinamentos agendados"
+ },
+ "My Tasks": {
+  "es": "Mis tareas",
+  "pt-BR": "Minhas tarefas",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "My Training": {
   "es": "Mi capacitación",
@@ -10030,6 +10509,11 @@
  "My Trainings": {
   "es": "Mis capacitaciones",
   "pt-BR": "Meus treinamentos"
+ },
+ "My Work": {
+  "es": "Mi trabajo",
+  "pt-BR": "Meu trabalho",
+  "note": "home page heading (1.2.0)"
  },
  "MYR": {
   "es": "MYR",
@@ -10051,6 +10535,11 @@
  "Name of authority contact": {
   "es": "Nombre del contacto en la autoridad",
   "pt-BR": "Nome do contato na autoridade"
+ },
+ "Name who does each step. The step the record is at now is assigned at once; a later step starts, and its person is told, when the record reaches it.": {
+  "es": "Indique quién realiza cada paso. El paso en el que está ahora el registro se asigna de inmediato; un paso posterior comienza, y se avisa a su responsable, cuando el registro llega a él.",
+  "pt-BR": "Indique quem realiza cada etapa. A etapa em que o registro está agora é atribuída imediatamente; uma etapa posterior começa, e o responsável é avisado, quando o registro chega a ela.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Name:": {
   "es": "Nombre:",
@@ -10383,6 +10872,11 @@
   "es": "Aún no hay documentos aprobados.",
   "pt-BR": "Ainda não há documentos aprovados."
  },
+ "No Approved or Effective document lists training requirements yet. Add them on each document's page (Training Requirements).": {
+  "es": "Ningún documento aprobado o vigente tiene aún requisitos de capacitación. Agréguelos en la página de cada documento (Requisitos de capacitación).",
+  "pt-BR": "Nenhum documento aprovado ou vigente tem ainda requisitos de treinamento. Adicione-os na página de cada documento (Requisitos de treinamento).",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "No approved/qualified suppliers yet.": {
   "es": "Aún no hay proveedores aprobados/calificados.",
   "pt-BR": "Ainda não há fornecedores aprovados/qualificados."
@@ -10631,10 +11125,20 @@
   "es": "No hay hitos registrados. Use <strong>Aplicar plantilla estándar</strong> para un conjunto propio de la jurisdicción, o <strong>Añadir hito</strong> para añadirlos manualmente.",
   "pt-BR": "Nenhum marco registrado. Use <strong>Aplicar modelo padrão</strong> para um conjunto próprio da jurisdição, ou <strong>Adicionar marco</strong> para adicioná-los manualmente."
  },
+ "No one named": {
+  "es": "Sin responsable",
+  "pt-BR": "Sem responsável",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
  "No one named — anyone allowed can do it": {
   "es": "Nadie designado: puede hacerlo cualquier persona autorizada",
   "pt-BR": "Ninguém designado — qualquer pessoa autorizada pode fazê-lo",
   "note": "task assignment (1.2.0)"
+ },
+ "No one named — by module and stage": {
+  "es": "Sin responsable — por módulo y etapa",
+  "pt-BR": "Sem responsável — por módulo e etapa",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "No one — anyone allowed can do it": {
   "es": "Nadie: puede hacerlo cualquier persona autorizada",
@@ -10677,6 +11181,11 @@
   "es": "Sin problemas de calidad del proveedor abiertos ni alertas de calidad que afecten a este material en el momento de la liberación",
   "pt-BR": "Nenhum problema de qualidade do fornecedor em aberto nem alerta de qualidade que afete este material no momento da liberação",
   "note": "needs native regulatory review"
+ },
+ "No open tasks match the filter.": {
+  "es": "Ninguna tarea abierta coincide con el filtro.",
+  "pt-BR": "Nenhuma tarefa aberta corresponde ao filtro.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "No outstanding training items. Well done!": {
   "es": "No tiene capacitaciones pendientes. ¡Bien hecho!",
@@ -10746,6 +11255,11 @@
   "es": "No se seleccionaron registros.",
   "pt-BR": "Nenhum registro selecionado."
  },
+ "No records you raised are in progress.": {
+  "es": "No hay registros abiertos por usted en curso.",
+  "pt-BR": "Não há registros abertos por você em andamento.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
  "No records.": {
   "es": "No hay registros.",
   "pt-BR": "Nenhum registro.",
@@ -10771,9 +11285,24 @@
   "es": "No hay riesgos pendientes de su acción.",
   "pt-BR": "Não há riscos pendentes de sua ação."
  },
+ "No role": {
+  "es": "Sin rol",
+  "pt-BR": "Sem perfil",
+  "note": "1.4.0 — needs native review"
+ },
  "No roles assigned": {
   "es": "Sin roles asignados",
   "pt-BR": "Nenhuma função atribuída"
+ },
+ "No roles listed yet. The roles chosen in the approval training groups will become the requirements.": {
+  "es": "Aún no hay roles. Los roles elegidos en los grupos de capacitación de la aprobación pasarán a ser los requisitos.",
+  "pt-BR": "Ainda não há funções. As funções escolhidas nos grupos de treinamento da aprovação passarão a ser os requisitos.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "No roles listed.": {
+  "es": "No hay roles.",
+  "pt-BR": "Nenhuma função.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "No scheduled trainings.": {
   "es": "No hay capacitaciones programadas.",
@@ -10798,6 +11327,16 @@
  "No standard template available for {0}.": {
   "es": "No hay plantilla estándar disponible para {0}.",
   "pt-BR": "Não há modelo padrão disponível para {0}."
+ },
+ "No statement has been changed yet. Each change will be listed here with the old and new wording.": {
+  "es": "Todavía no se ha cambiado ninguna declaración. Cada cambio aparecerá aquí con la redacción anterior y la nueva.",
+  "pt-BR": "Nenhuma declaração foi alterada ainda. Cada alteração será listada aqui com a redação anterior e a nova.",
+  "note": "release certification statements: empty change history — needs native review"
+ },
+ "No steps are planned for you.": {
+  "es": "No hay pasos planificados para usted.",
+  "pt-BR": "Não há etapas planejadas para você.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "No successful backup in the last 25 hours. Verify the cron job is running on the server.": {
   "es": "No hay ninguna copia correcta en las últimas 25 horas. Compruebe que la tarea cron se está ejecutando en el servidor.",
@@ -10827,6 +11366,11 @@
   "es": "No hay datos del producto sospechoso registrados.",
   "pt-BR": "Nenhum dado do produto suspeito registrado."
  },
+ "No tasks are available for your roles.": {
+  "es": "No hay tareas disponibles para sus roles.",
+  "pt-BR": "Não há tarefas disponíveis para as suas funções.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
  "No test results recorded yet.": {
   "es": "Aún no hay resultados de ensayo registrados.",
   "pt-BR": "Nenhum resultado de ensaio registrado ainda."
@@ -10835,9 +11379,19 @@
   "es": "No hay participantes asignados.",
   "pt-BR": "Nenhum participante atribuído."
  },
+ "No training arranged": {
+  "es": "Sin capacitación organizada",
+  "pt-BR": "Nenhum treinamento organizado",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "No training sessions found in this period.": {
   "es": "No se encontraron sesiones de capacitación en este período.",
   "pt-BR": "Nenhuma sessão de treinamento encontrada neste período."
+ },
+ "No trainings waiting for confirmation.": {
+  "es": "No hay capacitaciones pendientes de confirmación.",
+  "pt-BR": "Nenhum treinamento aguardando confirmação.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "No trainings were auto-generated from this document version.": {
   "es": "No se generaron capacitaciones automáticamente a partir de esta versión del documento.",
@@ -10918,6 +11472,11 @@
   "es": "No evaluado",
   "pt-BR": "Não avaliado"
  },
+ "Not assigned": {
+  "es": "No asignada",
+  "pt-BR": "Não atribuído",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Not authorised to accept this CAPA in its current status.": {
   "es": "No está autorizado para aceptar esta CAPA en su estado actual.",
   "pt-BR": "Você não tem autorização para aceitar esta CAPA no status atual."
@@ -10951,6 +11510,11 @@
   "es": "No vinculado a ninguna reclamación.",
   "pt-BR": "Não vinculado a nenhuma reclamação."
  },
+ "Not listed: {0}, who already did “{1}”.": {
+  "es": "No aparece: {0}, que ya realizó “{1}”.",
+  "pt-BR": "Não aparece: {0}, que já realizou “{1}”.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Not rated yet": {
   "es": "Sin calificar aún",
   "pt-BR": "Ainda não classificado"
@@ -10971,6 +11535,16 @@
   "es": "No requerido",
   "pt-BR": "Não exigido"
  },
+ "Not required for this person's roles": {
+  "es": "No requerida para los roles de esta persona",
+  "pt-BR": "Não exigido para os perfis desta pessoa",
+  "note": "1.4.0 — needs native review"
+ },
+ "Not required for this role": {
+  "es": "No requerida para este rol",
+  "pt-BR": "Não exigido para este perfil",
+  "note": "1.4.0 — needs native review"
+ },
  "Not Reviewed": {
   "es": "No revisado",
   "pt-BR": "Não revisado"
@@ -10978,6 +11552,10 @@
  "Not started": {
   "es": "No iniciado",
   "pt-BR": "Não iniciado"
+ },
+ "Not working": {
+  "es": "No funciona",
+  "pt-BR": "Não funciona"
  },
  "Not yet assessed.": {
   "es": "Aún no evaluado.",
@@ -10990,6 +11568,11 @@
  "Not yet submitted": {
   "es": "Aún no presentado",
   "pt-BR": "Ainda não enviado"
+ },
+ "Note": {
+  "es": "Nota",
+  "pt-BR": "Observação",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "Note (optional)": {
   "es": "Nota (opcional)",
@@ -11016,9 +11599,29 @@
   "es": "Actualmente no tiene nada asignado.",
   "pt-BR": "No momento não há nada atribuído a você."
  },
+ "Nothing is assigned to anyone.": {
+  "es": "No hay nada asignado a nadie.",
+  "pt-BR": "Não há nada atribuído a ninguém.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Nothing is assigned to you.": {
+  "es": "No tiene nada asignado.",
+  "pt-BR": "Não há nada atribuído a você.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Nothing was changed.": {
+  "es": "No se ha cambiado nada.",
+  "pt-BR": "Nada foi alterado.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Notification": {
   "es": "Notificación",
   "pt-BR": "Notificação"
+ },
+ "Now": {
+  "es": "Ahora",
+  "pt-BR": "Agora",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Number of previous passwords that cannot be reused. 0 = no restriction.": {
   "es": "Número de contraseñas anteriores que no se pueden reutilizar. 0 = sin restricción.",
@@ -11049,6 +11652,11 @@
   "es": "OEM",
   "pt-BR": "OEM"
  },
+ "Of which retrainings": {
+  "es": "De ellas, recapacitaciones",
+  "pt-BR": "Dos quais, retreinamentos",
+  "note": "1.4.0 — needs native review"
+ },
  "Off (recommended): everyone sees the site language — one configuration to validate, and procedures and training match the screens. On: a language menu lets each user pick from the installed languages; validate each one used.": {
   "es": "Desactivado (recomendado): todos ven el idioma del sitio; una sola configuración que validar, y los procedimientos y la capacitación coinciden con las pantallas. Activado: un menú de idioma permite a cada usuario elegir entre los idiomas instalados; valide cada uno que se use.",
   "pt-BR": "Desativado (recomendado): todos veem o idioma do site — uma única configuração a validar, e os procedimentos e treinamentos correspondem às telas. Ativado: um menu de idioma permite que cada usuário escolha entre os idiomas instalados; valide cada um que for usado."
@@ -11068,6 +11676,21 @@
  "Old:": {
   "es": "Anterior:",
   "pt-BR": "Anterior:"
+ },
+ "Oldest assignment": {
+  "es": "Asignación más antigua",
+  "pt-BR": "Atribuição mais antiga",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Oldest raised": {
+  "es": "Abierto hace más tiempo",
+  "pt-BR": "Aberto há mais tempo",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "On": {
+  "es": "El",
+  "pt-BR": "Em",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "On (recommended): a review, acceptance, approval, closure or certification must be signed by someone who did not do the work being reviewed. The person who raised a record may approve it when its review or acceptance was signed by someone else. Turn off only if your site is too small to separate these duties, and record that decision in your procedures.": {
   "es": "Activado (recomendado): una revisión, aceptación, aprobación, cierre o certificación debe firmarla alguien que no haya realizado el trabajo revisado. Quien registró un registro puede aprobarlo cuando su revisión o aceptación la firmó otra persona. Desactívelo solo si su sitio es demasiado pequeño para separar estas funciones, y deje constancia de esa decisión en sus procedimientos.",
@@ -11099,6 +11722,11 @@
   "es": "Centro oncológico",
   "pt-BR": "Centro oncológico"
  },
+ "One line per document. Open a document to prepare and confirm its people together.": {
+  "es": "Una línea por documento. Abra un documento para preparar y confirmar a sus personas a la vez.",
+  "pt-BR": "Uma linha por documento. Abra um documento para preparar e confirmar suas pessoas de uma vez.",
+  "note": "1.4.0 — needs native review"
+ },
  "One or more issued certificates associated with this record will be automatically set to <strong>{0}</strong>.": {
   "es": "Uno o más certificados emitidos asociados a este registro pasarán automáticamente a <strong>{0}</strong>.",
   "pt-BR": "Um ou mais certificados emitidos associados a este registro passarão automaticamente para <strong>{0}</strong>."
@@ -11123,6 +11751,11 @@
  "Online Portal": {
   "es": "Portal en línea",
   "pt-BR": "Portal online"
+ },
+ "Only active people can be added as trainees.": {
+  "es": "Solo se pueden añadir como participantes personas activas.",
+  "pt-BR": "Somente pessoas ativas podem ser adicionadas como participantes.",
+  "note": "1.4.0 — needs native review"
  },
  "Only assets under review can be approved.": {
   "es": "Solo se pueden aprobar activos en revisión.",
@@ -11200,6 +11833,16 @@
   "es": "Solo se pueden devolver a borrador materiales en revisión.",
   "pt-BR": "Só é possível devolver para rascunho materiais em revisão."
  },
+ "Only people who can do each step are listed (role, active account and four-eyes rule). The note is sent in the notification e-mail: do not include confidential details.": {
+  "es": "Solo se muestran las personas que pueden realizar cada paso (rol, cuenta activa y regla de los cuatro ojos). La nota se envía en el correo de aviso: no incluya datos confidenciales.",
+  "pt-BR": "Somente são listadas as pessoas que podem realizar cada etapa (função, conta ativa e regra dos quatro olhos). A nota é enviada no e-mail de aviso: não inclua dados confidenciais.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Only people with training outstanding": {
+  "es": "Solo personas con capacitación pendiente",
+  "pt-BR": "Apenas pessoas com treinamento pendente",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Only PNG, JPG, or GIF files are allowed.": {
   "es": "Solo se permiten archivos PNG, JPG o GIF.",
   "pt-BR": "Somente arquivos PNG, JPG ou GIF são permitidos."
@@ -11239,6 +11882,11 @@
  "Only suppliers in Pending or Under Assessment status can be deleted.": {
   "es": "Solo se pueden eliminar proveedores en estado Pendiente o En evaluación.",
   "pt-BR": "Só é possível excluir fornecedores no status Pendente ou Em avaliação."
+ },
+ "Only trainees": {
+  "es": "Solo participantes",
+  "pt-BR": "Somente participantes",
+  "note": "1.4.0 — needs native review"
  },
  "OOS": {
   "es": "OOS",
@@ -11313,6 +11961,26 @@
   "es": "Revisiones de señales abiertas",
   "pt-BR": "Revisões de sinais abertas"
  },
+ "Open tasks": {
+  "es": "Tareas abiertas",
+  "pt-BR": "Tarefas abertas",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Open the record": {
+  "es": "Abrir el registro",
+  "pt-BR": "Abrir o registro",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "Open to approve": {
+  "es": "Abrir para aprobar",
+  "pt-BR": "Abrir para aprovar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Open Trainings to confirm": {
+  "es": "Abrir Capacitaciones por confirmar",
+  "pt-BR": "Abrir Treinamentos a confirmar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Opened in Period": {
   "es": "Abiertos en el período",
   "pt-BR": "Abertos no período"
@@ -11320,6 +11988,11 @@
  "Operational": {
   "es": "Operativo",
   "pt-BR": "Operacional"
+ },
+ "Operations and shop-floor staff. Raises deviations, complaints, CAPAs and changes; performs and records maintenance work; enters draft batch-release records; manages supplier details. Cannot approve anything, or move deviations, complaints, CAPAs, changes or batch releases forward. No access to regulatory modules, risks, audits, reports or settings.": {
+  "es": "Personal de operaciones y planta. Registra desviaciones, reclamaciones, CAPA y cambios; realiza y registra trabajos de mantenimiento; introduce registros de liberación de lotes en borrador; gestiona los datos de proveedores. No puede aprobar nada ni hacer avanzar desviaciones, reclamaciones, CAPA, cambios o liberaciones de lotes. Sin acceso a módulos regulatorios, riesgos, auditorías, informes ni configuración.",
+  "pt-BR": "Equipe de operações e chão de fábrica. Registra desvios, reclamações, CAPAs e mudanças; realiza e registra trabalhos de manutenção; insere registros de liberação de lotes em rascunho; gerencia os dados de fornecedores. Não pode aprovar nada nem fazer avançar desvios, reclamações, CAPAs, mudanças ou liberações de lotes. Sem acesso a módulos regulatórios, riscos, auditorias, relatórios nem configurações.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
  },
  "Operations User": {
   "es": "Usuario de operaciones",
@@ -11556,6 +12229,11 @@
  "Overdue Only": {
   "es": "Solo vencidos",
   "pt-BR": "Somente atrasados"
+ },
+ "Overdue only": {
+  "es": "Solo vencidos",
+  "pt-BR": "Somente atrasados",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "Overdue Open Deviations (past target resolution date)": {
   "es": "Desviaciones abiertas vencidas (pasada la fecha objetivo de resolución)",
@@ -11936,6 +12614,11 @@
   "pt-BR": "Período: {0} a {1}",
   "note": "Exported record — wording needs native regulatory review."
  },
+ "Periodic Reports": {
+  "es": "Informes periódicos",
+  "pt-BR": "Relatórios periódicos",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
  "Periodic Review": {
   "es": "Revisión periódica",
   "pt-BR": "Revisão periódica"
@@ -11964,6 +12647,11 @@
   "es": "Persona",
   "pt-BR": "Pessoa",
   "note": "task assignment (1.2.0)"
+ },
+ "Person x Document": {
+  "es": "Persona x Documento",
+  "pt-BR": "Pessoa x Documento",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Personal Data": {
   "es": "Datos personales",
@@ -12009,6 +12697,11 @@
   "es": "Panel de farmacovigilancia",
   "pt-BR": "Painel de farmacovigilância"
  },
+ "Pharmacovigilance has its own switch: the person who completed a case's evaluation cannot approve it, the person who did a signal's assessment cannot confirm or refute it, and the person who prepared a periodic report cannot submit it. Turn off only if your pharmacovigilance function is one person, and record that decision in your pharmacovigilance procedures.": {
+  "es": "La farmacovigilancia tiene su propio interruptor: quien completó la evaluación de un caso no puede aprobarlo, quien hizo la evaluación de una señal no puede confirmarla ni refutarla, y quien preparó un informe periódico no puede presentarlo. Desactívelo solo si su función de farmacovigilancia es una sola persona, y registre esa decisión en sus procedimientos de farmacovigilancia.",
+  "pt-BR": "A farmacovigilância tem sua própria chave: quem concluiu a avaliação de um caso não pode aprová-lo, quem fez a avaliação de um sinal não pode confirmá-lo nem refutá-lo, e quem preparou um relatório periódico não pode enviá-lo. Desative somente se a sua função de farmacovigilância for uma única pessoa e registre essa decisão nos seus procedimentos de farmacovigilância.",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
  "Phone": {
   "es": "Teléfono",
   "pt-BR": "Telefone"
@@ -12037,6 +12730,11 @@
   "es": "Planificada",
   "pt-BR": "Planejada"
  },
+ "Planned by": {
+  "es": "Planificado por",
+  "pt-BR": "Planejado por",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Planned Date": {
   "es": "Fecha prevista",
   "pt-BR": "Data prevista"
@@ -12049,6 +12747,11 @@
   "es": "Fecha de fin prevista",
   "pt-BR": "Data de término prevista"
  },
+ "Planned next": {
+  "es": "Planificado después",
+  "pt-BR": "Planejado a seguir",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Planned Start": {
   "es": "Inicio planificado",
   "pt-BR": "Início planejado"
@@ -12056,6 +12759,11 @@
  "Planned Start Date": {
   "es": "Fecha de inicio prevista",
   "pt-BR": "Data de início prevista"
+ },
+ "Plans and conducts audits up to Under Review, and raises and edits CAPAs and risks from findings. Views quality, regulatory and training records, reports and settings. Cannot approve or close audits or any other record.": {
+  "es": "Planifica y realiza auditorías hasta En revisión, y registra y edita CAPA y riesgos a partir de los hallazgos. Consulta registros de calidad, regulatorios y de capacitación, informes y configuración. No puede aprobar ni cerrar auditorías ni ningún otro registro.",
+  "pt-BR": "Planeja e realiza auditorias até Em revisão, e registra e edita CAPAs e riscos a partir das constatações. Consulta registros da qualidade, regulatórios e de treinamento, relatórios e configurações. Não pode aprovar nem encerrar auditorias nem qualquer outro registro.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
  },
  "Plastic Bottle": {
   "es": "Frasco de plástico",
@@ -12198,6 +12906,41 @@
   "es": "Preparación",
   "pt-BR": "Preparação"
  },
+ "Prepare": {
+  "es": "Preparar",
+  "pt-BR": "Preparar",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
+ "Prepare selected": {
+  "es": "Preparar seleccionadas",
+  "pt-BR": "Preparar selecionadas",
+  "note": "1.4.0 — needs native review"
+ },
+ "Prepare the release record": {
+  "es": "Preparar el registro de liberación",
+  "pt-BR": "Preparar o registro de liberação",
+  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ },
+ "Prepare the selected proposals": {
+  "es": "Preparar las propuestas seleccionadas",
+  "pt-BR": "Preparar as propostas selecionadas",
+  "note": "1.4.0 — needs native review"
+ },
+ "Prepared": {
+  "es": "Preparado",
+  "pt-BR": "Preparado",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Prepared by": {
+  "es": "Preparado por",
+  "pt-BR": "Preparado por",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Prepared by {0} on {1}": {
+  "es": "Preparado por {0} el {1}",
+  "pt-BR": "Preparado por {0} em {1}",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Prescriber ID": {
   "es": "ID del prescriptor",
   "pt-BR": "ID do prescritor"
@@ -12273,6 +13016,11 @@
  "Print": {
   "es": "Imprimir",
   "pt-BR": "Imprimir"
+ },
+ "Print / PDF": {
+  "es": "Imprimir / PDF",
+  "pt-BR": "Imprimir / PDF",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Print / Save as PDF": {
   "es": "Imprimir / guardar como PDF",
@@ -12579,9 +13327,19 @@
   "es": "El texto de la propuesta debe completarse antes de enviar a evaluación.",
   "pt-BR": "O texto da proposta deve ser preenchido antes de enviar para avaliação."
  },
+ "Proposal updated.": {
+  "es": "Propuesta actualizada.",
+  "pt-BR": "Proposta atualizada.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Propose a change, describe the rationale, and link to affected processes or products.": {
   "es": "Proponga un cambio, describa su justificación y vincúlelo a los procesos o productos afectados.",
   "pt-BR": "Proponha uma mudança, descreva a justificativa e vincule-a aos processos ou produtos afetados."
+ },
+ "Propose retraining": {
+  "es": "Proponer recapacitación",
+  "pt-BR": "Propor retreinamento",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Proposed": {
   "es": "Propuesto",
@@ -12598,6 +13356,16 @@
  "Proposed On": {
   "es": "Propuesto el",
   "pt-BR": "Proposto em"
+ },
+ "Proposed requirements": {
+  "es": "Requisitos propuestos",
+  "pt-BR": "Requisitos propostos",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Proposed trainings": {
+  "es": "Capacitaciones propuestas",
+  "pt-BR": "Treinamentos propostos",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Prosthetic & Orthotic": {
   "es": "Prótesis y órtesis",
@@ -12790,6 +13558,11 @@
   "es": "Incidente de calidad",
   "pt-BR": "Incidente de qualidade"
  },
+ "Quality Management System": {
+  "es": "Sistema de gestión de la calidad",
+  "pt-BR": "Sistema de gestão da qualidade",
+  "note": "sign-in page (1.2.0)"
+ },
  "Quality Manager": {
   "es": "Gerente de calidad",
   "pt-BR": "Gerente da qualidade"
@@ -12852,6 +13625,11 @@
   "es": "Solo se pueden vincular registros de calidad mientras el proveedor no está bloqueado.",
   "pt-BR": "Só é possível vincular registros da qualidade enquanto o fornecedor não está bloqueado."
  },
+ "Quality staff. Raises and progresses quality records (deviations, complaints, CAPAs, changes, risks, maintenance work, suppliers, reference data), raises audits and prepares batch releases. Cannot approve, accept or close quality records.": {
+  "es": "Personal de calidad. Registra y hace avanzar registros de calidad (desviaciones, reclamaciones, CAPA, cambios, riesgos, trabajos de mantenimiento, proveedores, datos maestros), registra auditorías y prepara liberaciones de lotes. No puede aprobar, aceptar ni cerrar registros de calidad.",
+  "pt-BR": "Equipe da qualidade. Registra e faz avançar registros da qualidade (desvios, reclamações, CAPAs, mudanças, riscos, trabalhos de manutenção, fornecedores, dados mestres), registra auditorias e prepara liberações de lotes. Não pode aprovar, aceitar nem encerrar registros da qualidade.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
+ },
  "Quality System": {
   "es": "Sistema de calidad",
   "pt-BR": "Sistema da qualidade"
@@ -12893,6 +13671,16 @@
   "es": "Trimestral",
   "pt-BR": "Trimestral"
  },
+ "R&A": {
+  "es": "LyC",
+  "pt-BR": "LeC",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "R&A: Read & Acknowledge. Competency: Competency Assessment (the full training for a person new to the document).": {
+  "es": "LyC: Leer y confirmar. Competencia: Evaluación de competencia (la capacitación completa para una persona nueva en el documento).",
+  "pt-BR": "LeC: Ler e confirmar. Competência: Avaliação de competência (o treinamento completo para uma pessoa nova no documento).",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Raise Adverse Event": {
   "es": "Registrar evento adverso",
   "pt-BR": "Registrar evento adverso"
@@ -12900,6 +13688,16 @@
  "Raise CAPA": {
   "es": "Abrir CAPA",
   "pt-BR": "Abrir CAPA"
+ },
+ "Raised": {
+  "es": "Abierto",
+  "pt-BR": "Aberto",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Raised by me": {
+  "es": "Abiertos por mí",
+  "pt-BR": "Abertos por mim",
+  "note": "task lists (1.2.0) — needs native regulatory review"
  },
  "Rating": {
   "es": "Calificación",
@@ -12959,6 +13757,11 @@
   "es": "Solo lectura",
   "pt-BR": "Somente leitura"
  },
+ "Read this version; the role requires a Competency Assessment.": {
+  "es": "Leyó esta versión; el rol requiere una evaluación de competencia.",
+  "pt-BR": "Leu esta versão; o perfil exige uma avaliação de competência.",
+  "note": "training matrix (1.4.0) — needs native review; system note on a proposed training"
+ },
  "Reason": {
   "es": "Motivo",
   "pt-BR": "Motivo"
@@ -13015,6 +13818,11 @@
   "es": "Motivo para levantar el bloqueo",
   "pt-BR": "Motivo para remover o bloqueio"
  },
+ "Reason for removing trainees": {
+  "es": "Motivo para retirar participantes",
+  "pt-BR": "Motivo para remover participantes",
+  "note": "1.4.0 — needs native review"
+ },
  "Reason for Return": {
   "es": "Motivo de la devolución",
   "pt-BR": "Motivo da devolução"
@@ -13034,6 +13842,16 @@
  "Reason for sending back": {
   "es": "Motivo de la devolución",
   "pt-BR": "Motivo da devolução"
+ },
+ "Reason for the change": {
+  "es": "Motivo del cambio",
+  "pt-BR": "Motivo da alteração",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Reason for the retraining": {
+  "es": "Motivo de la recapacitación",
+  "pt-BR": "Motivo do retreinamento",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Reason for time-limited approval": {
   "es": "Motivo de la aprobación por tiempo limitado",
@@ -13092,6 +13910,11 @@
   "es": "Actividad reciente",
   "pt-BR": "Atividade recente"
  },
+ "Recent decisions": {
+  "es": "Decisiones recientes",
+  "pt-BR": "Decisões recentes",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Recent Release Records": {
   "es": "Registros de liberación recientes",
   "pt-BR": "Registros de liberação recentes"
@@ -13140,6 +13963,11 @@
  "Record": {
   "es": "Registro",
   "pt-BR": "Registro"
+ },
+ "Record acceptance": {
+  "es": "Registrar la aceptación",
+  "pt-BR": "Registrar a aceitação",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
  },
  "Record an authority suspension of this authorisation.": {
   "es": "Registrar la suspensión de esta autorización por la autoridad.",
@@ -13246,6 +14074,11 @@
   "es": "N.º de registro:",
   "pt-BR": "N.º do registro:",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "Record now at": {
+  "es": "El registro está en",
+  "pt-BR": "O registro está em",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Record Number": {
   "es": "Número de registro",
@@ -13502,6 +14335,11 @@
   "es": "Obligaciones regulatorias y de cumplimiento",
   "pt-BR": "Obrigações regulatórias e de conformidade"
  },
+ "Regulatory and pharmacovigilance staff. Works on regulatory intelligence and pharmacovigilance records (adverse events, literature, signals, periodic reports), including approving adverse-event cases; raises risks. Views licences and certifications but cannot issue, suspend or withdraw them. Views quality records and suppliers; no access to maintenance.": {
+  "es": "Personal regulatorio y de farmacovigilancia. Trabaja en registros de inteligencia regulatoria y de farmacovigilancia (eventos adversos, literatura, señales, informes periódicos), incluida la aprobación de casos de eventos adversos; registra riesgos. Consulta las licencias y certificaciones, pero no puede emitirlas, suspenderlas ni retirarlas. Consulta los registros de calidad y los proveedores; sin acceso a mantenimiento.",
+  "pt-BR": "Equipe regulatória e de farmacovigilância. Trabalha em registros de inteligência regulatória e de farmacovigilância (eventos adversos, literatura, sinais, relatórios periódicos), incluindo a aprovação de casos de eventos adversos; registra riscos. Consulta as licenças e certificações, mas não pode emiti-las, suspendê-las nem retirá-las. Consulta os registros da qualidade e os fornecedores; sem acesso a manutenção.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
+ },
  "Regulatory Application Retention (years)": {
   "es": "Conservación de solicitudes regulatorias (años)",
   "pt-BR": "Retenção de solicitações regulatórias (anos)"
@@ -13611,6 +14449,11 @@
   "es": "Rechazar documento",
   "pt-BR": "Rejeitar documento",
   "note": "SIGNATURE — review"
+ },
+ "Reject the change to the training requirements": {
+  "es": "Rechazar el cambio de los requisitos de capacitación",
+  "pt-BR": "Rejeitar a alteração dos requisitos de treinamento",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Reject — Return to Medical Review": {
   "es": "Rechazar — volver a revisión médica",
@@ -14017,6 +14860,11 @@
   "es": "Obligatorio si Notificable = No.",
   "pt-BR": "Obrigatório se Notificável = Não."
  },
+ "Required training": {
+  "es": "Capacitación requerida",
+  "pt-BR": "Treinamento exigido",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Required — set review date below": {
   "es": "Requerida: fije la fecha de revisión abajo",
   "pt-BR": "Obrigatória — defina a data de revisão abaixo"
@@ -14159,6 +15007,16 @@
   "es": "El resumen de la resolución debe registrarse antes de cerrar la reclamación.",
   "pt-BR": "O resumo da resolução deve ser registrado antes de fechar a reclamação."
  },
+ "Resolve": {
+  "es": "Resolver",
+  "pt-BR": "Resolver",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Resolve the hold": {
+  "es": "Resolver la retención",
+  "pt-BR": "Resolver a retenção",
+  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ },
  "Resolved": {
   "es": "Resuelto",
   "pt-BR": "Resolvido"
@@ -14174,6 +15032,16 @@
  "Resolving": {
   "es": "En resolución",
   "pt-BR": "Em resolução"
+ },
+ "Responsibilities": {
+  "es": "Responsabilidades",
+  "pt-BR": "Responsabilidades",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Responsible": {
+  "es": "Responsable",
+  "pt-BR": "Responsável",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Responsible Party for Final RFS": {
   "es": "Responsable de la liberación final para suministro (RFS)",
@@ -14246,6 +15114,21 @@
   "es": "Fecha de reanálisis:",
   "pt-BR": "Data de reteste:",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "Retraining": {
+  "es": "Recapacitación",
+  "pt-BR": "Retreinamento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Retraining can be asked for an active person on an Approved or Effective document.": {
+  "es": "La recapacitación se puede solicitar para una persona activa en un documento aprobado o vigente.",
+  "pt-BR": "O retreinamento pode ser solicitado para uma pessoa ativa num documento aprovado ou vigente.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Retraining proposed. A Quality Manager or Authorised Person confirms it under Training → Trainings to confirm.": {
+  "es": "Recapacitación propuesta. Un Gerente de calidad o una Persona Autorizada la confirma en Capacitación → Capacitaciones por confirmar.",
+  "pt-BR": "Retreinamento proposto. Um Gerente da qualidade ou uma Pessoa Autorizada o confirma em Treinamento → Treinamentos a confirmar.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Return for Revision": {
   "es": "Devolver para revisión",
@@ -14336,6 +15219,21 @@
  "Review & Closure": {
   "es": "Revisión y cierre",
   "pt-BR": "Revisão e encerramento"
+ },
+ "Review and approve": {
+  "es": "Revisar y aprobar",
+  "pt-BR": "Revisar e aprovar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Review and close": {
+  "es": "Revisar y cerrar",
+  "pt-BR": "Revisar e fechar",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Review and submit": {
+  "es": "Revisar y presentar",
+  "pt-BR": "Revisar e enviar",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
  },
  "Review Comments": {
   "es": "Comentarios de la revisión",
@@ -14433,6 +15331,11 @@
  "Review the assessment details in the Overview tab before approving. To amend any fields, return the record to Assessment first.": {
   "es": "Revise los detalles de la evaluación en la pestaña Resumen antes de aprobar. Para modificar algún campo, devuelva primero el registro a Evaluación.",
   "pt-BR": "Revise os detalhes da avaliação na aba Visão geral antes de aprovar. Para alterar algum campo, devolva primeiro o registro para Avaliação."
+ },
+ "Review the work": {
+  "es": "Revisar el trabajo",
+  "pt-BR": "Revisar o trabalho",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Review Trigger": {
   "es": "Motivo de inicio de la revisión",
@@ -14708,9 +15611,34 @@
   "es": "Rol / cargo",
   "pt-BR": "Função / cargo"
  },
+ "Role requires this document": {
+  "es": "El rol requiere este documento",
+  "pt-BR": "A função exige este documento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Role x Document": {
+  "es": "Rol x Documento",
+  "pt-BR": "Função x Documento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Role: {0}": {
+  "es": "Rol: {0}",
+  "pt-BR": "Função: {0}",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Roles": {
   "es": "Roles",
   "pt-BR": "Perfis"
+ },
+ "Roles decide what you can see and do in MintQMS. If a role is missing or wrong, ask your Administrator.": {
+  "es": "Los roles deciden lo que puede ver y hacer en MintQMS. Si falta un rol o es incorrecto, consulte a su Administrador.",
+  "pt-BR": "Os perfis decidem o que você pode ver e fazer no MintQMS. Se um perfil estiver faltando ou errado, fale com o seu Administrador.",
+  "note": "1.4.0 — needs native review"
+ },
+ "Roles that must be trained": {
+  "es": "Roles que deben capacitarse",
+  "pt-BR": "Funções que devem ser treinadas",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Roll-on": {
   "es": "Roll-on",
@@ -14880,6 +15808,10 @@
   "es": "Al guardar se creará un nuevo borrador y se bloqueará la versión aprobada actual.",
   "pt-BR": "Ao salvar, será criado um novo rascunho e a versão aprovada atual será bloqueada."
  },
+ "Saving will create a new draft version. The current version stays Effective until the new one takes over.": {
+  "es": "Al guardar se creará una nueva versión en borrador. La versión actual sigue Vigente hasta que la nueva la sustituya.",
+  "pt-BR": "Ao salvar, será criada uma nova versão em rascunho. A versão atual continua Vigente até que a nova a substitua."
+ },
  "Scan the QR Code or enter this key <kbd>{0}</kbd> into your two factor authenticator app. Spaces and casing do not matter.": {
   "es": "Escanee el código QR o introduzca esta clave <kbd>{0}</kbd> en su aplicación de autenticación de dos factores. Los espacios y las mayúsculas no importan.",
   "pt-BR": "Escaneie o código QR ou digite esta chave <kbd>{0}</kbd> no seu aplicativo autenticador de dois fatores. Espaços e maiúsculas não importam."
@@ -14978,9 +15910,19 @@
   "es": "Política de seguridad",
   "pt-BR": "Política de segurança"
  },
+ "Select": {
+  "es": "Seleccionar",
+  "pt-BR": "Selecionar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Select a product registration that depends on this licence/certification being current.": {
   "es": "Seleccione un registro de producto que dependa de que esta licencia/certificación esté vigente.",
   "pt-BR": "Selecione um registro de produto que dependa de esta licença/certificação estar vigente."
+ },
+ "Select all": {
+  "es": "Seleccionar todo",
+  "pt-BR": "Selecionar tudo",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Select All Eligible": {
   "es": "Seleccionar todos los elegibles",
@@ -14993,6 +15935,11 @@
  "Select an open complaint to associate with this adverse event.": {
   "es": "Seleccione una reclamación abierta para asociarla a este evento adverso.",
   "pt-BR": "Selecione uma reclamação aberta para associar a este evento adverso."
+ },
+ "Select at least one proposal.": {
+  "es": "Seleccione al menos una propuesta.",
+  "pt-BR": "Selecione pelo menos uma proposta.",
+  "note": "1.4.0 — needs native review"
  },
  "Select conclusion once assessment is complete.": {
   "es": "Seleccione la conclusión cuando termine la evaluación.",
@@ -15034,6 +15981,11 @@
   "es": "Semestral",
   "pt-BR": "Semestral"
  },
+ "Send Assignment E-mails": {
+  "es": "Enviar correos de asignación",
+  "pt-BR": "Enviar e-mails de atribuição",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "Send Back": {
   "es": "Devolver",
   "pt-BR": "Devolver"
@@ -15058,6 +16010,11 @@
  "Send for Evaluation": {
   "es": "Enviar a evaluación",
   "pt-BR": "Enviar para avaliação"
+ },
+ "Send test e-mail to me": {
+  "es": "Enviarme un correo de prueba",
+  "pt-BR": "Enviar um e-mail de teste para mim",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Send this asset back to Draft for rework?": {
   "es": "¿Devolver este activo a borrador para retrabajo?",
@@ -15086,6 +16043,16 @@
  "Send verification email": {
   "es": "Enviar correo de verificación",
   "pt-BR": "Enviar e-mail de verificação"
+ },
+ "Senior quality approver. Raises, progresses and approves or closes quality records (deviations, complaints, CAPAs, changes, risks, audits, maintenance, suppliers, reference data); approves documents and issues or obsoletes them; approves training-requirement changes and confirms trainings; prepares batch releases for the Authorised Person; takes part in pharmacovigilance signal reviews and periodic reports. Cannot delete records.": {
+  "es": "Aprobador sénior de calidad. Registra, hace avanzar y aprueba o cierra registros de calidad (desviaciones, reclamaciones, CAPA, cambios, riesgos, auditorías, mantenimiento, proveedores, datos maestros); aprueba documentos y los emite o declara obsoletos; aprueba cambios de requisitos de capacitación y confirma capacitaciones; prepara las liberaciones de lotes para la Persona Autorizada; participa en las revisiones de señales y los informes periódicos de farmacovigilancia. No puede eliminar registros.",
+  "pt-BR": "Aprovador sênior da qualidade. Registra, faz avançar e aprova ou encerra registros da qualidade (desvios, reclamações, CAPAs, mudanças, riscos, auditorias, manutenção, fornecedores, dados mestres); aprova documentos e os emite ou torna obsoletos; aprova alterações de requisitos de treinamento e confirma treinamentos; prepara as liberações de lotes para a Pessoa Autorizada; participa das revisões de sinais e dos relatórios periódicos de farmacovigilância. Não pode excluir registros.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
+ },
+ "Senior regulatory role. Manages regulatory intelligence, licences and certifications (including issuing, suspending and withdrawing them) and pharmacovigilance (adverse events, literature, signals, periodic reports), including approving adverse-event cases; manages training records; raises risks. Views quality records and suppliers; no access to maintenance.": {
+  "es": "Rol regulatorio sénior. Gestiona la inteligencia regulatoria, las licencias y certificaciones (incluida su emisión, suspensión y retirada) y la farmacovigilancia (eventos adversos, literatura, señales, informes periódicos), incluida la aprobación de casos de eventos adversos; gestiona registros de capacitación; registra riesgos. Consulta los registros de calidad y los proveedores; sin acceso a mantenimiento.",
+  "pt-BR": "Perfil regulatório sênior. Gerencia a inteligência regulatória, as licenças e certificações (incluindo sua emissão, suspensão e retirada) e a farmacovigilância (eventos adversos, literatura, sinais, relatórios periódicos), incluindo a aprovação de casos de eventos adversos; gerencia registros de treinamento; registra riscos. Consulta os registros da qualidade e os fornecedores; sem acesso a manutenção.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
  },
  "Serious": {
   "es": "Grave",
@@ -15217,6 +16184,11 @@
   "es": "Aplicar bloqueo de retención —",
   "pt-BR": "Aplicar bloqueio de retenção —"
  },
+ "Set the SMTP host and the From address before turning on assignment e-mails.": {
+  "es": "Configure el servidor SMTP y la dirección del remitente antes de activar los correos de asignación.",
+  "pt-BR": "Configure o servidor SMTP e o endereço do remetente antes de ativar os e-mails de atribuição.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "Set up authenticator app": {
   "es": "Configurar aplicación de autenticación",
   "pt-BR": "Configurar aplicativo autenticador"
@@ -15305,6 +16277,11 @@
   "pt-BR": "Mostrar _MENU_ registros",
   "note": "DataTables: keep _MENU_ as is"
  },
+ "Show role": {
+  "es": "Mostrar rol",
+  "pt-BR": "Mostrar perfil",
+  "note": "1.4.0 — needs native review"
+ },
  "Showing 0 to 0 of 0 entries": {
   "es": "Mostrando 0 a 0 de 0 registros",
   "pt-BR": "Mostrando 0 a 0 de 0 registros"
@@ -15325,6 +16302,21 @@
  "SIG#": {
   "es": "N.º SEÑ",
   "pt-BR": "Nº SIN"
+ },
+ "Sign": {
+  "es": "Firmar",
+  "pt-BR": "Assinar",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Sign in to MintQMS and open record {0}.": {
+  "es": "Inicie sesión en MintQMS y abra el registro {0}.",
+  "pt-BR": "Entre no MintQMS e abra o registro {0}.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "Sign in to MintQMS and open Training → Trainings to confirm.": {
+  "es": "Inicie sesión en MintQMS y abra Capacitación → Capacitaciones por confirmar.",
+  "pt-BR": "Entre no MintQMS e abra Treinamento → Treinamentos a confirmar.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Signal Details": {
   "es": "Detalles de la señal",
@@ -15402,6 +16394,11 @@
  "Site Time Zone": {
   "es": "Zona horaria del sitio",
   "pt-BR": "Fuso horário do site"
+ },
+ "Site Web Address": {
+  "es": "Dirección web del sitio",
+  "pt-BR": "Endereço web do site",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Sites": {
   "es": "Sitios",
@@ -15487,6 +16484,11 @@
  "Solution for Injection": {
   "es": "Solución inyectable",
   "pt-BR": "Solução injetável"
+ },
+ "Source": {
+  "es": "Origen",
+  "pt-BR": "Origem",
+  "note": "Document Register column: where a document comes from (In-house / External)"
  },
  "Source / Origin": {
   "es": "Fuente / origen",
@@ -15638,6 +16640,16 @@
   "es": "Iniciar revisión",
   "pt-BR": "Iniciar análise"
  },
+ "Start the assessment": {
+  "es": "Iniciar la evaluación",
+  "pt-BR": "Iniciar a avaliação",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Start the audit": {
+  "es": "Iniciar la auditoría",
+  "pt-BR": "Iniciar a auditoria",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Start the renewal cycle for this record.": {
   "es": "Iniciar el ciclo de renovación de este registro.",
   "pt-BR": "Iniciar o ciclo de renovação deste registro."
@@ -15645,6 +16657,11 @@
  "Start the renewal cycle now, ahead of the expiry-driven reminders.": {
   "es": "Iniciar ahora el ciclo de renovación, antes de los avisos por vencimiento.",
   "pt-BR": "Iniciar agora o ciclo de renovação, antes dos lembretes de vencimento."
+ },
+ "Start the work": {
+  "es": "Iniciar el trabajo",
+  "pt-BR": "Iniciar o trabalho",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Start Work": {
   "es": "Iniciar trabajo",
@@ -15725,6 +16742,11 @@
  "Stay Signed In": {
   "es": "Mantener la sesión",
   "pt-BR": "Continuar conectado"
+ },
+ "Steps planned for you. They move to My Tasks, and you get an e-mail, when the record reaches them.": {
+  "es": "Pasos planificados para usted. Pasan a Mis tareas, y recibe un correo, cuando el registro llega a ellos.",
+  "pt-BR": "Etapas planejadas para você. Passam para Minhas tarefas, e você recebe um e-mail, quando o registro chega a elas.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "Sterile Single-Use Device": {
   "es": "Dispositivo estéril de un solo uso",
@@ -16330,6 +17352,21 @@
   "pt-BR": "Data-alvo de conclusão",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
  },
+ "Task": {
+  "es": "Tarea",
+  "pt-BR": "Tarefa",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Task Assignments": {
+  "es": "Asignación de tareas",
+  "pt-BR": "Atribuição de tarefas",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Tasks your role lets you do that are not assigned to you, with who is named for them now. The earliest due date first.": {
+  "es": "Tareas que su rol le permite realizar y que no están asignadas a usted, con quién figura ahora como responsable. Primero las de vencimiento más próximo.",
+  "pt-BR": "Tarefas que a sua função permite realizar e que não estão atribuídas a você, com quem está indicado agora. Primeiro as de vencimento mais próximo.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Technical": {
   "es": "Técnico",
   "pt-BR": "Técnico"
@@ -16357,6 +17394,11 @@
   "es": "Referencia del acuerdo técnico",
   "pt-BR": "Referência do acordo técnico"
  },
+ "Technical system role: manages users, their roles and system settings, and can read every module. Does no GMP work: does not create, edit, submit, send back, accept, approve, reject, close or certify records, author documents, or run trainings. Only at the Quality Manager's written request: deletes records, re-opens closed records and disposes of data.": {
+  "es": "Rol técnico del sistema: gestiona los usuarios, sus roles y la configuración del sistema, y puede consultar todos los módulos. No realiza trabajo GMP: no crea, edita, envía, devuelve, acepta, aprueba, rechaza, cierra ni certifica registros, no es autor de documentos y no gestiona capacitaciones. Solo a petición escrita del Gerente de calidad: elimina registros, reabre registros cerrados y realiza la eliminación de datos.",
+  "pt-BR": "Perfil técnico do sistema: gerencia os usuários, seus perfis e as configurações do sistema, e pode consultar todos os módulos. Não realiza trabalho de BPF: não cria, edita, envia, devolve, aceita, aprova, rejeita, encerra nem certifica registros, não é autor de documentos e não gerencia treinamentos. Somente a pedido escrito do Gerente da qualidade: exclui registros, reabre registros encerrados e realiza o descarte de dados.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 (Administrator does no GMP work) — needs native review."
+ },
  "Template": {
   "es": "Plantilla",
   "pt-BR": "Modelo"
@@ -16376,6 +17418,11 @@
  "Test / Inspection Equipment": {
   "es": "Equipos de ensayo / inspección",
   "pt-BR": "Equipamentos de ensaio / inspeção"
+ },
+ "Test e-mail sent to {0}. Check that it arrived.": {
+  "es": "Correo de prueba enviado a {0}. Compruebe que haya llegado.",
+  "pt-BR": "E-mail de teste enviado para {0}. Verifique se chegou.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Test Method": {
   "es": "Método de ensayo",
@@ -16484,6 +17531,11 @@
   "es": "La dirección desde la que se envían los correos.",
   "pt-BR": "O endereço de onde os e-mails são enviados."
  },
+ "The address people use to open MintQMS; e-mails link to records with it.": {
+  "es": "La dirección que se usa para abrir MintQMS; los correos enlazan a los registros con ella.",
+  "pt-BR": "O endereço usado para abrir o MintQMS; os e-mails apontam para os registros com ele.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "The application was not created": {
   "es": "La solicitud no se creó",
   "pt-BR": "A solicitação não foi criada"
@@ -16500,6 +17552,26 @@
   "es": "El identificador propio de la autoridad para esta solicitud o producto, usado en toda la correspondencia. Ejemplos: número <strong>ARTG</strong> (TGA), número <strong>NDA/BLA</strong> (FDA), <strong>EMA/H/C/…</strong> (EMA), número de registro <strong>HSA</strong>. Déjelo en blanco hasta que la autoridad lo asigne.",
   "pt-BR": "O identificador próprio da autoridade para esta solicitação ou produto, usado em toda a correspondência. Exemplos: número <strong>ARTG</strong> (TGA), número <strong>NDA/BLA</strong> (FDA), <strong>EMA/H/C/…</strong> (EMA), número de registro <strong>HSA</strong>. Deixe em branco até que a autoridade o atribua."
  },
+ "The change is waiting for approval by a Quality Manager or Authorised Person.": {
+  "es": "El cambio está pendiente de aprobación por un Gerente de calidad o una Persona Autorizada.",
+  "pt-BR": "A alteração aguarda aprovação de um Gerente da qualidade ou de uma Pessoa Autorizada.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "The change takes effect only when a Quality Manager or Authorised Person approves it with an electronic signature.": {
+  "es": "El cambio surte efecto solo cuando un Gerente de calidad o una Persona Autorizada lo aprueba con una firma electrónica.",
+  "pt-BR": "A alteração só produz efeito quando um Gerente da qualidade ou uma Pessoa Autorizada a aprova com uma assinatura eletrônica.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "The change was rejected.": {
+  "es": "El cambio fue rechazado.",
+  "pt-BR": "A alteração foi rejeitada.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "The change was withdrawn.": {
+  "es": "El cambio fue retirado.",
+  "pt-BR": "A alteração foi retirada.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code.": {
   "es": "Se olvidó este navegador. Cuando vuelva a iniciar sesión desde él, se le pedirá el código de 2FA.",
   "pt-BR": "Este navegador foi esquecido. Ao entrar novamente por ele, será solicitado o código da 2FA.",
@@ -16508,6 +17580,21 @@
  "The Development environment shouldn't be enabled for deployed applications.": {
   "es": "El entorno Development no debe habilitarse en aplicaciones desplegadas.",
   "pt-BR": "O ambiente Development não deve ser habilitado em aplicações implantadas."
+ },
+ "The document cannot be changed. If it is wrong, cancel this training and create a new one.": {
+  "es": "El documento no se puede cambiar. Si es incorrecto, cancele esta capacitación y cree una nueva.",
+  "pt-BR": "O documento não pode ser alterado. Se estiver errado, cancele este treinamento e crie um novo.",
+  "note": "1.4.0 — needs native review"
+ },
+ "the document's author": {
+  "es": "el autor del documento",
+  "pt-BR": "o autor do documento",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "The due date cannot be in the past.": {
+  "es": "La fecha de vencimiento no puede estar en el pasado.",
+  "pt-BR": "A data de vencimento não pode estar no passado.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "The expected benefit (quality, regulatory, efficiency)": {
   "es": "El beneficio esperado (calidad, regulatorio, eficiencia)",
@@ -16561,6 +17648,11 @@
   "es": "El archivo se quita de la lista, pero se conserva en el sistema por trazabilidad. La eliminación y su motivo quedan registrados en la pista de auditoría.",
   "pt-BR": "O arquivo é removido da lista, mas mantido no sistema para rastreabilidade. A exclusão e o motivo ficam registrados na trilha de auditoria."
  },
+ "The groups are filled in from the document's training requirements. For this version you may change the training type (for example Read & Acknowledge for a minor change), add people or groups and set due dates; the requirements themselves stay as listed on the document.": {
+  "es": "Los grupos se completan a partir de los requisitos de capacitación del documento. Para esta versión puede cambiar el tipo de capacitación (por ejemplo, Leer y confirmar para un cambio menor), agregar personas o grupos y fijar fechas límite; los requisitos mismos quedan como figuran en el documento.",
+  "pt-BR": "Os grupos são preenchidos a partir dos requisitos de treinamento do documento. Para esta versão pode alterar o tipo de treinamento (por exemplo, Ler e confirmar para uma alteração menor), adicionar pessoas ou grupos e definir datas limite; os próprios requisitos permanecem como listados no documento.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "The language every screen is shown in. Stored records never change language. Languages installed on this server are set in appsettings.json (Localization:Languages).": {
   "es": "El idioma en que se muestran todas las pantallas. Los registros guardados nunca cambian de idioma. Los idiomas instalados en este servidor se definen en appsettings.json (Localization:Languages).",
   "pt-BR": "O idioma em que todas as telas são exibidas. Os registros salvos nunca mudam de idioma. Os idiomas instalados neste servidor são definidos em appsettings.json (Localization:Languages)."
@@ -16578,13 +17670,43 @@
   "pt-BR": "A observação pode ter no máximo 500 caracteres.",
   "note": "task assignment (1.2.0)"
  },
+ "The number of days must be between 1 and 365.": {
+  "es": "El número de días debe estar entre 1 y 365.",
+  "pt-BR": "O número de dias deve estar entre 1 e 365.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "The password and confirmation password do not match.": {
   "es": "La contraseña y su confirmación no coinciden.",
   "pt-BR": "A senha e a confirmação não coincidem."
  },
+ "The password is stored encrypted and is never shown. After restoring the database without its data-protection keys folder, enter it again.": {
+  "es": "La contraseña se guarda cifrada y nunca se muestra. Si restaura la base de datos sin su carpeta de claves de protección de datos, vuelva a introducirla.",
+  "pt-BR": "A senha é armazenada criptografada e nunca é exibida. Se restaurar o banco de dados sem a pasta de chaves de proteção de dados, informe-a novamente.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "The person legally responsible for certifying batches for release under the applicable GMP rules (called, for example, Authorised Person or Qualified Person, depending on the country). The only role that certifies or rejects batches and issues release certificates. Also a senior quality approver with the same approval rights as a Quality Manager for quality records (except approving audits), documents, suppliers, reference data and training.": {
+  "es": "La persona legalmente responsable de certificar los lotes para su liberación según las normas GMP aplicables (llamada, por ejemplo, Persona Autorizada o Persona Cualificada, según el país). Único rol que certifica o rechaza lotes y emite certificados de liberación. También es aprobador sénior de calidad, con los mismos derechos de aprobación que un Gerente de calidad para registros de calidad (salvo la aprobación de auditorías), documentos, proveedores, datos maestros y capacitación.",
+  "pt-BR": "A pessoa legalmente responsável por certificar os lotes para liberação conforme as normas de BPF aplicáveis (chamada, por exemplo, Pessoa Autorizada ou Pessoa Qualificada, conforme o país). Único perfil que certifica ou rejeita lotes e emite certificados de liberação. Também é aprovador sênior da qualidade, com os mesmos direitos de aprovação que um Gerente da qualidade para registros da qualidade (exceto a aprovação de auditorias), documentos, fornecedores, dados mestres e treinamento.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
+ },
+ "The person named for a later step is told by e-mail when the record reaches that step. Naming someone records who is responsible; anyone allowed to sign the step can still do it.": {
+  "es": "A la persona indicada para un paso posterior se le avisa por correo cuando el registro llega a ese paso. Indicar a alguien registra quién es responsable; cualquier persona autorizada a firmar el paso puede seguir realizándolo.",
+  "pt-BR": "A pessoa indicada para uma etapa posterior é avisada por e-mail quando o registro chega a essa etapa. Indicar alguém registra quem é responsável; qualquer pessoa autorizada a assinar a etapa ainda pode realizá-la.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "The person planned for the next step can no longer do it (role, account or four-eyes rule): no one is named for it now.": {
+  "es": "La persona planificada para el siguiente paso ya no puede realizarlo (rol, cuenta o regla de los cuatro ojos): ahora no hay nadie indicado.",
+  "pt-BR": "A pessoa planejada para a próxima etapa não pode mais realizá-la (função, conta ou regra dos quatro olhos): agora ninguém está indicado.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "The person responsible for each action": {
   "es": "La persona responsable de cada acción",
   "pt-BR": "A pessoa responsável por cada ação"
+ },
+ "The person who raised the record only if someone else does “{0}”.": {
+  "es": "La persona que creó el registro, solo si otra persona realiza “{0}”.",
+  "pt-BR": "A pessoa que criou o registro, somente se outra pessoa realizar “{0}”.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "The record was not created": {
   "es": "El registro no se creó",
@@ -16602,9 +17724,32 @@
   "es": "Las acciones previas a la implementación necesarias (regístrelas en la pestaña Plan de acción si se necesita un plan detallado)",
   "pt-BR": "As ações pré-implementação necessárias (registre-as na aba Plano de ação se for necessário um plano detalhado)"
  },
+ "The responsibilities have been saved.": {
+  "es": "Se han guardado las responsabilidades.",
+  "pt-BR": "As responsabilidades foram salvas.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "The responsible person for each action": {
   "es": "La persona responsable de cada acción",
   "pt-BR": "A pessoa responsável por cada ação"
+ },
+ "The retraining is proposed; a Quality Manager or Authorised Person confirms it with an electronic signature under Training → Trainings to confirm.": {
+  "es": "La recapacitación se propone; un Gerente de calidad o una Persona Autorizada la confirma con una firma electrónica en Capacitación → Capacitaciones por confirmar.",
+  "pt-BR": "O retreinamento é proposto; um Gerente da qualidade ou uma Pessoa Autorizada o confirma com uma assinatura eletrônica em Treinamento → Treinamentos a confirmar.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "The selected person cannot do this step of the record (role, account or four-eyes rule).": {
+  "es": "La persona seleccionada no puede realizar este paso del registro (rol, cuenta o regla de los cuatro ojos).",
+  "pt-BR": "A pessoa selecionada não pode realizar esta etapa do registro (função, conta ou regra dos quatro olhos).",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "The signing certificate for approved documents expires soon. Replace it before then, or approving PDF documents will stop working. See the setup guide, section 3.4.": {
+  "es": "El certificado de firma de los documentos aprobados caduca pronto. Sustitúyalo antes de esa fecha o la aprobación de documentos PDF dejará de funcionar. Consulte la guía de instalación, sección 3.4.",
+  "pt-BR": "O certificado de assinatura dos documentos aprovados expira em breve. Substitua-o antes dessa data, ou a aprovação de documentos PDF deixará de funcionar. Consulte o guia de instalação, seção 3.4."
+ },
+ "The signing certificate for approved documents is in place and can be used.": {
+  "es": "El certificado de firma de los documentos aprobados está instalado y se puede usar.",
+  "pt-BR": "O certificado de assinatura dos documentos aprovados está instalado e pode ser usado."
  },
  "The stored copy of this attendance list does not match the checksum recorded when it was fixed, so it is not shown. The event has been recorded in the audit trail. Contact your administrator.": {
   "es": "La copia guardada de esta lista de asistencia no coincide con la suma de verificación registrada cuando se fijó, por lo que no se muestra. El hecho quedó registrado en la pista de auditoría. Contacte a su administrador.",
@@ -16631,6 +17776,21 @@
  "the supplier approval expires on {0}.": {
   "es": "la aprobación del proveedor vence el {0}.",
   "pt-BR": "a aprovação do fornecedor vence em {0}."
+ },
+ "The test e-mail could not be sent: {0}": {
+  "es": "No se pudo enviar el correo de prueba: {0}",
+  "pt-BR": "Não foi possível enviar o e-mail de teste: {0}",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
+ "The training requirements are unchanged.": {
+  "es": "Los requisitos de capacitación no cambiaron.",
+  "pt-BR": "Os requisitos de treinamento não foram alterados.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "The trainings start: one training record per document, training type, trainer and due date.": {
+  "es": "Las capacitaciones comienzan: un registro de capacitación por documento, tipo de capacitación, capacitador y fecha límite.",
+  "pt-BR": "Os treinamentos começam: um registro de treinamento por documento, tipo de treinamento, instrutor e data limite.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "The value '{0}' is invalid.": {
   "es": "El valor «{0}» no es válido.",
@@ -16801,6 +17961,11 @@
   "es": "Este cambio está aprobado. No se pueden cargar nuevos adjuntos.",
   "pt-BR": "Esta mudança está aprovada. Não é possível enviar novos anexos."
  },
+ "This change is no longer waiting for approval.": {
+  "es": "Este cambio ya no está pendiente de aprobación.",
+  "pt-BR": "Esta alteração já não aguarda aprovação.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "This complaint has multiple linked adverse events from before one-to-one linking was enforced. Unlink extras to keep a single association.": {
   "es": "Esta reclamación tiene varios eventos adversos vinculados de antes de que se exigiera la vinculación uno a uno. Desvincule los adicionales para mantener una sola asociación.",
   "pt-BR": "Esta reclamação tem vários eventos adversos vinculados de antes da exigência de vínculo um a um. Desvincule os extras para manter uma única associação."
@@ -16829,6 +17994,10 @@
   "es": "Esta desviación está aprobada. No se pueden cargar nuevos adjuntos.",
   "pt-BR": "Este desvio está aprovado. Não é possível enviar novos anexos."
  },
+ "This document cannot be approved now: MintQMS's document-signing certificate is not set up correctly. Nothing has been changed. Please tell your Administrator.": {
+  "es": "Este documento no se puede aprobar ahora: el certificado de firma de documentos de MintQMS no está configurado correctamente. No se ha cambiado nada. Informe a su Administrador.",
+  "pt-BR": "Este documento não pode ser aprovado agora: o certificado de assinatura de documentos do MintQMS não está configurado corretamente. Nada foi alterado. Informe o seu Administrador."
+ },
  "This document is <strong>pending training completion</strong> before it becomes Effective.": {
   "es": "Este documento está <strong>pendiente de que se complete la capacitación</strong> antes de pasar a Vigente.",
   "pt-BR": "Este documento está <strong>aguardando a conclusão do treinamento</strong> antes de se tornar Vigente."
@@ -16844,6 +18013,11 @@
  "This document is marked as requiring periodic review. You must set the next review date before approving.": {
   "es": "Este documento requiere revisión periódica. Debe fijar la próxima fecha de revisión antes de aprobarlo.",
   "pt-BR": "Este documento exige revisão periódica. Defina a próxima data de revisão antes de aprová-lo."
+ },
+ "This document lists no training requirements yet: the roles you choose below, with their training type, become its requirements when you approve.": {
+  "es": "Este documento aún no tiene requisitos de capacitación: los roles que elija abajo, con su tipo de capacitación, pasan a ser sus requisitos al aprobar.",
+  "pt-BR": "Este documento ainda não tem requisitos de treinamento: as funções que escolher abaixo, com o seu tipo de treinamento, passam a ser os seus requisitos ao aprovar.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "This document was due for review on <strong>{0}</strong> ({1} days ago).": {
   "es": "Este documento debía revisarse el <strong>{0}</strong> (hace {1} días).",
@@ -16902,10 +18076,20 @@
   "es": "Este material está en revisión y no se puede editar.",
   "pt-BR": "Este material está em revisão e não pode ser editado."
  },
+ "This message contains no record content; sign in to see it. Please do not reply.": {
+  "es": "Este mensaje no contiene contenido de registros; inicie sesión para verlo. Por favor, no responda.",
+  "pt-BR": "Esta mensagem não contém conteúdo de registros; entre para vê-lo. Por favor, não responda.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "This page was automatically generated by the Quality Management System on {0}.": {
   "es": "Esta página fue generada automáticamente por el sistema de gestión de la calidad el {0}.",
   "pt-BR": "Esta página foi gerada automaticamente pelo sistema de gestão da qualidade em {0}.",
   "note": "Issued document (certificate / attendance list) or exported record — wording needs native regulatory review."
+ },
+ "This person already has an open proposal for this document.": {
+  "es": "Esta persona ya tiene una propuesta abierta para este documento.",
+  "pt-BR": "Esta pessoa já tem uma proposta aberta para este documento.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "This process disables 2FA until you verify your authenticator app. If you do not complete your authenticator app configuration you may lose access to your account.": {
   "es": "Este proceso desactiva la 2FA hasta que verifique su aplicación de autenticación. Si no completa la configuración de la aplicación, podría perder el acceso a su cuenta.",
@@ -16938,6 +18122,11 @@
  "This product is linked to <strong>{0} adverse events</strong>.": {
   "es": "Este producto está vinculado a <strong>{0} eventos adversos</strong>.",
   "pt-BR": "Este produto está vinculado a <strong>{0} eventos adversos</strong>."
+ },
+ "This proposal is no longer open.": {
+  "es": "Esta propuesta ya no está abierta.",
+  "pt-BR": "Esta proposta já não está aberta.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "This record cannot be edited in its current state.": {
   "es": "Este registro no puede editarse en su estado actual.",
@@ -17056,6 +18245,14 @@
   "es": "Esta revisión de señal está cerrada.",
   "pt-BR": "Esta revisão de sinal está encerrada."
  },
+ "This statement will appear on the issued certificate. Edit as required before signing.": {
+  "es": "Esta declaración aparecerá en el certificado emitido. Edítela según sea necesario antes de firmar.",
+  "pt-BR": "Esta declaração aparecerá no certificado emitido. Edite conforme necessário antes de assinar."
+ },
+ "This statement will appear on the issued Quality Oversight Report. Edit as required before signing.": {
+  "es": "Esta declaración aparecerá en el informe de supervisión de calidad emitido. Edítela según sea necesario antes de firmar.",
+  "pt-BR": "Esta declaração aparecerá no relatório de supervisão da qualidade emitido. Edite conforme necessário antes de assinar."
+ },
  "This step is assigned to {0}. Continue anyway?": {
   "es": "Este paso está asignado a {0}. ¿Continuar de todos modos?",
   "note": "confirmation before a step button without a dialog (1.3.0)",
@@ -17065,14 +18262,6 @@
   "es": "Este paso está asignado a {0}. Usted aún puede firmarlo, pero consulte antes con esa persona.",
   "note": "warning in a step's signature dialog (1.3.0)",
   "pt-BR": "Esta etapa está atribuída a {0}. Você ainda pode assiná-la, mas consulte essa pessoa antes."
- },
- "This statement will appear on the issued certificate. Edit as required before signing.": {
-  "es": "Esta declaración aparecerá en el certificado emitido. Edítela según sea necesario antes de firmar.",
-  "pt-BR": "Esta declaração aparecerá no certificado emitido. Edite conforme necessário antes de assinar."
- },
- "This statement will appear on the issued Quality Oversight Report. Edit as required before signing.": {
-  "es": "Esta declaración aparecerá en el informe de supervisión de calidad emitido. Edítela según sea necesario antes de firmar.",
-  "pt-BR": "Esta declaração aparecerá no relatório de supervisão da qualidade emitido. Edite conforme necessário antes de assinar."
  },
  "this supplier remains <strong>{0}</strong> for use until the new review is completed.": {
   "es": "este proveedor sigue <strong>{0}</strong> para su uso hasta que se complete la nueva revisión.",
@@ -17190,6 +18379,11 @@
  "Tick this when a change needs several tracked pre-implementation tasks. An <strong>{0}</strong> tab appears where you list each task (owner, target/completed dates, status, evidence) and can load the suggested actions for the selected change type. Every applicable action must be completed before the change can be submitted for approval. Leave unticked for a simple change and describe the plan in the Assessment field.": {
   "es": "Márquelo cuando un cambio necesite varias tareas previas a la implementación con seguimiento. Aparece una pestaña <strong>{0}</strong> donde se enumera cada tarea (responsable, fechas objetivo y de finalización, estado, evidencia) y se pueden cargar las acciones sugeridas para el tipo de cambio seleccionado. Todas las acciones aplicables deben completarse antes de poder enviar el cambio a aprobación. Déjelo sin marcar para un cambio sencillo y describa el plan en el campo Evaluación.",
   "pt-BR": "Marque quando uma mudança precisar de várias tarefas pré-implementação acompanhadas. Aparece uma aba <strong>{0}</strong> onde você lista cada tarefa (responsável, datas-alvo e de conclusão, status, evidência) e pode carregar as ações sugeridas para o tipo de mudança selecionado. Todas as ações aplicáveis devem ser concluídas antes que a mudança possa ser enviada para aprovação. Deixe desmarcado para uma mudança simples e descreva o plano no campo Avaliação."
+ },
+ "Tick to add a person; untick to remove them. Removing cancels their part in this training (it stays in the record and the audit trail) and needs a reason. A person who completed the training cannot be removed.": {
+  "es": "Marque para añadir a una persona; desmarque para retirarla. Retirarla cancela su participación en esta capacitación (queda en el registro y en la pista de auditoría) y requiere un motivo. No se puede retirar a una persona que completó la capacitación.",
+  "pt-BR": "Marque para adicionar uma pessoa; desmarque para removê-la. Removê-la cancela sua participação neste treinamento (permanece no registro e na trilha de auditoria) e exige um motivo. Não é possível remover uma pessoa que concluiu o treinamento.",
+  "note": "1.4.0 — needs native review"
  },
  "Tick to track structured pre-implementation tasks on a dedicated <strong>{0}</strong> tab. Leave unticked to document the plan in the Assessment field above (for a simple change).": {
   "es": "Márquelo para hacer seguimiento de tareas previas a la implementación en una pestaña <strong>{0}</strong> propia. Déjelo sin marcar para documentar el plan en el campo Evaluación de arriba (para un cambio sencillo).",
@@ -17390,6 +18584,21 @@
   "es": "Nombre comercial",
   "pt-BR": "Nome fantasia"
  },
+ "Trained": {
+  "es": "Capacitado",
+  "pt-BR": "Treinado",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Trained on an earlier version.": {
+  "es": "Capacitado en una versión anterior.",
+  "pt-BR": "Treinado em uma versão anterior.",
+  "note": "training matrix (1.4.0) — needs native review; system note on a proposed training"
+ },
+ "Trained: completed on the current version (and the full training type at least once). Competency assessment needed: the current version was read, but the Competency Assessment the role requires has not been done and nothing is arranged. Waiting for confirmation: a training is proposed and waits for a Quality Manager or Authorised Person (Training → Trainings to confirm). In progress: a training is running. Waiting for trainer: the person has read the document; the trainer has not yet confirmed their competency. Overdue: the training's due date has passed. No training arranged: required, with no training or proposal yet. —: not required for the person's roles.": {
+  "es": "Capacitado: completado en la versión actual (y el tipo de capacitación completa al menos una vez). Se necesita evaluación de competencia: se leyó la versión actual, pero no se ha realizado la evaluación de competencia que exige el rol y no hay nada organizado. En espera de confirmación: una capacitación está propuesta y espera a un Gerente de calidad o una Persona Autorizada (Capacitación → Capacitaciones por confirmar). En curso: hay una capacitación en marcha. En espera del capacitador: la persona leyó el documento; el capacitador aún no ha confirmado su competencia. Vencido: pasó la fecha límite de la capacitación. Sin capacitación organizada: requerida, sin capacitación ni propuesta aún. —: no requerida para los roles de la persona.",
+  "pt-BR": "Treinado: concluído na versão atual (e o tipo de treinamento completo pelo menos uma vez). Avaliação de competência necessária: a versão atual foi lida, mas a avaliação de competência que o perfil exige não foi feita e nada está organizado. Aguardando confirmação: um treinamento foi proposto e aguarda um Gerente da qualidade ou uma Pessoa Autorizada (Treinamento → Treinamentos a confirmar). Em andamento: há um treinamento em curso. Aguardando o instrutor: a pessoa leu o documento; o instrutor ainda não confirmou sua competência. Atrasado: a data-limite do treinamento passou. Nenhum treinamento organizado: exigido, ainda sem treinamento nem proposta. —: não exigido para os perfis da pessoa.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Trainee": {
   "es": "Participante",
   "pt-BR": "Participante"
@@ -17499,6 +18708,26 @@
   "es": "Material de capacitación",
   "pt-BR": "Material de treinamento"
  },
+ "Training Matrix": {
+  "es": "Matriz de capacitación",
+  "pt-BR": "Matriz de treinamento",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Training Matrix — detail": {
+  "es": "Matriz de capacitación — detalle",
+  "pt-BR": "Matriz de treinamento — detalhe",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Training Matrix — required training by role": {
+  "es": "Matriz de capacitación — capacitación requerida por rol",
+  "pt-BR": "Matriz de treinamento — treinamento exigido por função",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Training Matrix — status by person": {
+  "es": "Matriz de capacitación — estado por persona",
+  "pt-BR": "Matriz de treinamento — situação por pessoa",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Training Name:": {
   "es": "Nombre de la capacitación:",
   "pt-BR": "Nome do treinamento:",
@@ -17524,9 +18753,24 @@
   "es": "Capacitación requerida al aprobar",
   "pt-BR": "Treinamento exigido na aprovação"
  },
+ "Training requirement changes waiting for approval": {
+  "es": "Cambios de requisitos de capacitación pendientes de aprobación",
+  "pt-BR": "Alterações de requisitos de treinamento aguardando aprovação",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "Training Requirements": {
   "es": "Requisitos de capacitación",
   "pt-BR": "Requisitos de treinamento"
+ },
+ "Training requirements changed.": {
+  "es": "Requisitos de capacitación cambiados.",
+  "pt-BR": "Requisitos de treinamento alterados.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Training requirements saved.": {
+  "es": "Requisitos de capacitación guardados.",
+  "pt-BR": "Requisitos de treinamento salvos.",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Training Retention (years)": {
   "es": "Conservación de capacitaciones (años)",
@@ -17579,6 +18823,11 @@
  "Trainings Dashboard": {
   "es": "Panel de capacitación",
   "pt-BR": "Painel de treinamentos"
+ },
+ "Trainings to confirm": {
+  "es": "Capacitaciones por confirmar",
+  "pt-BR": "Treinamentos a confirmar",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "Transdermal Patch": {
   "es": "Parche transdérmico",
@@ -17841,6 +19090,11 @@
   "es": "Use Devolver para corrección en la página de detalles si se necesitan cambios en estos campos.",
   "pt-BR": "Use Devolver para retrabalho na página de detalhes se forem necessárias alterações nestes campos."
  },
+ "Used for account e-mails (address confirmation, password reset) and, when turned on, assignment e-mails.": {
+  "es": "Se usa para los correos de cuenta (confirmación de dirección, restablecimiento de contraseña) y, si se activan, los correos de asignación.",
+  "pt-BR": "Usado para e-mails de conta (confirmação de endereço, redefinição de senha) e, quando ativados, os e-mails de atribuição.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
+ },
  "Used to pre-fill the AP Full Name & Qualification field on the certification modal. Only applies when this user holds the Authorised Person role.": {
   "es": "Se usa para rellenar el campo Nombre completo y cualificación de la PA en el diálogo de certificación. Solo se aplica cuando el usuario tiene el rol de Persona Autorizada.",
   "pt-BR": "Usado para preencher o campo Nome completo e qualificação da PA no diálogo de certificação. Só se aplica quando o usuário tem a função de Pessoa Autorizada."
@@ -17896,6 +19150,11 @@
  "Users will be required to change their password after this many days. 0 = no expiry.": {
   "es": "Los usuarios deberán cambiar su contraseña tras este número de días. 0 = sin caducidad.",
   "pt-BR": "Os usuários deverão trocar a senha após este número de dias. 0 = sem expiração."
+ },
+ "Uses the saved settings: save changes first.": {
+  "es": "Usa la configuración guardada: guarde primero los cambios.",
+  "pt-BR": "Usa as configurações salvas: salve as alterações primeiro.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "USR": {
   "es": "USR",
@@ -18096,10 +19355,10 @@
   "es": "Ver registros de capacitación",
   "pt-BR": "Ver registros de treinamento"
  },
- "View-only access to registers, dashboards and record details across accessible modules. Cannot create, edit, submit, upload, delete or approve anything. Intended for internal auditors (view-only), authorised non-QA personnel or observers.": {
-  "es": "Acceso de solo lectura a registros, paneles y detalles en los módulos accesibles. No puede crear, editar, enviar, subir, eliminar ni aprobar nada. Pensado para auditores internos (solo lectura), personal autorizado ajeno a calidad u observadores.",
-  "pt-BR": "Acesso somente leitura a registros, painéis e detalhes nos módulos acessíveis. Não pode criar, editar, enviar, carregar, excluir nem aprovar nada. Destinado a auditores internos (somente leitura), pessoal autorizado de fora da qualidade ou observadores.",
-  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes."
+ "Views registers, dashboards and records in the modules it can open. Cannot create, change, submit, upload, approve or delete anything.": {
+  "es": "Consulta registros, paneles y fichas en los módulos que puede abrir. No puede crear, cambiar, enviar, subir, aprobar ni eliminar nada.",
+  "pt-BR": "Consulta registros, painéis e fichas nos módulos que pode abrir. Não pode criar, alterar, enviar, carregar, aprovar nem excluir nada.",
+  "note": "Role description seeded in Data/SeedData.cs, shown with L.Message — keep even though the check lists it as unused; update if the seed text changes. Rewritten 1.4.0 — needs native review."
  },
  "Visual Inspection": {
   "es": "Inspección visual",
@@ -18130,6 +19389,26 @@
  "Voluntary surrender, business model change, superseded by new record...": {
   "es": "Renuncia voluntaria, cambio de modelo de negocio, sustituido por un nuevo registro...",
   "pt-BR": "Renúncia voluntária, mudança de modelo de negócio, substituído por um novo registro..."
+ },
+ "Waiting": {
+  "es": "En espera",
+  "pt-BR": "Aguardando",
+  "note": "1.4.0 — needs native review"
+ },
+ "Waiting for confirmation": {
+  "es": "En espera de confirmación",
+  "pt-BR": "Aguardando confirmação",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Waiting for trainer": {
+  "es": "En espera del capacitador",
+  "pt-BR": "Aguardando o instrutor",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "Waiting since": {
+  "es": "En espera desde",
+  "pt-BR": "Aguardando desde",
+  "note": "1.4.0 — needs native review"
  },
  "Waive": {
   "es": "Dispensar",
@@ -18196,6 +19475,16 @@
   "es": "Peso / estatura",
   "pt-BR": "Peso / altura"
  },
+ "What does this role do?": {
+  "es": "¿Qué hace este rol?",
+  "pt-BR": "O que este perfil faz?",
+  "note": "1.4.0 — needs native review"
+ },
+ "What each role does in MintQMS and what it cannot do. A person may hold several roles. Every role can write a document as its author and complete its own trainings.": {
+  "es": "Lo que hace cada rol en MintQMS y lo que no puede hacer. Una persona puede tener varios roles. Todos los roles pueden redactar un documento como autor y completar sus propias capacitaciones.",
+  "pt-BR": "O que cada perfil faz no MintQMS e o que não pode fazer. Uma pessoa pode ter vários perfis. Todos os perfis podem redigir um documento como autor e concluir seus próprios treinamentos.",
+  "note": "1.4.0 — needs native review"
+ },
  "What the complainant reported (verbatim or paraphrased)": {
   "es": "Lo que informó el reclamante (textual o parafraseado)",
   "pt-BR": "O que o reclamante relatou (literal ou parafraseado)"
@@ -18243,6 +19532,26 @@
  "White": {
   "es": "Blanco",
   "pt-BR": "Branco"
+ },
+ "Who can do it:": {
+  "es": "Quién puede hacerlo:",
+  "pt-BR": "Quem pode fazer:",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "Who is responsible for the next step of each open record. Assignment is information for accountability, never a permission: anyone allowed may still sign a step. This is a live snapshot — refresh the page to see the current state.": {
+  "es": "Quién es responsable del siguiente paso de cada registro abierto. La asignación es información para la rendición de cuentas, nunca un permiso: cualquier persona autorizada puede seguir firmando un paso. Es una vista en tiempo real: actualice la página para ver el estado actual.",
+  "pt-BR": "Quem é responsável pela próxima etapa de cada registro aberto. A atribuição é uma informação de responsabilização, nunca uma permissão: qualquer pessoa autorizada ainda pode assinar uma etapa. É uma visão em tempo real: atualize a página para ver o estado atual.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Who is responsible for the next step of each open record: open and overdue tasks per person, and the tasks no one is named for, by module and stage.": {
+  "es": "Quién es responsable del siguiente paso de cada registro abierto: tareas abiertas y vencidas por persona, y las tareas sin responsable, por módulo y etapa.",
+  "pt-BR": "Quem é responsável pela próxima etapa de cada registro aberto: tarefas abertas e atrasadas por pessoa, e as tarefas sem responsável, por módulo e etapa.",
+  "note": "task lists (1.2.0) — needs native regulatory review"
+ },
+ "Why": {
+  "es": "Motivo",
+  "pt-BR": "Motivo",
+  "note": "training matrix (1.4.0) — needs native review"
  },
  "with expiring docs": {
   "es": "con documentos por vencer",
@@ -18329,6 +19638,11 @@
   "es": "Historial del flujo de trabajo",
   "pt-BR": "Histórico do fluxo de trabalho"
  },
+ "Write the report": {
+  "es": "Redactar el informe",
+  "pt-BR": "Redigir o relatório",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Year": {
   "es": "Año",
   "pt-BR": "Ano"
@@ -18400,6 +19714,10 @@
   "es": "Solo puede confirmar su propio registro de capacitación.",
   "pt-BR": "Você só pode confirmar o seu próprio registro de treinamento."
  },
+ "You cannot confirm or decline your own training: another Quality Manager or Authorised Person must decide on it. Untick: {0}": {
+  "es": "No puede confirmar ni rechazar su propia capacitación: otro Gerente de calidad o Persona Autorizada debe decidir. Desmarque: {0}",
+  "pt-BR": "Você não pode confirmar nem recusar o seu próprio treinamento: outro Gerente da qualidade ou Pessoa Autorizada deve decidir. Desmarque: {0}"
+ },
  "You cannot deactivate your own account.": {
   "es": "No puede desactivar su propia cuenta.",
   "pt-BR": "Você não pode desativar sua própria conta."
@@ -18407,6 +19725,20 @@
  "You cannot reuse any of your last {0} passwords.": {
   "es": "No puede reutilizar ninguna de sus últimas {0} contraseñas.",
   "pt-BR": "Você não pode reutilizar nenhuma das suas últimas {0} senhas."
+ },
+ "You cannot verify your own competency: another Trainer or Quality Manager must do it.": {
+  "es": "No puede verificar su propia competencia: debe hacerlo otro Capacitador o Gerente de calidad.",
+  "pt-BR": "Você não pode verificar a sua própria competência: outro Instrutor ou Gerente da qualidade deve fazê-lo."
+ },
+ "you completed the evaluation": {
+  "es": "usted completó la evaluación",
+  "pt-BR": "você concluiu a avaliação",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
+ },
+ "you did the assessment": {
+  "es": "usted hizo la evaluación",
+  "pt-BR": "você fez a avaliação",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
  },
  "You do not have a local username/password for this site. Add a local account so you can log in without an external login.": {
   "es": "No tiene un usuario y contraseña locales en este sitio. Agregue una cuenta local para iniciar sesión sin un inicio de sesión externo.",
@@ -18445,6 +19777,11 @@
   "es": "No le quedan códigos de recuperación.",
   "pt-BR": "Não restam códigos de recuperação."
  },
+ "You have no role yet. Ask your Administrator if you need one.": {
+  "es": "Aún no tiene ningún rol. Pida uno a su Administrador si lo necesita.",
+  "pt-BR": "Você ainda não tem nenhum perfil. Peça um ao seu Administrador, se precisar.",
+  "note": "1.4.0 — needs native review"
+ },
  "You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at log in or disable 2FA and log in again.": {
   "es": "Solicitó iniciar sesión con un código de recuperación. Este inicio de sesión no se recordará hasta que ingrese un código de la aplicación de autenticación al iniciar sesión, o desactive la 2FA y vuelva a iniciar sesión.",
   "pt-BR": "Você solicitou entrar com um código de recuperação. Este login não será lembrado até que você informe um código do aplicativo autenticador ao entrar, ou desative a 2FA e entre novamente."
@@ -18469,6 +19806,11 @@
   "es": "Le quedan {0} códigos de recuperación.",
   "pt-BR": "Restam {0} códigos de recuperação."
  },
+ "you made the last change to it": {
+  "es": "usted hizo el último cambio",
+  "pt-BR": "você fez a última alteração",
+  "note": "four-eyes rule, reference data (1.3.0): 'Four-eyes rule: {0}, so another person must sign this step.'"
+ },
  "You must <a href=\"{0}\">generate a new set of recovery codes</a> before you can log in with a recovery code.": {
   "es": "Debe <a href=\"{0}\">generar un nuevo juego de códigos de recuperación</a> antes de poder iniciar sesión con un código de recuperación.",
   "pt-BR": "Você deve <a href=\"{0}\">gerar um novo conjunto de códigos de recuperação</a> antes de poder entrar com um código de recuperação."
@@ -18476,6 +19818,11 @@
  "You must accept the policy before you can enable two factor authentication.": {
   "es": "Debe aceptar la política antes de poder activar la autenticación de dos factores.",
   "pt-BR": "Você deve aceitar a política antes de poder ativar a autenticação de dois fatores."
+ },
+ "you prepared the report": {
+  "es": "usted preparó el informe",
+  "pt-BR": "você preparou o relatório",
+  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
  },
  "you raised this record and its acceptance was not signed by someone else": {
   "es": "usted registró este registro y su aceptación no la firmó otra persona",
@@ -18500,6 +19847,11 @@
   "es": "usted inició el trabajo",
   "note": "four-eyes rule (1.2.0)",
   "pt-BR": "você iniciou o trabalho"
+ },
+ "you submitted it for review": {
+  "es": "usted lo envió a revisión",
+  "pt-BR": "você o enviou para revisão",
+  "note": "four-eyes rule, reference data (1.3.0): 'Four-eyes rule: {0}, so another person must sign this step.'"
  },
  "you submitted the assessment": {
   "es": "usted presentó la evaluación",
@@ -18538,6 +19890,11 @@
  "Your account contains personal data that you have given us. This page allows you to download that data.": {
   "es": "Su cuenta contiene datos personales que usted nos proporcionó. Esta página le permite descargarlos.",
   "pt-BR": "Sua conta contém dados pessoais que você nos forneceu. Esta página permite baixá-los."
+ },
+ "Your account has no e-mail address.": {
+  "es": "Su cuenta no tiene dirección de correo.",
+  "pt-BR": "Sua conta não tem endereço de e-mail.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "Your authenticator app has been verified.": {
   "es": "Se verificó su aplicación de autenticación.",
@@ -18613,6 +19970,11 @@
   "pt-BR": "Seu perfil foi atualizado",
   "note": "status message"
  },
+ "Your task": {
+  "es": "Su tarea",
+  "pt-BR": "Sua tarefa",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "Your training certificate is issued when your training is complete. It is not available yet.": {
   "es": "Su certificado de capacitación se emite cuando completa la capacitación. Aún no está disponible.",
   "pt-BR": "Seu certificado de treinamento é emitido quando você conclui o treinamento. Ainda não está disponível.",
@@ -18682,6 +20044,11 @@
   "es": "{0} día(s)",
   "pt-BR": "{0} dia(s)"
  },
+ "{0} day(s) after it starts": {
+  "es": "{0} día(s) después de iniciarse",
+  "pt-BR": "{0} dia(s) após o início",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
  "{0} day(s) left": {
   "es": "Falta(n) {0} día(s)",
   "pt-BR": "Falta(m) {0} dia(s)"
@@ -18714,6 +20081,36 @@
   "es": "{0} vencen pronto",
   "pt-BR": "{0} vencem em breve"
  },
+ "{0} has completed this training and cannot be removed from it.": {
+  "es": "{0} completó esta capacitación y no se le puede retirar de ella.",
+  "pt-BR": "{0} concluiu este treinamento e não pode ser removido(a) dele.",
+  "note": "1.4.0 — needs native review"
+ },
+ "{0} has made you responsible for a task in MintQMS (reassigned).": {
+  "es": "{0} le ha hecho responsable de una tarea en MintQMS (reasignada).",
+  "pt-BR": "{0} tornou você responsável por uma tarefa no MintQMS (reatribuída).",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "{0} has made you responsible for a task in MintQMS.": {
+  "es": "{0} le ha hecho responsable de una tarea en MintQMS.",
+  "pt-BR": "{0} tornou você responsável por uma tarefa no MintQMS.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "{0} is also named for {1}: the four-eyes rule needs someone else here.": {
+  "es": "{0} también figura en {1}: la regla de los cuatro ojos exige otra persona aquí.",
+  "pt-BR": "{0} também está indicado(a) para {1}: a regra dos quatro olhos exige outra pessoa aqui.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "{0} is named for “{1}” and for “{2}”: the four-eyes rule needs a different person for “{2}”.": {
+  "es": "{0} figura en “{1}” y en “{2}”: la regla de los cuatro ojos exige otra persona para “{2}”.",
+  "pt-BR": "{0} está indicado(a) para “{1}” e para “{2}”: a regra dos quatro olhos exige outra pessoa para “{2}”.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "{0} is no longer the version in force; its proposals cannot be confirmed. Open the list again.": {
+  "es": "{0} ya no es la versión vigente; sus propuestas no se pueden confirmar. Vuelva a abrir la lista.",
+  "pt-BR": "{0} não é mais a versão em vigor; suas propostas não podem ser confirmadas. Abra a lista novamente.",
+  "note": "1.4.0 — needs native review"
+ },
  "{0} items": {
   "es": "{0} elementos",
   "pt-BR": "{0} itens"
@@ -18737,6 +20134,31 @@
  "{0} Pending analytical result(s)": {
   "es": "{0} resultado(s) analítico(s) pendiente(s)",
   "pt-BR": "{0} resultado(s) analítico(s) pendente(s)"
+ },
+ "{0} proposal(s) confirmed; {1} training record(s) created.": {
+  "es": "{0} propuesta(s) confirmada(s); {1} registro(s) de capacitación creado(s).",
+  "pt-BR": "{0} proposta(s) confirmada(s); {1} registro(s) de treinamento criado(s).",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "{0} proposal(s) declined.": {
+  "es": "{0} propuesta(s) rechazada(s).",
+  "pt-BR": "{0} proposta(s) recusada(s).",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "{0} proposal(s) prepared.": {
+  "es": "{0} propuesta(s) preparada(s).",
+  "pt-BR": "{0} proposta(s) preparada(s).",
+  "note": "1.4.0 — needs native review"
+ },
+ "{0} raised this record and is also named for {1}: choose someone else for one of the two.": {
+  "es": "{0} creó este registro y también figura en {1}: elija a otra persona para uno de los dos.",
+  "pt-BR": "{0} criou este registro e também está indicado(a) para {1}: escolha outra pessoa para uma das duas.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
+ },
+ "{0} raised this record and is named for “{1}” and for “{2}”: they may do “{2}” only if someone else does “{1}”.": {
+  "es": "{0} creó este registro y figura en “{1}” y en “{2}”: solo puede realizar “{2}” si otra persona realiza “{1}”.",
+  "pt-BR": "{0} criou este registro e está indicado(a) para “{1}” e para “{2}”: só pode realizar “{2}” se outra pessoa realizar “{1}”.",
+  "note": "task assignment planning (1.2.0) — needs native regulatory review"
  },
  "{0} record(s) disposed.": {
   "es": "{0} registro(s) eliminado(s).",
@@ -18770,9 +20192,24 @@
   "es": "{0} en total",
   "pt-BR": "{0} no total"
  },
+ "{0} training requirement change(s) waiting for approval.": {
+  "es": "{0} cambio(s) de requisitos de capacitación pendiente(s) de aprobación.",
+  "pt-BR": "{0} alteração(ões) de requisitos de treinamento aguardando aprovação.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
+ "{0} training(s) waiting for confirmation.": {
+  "es": "{0} capacitación(es) pendiente(s) de confirmación.",
+  "pt-BR": "{0} treinamento(s) aguardando confirmação.",
+  "note": "training matrix (1.4.0) — needs native review"
+ },
  "{0} under re-review": {
   "es": "{0} en revisión periódica",
   "pt-BR": "{0} em revisão periódica"
+ },
+ "{0} waiting, {1} sent, {2} failed.": {
+  "es": "{0} en espera, {1} enviados, {2} fallidos.",
+  "pt-BR": "{0} aguardando, {1} enviados, {2} com falha.",
+  "note": "e-mail (1.2.0) — needs native regulatory review"
  },
  "{0} — max 25 MB": {
   "es": "{0} — máx. 25 MB",
@@ -19151,659 +20588,9 @@
   "pt-BR": "— Evento não planejado que não resultou em desvio, mas poderia afetar a qualidade",
   "note": "GUIDANCE — review"
  },
- "Assigned": {
-  "es": "Asignado",
-  "pt-BR": "Atribuído",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Assigned On": {
-  "es": "Asignado el",
-  "pt-BR": "Atribuído em",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Assigned to": {
-  "es": "Asignado a",
-  "pt-BR": "Atribuído a",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Assigned to me": {
-  "es": "Asignados a mí",
-  "pt-BR": "Atribuídos a mim",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Attend training": {
-  "es": "Asistir a la capacitación",
-  "pt-BR": "Participar do treinamento",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "By person": {
-  "es": "Por persona",
-  "pt-BR": "Por pessoa",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Every open task has someone named.": {
-  "es": "Todas las tareas abiertas tienen un responsable.",
-  "pt-BR": "Todas as tarefas abertas têm um responsável.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Export to Excel": {
-  "es": "Exportar a Excel",
-  "pt-BR": "Exportar para Excel",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "My Tasks": {
-  "es": "Mis tareas",
-  "pt-BR": "Minhas tarefas",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "No one named": {
-  "es": "Sin responsable",
-  "pt-BR": "Sem responsável",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "No one named — by module and stage": {
-  "es": "Sin responsable — por módulo y etapa",
-  "pt-BR": "Sem responsável — por módulo e etapa",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "No open tasks match the filter.": {
-  "es": "Ninguna tarea abierta coincide con el filtro.",
-  "pt-BR": "Nenhuma tarefa aberta corresponde ao filtro.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "No records you raised are in progress.": {
-  "es": "No hay registros abiertos por usted en curso.",
-  "pt-BR": "Não há registros abertos por você em andamento.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Note": {
-  "es": "Nota",
-  "pt-BR": "Observação",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Nothing is assigned to anyone.": {
-  "es": "No hay nada asignado a nadie.",
-  "pt-BR": "Não há nada atribuído a ninguém.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Nothing is assigned to you.": {
-  "es": "No tiene nada asignado.",
-  "pt-BR": "Não há nada atribuído a você.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "No tasks are available for your roles.": {
-  "es": "No hay tareas disponibles para sus roles.",
-  "pt-BR": "Não há tarefas disponíveis para as suas funções.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Oldest assignment": {
-  "es": "Asignación más antigua",
-  "pt-BR": "Atribuição mais antiga",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Oldest raised": {
-  "es": "Abierto hace más tiempo",
-  "pt-BR": "Aberto há mais tempo",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Open tasks": {
-  "es": "Tareas abiertas",
-  "pt-BR": "Tarefas abertas",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Overdue only": {
-  "es": "Solo vencidos",
-  "pt-BR": "Somente atrasados",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Raised": {
-  "es": "Abierto",
-  "pt-BR": "Aberto",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Raised by me": {
-  "es": "Abiertos por mí",
-  "pt-BR": "Abertos por mim",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Task Assignments": {
-  "es": "Asignación de tareas",
-  "pt-BR": "Atribuição de tarefas",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Who is responsible for the next step of each open record. Assignment is information for accountability, never a permission: anyone allowed may still sign a step. This is a live snapshot — refresh the page to see the current state.": {
-  "es": "Quién es responsable del siguiente paso de cada registro abierto. La asignación es información para la rendición de cuentas, nunca un permiso: cualquier persona autorizada puede seguir firmando un paso. Es una vista en tiempo real: actualice la página para ver el estado actual.",
-  "pt-BR": "Quem é responsável pela próxima etapa de cada registro aberto. A atribuição é uma informação de responsabilização, nunca uma permissão: qualquer pessoa autorizada ainda pode assinar uma etapa. É uma visão em tempo real: atualize a página para ver o estado atual.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Who is responsible for the next step of each open record: open and overdue tasks per person, and the tasks no one is named for, by module and stage.": {
-  "es": "Quién es responsable del siguiente paso de cada registro abierto: tareas abiertas y vencidas por persona, y las tareas sin responsable, por módulo y etapa.",
-  "pt-BR": "Quem é responsável pela próxima etapa de cada registro aberto: tarefas abertas e atrasadas por pessoa, e as tarefas sem responsável, por módulo e etapa.",
-  "note": "task lists (1.2.0) — needs native regulatory review"
- },
- "Change Control": {
-  "es": "Control de cambios",
-  "pt-BR": "Controle de mudanças",
-  "note": "task lists (1.2.0) — needs native regulatory review (dynamic: module display name)"
- },
- "Assigned by": {
-  "es": "Asignado por",
-  "pt-BR": "Atribuído por",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Assignment e-mails": {
-  "es": "Correos de asignación",
-  "pt-BR": "E-mails de atribuição",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Being named is for accountability: anyone allowed may still do the step. This message contains no record content; sign in to see it. Please do not reply.": {
-  "es": "Ser nombrado es para la rendición de cuentas: cualquier persona autorizada puede seguir realizando el paso. Este mensaje no contiene contenido del registro; inicie sesión para verlo. Por favor, no responda.",
-  "pt-BR": "Ser nomeado é para fins de responsabilização: qualquer pessoa autorizada ainda pode realizar a etapa. Esta mensagem não contém conteúdo do registro; entre no sistema para vê-lo. Por favor, não responda.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "E-mail a person when a task is assigned to them: type of record, number, next step, due date, who assigned it, the note and a link — no record content. Turn on after a successful test e-mail.": {
-  "es": "Enviar un correo a la persona cuando se le asigna una tarea: tipo de registro, número, siguiente paso, fecha límite, quién la asignó, la nota y un enlace, sin contenido del registro. Actívelo después de un correo de prueba correcto.",
-  "pt-BR": "Enviar um e-mail à pessoa quando uma tarefa lhe for atribuída: tipo de registro, número, próxima etapa, data limite, quem atribuiu, a observação e um link, sem conteúdo do registro. Ative após um e-mail de teste bem-sucedido.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "E-mail outbox": {
-  "es": "Bandeja de salida de correo",
-  "pt-BR": "Caixa de saída de e-mail",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Enter the full web address, e.g. https://qms.example.com": {
-  "es": "Introduzca la dirección web completa, p. ej. https://qms.example.com",
-  "pt-BR": "Informe o endereço web completo, por ex. https://qms.example.com",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Last problem ({0}): {1}": {
-  "es": "Último problema ({0}): {1}",
-  "pt-BR": "Último problema ({0}): {1}",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Messages are retried after 1, 5, 15, 60 and 240 minutes, then marked failed.": {
-  "es": "Los mensajes se reintentan después de 1, 5, 15, 60 y 240 minutos; luego se marcan como fallidos.",
-  "pt-BR": "As mensagens são reenviadas após 1, 5, 15, 60 e 240 minutos; depois são marcadas como com falha.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "MintQMS: {0} {1} — {2}": {
-  "es": "MintQMS: {0} {1} — {2}",
-  "pt-BR": "MintQMS: {0} {1} — {2}",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Open the record": {
-  "es": "Abrir el registro",
-  "pt-BR": "Abrir o registro",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Send test e-mail to me": {
-  "es": "Enviarme un correo de prueba",
-  "pt-BR": "Enviar um e-mail de teste para mim",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Set the SMTP host and the From address before turning on assignment e-mails.": {
-  "es": "Configure el servidor SMTP y la dirección del remitente antes de activar los correos de asignación.",
-  "pt-BR": "Configure o servidor SMTP e o endereço do remetente antes de ativar os e-mails de atribuição.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Sign in to MintQMS and open record {0}.": {
-  "es": "Inicie sesión en MintQMS y abra el registro {0}.",
-  "pt-BR": "Entre no MintQMS e abra o registro {0}.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Test e-mail sent to {0}. Check that it arrived.": {
-  "es": "Correo de prueba enviado a {0}. Compruebe que haya llegado.",
-  "pt-BR": "E-mail de teste enviado para {0}. Verifique se chegou.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "The address people use to open MintQMS; e-mails link to records with it.": {
-  "es": "La dirección que se usa para abrir MintQMS; los correos enlazan a los registros con ella.",
-  "pt-BR": "O endereço usado para abrir o MintQMS; os e-mails apontam para os registros com ele.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "The password is stored encrypted and is never shown. After restoring the database without its data-protection keys folder, enter it again.": {
-  "es": "La contraseña se guarda cifrada y nunca se muestra. Si restaura la base de datos sin su carpeta de claves de protección de datos, vuelva a introducirla.",
-  "pt-BR": "A senha é armazenada criptografada e nunca é exibida. Se restaurar o banco de dados sem a pasta de chaves de proteção de dados, informe-a novamente.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "The test e-mail could not be sent: {0}": {
-  "es": "No se pudo enviar el correo de prueba: {0}",
-  "pt-BR": "Não foi possível enviar o e-mail de teste: {0}",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Used for account e-mails (address confirmation, password reset) and, when turned on, assignment e-mails.": {
-  "es": "Se usa para los correos de cuenta (confirmación de dirección, restablecimiento de contraseña) y, si se activan, los correos de asignación.",
-  "pt-BR": "Usado para e-mails de conta (confirmação de endereço, redefinição de senha) e, quando ativados, os e-mails de atribuição.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Uses the saved settings: save changes first.": {
-  "es": "Usa la configuración guardada: guarde primero los cambios.",
-  "pt-BR": "Usa as configurações salvas: salve as alterações primeiro.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Your account has no e-mail address.": {
-  "es": "Su cuenta no tiene dirección de correo.",
-  "pt-BR": "Sua conta não tem endereço de e-mail.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "{0} waiting, {1} sent, {2} failed.": {
-  "es": "{0} en espera, {1} enviados, {2} fallidos.",
-  "pt-BR": "{0} aguardando, {1} enviados, {2} com falha.",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Send Assignment E-mails": {
-  "es": "Enviar correos de asignación",
-  "pt-BR": "Enviar e-mails de atribuição",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Site Web Address": {
-  "es": "Dirección web del sitio",
-  "pt-BR": "Endereço web do site",
-  "note": "e-mail (1.2.0) — needs native regulatory review"
- },
- "Quality Management System": {
-  "es": "Sistema de gestión de la calidad",
-  "pt-BR": "Sistema de gestão da qualidade",
-  "note": "sign-in page (1.2.0)"
- },
- "Back to log in": {
-  "es": "Volver a iniciar sesión",
-  "pt-BR": "Voltar para o login",
-  "note": "sign-in page (1.2.0)"
- },
- "A record has been sent back to a step you did before: the task is yours again in MintQMS.": {
-  "es": "Un registro se ha devuelto a un paso que usted realizó antes: la tarea vuelve a ser suya en MintQMS.",
-  "pt-BR": "Um registro foi devolvido a uma etapa que você realizou antes: a tarefa volta a ser sua no MintQMS.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "A task {0} planned for you in MintQMS is ready for you now.": {
-  "es": "Una tarea que {0} planificó para usted en MintQMS ya está lista para usted.",
-  "pt-BR": "Uma tarefa que {0} planejou para você no MintQMS já está pronta para você.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Accept": {
-  "es": "Aceptar",
-  "pt-BR": "Aceitar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Approve the report": {
-  "es": "Aprobar el informe",
-  "pt-BR": "Aprovar o relatório",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Assign / plan": {
-  "es": "Asignar / planificar",
-  "pt-BR": "Atribuir / planejar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Coming Up": {
-  "es": "Próximas",
-  "pt-BR": "Próximas",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Complete and submit": {
-  "es": "Completar y enviar",
-  "pt-BR": "Completar e enviar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Complete the work": {
-  "es": "Completar el trabajo",
-  "pt-BR": "Concluir o trabalho",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Conduct the audit": {
-  "es": "Realizar la auditoría",
-  "pt-BR": "Realizar a auditoria",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Decide on cancellation": {
-  "es": "Decidir sobre la cancelación",
-  "pt-BR": "Decidir sobre o cancelamento",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Decide on suspension": {
-  "es": "Decidir sobre la suspensión",
-  "pt-BR": "Decidir sobre a suspensão",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Evaluate": {
-  "es": "Evaluar",
-  "pt-BR": "Avaliar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Implement": {
-  "es": "Implementar",
-  "pt-BR": "Implementar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Later": {
-  "es": "Después",
-  "pt-BR": "Depois",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Mitigate": {
-  "es": "Mitigar",
-  "pt-BR": "Mitigar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Name who does each step. The step the record is at now is assigned at once; a later step starts, and its person is told, when the record reaches it.": {
-  "es": "Indique quién realiza cada paso. El paso en el que está ahora el registro se asigna de inmediato; un paso posterior comienza, y se avisa a su responsable, cuando el registro llega a él.",
-  "pt-BR": "Indique quem realiza cada etapa. A etapa em que o registro está agora é atribuída imediatamente; uma etapa posterior começa, e o responsável é avisado, quando o registro chega a ela.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "No steps are planned for you.": {
-  "es": "No hay pasos planificados para usted.",
-  "pt-BR": "Não há etapas planejadas para você.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Nothing was changed.": {
-  "es": "No se ha cambiado nada.",
-  "pt-BR": "Nada foi alterado.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Now": {
-  "es": "Ahora",
-  "pt-BR": "Agora",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Only people who can do each step are listed (role, active account and four-eyes rule). The note is sent in the notification e-mail: do not include confidential details.": {
-  "es": "Solo se muestran las personas que pueden realizar cada paso (rol, cuenta activa y regla de los cuatro ojos). La nota se envía en el correo de aviso: no incluya datos confidenciales.",
-  "pt-BR": "Somente são listadas as pessoas que podem realizar cada etapa (função, conta ativa e regra dos quatro olhos). A nota é enviada no e-mail de aviso: não inclua dados confidenciais.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Planned by": {
-  "es": "Planificado por",
-  "pt-BR": "Planejado por",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Record now at": {
-  "es": "El registro está en",
-  "pt-BR": "O registro está em",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Resolve": {
-  "es": "Resolver",
-  "pt-BR": "Resolver",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Responsibilities": {
-  "es": "Responsabilidades",
-  "pt-BR": "Responsabilidades",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Responsible": {
-  "es": "Responsable",
-  "pt-BR": "Responsável",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Review and approve": {
-  "es": "Revisar y aprobar",
-  "pt-BR": "Revisar e aprovar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Review and close": {
-  "es": "Revisar y cerrar",
-  "pt-BR": "Revisar e fechar",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Review the work": {
-  "es": "Revisar el trabajo",
-  "pt-BR": "Revisar o trabalho",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Start the assessment": {
-  "es": "Iniciar la evaluación",
-  "pt-BR": "Iniciar a avaliação",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Start the audit": {
-  "es": "Iniciar la auditoría",
-  "pt-BR": "Iniciar a auditoria",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Start the work": {
-  "es": "Iniciar el trabajo",
-  "pt-BR": "Iniciar o trabalho",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Steps planned for you. They move to My Tasks, and you get an e-mail, when the record reaches them.": {
-  "es": "Pasos planificados para usted. Pasan a Mis tareas, y recibe un correo, cuando el registro llega a ellos.",
-  "pt-BR": "Etapas planejadas para você. Passam para Minhas tarefas, e você recebe um e-mail, quando o registro chega a elas.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Task": {
-  "es": "Tarea",
-  "pt-BR": "Tarefa",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The due date cannot be in the past.": {
-  "es": "La fecha de vencimiento no puede estar en el pasado.",
-  "pt-BR": "A data de vencimento não pode estar no passado.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The number of days must be between 1 and 365.": {
-  "es": "El número de días debe estar entre 1 y 365.",
-  "pt-BR": "O número de dias deve estar entre 1 e 365.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The person named for a later step is told by e-mail when the record reaches that step. Naming someone records who is responsible; anyone allowed to sign the step can still do it.": {
-  "es": "A la persona indicada para un paso posterior se le avisa por correo cuando el registro llega a ese paso. Indicar a alguien registra quién es responsable; cualquier persona autorizada a firmar el paso puede seguir realizándolo.",
-  "pt-BR": "A pessoa indicada para uma etapa posterior é avisada por e-mail quando o registro chega a essa etapa. Indicar alguém registra quem é responsável; qualquer pessoa autorizada a assinar a etapa ainda pode realizá-la.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The person planned for the next step can no longer do it (role, account or four-eyes rule): no one is named for it now.": {
-  "es": "La persona planificada para el siguiente paso ya no puede realizarlo (rol, cuenta o regla de los cuatro ojos): ahora no hay nadie indicado.",
-  "pt-BR": "A pessoa planejada para a próxima etapa não pode mais realizá-la (função, conta ou regra dos quatro olhos): agora ninguém está indicado.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The responsibilities have been saved.": {
-  "es": "Se han guardado las responsabilidades.",
-  "pt-BR": "As responsabilidades foram salvas.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The selected person cannot do this step of the record (role, account or four-eyes rule).": {
-  "es": "La persona seleccionada no puede realizar este paso del registro (rol, cuenta o regla de los cuatro ojos).",
-  "pt-BR": "A pessoa selecionada não pode realizar esta etapa do registro (função, conta ou regra dos quatro olhos).",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Write the report": {
-  "es": "Redactar el informe",
-  "pt-BR": "Redigir o relatório",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Your task": {
-  "es": "Su tarea",
-  "pt-BR": "Sua tarefa",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "due {0} day(s) after it starts": {
-  "es": "vence {0} día(s) después de iniciarse",
-  "pt-BR": "vence {0} dia(s) após o início",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} day(s) after it starts": {
-  "es": "{0} día(s) después de iniciarse",
-  "pt-BR": "{0} dia(s) após o início",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} has made you responsible for a task in MintQMS (reassigned).": {
-  "es": "{0} le ha hecho responsable de una tarea en MintQMS (reasignada).",
-  "pt-BR": "{0} tornou você responsável por uma tarefa no MintQMS (reatribuída).",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} has made you responsible for a task in MintQMS.": {
-  "es": "{0} le ha hecho responsable de una tarea en MintQMS.",
-  "pt-BR": "{0} tornou você responsável por uma tarefa no MintQMS.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Days to complete (optional)": {
-  "es": "Días para completarlo (opcional)",
-  "pt-BR": "Dias para concluir (opcional)",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Planned next": {
-  "es": "Planificado después",
-  "pt-BR": "Planejado a seguir",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Four-eyes rule: not the person who does {0}.": {
-  "es": "Regla de los cuatro ojos: no la persona que realiza {0}.",
-  "pt-BR": "Regra dos quatro olhos: não a pessoa que realiza {0}.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "The person who raised the record only if someone else does “{0}”.": {
-  "es": "La persona que creó el registro, solo si otra persona realiza “{0}”.",
-  "pt-BR": "A pessoa que criou o registro, somente se outra pessoa realizar “{0}”.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Who can do it:": {
-  "es": "Quién puede hacerlo:",
-  "pt-BR": "Quem pode fazer:",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "the document's author": {
-  "es": "el autor del documento",
-  "pt-BR": "o autor do documento",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} is also named for {1}: the four-eyes rule needs someone else here.": {
-  "es": "{0} también figura en {1}: la regla de los cuatro ojos exige otra persona aquí.",
-  "pt-BR": "{0} também está indicado(a) para {1}: a regra dos quatro olhos exige outra pessoa aqui.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} raised this record and is also named for {1}: choose someone else for one of the two.": {
-  "es": "{0} creó este registro y también figura en {1}: elija a otra persona para uno de los dos.",
-  "pt-BR": "{0} criou este registro e também está indicado(a) para {1}: escolha outra pessoa para uma das duas.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} is named for “{1}” and for “{2}”: the four-eyes rule needs a different person for “{2}”.": {
-  "es": "{0} figura en “{1}” y en “{2}”: la regla de los cuatro ojos exige otra persona para “{2}”.",
-  "pt-BR": "{0} está indicado(a) para “{1}” e para “{2}”: a regra dos quatro olhos exige outra pessoa para “{2}”.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "{0} raised this record and is named for “{1}” and for “{2}”: they may do “{2}” only if someone else does “{1}”.": {
-  "es": "{0} creó este registro y figura en “{1}” y en “{2}”: solo puede realizar “{2}” si otra persona realiza “{1}”.",
-  "pt-BR": "{0} criou este registro e está indicado(a) para “{1}” e para “{2}”: só pode realizar “{2}” se outra pessoa realizar “{1}”.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Available Tasks": {
-  "es": "Tareas disponibles",
-  "pt-BR": "Tarefas disponíveis",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Tasks your role lets you do that are not assigned to you, with who is named for them now. The earliest due date first.": {
-  "es": "Tareas que su rol le permite realizar y que no están asignadas a usted, con quién figura ahora como responsable. Primero las de vencimiento más próximo.",
-  "pt-BR": "Tarefas que a sua função permite realizar e que não estão atribuídas a você, com quem está indicado agora. Primeiro as de vencimento mais próximo.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "Created": {
-  "es": "Creado",
-  "pt-BR": "Criado",
-  "note": "home lists (1.2.0): date the record was created in MintQMS"
- },
- "Not listed: {0}, who already did “{1}”.": {
-  "es": "No aparece: {0}, que ya realizó “{1}”.",
-  "pt-BR": "Não aparece: {0}, que já realizou “{1}”.",
-  "note": "task assignment planning (1.2.0) — needs native regulatory review"
- },
- "My Work": {
-  "es": "Mi trabajo",
-  "pt-BR": "Meu trabalho",
-  "note": "home page heading (1.2.0)"
- },
- "No statement has been changed yet. Each change will be listed here with the old and new wording.": {
-  "es": "Todavía no se ha cambiado ninguna declaración. Cada cambio aparecerá aquí con la redacción anterior y la nueva.",
-  "pt-BR": "Nenhuma declaração foi alterada ainda. Cada alteração será listada aqui com a redação anterior e a nova.",
-  "note": "release certification statements: empty change history — needs native review"
- },
- "you submitted it for review": {
-  "es": "usted lo envió a revisión",
-  "pt-BR": "você o enviou para revisão",
-  "note": "four-eyes rule, reference data (1.3.0): 'Four-eyes rule: {0}, so another person must sign this step.'"
- },
- "you made the last change to it": {
-  "es": "usted hizo el último cambio",
-  "pt-BR": "você fez a última alteração",
-  "note": "four-eyes rule, reference data (1.3.0): 'Four-eyes rule: {0}, so another person must sign this step.'"
- },
- "Decide": {
-  "es": "Decidir",
-  "pt-BR": "Decidir",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Enforce Four-Eyes Rule in Pharmacovigilance": {
-  "es": "Aplicar la regla de los cuatro ojos en farmacovigilancia",
-  "pt-BR": "Aplicar a regra dos quatro olhos na farmacovigilância",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "GVP note: with this rule off, one person can do and approve the same pharmacovigilance work.": {
-  "es": "Nota GVP: con esta regla desactivada, una misma persona puede realizar y aprobar el mismo trabajo de farmacovigilancia.",
-  "pt-BR": "Nota de BPFV: com esta regra desativada, uma mesma pessoa pode realizar e aprovar o mesmo trabalho de farmacovigilância.",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Periodic Reports": {
-  "es": "Informes periódicos",
-  "pt-BR": "Relatórios periódicos",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Pharmacovigilance has its own switch: the person who completed a case's evaluation cannot approve it, the person who did a signal's assessment cannot confirm or refute it, and the person who prepared a periodic report cannot submit it. Turn off only if your pharmacovigilance function is one person, and record that decision in your pharmacovigilance procedures.": {
-  "es": "La farmacovigilancia tiene su propio interruptor: quien completó la evaluación de un caso no puede aprobarlo, quien hizo la evaluación de una señal no puede confirmarla ni refutarla, y quien preparó un informe periódico no puede presentarlo. Desactívelo solo si su función de farmacovigilancia es una sola persona, y registre esa decisión en sus procedimientos de farmacovigilancia.",
-  "pt-BR": "A farmacovigilância tem sua própria chave: quem concluiu a avaliação de um caso não pode aprová-lo, quem fez a avaliação de um sinal não pode confirmá-lo nem refutá-lo, e quem preparou um relatório periódico não pode enviá-lo. Desative somente se a sua função de farmacovigilância for uma única pessoa e registre essa decisão nos seus procedimentos de farmacovigilância.",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Prepare": {
-  "es": "Preparar",
-  "pt-BR": "Preparar",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Record acceptance": {
-  "es": "Registrar la aceptación",
-  "pt-BR": "Registrar a aceitação",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Review and submit": {
-  "es": "Revisar y presentar",
-  "pt-BR": "Revisar e enviar",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "you completed the evaluation": {
-  "es": "usted completó la evaluación",
-  "pt-BR": "você concluiu a avaliação",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "you did the assessment": {
-  "es": "usted hizo la evaluación",
-  "pt-BR": "você fez a avaliação",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "you prepared the report": {
-  "es": "usted preparó el informe",
-  "pt-BR": "você preparou o relatório",
-  "note": "pharmacovigilance four-eyes (1.3.0) — needs native review"
- },
- "Batch Release": {
-  "es": "Liberación de lotes",
-  "pt-BR": "Liberação de lotes",
-  "note": "task assignment, Batch Release (1.3.0) — needs native review"
- },
- "Certify": {
-  "es": "Certificar",
-  "pt-BR": "Certificar",
-  "note": "task assignment, Batch Release (1.3.0) — needs native review"
- },
- "Confirm release": {
-  "es": "Confirmar liberación",
-  "pt-BR": "Confirmar liberação",
-  "note": "task assignment, Batch Release (1.3.0) — needs native review"
- },
- "Prepare the release record": {
-  "es": "Preparar el registro de liberación",
-  "pt-BR": "Preparar o registro de liberação",
-  "note": "task assignment, Batch Release (1.3.0) — needs native review"
- },
- "Resolve the hold": {
-  "es": "Resolver la retención",
-  "pt-BR": "Resolver a retenção",
-  "note": "task assignment, Batch Release (1.3.0) — needs native review"
+ "—: not required for this role.": {
+  "es": "—: no requerida para este rol.",
+  "pt-BR": "—: não exigido para este perfil.",
+  "note": "1.4.0 — needs native review"
  }
 }

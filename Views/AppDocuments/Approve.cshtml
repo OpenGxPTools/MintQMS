@@ -194,6 +194,18 @@ function updateRemoveButtons() {
         <p class="text-muted small mb-3">
             @H["Each group creates one Training record. The document becomes <strong>{0}</strong> once all groups are completed.", L["Effective"].Value]
         </p>
+        @if ((ViewBag.RequirementLines as System.Collections.IList)?.Count > 0)
+        {
+            <div class="alert alert-info small py-2" id="requirementsPrefill">
+                <i class="fas fa-info-circle me-1"></i>@L["The groups are filled in from the document's training requirements. For this version you may change the training type (for example Read & Acknowledge for a minor change), add people or groups and set due dates; the requirements themselves stay as listed on the document."]
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info small py-2" id="requirementsFromGroups">
+                <i class="fas fa-info-circle me-1"></i>@L["This document lists no training requirements yet: the roles you choose below, with their training type, become its requirements when you approve."]
+            </div>
+        }
 
         <div id="groupsContainer">
             @for (int gi = 0; gi < Model.TrainingGroups.Count; gi++)

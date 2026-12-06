@@ -12,7 +12,7 @@
     <div class="row">
         <div class="col-md-8">
             <h4>@L["Upload New Attachment"]</h4>
-            <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+            <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="deviationId" value="@Model.Id" />
                 
                 <div class="form-group mb-3">
@@ -71,7 +71,7 @@ else
                         <a asp-action="DownloadAttachment" asp-route-id="@attachment.Id" class="btn btn-sm btn-primary">@L["Download"]</a>
                         @if (Model.Status != OpenQMS.Models.Deviation.DeviationStatus.Approved)
                         {
-                            <form asp-action="DeleteAttachment" method="post" style="display:inline;" data-delete-reason="attachment">
+                            <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" style="display:inline;" data-delete-reason="attachment">
                                 <input type="hidden" name="id" value="@attachment.Id" />
                                 <input type="hidden" name="deviationId" value="@Model.Id" />
                                 <button type="submit" class="btn btn-sm btn-danger">@L["Delete"]</button>

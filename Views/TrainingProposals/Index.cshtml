@@ -1,0 +1,265 @@
+@model List<TrainingProposal>
+@using OpenQMS.Services
+@using OpenQMS.Services.Workflow
+@using OpenQMS.Services.Trainings
+@{
+    ViewData["Title"] = L["Trainings to confirm"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var recent = (List<TrainingProposal>)ViewBag.Recent;
+    var trainers = (List<AppUser>)ViewBag.Trainers;
+    var mayDecide = (bool)ViewBag.MayDecide;
+    int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var myUserId);   // nobody decides on their own training
+    var grouped = (bool)ViewBag.Grouped;
+    var summary = ViewBag.Summary as List<OpenQMS.Controllers.TrainingProposalsController.ProposalGroup> ?? new();
+    var focusDoc = ViewBag.FocusDocument as AppDocument;
+    var focusPerson = ViewBag.FocusPerson as AppUser;
+    string Name(AppUser? u) => u == null ? "" : TaskAssignmentService.DisplayName(u);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">@L["Trainings to confirm"]</h4>
+    <div class="d-flex gap-2">
+        <a asp-controller="TrainingMatrix" asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="fas fa-table me-1"></i>@L["Training Matrix"]</a>
+        <a asp-controller="Trainings" asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="fas fa-list me-1"></i>@L["Training Register"]</a>
+    </div>
+</div>
+<hr />
+@if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> }
+@if (TempData["WorkflowError"] is string err) { <div class="alert alert-danger">@err</div> }
+
+@{
+    var changes = (List<TrainingRequirementChange>)ViewBag.PendingChanges;
+}
+@if (changes.Count > 0)
+{
+    <h5 class="mt-2">@L["Training requirement changes waiting for approval"]</h5>
+    <table class="table table-sm align-middle" id="pendingChangesTable">
+        <thead><tr><th>@L["Document"]</th><th>@L["Proposed requirements"]</th><th>@L["Reason"]</th><th>@L["Prepared by"]</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var c in changes)
+        {
+            <tr>
+                <td><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@c.AppDocumentId">@c.Document?.DocumentId</a> v@(c.Document?.Version.ToString("0.00"))<br /><span class="small">@c.Document?.Title</span></td>
+                <td class="small">
+                    @foreach (var l in TrainingRequirementService.Parse(c.ProposedJson).OrderBy(x => x.RoleName))
+                    {
+                        <div>@L.Role(l.RoleName): @L.Enum(l.TrainingType)</div>
+                    }
+                </td>
+                <td class="small">@c.Reason</td>
+                <td class="small">@Name(c.PreparedBy)<br />@OpenQMS.SiteTime.ToSite(c.PreparedOn).ToString("dd MMM yyyy HH:mm")</td>
+                <td><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@c.AppDocumentId" asp-fragment="trainingRequirementsBox" class="btn btn-outline-primary btn-sm">@(mayDecide ? L["Open to approve"] : L["Open"])</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+@if (changes.Count > 0 || !grouped)
+{
+    <h5 class="mt-4">@L["Proposed trainings"]@if (focusDoc != null) {<text> — @focusDoc.DocumentId v@(focusDoc.Version.ToString("0.00")) @focusDoc.Title</text>}@if (focusPerson != null) {<text> — @Name(focusPerson)</text>}</h5>
+}
+@if (!grouped)
+{
+    <p><a asp-action="Index" id="backToAll"><i class="fas fa-arrow-left me-1"></i>@L["All documents"]</a></p>
+}
+
+<p class="text-muted small">
+    @L["MintQMS proposes a training when a person holds a role that a document's training requirements list and has no training on its current version. Retrainings asked for also appear here. Nothing starts until a Quality Manager or Authorised Person confirms it with an electronic signature."]
+</p>
+
+@if (grouped && summary.Count == 0)
+{
+    <div class="alert alert-light border" id="noProposals">@L["No trainings waiting for confirmation."]</div>
+}
+else if (grouped)
+{
+    <p class="small text-muted">@L["One line per document. Open a document to prepare and confirm its people together."]</p>
+    <table class="table table-sm align-middle" id="proposalGroups">
+        <thead><tr><th>@L["Document"]</th><th>@L["Waiting"]</th><th>@L["Of which retrainings"]</th><th>@L["Prepared"]</th><th>@L["Roles"]</th><th>@L["Waiting since"]</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var g in summary)
+        {
+            <tr data-doc="@g.Document.Id">
+                <td><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@g.Document.Id">@g.Document.DocumentId</a> v@(g.Document.Version.ToString("0.00"))<br /><span class="small">@g.Document.Title</span></td>
+                <td class="fw-semibold">@g.Waiting</td>
+                <td>@g.Retrainings</td>
+                <td>@g.Prepared</td>
+                <td class="small">@(g.Roles.Count == 0 ? "—" : string.Join(", ", g.Roles.Select(r => L.Role(r))))</td>
+                <td class="small">@g.Oldest.ToSite().ToString("dd MMM yyyy")</td>
+                <td><a asp-action="Index" asp-route-documentId="@g.Document.Id" class="btn btn-outline-primary btn-sm">@L["Open"]</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else if (Model.Count == 0)
+{
+    <div class="alert alert-light border" id="noProposals">@L["No trainings waiting for confirmation."]</div>
+}
+else
+{
+    <form method="post" id="decideForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnDocumentId" value="@focusDoc?.Id" />
+        <input type="hidden" name="returnUserId" value="@focusPerson?.Id" />
+        <table class="table table-sm align-middle" id="proposalTable">
+            <thead>
+            <tr>
+                <th><input type="checkbox" class="form-check-input" id="selectAll" aria-label="@L["Select all"]" title="@L["Select all"]" /></th>
+                <th>@L["Person"]</th><th>@L["Document"]</th><th>@L["Why"]</th><th>@L["Training Type"]</th>
+                <th>@L["Trainer"]</th><th>@L["Due Date"]</th><th>@L["Note"]</th><th>@L["Proposed"]</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var p in Model)
+            {
+                var trainer = trainers.FirstOrDefault(t => t.Id.ToString() == p.TrainerId);
+                <tr data-proposal="@p.Id">
+                    <td>
+                        @if (p.TraineeId == myUserId)
+                        {
+                            <input type="checkbox" class="form-check-input" disabled title="@L["Another Quality Manager or Authorised Person decides on your own training"]" aria-label="@L["Another Quality Manager or Authorised Person decides on your own training"]" />
+                        }
+                        else
+                        {
+                            <input type="checkbox" class="form-check-input pick" name="ids" value="@p.Id" aria-label="@L["Select"]" />
+                        }
+                    </td>
+                    <td>@Name(p.Trainee)<br /><span class="text-muted small">@p.Trainee?.Email</span></td>
+                    <td><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@p.AppDocumentId">@p.Document?.DocumentId</a> v@(p.Document?.Version.ToString("0.00"))<br /><span class="small">@p.Document?.Title</span></td>
+                    <td class="small">
+                        @if (p.Reason == TrainingProposalReason.Retrain)
+                        {
+                            @L["Retraining"]@(p.LinkedRecord != null ? $" ({p.LinkedRecord})" : "")
+                        }
+                        else
+                        {
+                            @L["Role: {0}", L.Role(p.RoleName)]
+                        }
+                    </td>
+                    <td>@L.Enum(p.TrainingType)</td>
+                    <td class="small">@(trainer == null ? "—" : Name(trainer))</td>
+                    <td class="small">@(p.DueDate?.ToString("dd MMM yyyy") ?? "—")</td>
+                    <td class="small">@(string.IsNullOrEmpty(p.Note) ? "—" : L[p.Note].Value)</td>
+                    <td class="small">@p.CreatedOn.ToSite().ToString("dd MMM yyyy")</td>
+                    <td><button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#prep@(p.Id)">@L["Prepare"]</button></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <div class="d-flex gap-2 mb-4">
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#prepareModal" id="prepareBtn">@L["Prepare selected"]</button>
+            @if (mayDecide)
+            {
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confirmModal" id="confirmBtn">@L["Confirm selected"]</button>
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#declineModal" id="declineBtn">@L["Decline selected"]</button>
+            }
+        </div>
+        <div class="modal fade" id="prepareModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">@L["Prepare the selected proposals"]</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <p class="small text-muted">@L["Applies to every ticked row. Leave a field empty to keep each row's own value."]</p>
+                <div class="mb-2"><label class="form-label small">@L["Training Type"]</label>
+                    <select name="bulkType" class="form-select form-select-sm"><option value="">@L["Keep each row's type"]</option>
+                        <option value="1">@L["Read & Acknowledge"]</option><option value="2">@L["Competency Assessment"]</option></select></div>
+                <div class="mb-2"><label class="form-label small">@L["Trainer"]</label>
+                    <select name="bulkTrainerId" class="form-select form-select-sm"><option value="">@L["Keep each row's trainer"]</option>
+                        @foreach (var t in trainers) { <option value="@t.Id">@Name(t)</option> }</select></div>
+                <div class="mb-2"><label class="form-label small">@L["Due Date"]</label><input type="date" name="bulkDueDate" class="form-control form-control-sm" /></div>
+                <div class="mb-2"><label class="form-label small">@L["Note"]</label><input type="text" name="bulkNote" class="form-control form-control-sm" /></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-primary" formaction="@Url.Action("PrepareSelected")">@L["Save"]</button></div>
+        </div></div></div>
+        @if (mayDecide)
+        {
+            <div class="modal fade" id="confirmModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">@L["Confirm the selected trainings"]</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body"><p class="small">@L["The trainings start: one training record per document, training type, trainer and due date."]</p><partial name="_SignFields" /></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-success" formaction="@Url.Action("Confirm")">@L["Sign"]</button></div>
+            </div></div></div>
+            <div class="modal fade" id="declineModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">@L["Decline the selected trainings"]</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label">@L["Reason"] <span class="text-danger">*</span></label><textarea name="reason" class="form-control" rows="2"></textarea></div>
+                    <p class="small text-muted">@L["A declined proposal is not proposed again for this version of the document."]</p>
+                    <partial name="_SignFields" />
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-danger" formaction="@Url.Action("Decline")">@L["Sign"]</button></div>
+            </div></div></div>
+        }
+    </form>
+
+    @* Prepare forms live outside the decide form (no nested forms). *@
+    @foreach (var p in Model)
+    {
+        <div class="collapse mb-2" id="prep@(p.Id)">
+            <form method="post" asp-action="Prepare" asp-route-id="@p.Id" class="card card-body py-2">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnDocumentId" value="@focusDoc?.Id" />
+                <input type="hidden" name="returnUserId" value="@focusPerson?.Id" />
+                <div class="small fw-semibold mb-1">@L["Prepare"]: @Name(p.Trainee) — @p.Document?.DocumentId</div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><label class="form-label small">@L["Training Type"]</label>
+                        <select name="trainingType" class="form-select form-select-sm">
+                            <option value="1" selected="@(p.TrainingType == TrainingType.ReadAndAcknowledge)">@L["Read & Acknowledge"]</option>
+                            <option value="2" selected="@(p.TrainingType == TrainingType.CompetencyAssessment)">@L["Competency Assessment"]</option>
+                        </select></div>
+                    <div class="col-md-3"><label class="form-label small">@L["Trainer"]</label>
+                        <select name="trainerId" class="form-select form-select-sm">
+                            <option value="">@L["— None —"]</option>
+                            @foreach (var t in trainers) { <option value="@t.Id" selected="@(p.TrainerId == t.Id.ToString())">@Name(t)</option> }
+                        </select></div>
+                    <div class="col-md-2"><label class="form-label small">@L["Due Date"]</label>
+                        <input type="date" name="dueDate" class="form-control form-control-sm" value="@(p.DueDate?.ToString("yyyy-MM-dd"))" /></div>
+                    <div class="col-md-3"><label class="form-label small">@L["Note"]</label>
+                        <input type="text" name="note" class="form-control form-control-sm" value="@p.Note" /></div>
+                    <div class="col-md-1"><button type="submit" class="btn btn-primary btn-sm">@L["Save"]</button></div>
+                </div>
+            </form>
+        </div>
+    }
+}
+
+@if (recent.Count > 0)
+{
+    <h6 class="mt-4">@L["Recent decisions"]</h6>
+    <table class="table table-sm small">
+        <thead><tr><th>@L["Person"]</th><th>@L["Document"]</th><th>@L["Decision"]</th><th>@L["By"]</th><th>@L["On"]</th><th>@L["Note"]</th></tr></thead>
+        <tbody>
+        @foreach (var p in recent)
+        {
+            <tr>
+                <td>@Name(p.Trainee)</td>
+                <td>@p.Document?.DocumentId v@(p.Document?.Version.ToString("0.00"))</td>
+                <td>@L.Enum(p.Status)@if (p.Training != null){<text> — </text><a asp-controller="Trainings" asp-action="Details" asp-route-id="@p.TrainingId">@p.Training.TrainingId</a>}</td>
+                <td>@(p.DecidedBy == null ? "MintQMS" : Name(p.DecidedBy))</td>
+                <td>@(p.DecidedOn.ToSite()?.ToString("dd MMM yyyy HH:mm"))</td>
+                <td>@p.DecisionNote</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<script>
+    var all = document.getElementById('selectAll');
+    if (all) all.addEventListener('change', function () {
+        document.querySelectorAll('.pick').forEach(function (c) { c.checked = all.checked; });
+    });
+    // Confirm and Decline share one form: only the fields of the dialog being signed are checked and sent
+    // (otherwise the other dialog's empty required fields silently stop the browser from sending).
+    var decide = document.getElementById('decideForm');
+    if (decide) {
+        var modals = decide.querySelectorAll('.modal');
+        modals.forEach(function (m) {
+            m.addEventListener('show.bs.modal', function () {
+                modals.forEach(function (o) {
+                    o.querySelectorAll('input, textarea, select').forEach(function (f) { f.disabled = (o !== m); });
+                });
+            });
+        });
+    }
+</script>

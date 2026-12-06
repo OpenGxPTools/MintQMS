@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using OpenQMS.Models;
 
 namespace OpenQMS.Areas.Identity.Pages.Account.Manage
@@ -72,12 +74,21 @@ namespace OpenQMS.Areas.Identity.Pages.Account.Manage
             public string PhoneNumber { get; set; }
         }
 
+        /// <summary>The signed-in person's roles with their descriptions.</summary>
+        public List<(string Name, string Description)> MyRoles { get; set; } = new();
+
         private async Task LoadAsync(AppUser user)
         {
             var userName = await _userManager.GetUserNameAsync(user);
             var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
 
             Username = userName;
+
+            // The person's own roles (read-only here; an Administrator changes them under Admin → Users).
+            var names = await _userManager.GetRolesAsync(user);
+            var roles = HttpContext.RequestServices.GetRequiredService<RoleManager<AppRole>>();
+            MyRoles = (await roles.Roles.Where(r => names.Contains(r.Name)).ToListAsync())
+                .OrderBy(r => r.Name).Select(r => (r.Name, r.Description ?? "")).ToList();
 
             Input = new InputModel
             {

@@ -120,3 +120,7 @@ body {
 .mint-auth .form-floating { margin-bottom: .75rem; }
 .mint-auth-links { margin-top: 1rem; font-size: .9rem; display: flex; flex-direction: column; gap: .35rem; text-align: center; }
 .mint-auth-links a { color: var(--mint-teal); }
+
+/* The bundled Bootstrap is 5.1.0: these two 5.3 classes are used in views, so define them here (5.3 colours). */
+.text-warning-emphasis { color: #664d03 !important; }
+.border-primary-subtle { border-color: #9ec5fe !important; }

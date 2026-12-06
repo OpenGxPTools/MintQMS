@@ -34,9 +34,11 @@
                        && Model.Status == AppDocument.DocumentStatus.UnderReview;
     bool canReturn   = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Reject)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.UnderReview;
-    bool canObsolete = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
+    // Making a document obsolete or issuing it manually is a GMP decision: Quality Manager or Authorised Person only.
+    bool isQmOrAp    = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+    bool canObsolete = isQmOrAp && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
                        && (Model.Status == AppDocument.DocumentStatus.Approved || Model.Status == AppDocument.DocumentStatus.Effective);
-    bool canIssue    = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
+    bool canIssue    = isQmOrAp && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.Approved;
     bool canInitiateReview = ((await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Update)).Succeeded
                               || (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded)
@@ -291,6 +293,10 @@
                     }
                 </dd>
             </dl>
+            @if (Model.TrainingRequired)
+            {
+                @await Component.InvokeAsync("TrainingRequirements", new { document = Model })
+            }
 
             @if (linkedTrainings.Any())
             {
@@ -556,10 +562,18 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @{
+                        // A training opens for those who see every training, and for its own trainees (TrainingsController.Details)
+                        var seesAllTrainings = User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.QualityManagerRole)
+                                               || User.IsInRole(Constants.RegulatoryManagerRole) || User.IsInRole(Constants.TrainerRole)
+                                               || User.IsInRole(Constants.AuthorisedPersonRole) || User.IsInRole(Constants.AuditorRole);
+                        int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var myUserId);
+                    }
                     @foreach (var req in linkedTrainings)
                     {
                         var t = req.Training;
                         if (t == null) continue;
+                        var mayOpen = seesAllTrainings || (t.Trainees?.Any(x => x.TraineeId == myUserId) ?? false);
                         var tBadge = t.Status switch {
                             Training.TrainingStatus.Completed  => "bg-success",
                             Training.TrainingStatus.Cancelled  => "bg-secondary",
@@ -569,7 +583,7 @@
                         };
                         <tr>
                             <td>
-                                <a asp-controller="Trainings" asp-action="Details" asp-route-id="@t.Id">@t.TrainingId</a>
+                                @if (mayOpen) { <a asp-controller="Trainings" asp-action="Details" asp-route-id="@t.Id">@t.TrainingId</a> } else { @t.TrainingId }
                             </td>
                             <td>@t.Name</td>
                             <td>
@@ -582,9 +596,12 @@
                             <td>@(t.Trainees?.Count ?? 0)</td>
                             <td>@(SiteTime.ToSite((DateTime)req.CreatedOn).ToString("dd MMM yyyy", DisplayDates.Culture))</td>
                             <td>
-                                <a asp-controller="Trainings" asp-action="Details" asp-route-id="@t.Id" class="btn btn-outline-secondary btn-sm">
-                                    <i class="fas fa-eye me-1"></i>@L["View"]
-                                </a>
+                                @if (mayOpen)
+                                {
+                                    <a asp-controller="Trainings" asp-action="Details" asp-route-id="@t.Id" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-eye me-1"></i>@L["View"]
+                                    </a>
+                                }
                             </td>
                         </tr>
                     }

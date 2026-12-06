@@ -44,7 +44,7 @@
     <div class="card mb-4">
         <div class="card-header fw-semibold">@L["Link Quality Record"]</div>
         <div class="card-body">
-            <form asp-action="LinkQualityRecord" method="post">
+            <form mint-only-if-allowed asp-action="LinkQualityRecord" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="supplierId" value="@Model.Id" />
                 <input type="hidden" name="deviationId" id="deviationId" />
@@ -159,7 +159,7 @@ else
                     <td>
                         @if (!isLocked)
                         {
-                            <form asp-action="DeleteQualityRecord" method="post" style="display:inline;">
+                            <form mint-only-if-allowed asp-action="DeleteQualityRecord" method="post" style="display:inline;">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@qr.Id" />
                                 <input type="hidden" name="supplierId" value="@Model.Id" />

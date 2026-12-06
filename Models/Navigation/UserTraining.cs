@@ -34,6 +34,11 @@ namespace OpenQMS.Models.Navigation
 
         public UserTrainingStatus Status { get; set; } = UserTrainingStatus.Scheduled;
 
+        /// <summary>The role through which the person was included (null: chosen by name, or before 1.4.0).
+        /// When that role is taken away and no other role needs the document, the open row is cancelled.</summary>
+        [System.ComponentModel.DataAnnotations.MaxLength(256)]
+        public string? AssignedViaRole { get; set; }
+
         [Display(Name = "Acknowledged On")]
         public DateTime? ReadAcknowledgedOn { get; set; }
         public string? ReadAcknowledgedSignature { get; set; }

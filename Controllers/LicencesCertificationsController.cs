@@ -95,7 +95,7 @@ namespace OpenQMS.Controllers
         // ── CREATE ────────────────────────────────────────────────────────────
 
         // GET /LicencesCertifications/Create
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create()
         {
             await PopulateViewData(null);
@@ -107,7 +107,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/Create
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Create(LicenceCertificationRecord model)
         {
             ModelState.Remove("LCNumber");
@@ -153,7 +153,7 @@ namespace OpenQMS.Controllers
         // ── EDIT ──────────────────────────────────────────────────────────────
 
         // GET /LicencesCertifications/Edit/5
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id)
         {
             var record = await _context.LicenceCertificationRecords
@@ -177,7 +177,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/Edit/5
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Edit(int id, LicenceCertificationRecord model)
         {
             if (id != model.Id) return NotFound();
@@ -368,7 +368,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/Transition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> Transition(int id, LCStatus newStatus, string? reason = null)
         {
             var record = await _context.LicenceCertificationRecords
@@ -399,7 +399,7 @@ namespace OpenQMS.Controllers
         // Lets a user start the renewal cycle before the lead-time monitor would
         // auto-transition a dated record. Captures a justification for the audit trail.
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> InitiateRenewal(int id, string reason)
         {
             var record = await _context.LicenceCertificationRecords
@@ -441,7 +441,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/IssueRecord
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> IssueRecord(int id, string email, string pwd)
             => await TransitionWithCredentials(id, email, pwd, LCStatus.IssuedActive, null);
 
@@ -449,7 +449,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/SuspendRecord
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> SuspendRecord(int id, string email, string pwd, string reason)
             => await TransitionWithCredentials(id, email, pwd, LCStatus.Suspended, reason);
 
@@ -457,7 +457,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/WithdrawRecord
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> WithdrawRecord(int id, string email, string pwd, string reason)
             => await TransitionWithCredentials(id, email, pwd, LCStatus.Withdrawn, reason);
 
@@ -501,7 +501,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/AddCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddCondition(
             int recordId, string conditionDescription, DateTime? dueDate)
         {
@@ -535,7 +535,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/UpdateCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UpdateCondition(
             int conditionId, int recordId, string conditionDescription, DateTime? dueDate)
         {
@@ -564,7 +564,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/CompleteCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CompleteCondition(
             int conditionId, int recordId, string completionNotes)
         {
@@ -596,7 +596,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/DeleteCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteCondition(int conditionId, int recordId)
         {
             var cond = await _context.LCConditions.FindAsync(conditionId);
@@ -622,7 +622,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/WaiveCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> WaiveCondition(
             int conditionId, int recordId, string waiverReason)
         {
@@ -654,7 +654,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/CreateCAPAFromCondition
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> CreateCAPAFromCondition(int conditionId, int recordId)
         {
             var cond = await _context.LCConditions.FindAsync(conditionId);
@@ -714,7 +714,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/UploadDocument
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> UploadDocument(
             int recordId, IFormFile file, LCDocumentType documentType, string? description)
         {
@@ -837,7 +837,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/DeleteDocument
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> DeleteDocument(int docId, int recordId, string? deletionReason)
         {
             var doc = await _context.LCDocuments.FindAsync(docId);
@@ -890,7 +890,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/AddDependency
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> AddDependency(
             int recordId, int regulatoryApplicationId, string? notes)
         {
@@ -943,7 +943,7 @@ namespace OpenQMS.Controllers
 
         // POST /LicencesCertifications/RemoveDependency
         [HttpPost, ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,RegulatoryManager,RegulatoryUser")]
+        [Authorize(Roles = "RegulatoryManager,RegulatoryUser")]
         public async Task<IActionResult> RemoveDependency(int dependencyId, int recordId)
         {
             var lcRecord = await _context.LicenceCertificationRecords.FindAsync(recordId);
@@ -1052,7 +1052,7 @@ namespace OpenQMS.Controllers
         private async Task PopulateViewData(LicenceCertificationRecord? record)
         {
             // Users list — only those with regulatory module access
-            var regulatoryRoles = new[] { "Administrator", "RegulatoryManager", "RegulatoryUser" };
+            var regulatoryRoles = new[] { "RegulatoryManager", "RegulatoryUser" };   // not the Administrator (technical role)
             var regulatoryUsers = new List<AppUser>();
             foreach (var role in regulatoryRoles)
                 regulatoryUsers.AddRange(await _userManager.GetUsersInRoleAsync(role));

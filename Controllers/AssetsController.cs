@@ -214,7 +214,7 @@ namespace OpenQMS.Controllers
         // POST: Assets/SubmitForReview/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> SubmitForReview(int id)
         {
             var asset = await _context.Asset.FirstOrDefaultAsync(x => x.Id == id);
@@ -244,7 +244,7 @@ namespace OpenQMS.Controllers
             var asset = await _context.Asset.FirstOrDefaultAsync(x => x.Id == id);
             if (asset == null) return NotFound();
 
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.AuthorisedPersonRole);
+            var isAuthorized = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
             if (!isAuthorized)
             {
                 TempData["WorkflowError"] = this.T("You do not have permission to send back for rework.");
@@ -266,7 +266,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Assets/Create
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public IActionResult Create()
         {
             ViewData["Processes"] = _context.Process
@@ -282,7 +282,7 @@ namespace OpenQMS.Controllers
         // POST: Assets/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Create([Bind("AssetId,Name,Description,Category")] Asset asset, int[]? selectedProcesses, int[]? selectedRelatedDocs)
         {
             try
@@ -331,7 +331,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Assets/Edit/5
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Asset == null)
@@ -377,7 +377,7 @@ namespace OpenQMS.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "QualityUser,QualityManager,Administrator")]
+        [Authorize(Roles = "QualityUser,QualityManager")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,AssetId,GeneratedFrom,Name,Description,Version,EditedBy,EditedOn,ApprovedBy,ApprovedOn,IsLocked,Status,Category")] Asset asset, int[]? selectedProcesses, int[]? selectedRelatedDocs)
         {
             if (id != asset.Id)
@@ -485,6 +485,7 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Assets/Delete/5
+        [Authorize(Roles = "Administrator")]   // Delete: Administrator only, at the Quality Manager's request
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || _context.Asset == null)
@@ -522,6 +523,7 @@ namespace OpenQMS.Controllers
         // POST: Assets/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             if (_context.Asset == null)
@@ -615,7 +617,7 @@ namespace OpenQMS.Controllers
         // POST: Assets/UploadDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> UploadDocument(int assetId, IFormFile file, string? description, DateTime? issueDate, DateTime? expiryDate)
         {
             if (file == null || file.Length == 0)
@@ -727,7 +729,7 @@ namespace OpenQMS.Controllers
         // POST: Assets/DeleteDocument
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Administrator,QualityManager,QualityUser")]
+        [Authorize(Roles = "QualityManager,QualityUser")]
         public async Task<IActionResult> DeleteDocument(int id, int assetId, string? deletionReason)
         {
             var doc = await _context.AssetDocument.FindAsync(id);

@@ -19,7 +19,7 @@
     var canEdit  = Model.Status == OpenQMS.Models.Audit.AuditStatus.Scheduled
                 || Model.Status == OpenQMS.Models.Audit.AuditStatus.InProgress
                 || Model.Status == OpenQMS.Models.Audit.AuditStatus.ReportDraft;
-    var isQM     = User.IsInRole("Administrator") || User.IsInRole("QualityManager");
+    var isQM     = User.IsInRole("QualityManager");
     var isAuditor = isQM || User.IsInRole("Auditor");
     var isOverdue = Model.Status == OpenQMS.Models.Audit.AuditStatus.Scheduled
                  && Model.PlannedStartDate.HasValue
@@ -125,7 +125,10 @@ else if (linkedCapa != null)
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.Approved && isQM)
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closedModal">@L["Close"]</button>
+                @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "Closed"))
+                {
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closedModal">@L["Close"]</button>
+                }
                 <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnToReviewModal">@L["Return to Review"]</button>
                 @if (linkedCapas?.Any() != true && !Model.LinkedCapaId.HasValue)
                 {
@@ -370,7 +373,7 @@ else if (linkedCapa != null)
         <div class="card mb-3">
             <div class="card-header">@L["Upload Attachment"]</div>
             <div class="card-body">
-                <form asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
+                <form mint-only-if-allowed asp-action="UploadAttachment" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="auditId" value="@Model.Id" />
                     <div class="row g-2 align-items-end">
@@ -408,7 +411,7 @@ else if (linkedCapa != null)
                             <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                             @if (!isClosed)
                             {
-                                <form asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
+                                <form mint-only-if-allowed asp-action="DeleteAttachment" method="post" class="d-inline" data-delete-reason="attachment">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="id" value="@att.Id" />
                                     <input type="hidden" name="auditId" value="@Model.Id" />

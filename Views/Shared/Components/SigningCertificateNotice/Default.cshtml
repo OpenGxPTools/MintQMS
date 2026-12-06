@@ -1,0 +1,8 @@
+@model OpenQMS.Services.SigningCertificate.Status
+<div class="alert @(Model.CanSign ? "alert-warning" : "alert-danger")" id="signingCertificateNotice">
+    <i class="fas fa-triangle-exclamation me-1"></i>@L[OpenQMS.Services.SigningCertificate.AdminText(Model.State)]
+    @if (Model.ExpiresOn.HasValue)
+    {
+        <span class="ms-1">@L["Expiry date: {0}.", OpenQMS.SiteTime.ToSite(Model.ExpiresOn.Value).ToString("dd MMM yyyy")]</span>
+    }
+</div>

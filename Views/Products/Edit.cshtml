@@ -245,7 +245,7 @@
                             <td>
                                 @if (Model.Status == OpenQMS.Models.Product.ProductStatus.Draft)
                                 {
-                                    <form asp-action="RemoveStrength" method="post" style="display:inline"
+                                    <form mint-only-if-allowed asp-action="RemoveStrength" method="post" style="display:inline"
                                           data-confirm="@L["Remove {0}?", s.Value]" onsubmit="return confirm(this.dataset.confirm);">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="strengthId" value="@s.Id" />
@@ -264,7 +264,7 @@
         }
         @if (Model.Status == OpenQMS.Models.Product.ProductStatus.Draft)
         {
-            <form asp-action="AddStrength" asp-route-productId="@Model.Id" method="post" class="d-flex gap-2 align-items-end">
+            <form mint-only-if-allowed asp-action="AddStrength" asp-route-productId="@Model.Id" method="post" class="d-flex gap-2 align-items-end">
                 @Html.AntiForgeryToken()
                 <div>
                     <label class="form-label small mb-1">@L["Add Strength / Presentation"]</label>

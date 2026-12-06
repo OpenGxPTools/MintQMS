@@ -93,21 +93,22 @@ check("…not for a Quality User", not any("/Reports/TaskAssignments" in a_.get(
 A = new_dev()
 soup = page(admin, A)
 route = [(int(tr["data-stage"]), tr.select_one(".fw-semibold").get_text(strip=True)) for tr in soup.select("#responsibilities tr[data-stage]")]
-check("the box lists the remaining route with plain task names", route == [(1, "Evaluate"), (5, "Accept"), (2, "Resolve"), (3, "Approve")], route)
-check("…the step the record is at is marked Now", "Now" in soup.select_one("#responsibilities tr[data-stage='1']").get_text())
+check("the box lists the remaining route with plain task names", [s for s, _ in route] == [1, 5, 2, 3] and all(is_any(n, e) for (_, n), e in zip(route, ["Evaluate", "Accept", "Resolve", "Approve"])), route)
+check("…the step the record is at is marked Now", has(soup.select_one("#responsibilities tr[data-stage='1']").get_text(), "Now"))
 acc = {int(o["value"]) for o in soup.select("#plan-user-5 option") if o.get("value") not in (None, "0")}
 ev = {int(o["value"]) for o in soup.select("#assign-user option") if o.get("value") not in (None, "0")}
 check("each step lists only who can do it (Accept: managers, not quality users)", ids[QM1] in acc and ids[QU] not in acc, acc)
 check("…Evaluate: quality users too", ids[QU] in ev, ev)
 st5 = soup.select_one(".plan-step[data-stage='5']")
-check("each step says who can do it", "Who can do it:" in soup.select_one(".plan-step[data-stage='1'] .plan-rules").get_text()
-      and "Quality User" in soup.select_one(".plan-step[data-stage='1'] .plan-rules").get_text()
-      and "Quality User" not in st5.select_one(".plan-rules").get_text(), st5.select_one(".plan-rules").get_text(" ", strip=True))
-check("…and whom the four-eyes rule keeps out (Accept: not who does Evaluate)", "not the person who does “Evaluate”" in st5.select_one(".plan-rules").get_text()
+check("each step says who can do it", has(soup.select_one(".plan-step[data-stage='1'] .plan-rules").get_text(), "Who can do it:")
+      and has(soup.select_one(".plan-step[data-stage='1'] .plan-rules").get_text(), "Quality User")
+      and not has(st5.select_one(".plan-rules").get_text(), "Quality User"), st5.select_one(".plan-rules").get_text(" ", strip=True))
+check("…and whom the four-eyes rule keeps out (Accept: not who does Evaluate)", has(st5.select_one(".plan-rules").get_text(), "Four-eyes rule: not the person who does {0}.")
+      and has(st5.select_one(".plan-rules").get_text(), "Evaluate")
       and st5["data-not-same"] == "1", st5.get("data-not-same"))
 st3 = soup.select_one(".plan-step[data-stage='3']")
 check("…Approve: not who does Evaluate or Resolve; the raiser only if someone else accepts", st3["data-not-same"] == "1,2" and st3["data-raiser-other"] == "5"
-      and "raised the record" in st3.get_text(), (st3.get("data-not-same"), st3.get("data-raiser-other")))
+      and has(st3.get_text(), "The person who raised the record only if someone else does “{0}”."), (st3.get("data-not-same"), st3.get("data-raiser-other")))
 check("the form has a day count (not a date) for later steps", soup.select_one("#plan-days-5") is not None and soup.select_one("#assign-due") is not None)
 
 # ── refused ───────────────────────────────────────────────────────────────────────────────────────────
@@ -127,14 +128,14 @@ check("saved: the step at Now is active, the later ones planned", set(r) == {1, 
 check("…with their day counts", r[5]["DueDays"] == 3 and r[2]["DueDays"] == 10 and r[3]["DueDays"] == 5 and r[5]["DueDate"] is None)
 check("…success message", "alert-success" in message(soup)[0], message(soup))
 check("…the box shows the planned people", "Ana Planner" in soup.select_one("#responsibilities tr[data-stage='5']").get_text()
-      and "3 day" in soup.select_one("#responsibilities tr[data-stage='5']").get_text())
+      and "3 d" in soup.select_one("#responsibilities tr[data-stage='5']").get_text())   # 3 days / días / dias
 check("only the person at the current step is e-mailed now", [x["ToAddress"] for x in mails(A)] == [QU], [x["ToAddress"] for x in mails(A)])
 check("audit trail: one 'Task Assigned' and three 'Step Planned' lines", len(audits(A, "Task Assigned")) == 1 and len(audits(A, "Step Planned")) == 3)
 soup = plan(s, A, [(1, ids[QU], "2099-01-31", "start here"), (5, ids[QM1], 3, ""), (2, ids[QU2], 10, "fix it"), (3, ids[QM2], 5, "")])
 check("saving the same plan again changes nothing", len(audits(A, "Step Planned")) == 3 and len(mails(A)) == 1 and "alert-info" in message(soup)[0], message(soup))
 
 mine, _, coming, _ = home(QM1)
-check("Coming Up lists the planned step for the planned person", ("Deviations", A) in coming and "Accept" in coming[("Deviations", A)].get_text())
+check("Coming Up lists the planned step for the planned person", ("Deviations", A) in coming and has(coming[("Deviations", A)].get_text(), "Accept"))
 check("…and not My Tasks (not ready yet)", ("Deviations", A) not in mine)
 mine, _, _, _ = home(QU)
 check("the person at the current step has it in My Tasks", ("Deviations", A) in mine)
@@ -151,14 +152,15 @@ check("evaluation signed: the planned person takes over Accept", row(m["table"],
 check("…due 3 days after it started", r.get(5) and str(r[5]["DueDate"]).startswith(expected_due), (r.get(5) or {}).get("DueDate"))
 check("…the evaluation assignment ended (done)", 1 not in r)
 last = mails(A)[-1]
-check("…and the planned person gets the e-mail now ('ready for you now')", last["ToAddress"] == QM1 and "ready for you now" in last["HtmlBody"]
-      and "Accept" in last["Subject"], last["Subject"])
+check("…and the planned person gets the e-mail now ('ready for you now')", last["ToAddress"] == QM1
+      and has(last["HtmlBody"], "A task {0} planned for you in MintQMS is ready for you now.") and has(last["Subject"], "Accept"), last["Subject"])
 check("…audit 'Task Started'", len(audits(A, "Task Started")) == 1)
 C0 = new_dev()
 s0 = login(QM2)
 post_form(s0, "/Deviations/SubmitEvaluation", f"/Deviations/Details/{C0}", {"id": C0, "email": QM2, "pwd": PW, "notes": "e2e"})
 outs = [x.get_text(" ", strip=True) for x in page(admin, C0).select(".plan-step[data-stage='5'] .already-out")]
-check("the dialog names who is left out because they already did an earlier step", outs == ["Not listed: Bea Planner, who already did “Evaluate”."], outs)
+check("the dialog names who is left out because they already did an earlier step",
+      len(outs) == 1 and has(outs[0], "Not listed: {0}, who already did “{1}”.", "Bea Planner", "Evaluate"), outs)
 outs = [x.get_text(" ", strip=True) for x in page(admin, A).select(".plan-step[data-stage='5'] .already-out")]
 check("…but not someone whose role could not do the step anyway (Carl, a Quality User, evaluated)", outs == [], outs)
 mine, _, coming, _ = home(QM1)
@@ -170,7 +172,8 @@ r = rows(A)
 check("sent back: Accept is planned again for its person", row(m["table"], A)["Status"] == 1 and r.get(5) and r[5]["StartedOn"] is None
       and r[5]["AssignedToUserId"] == ids[QM1] and r[5]["DueDate"] is None, r.get(5))
 check("…Evaluate goes back to the person who did it before", r.get(1) and r[1]["AssignedToUserId"] == ids[QU] and r[1]["StartedOn"] is not None, r.get(1))
-check("…who is told it was sent back", mails(A)[-1]["ToAddress"] == QU and "sent back" in mails(A)[-1]["HtmlBody"])
+check("…who is told it was sent back", mails(A)[-1]["ToAddress"] == QU
+      and has(mails(A)[-1]["HtmlBody"], "A record has been sent back to a step you did before: the task is yours again in MintQMS."))
 check("…audit 'Task Assigned (step done before)'", len(audits(A, "Task Assigned (step done before)")) == 1)
 sign(login(QU), m, A, "SubmitEvaluation", {}, QU)
 r = rows(A)
@@ -199,13 +202,13 @@ check("…the page says so", "alert-warning" in message(soup)[0], message(soup))
 check("…the audit trail records it", len(audits(C, "Planned Step Not Started")) == 1)
 _, wait, _, _ = home(QM2)
 check("…and the step is in Available Tasks for others, with no one named", ("Deviations", C) in wait
-      and "No one named" in wait[("Deviations", C)].select_one("td.assigned-now").get_text())
+      and has(wait[("Deviations", C)].select_one("td.assigned-now").get_text(), "No one named"))
 
 D = new_dev()
 soup = plan(admin, D, [(1, ids[QM1], "", ""), (5, ids[QM1], None, "")])
 cls, txt = message(soup)
 check("one person for two steps the four-eyes rule keeps apart: refused, naming the person and both steps",
-      "alert-danger" in cls and "Ana Planner" in txt and "Evaluate" in txt and "Accept" in txt and not rows(D), txt)
+      "alert-danger" in cls and "Ana Planner" in txt and has(txt, "Evaluate") and has(txt, "Accept") and not rows(D), txt)
 soup = plan(admin, D, [(1, ids[QM1], "", ""), (3, ids[QM1], None, "")])
 check("…the same for Evaluate and Approve", "alert-danger" in message(soup)[0] and not rows(D), message(soup))
 soup = plan(admin, D, [(1, ids[QM1], "", ""), (2, ids[QM1], None, "")])
@@ -214,7 +217,7 @@ R = new_record(m["table"], m["uniq"], m["prefix"], {**m["init"], "Status": 1, "I
 soup = plan(admin, R, [(5, ids[QM2], None, ""), (3, ids[QM2], None, "")])
 cls, txt = message(soup)
 check("the raiser planned for Accept and Approve: refused (raiser may approve only if someone else accepted)",
-      "alert-danger" in cls and "raised this record" in txt and not rows(R), txt)
+      "alert-danger" in cls and has(txt, "{0} raised this record and is named for “{1}” and for “{2}”: they may do “{2}” only if someone else does “{1}”.") and not rows(R), txt)
 soup = plan(admin, R, [(5, ids[QM1], None, ""), (3, ids[QM2], None, "")])
 check("…the raiser for Approve with someone else accepting is fine", "alert-success" in message(soup)[0], message(soup))
 four_eyes(False)
@@ -240,14 +243,15 @@ E = new_dev()
 plan(admin, E, [(5, ids[QM2], 2, ""), (3, ids[QM1], None, "")])
 tr = BeautifulSoup(get(admin, "/Reports/TaskAssignments").text, "html.parser").select_one(f"#table-tasks tr[data-module='Deviations'][data-record='{E}']")
 nxt_cell = tr.select_one("td.planned-next").get_text(" ", strip=True) if tr else ""
-check("report: 'Planned next' shows who is planned for the later steps", "Accept: Bea Planner" in nxt_cell and "Approve: Ana Planner" in nxt_cell, nxt_cell)
+check("report: 'Planned next' shows who is planned for the later steps",
+      any(f"{a}: Bea Planner" in nxt_cell for a in any_language("Accept")) and any(f"{a}: Ana Planner" in nxt_cell for a in any_language("Approve")), nxt_cell)
 _, _, coming, _ = home(QM2)
 check("Coming Up: 'planned by' shows the planner's name", ("Deviations", E) in coming and "System" in coming[("Deviations", E)].get_text() or "Admin" in coming[("Deviations", E)].get_text(),
       coming[("Deviations", E)].get_text(" ", strip=True) if ("Deviations", E) in coming else "")
 _, _, _, soup = home(QM2)
 heads = [th.get_text(strip=True) for th in soup.select("#table-waiting th")]
-check("Available Tasks shows a Due column", "Due" in heads, heads)
-check("Active Items cards show Due", soup.get_text().count("Due") >= 4)
+check("Available Tasks shows a Due column", any(is_any(h, "Due") for h in heads), heads)
+check("Active Items cards show Due", max(soup.get_text().count(w) for w in any_language("Due")) >= 4)
 
 # ── the rules file: each "records" field is what that step really sets (workflow baseline) ──
 import os

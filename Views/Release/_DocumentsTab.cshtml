@@ -7,7 +7,7 @@
 
 @if (!Model.IsLocked)
 {
-    <form asp-action="UploadDocument" asp-route-releaseRecordId="@Model.Id" method="post" enctype="multipart/form-data" class="card mb-4 p-3 bg-light">
+    <form mint-only-if-allowed asp-action="UploadDocument" asp-route-releaseRecordId="@Model.Id" method="post" enctype="multipart/form-data" class="card mb-4 p-3 bg-light">
         @Html.AntiForgeryToken()
         <h6 class="mb-3">@L["Upload Document"]</h6>
         <div class="row g-2">
@@ -70,7 +70,7 @@ else
                         <a asp-action="DownloadDocument" asp-route-documentId="@doc.Id" class="btn btn-sm btn-outline-primary">@L["Download"]</a>
                         @if (!Model.IsLocked)
                         {
-                            <form asp-action="DeleteDocument" asp-route-documentId="@doc.Id" method="post" style="display:inline" data-delete-reason="document">
+                            <form mint-only-if-allowed asp-action="DeleteDocument" asp-route-documentId="@doc.Id" method="post" style="display:inline" data-delete-reason="document">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="btn btn-sm btn-outline-danger ms-1">@L["Delete"]</button>
                             </form>

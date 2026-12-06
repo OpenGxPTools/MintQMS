@@ -12,6 +12,7 @@
   <data name="(if not in system)" xml:space="preserve"><value>(si no está en el sistema)</value></data>
   <data name="(No preferred term)" xml:space="preserve"><value>(Sin término preferido)</value></data>
   <data name="(open &gt;30 days)" xml:space="preserve"><value>(abiertas &gt;30 días)</value></data>
+  <data name="(optional when approving, required when rejecting)" xml:space="preserve"><value>(opcional al aprobar, obligatoria al rechazar)</value></data>
   <data name="(optional — leave blank to keep existing file)" xml:space="preserve"><value>(opcional: déjelo en blanco para conservar el archivo actual)</value></data>
   <data name="(optional)" xml:space="preserve"><value>(opcional)</value></data>
   <data name="(planned start within selected period)" xml:space="preserve"><value>(inicio previsto dentro del período seleccionado)</value></data>
@@ -131,9 +132,13 @@
   <data name="A CAPA is already linked to this complaint." xml:space="preserve"><value>Ya hay una CAPA vinculada a esta reclamación.</value></data>
   <data name="A CAPA is already linked to this deviation." xml:space="preserve"><value>Ya hay una CAPA vinculada a esta desviación.</value></data>
   <data name="A CAPA is required." xml:space="preserve"><value>Se requiere una CAPA.</value></data>
+  <data name="A change to a document's training requirements is waiting for approval. It takes effect only when a Quality Manager or Authorised Person approves it." xml:space="preserve"><value>Un cambio en los requisitos de capacitación de un documento está pendiente de aprobación. Solo entra en vigor cuando lo aprueba un Gerente de calidad o una Persona Autorizada.</value></data>
+  <data name="A change to the training requirements is already waiting for approval." xml:space="preserve"><value>Ya hay un cambio de los requisitos de capacitación pendiente de aprobación.</value></data>
   <data name="A clear description of what is changing and why" xml:space="preserve"><value>Una descripción clara de qué cambia y por qué</value></data>
   <data name="A clear, factual description of a deviation, outlining what occurred, when and where it happened, how it was detected, and the immediate actions taken. Attach supporting documentation and photos, where relevant." xml:space="preserve"><value>Una descripción clara y objetiva de la desviación: qué ocurrió, cuándo y dónde, cómo se detectó y las acciones inmediatas tomadas. Adjunte documentación de respaldo y fotos cuando corresponda.</value></data>
+  <data name="A Competency Assessment needs a trainer. Prepare these proposals first: {0}" xml:space="preserve"><value>Una evaluación de competencia necesita un capacitador. Prepare primero estas propuestas: {0}</value></data>
   <data name="A confirmation email has been sent to &lt;strong&gt;{0}&lt;/strong&gt;. The user must click the link in that email before they can log in." xml:space="preserve"><value>Se envió un correo de confirmación a &lt;strong&gt;{0}&lt;/strong&gt;. El usuario debe hacer clic en el enlace de ese correo antes de poder iniciar sesión.</value></data>
+  <data name="A declined proposal is not proposed again for this version of the document." xml:space="preserve"><value>Una propuesta rechazada no se vuelve a proponer para esta versión del documento.</value></data>
   <data name="A description of each action" xml:space="preserve"><value>Una descripción de cada acción</value></data>
   <data name="A description of each action (corrective and preventive)" xml:space="preserve"><value>Una descripción de cada acción (correctiva y preventiva)</value></data>
   <data name="A description of each action to eliminate the identified root cause" xml:space="preserve"><value>Una descripción de cada acción para eliminar la causa raíz identificada</value></data>
@@ -144,12 +149,17 @@
   <data name="A justification reason is required." xml:space="preserve"><value>Se requiere un motivo de justificación.</value></data>
   <data name="A Licence / Certificate Number must be recorded before issuing." xml:space="preserve"><value>Debe registrarse el número de licencia / certificado antes de emitir.</value></data>
   <data name="A reason for return is required." xml:space="preserve"><value>Se requiere un motivo de devolución.</value></data>
+  <data name="A reason for the change is required." xml:space="preserve"><value>Se requiere un motivo para el cambio.</value></data>
+  <data name="A reason for the retraining is required." xml:space="preserve"><value>Se requiere un motivo para la recapacitación.</value></data>
   <data name="A reason is required for a time-limited approval (e.g. the condition or why the approval is time-limited)." xml:space="preserve"><value>Se requiere un motivo para una aprobación con plazo limitado (p. ej., la condición o por qué la aprobación tiene plazo).</value></data>
   <data name="A reason is required to cancel a training." xml:space="preserve"><value>Se requiere un motivo para cancelar una capacitación.</value></data>
+  <data name="A reason is required to decline." xml:space="preserve"><value>Se requiere un motivo para rechazar.</value></data>
   <data name="A reason is required to delete a document." xml:space="preserve"><value>Se requiere un motivo para eliminar un documento.</value></data>
   <data name="A reason is required to delete an attachment." xml:space="preserve"><value>Se requiere un motivo para eliminar un adjunto.</value></data>
   <data name="A reason is required to initiate an early renewal." xml:space="preserve"><value>Se requiere un motivo para iniciar una renovación anticipada.</value></data>
   <data name="A reason is required to override a rejection." xml:space="preserve"><value>Se requiere un motivo para anular un rechazo.</value></data>
+  <data name="A reason is required to reject the change." xml:space="preserve"><value>Se requiere un motivo para rechazar el cambio.</value></data>
+  <data name="A reason is required to remove a trainee." xml:space="preserve"><value>Se requiere un motivo para retirar a un participante.</value></data>
   <data name="A reason is required to return a complaint for rework." xml:space="preserve"><value>Se requiere un motivo para devolver una reclamación para retrabajo.</value></data>
   <data name="A reason is required to return a record." xml:space="preserve"><value>Se requiere un motivo para devolver un registro.</value></data>
   <data name="A reason is required to send back." xml:space="preserve"><value>Se requiere un motivo para devolver.</value></data>
@@ -203,7 +213,6 @@
   <data name="Access pathway {0} updated." xml:space="preserve"><value>Vía de acceso {0} actualizada.</value></data>
   <data name="Access Pathways" xml:space="preserve"><value>Vías de acceso</value></data>
   <data name="Access Pathways Expiring (≤ 60 days)" xml:space="preserve"><value>Vías de acceso que vencen (≤ 60 días)</value></data>
-  <data name="Access to Quality Events, Risks (create/edit/submit), Quality Operations, Release (view), Audits (create/manage up to UnderReview — cannot approve/close), Training Dashboard (view), Settings (view), User/Role/Login Audit (view). Can create and edit CAPAs to support audit findings." xml:space="preserve"><value>Acceso a Eventos de calidad, Riesgos (crear/editar/enviar), Operaciones de calidad, Liberación (ver), Auditorías (crear/gestionar hasta En revisión; no puede aprobar/cerrar), panel de capacitación (ver), configuración (ver), usuarios/roles/historial de inicios de sesión (ver). Puede crear y editar CAPA para atender hallazgos de auditoría.</value></data>
   <data name="Account Number" xml:space="preserve"><value>Número de cuenta</value></data>
   <data name="Accreditation No." xml:space="preserve"><value>N.º de acreditación</value></data>
   <data name="Acknowledge" xml:space="preserve"><value>Confirmar lectura</value></data>
@@ -339,6 +348,7 @@
   <data name="All CAPAs linked to batch-relevant deviations reviewed; no outstanding CAPAs with unresolved batch impact" xml:space="preserve"><value>Todas las CAPA vinculadas a desviaciones relevantes para el lote revisadas; sin CAPA pendientes con impacto en el lote sin resolver</value></data>
   <data name="All Categories" xml:space="preserve"><value>Todas las categorías</value></data>
   <data name="All conditions are satisfied. Application will auto-transition to &lt;strong&gt;Approved&lt;/strong&gt; when the final condition is closed." xml:space="preserve"><value>Todas las condiciones se cumplen. La solicitud pasará automáticamente a &lt;strong&gt;Aprobada&lt;/strong&gt; cuando se cierre la última condición.</value></data>
+  <data name="All documents" xml:space="preserve"><value>Todos los documentos</value></data>
   <data name="All Findings (excl. obs.)" xml:space="preserve"><value>Todos los hallazgos (excl. obs.)</value></data>
   <data name="All four fields must be completed: &lt;strong&gt;{0}&lt;/strong&gt;." xml:space="preserve"><value>Los cuatro campos deben estar completos: &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
   <data name="All issued certificates have been withdrawn." xml:space="preserve"><value>Se han retirado todos los certificados emitidos.</value></data>
@@ -348,6 +358,7 @@
   <data name="All modules are clear or no expiry dates have been assigned." xml:space="preserve"><value>Todos los módulos están al día o no se han asignado fechas de vencimiento.</value></data>
   <data name="All Products" xml:space="preserve"><value>Todos los productos</value></data>
   <data name="All required training has been completed. This document is Effective." xml:space="preserve"><value>Se completó toda la capacitación requerida. Este documento está vigente.</value></data>
+  <data name="All role descriptions" xml:space="preserve"><value>Descripciones de todos los roles</value></data>
   <data name="All specification lines already present in Analytical Results." xml:space="preserve"><value>Todas las líneas de especificación ya están en los resultados analíticos.</value></data>
   <data name="All Statuses" xml:space="preserve"><value>Todos los estados</value></data>
   <data name="All three residual scores are required before submitting for review." xml:space="preserve"><value>Las tres puntuaciones residuales son obligatorias antes de enviar a revisión.</value></data>
@@ -361,6 +372,8 @@
   <data name="Analytical Results" xml:space="preserve"><value>Resultados analíticos</value></data>
   <data name="Android" xml:space="preserve"><value>Android</value></data>
   <data name="Annual" xml:space="preserve"><value>Anual</value></data>
+  <data name="Another Quality Manager or Authorised Person decides on your own training" xml:space="preserve"><value>Otro Gerente de calidad o Persona Autorizada decide sobre su propia capacitación</value></data>
+  <data name="Another trainer verifies your competency" xml:space="preserve"><value>Otro capacitador verifica su competencia</value></data>
   <data name="Any" xml:space="preserve"><value>Cualquiera</value></data>
   <data name="Any applicable post-marketing regulatory commitments addressed" xml:space="preserve"><value>Compromisos regulatorios poscomercialización aplicables atendidos</value></data>
   <data name="Any deviations from the approved implementation plan" xml:space="preserve"><value>Cualquier desviación respecto del plan de implementación aprobado</value></data>
@@ -392,6 +405,7 @@
   <data name="Applications by Status" xml:space="preserve"><value>Solicitudes por estado</value></data>
   <data name="Applied" xml:space="preserve"><value>Solicitado</value></data>
   <data name="Applied {0} standard milestones for {1}." xml:space="preserve"><value>Se aplicaron {0} hitos estándar para {1}.</value></data>
+  <data name="Applies to every ticked row. Leave a field empty to keep each row's own value." xml:space="preserve"><value>Se aplica a todas las filas marcadas. Deje un campo vacío para conservar el valor de cada fila.</value></data>
   <data name="Applies to: {0}." xml:space="preserve"><value>Se aplica a: {0}.</value></data>
   <data name="Apply" xml:space="preserve"><value>Aplicar</value></data>
   <data name="Apply Conditions" xml:space="preserve"><value>Aplicar condiciones</value></data>
@@ -435,6 +449,7 @@
   <data name="Approve Product" xml:space="preserve"><value>Aprobar producto</value></data>
   <data name="Approve Service" xml:space="preserve"><value>Aprobar servicio</value></data>
   <data name="Approve Supplier" xml:space="preserve"><value>Aprobar proveedor</value></data>
+  <data name="Approve the change to the training requirements" xml:space="preserve"><value>Aprobar el cambio de los requisitos de capacitación</value></data>
   <data name="Approve the report" xml:space="preserve"><value>Aprobar el informe</value></data>
   <data name="Approved" xml:space="preserve"><value>Aprobado</value></data>
   <data name="Approved &amp; locked" xml:space="preserve"><value>Aprobado y bloqueado</value></data>
@@ -458,6 +473,7 @@
   <data name="Are you sure you want to delete this?" xml:space="preserve"><value>¿Está seguro de que desea eliminarlo?</value></data>
   <data name="Are you sure you want to void &lt;strong&gt;{0}&lt;/strong&gt;? The record will be marked as Voided and will no longer appear in active lists." xml:space="preserve"><value>¿Seguro que desea anular &lt;strong&gt;{0}&lt;/strong&gt;? El registro se marcará como anulado y dejará de aparecer en las listas activas.</value></data>
   <data name="As Needed" xml:space="preserve"><value>Según necesidad</value></data>
+  <data name="Ask for retraining" xml:space="preserve"><value>Solicitar recapacitación</value></data>
   <data name="Assess" xml:space="preserve"><value>Evaluar</value></data>
   <data name="Assess Signal" xml:space="preserve"><value>Evaluar señal</value></data>
   <data name="Assess the complaint, conduct the investigation, identify the root cause, and plan corrective actions." xml:space="preserve"><value>Evalúe la reclamación, realice la investigación, identifique la causa raíz y planifique las acciones correctivas.</value></data>
@@ -619,6 +635,7 @@
   <data name="Back to Details" xml:space="preserve"><value>Volver a los detalles</value></data>
   <data name="Back to Deviation" xml:space="preserve"><value>Volver a la desviación</value></data>
   <data name="Back to Disposal Management" xml:space="preserve"><value>Volver a la gestión de eliminación</value></data>
+  <data name="Back to Document" xml:space="preserve"><value>Volver al documento</value></data>
   <data name="Back to List" xml:space="preserve"><value>Volver a la lista</value></data>
   <data name="Back to log in" xml:space="preserve"><value>Volver a iniciar sesión</value></data>
   <data name="Back to Maintenance" xml:space="preserve"><value>Volver a mantenimiento</value></data>
@@ -671,13 +688,13 @@
   <data name="Breakthrough Therapy" xml:space="preserve"><value>Terapia innovadora</value></data>
   <data name="Brief description of this document's purpose" xml:space="preserve"><value>Breve descripción del propósito de este documento</value></data>
   <data name="BRL" xml:space="preserve"><value>BRL</value></data>
-  <data name="Broad access across all quality modules. Can create, edit, manage and approve/reject/close records in Quality Events, Quality Assurance, Quality Operations and Release. Can view users and settings. Cannot delete records (Administrator only)." xml:space="preserve"><value>Acceso amplio a todos los módulos de calidad. Puede crear, editar, gestionar y aprobar/rechazar/cerrar registros en Eventos de calidad, Aseguramiento de la calidad, Operaciones de calidad y Liberación. Puede ver usuarios y configuración. No puede eliminar registros (solo el administrador).</value></data>
   <data name="Browser / User Agent" xml:space="preserve"><value>Navegador / agente de usuario</value></data>
   <data name="Business Requirements" xml:space="preserve"><value>Requisitos del negocio</value></data>
   <data name="By" xml:space="preserve"><value>Por</value></data>
   <data name="By certifying this batch, you are signing electronically as the person responsible for batch certification (e.g. PIC/S Annex 16). Your email and password confirm your identity." xml:space="preserve"><value>Al certificar este lote, usted firma electrónicamente como persona responsable de la certificación del lote (p. ej., Anexo 16 de PIC/S). Su correo electrónico y contraseña confirman su identidad.</value></data>
   <data name="By Maintenance Type" xml:space="preserve"><value>Por tipo de mantenimiento</value></data>
   <data name="By person" xml:space="preserve"><value>Por persona</value></data>
+  <data name="By role" xml:space="preserve"><value>Por rol</value></data>
   <data name="By Session" xml:space="preserve"><value>Por sesión</value></data>
   <data name="By signing below you confirm this document has been reviewed and meets the requirements for inclusion in the QMS, and you accept it into the system at version &lt;strong&gt;{0}&lt;/strong&gt;." xml:space="preserve"><value>Al firmar a continuación, confirma que este documento fue revisado y cumple los requisitos para su inclusión en el SGC, y lo acepta en el sistema en la versión &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
   <data name="By signing below you confirm this document meets all applicable quality and regulatory requirements and authorise its release at version &lt;strong&gt;{0}&lt;/strong&gt;." xml:space="preserve"><value>Al firmar a continuación, confirma que este documento cumple todos los requisitos de calidad y regulatorios aplicables y autoriza su emisión en la versión &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
@@ -692,11 +709,6 @@
   <data name="Calendar" xml:space="preserve"><value>Calendario</value></data>
   <data name="Calendar days from Day 0 (the day the company first knew of the case) to the report to the authority. Set them to the rules of the authority you report to; a change applies to new cases, and to a case whose Day 0 or seriousness is changed afterwards." xml:space="preserve"><value>Días naturales desde el Día 0 (el día en que la empresa tuvo conocimiento del caso) hasta la notificación a la autoridad. Ajústelos a las normas de la autoridad a la que notifica; un cambio se aplica a los casos nuevos y a los casos cuyo Día 0 o gravedad se modifique después.</value></data>
   <data name="Calibration" xml:space="preserve"><value>Calibración</value></data>
-  <data name="Can create and edit records in Regulatory Intelligence, Licences &amp; Certifications, and Pharmacovigilance. Can submit PV cases for review but cannot approve. No access to quality event workflows, Maintenances, Release or most quality-only modules." xml:space="preserve"><value>Puede crear y editar registros en Inteligencia regulatoria, Licencias y certificaciones y Farmacovigilancia. Puede enviar casos de FV a revisión, pero no aprobarlos. Sin acceso a los flujos de eventos de calidad, Mantenimiento, Liberación ni a la mayoría de módulos solo de calidad.</value></data>
-  <data name="Can create Deviation, Complaint, CAPA, Change and Supplier records. Can view most quality module registers. No access to Release, Maintenances, Regulatory, Risks, Audits, Reports or Settings. Cannot approve or advance any workflow." xml:space="preserve"><value>Puede crear registros de desviaciones, reclamaciones, CAPA, cambios y proveedores. Puede ver la mayoría de los registros de los módulos de calidad. Sin acceso a Liberación, Mantenimiento, Regulatorio, Riesgos, Auditorías, Informes ni Configuración. No puede aprobar ni avanzar ningún flujo de trabajo.</value></data>
-  <data name="Can create Deviations, Complaints, CAPAs, Changes, Suppliers. Can create/edit Suppliers and addresses. Can create and perform Maintenance tasks (StartWork, CompleteWork). Can create and edit draft Release records. Cannot approve or advance quality/release workflows. No access to Regulatory, Risks, Audits, Reports or Settings." xml:space="preserve"><value>Puede crear desviaciones, reclamaciones, CAPA, cambios y proveedores. Puede crear/editar proveedores y direcciones. Puede crear y realizar tareas de mantenimiento (iniciar y completar trabajos). Puede crear y editar registros de liberación en borrador. No puede aprobar ni avanzar flujos de calidad/liberación. Sin acceso a Regulatorio, Riesgos, Auditorías, Informes ni Configuración.</value></data>
-  <data name="Can create, assign, edit and complete Training records. Has view access to Maintenances and Release. Cannot access quality event workflows, approval steps or regulatory modules." xml:space="preserve"><value>Puede crear, asignar, editar y completar registros de capacitación. Tiene acceso de lectura a Mantenimiento y Liberación. No puede acceder a los flujos de eventos de calidad, pasos de aprobación ni módulos regulatorios.</value></data>
-  <data name="Can create, edit and advance workflow in Quality Events (Deviations, Complaints, CAPAs, Changes), Suppliers and Release. Cannot approve, accept or close records. Has access to Documents Dashboard and ReviewRegister." xml:space="preserve"><value>Puede crear, editar y avanzar el flujo de trabajo en Eventos de calidad (desviaciones, reclamaciones, CAPA, cambios), Proveedores y Liberación. No puede aprobar, aceptar ni cerrar registros. Tiene acceso al panel de documentos y al registro de revisiones.</value></data>
   <data name="Can only approve from Pending Approval status." xml:space="preserve"><value>Solo se puede aprobar desde el estado Pendiente de aprobación.</value></data>
   <data name="Can only close an Approved case." xml:space="preserve"><value>Solo se puede cerrar un caso aprobado.</value></data>
   <data name="Can only move to Pending Approval from Under Medical Review." xml:space="preserve"><value>Solo se puede pasar a Pendiente de aprobación desde En revisión médica.</value></data>
@@ -835,9 +847,11 @@
   <data name="Change password" xml:space="preserve"><value>Cambiar contraseña</value></data>
   <data name="Change Register" xml:space="preserve"><value>Registro de cambios</value></data>
   <data name="Change Retention (years)" xml:space="preserve"><value>Conservación de cambios (años)</value></data>
+  <data name="Change training requirements" xml:space="preserve"><value>Cambiar los requisitos de capacitación</value></data>
   <data name="Change Type" xml:space="preserve"><value>Tipo de cambio</value></data>
   <data name="Change type guidance" xml:space="preserve"><value>Guía del tipo de cambio</value></data>
   <data name="Change updated successfully." xml:space="preserve"><value>Cambio actualizado correctamente.</value></data>
+  <data name="Change waiting for approval" xml:space="preserve"><value>Cambio pendiente de aprobación</value></data>
   <data name="Change your account settings" xml:space="preserve"><value>Cambie la configuración de su cuenta</value></data>
   <data name="Change {0} accepted by {1}. Implementation can now begin." xml:space="preserve"><value>Cambio {0} aceptado por {1}. Ya puede comenzar la implementación.</value></data>
   <data name="Change {0} approved by {1}." xml:space="preserve"><value>Cambio {0} aprobado por {1}.</value></data>
@@ -860,6 +874,7 @@
   <data name="Checklist" xml:space="preserve"><value>Lista de verificación</value></data>
   <data name="Checklist item not found." xml:space="preserve"><value>No se encontró el elemento de la lista de verificación.</value></data>
   <data name="Chewable Tablet" xml:space="preserve"><value>Comprimido masticable</value></data>
+  <data name="Choose which roles must be trained on this document and their full training type. The table goes into force with the approval signature and is copied to each new version." xml:space="preserve"><value>Elija qué roles deben capacitarse en este documento y su tipo de capacitación completa. La tabla entra en vigor con la firma de aprobación y se copia a cada nueva versión.</value></data>
   <data name="CIOMS Form" xml:space="preserve"><value>Formulario CIOMS</value></data>
   <data name="CIOMS-I Email" xml:space="preserve"><value>Correo electrónico CIOMS-I</value></data>
   <data name="CIOMS-I FORM — INDIVIDUAL CASE SAFETY REPORT" xml:space="preserve"><value>FORMULARIO CIOMS-I — NOTIFICACIÓN INDIVIDUAL DE SEGURIDAD</value></data>
@@ -879,6 +894,7 @@
   <data name="Click here to Logout" xml:space="preserve"><value>Haga clic aquí para cerrar sesión</value></data>
   <data name="Click to expand" xml:space="preserve"><value>Haga clic para ampliar</value></data>
   <data name="Click to remove" xml:space="preserve"><value>Haga clic para quitar</value></data>
+  <data name="Click ⓘ next to a role to see what that role does in MintQMS. Training needs depend on the person's work, in MintQMS and outside it." xml:space="preserve"><value>Haga clic en ⓘ junto a un rol para ver lo que hace ese rol en MintQMS. Las necesidades de capacitación dependen del trabajo de la persona, dentro y fuera de MintQMS.</value></data>
   <data name="Clinical Justification" xml:space="preserve"><value>Justificación clínica</value></data>
   <data name="Clinical rationale for access pathway use..." xml:space="preserve"><value>Justificación clínica del uso de la vía de acceso...</value></data>
   <data name="Clinical Study" xml:space="preserve"><value>Estudio clínico</value></data>
@@ -925,11 +941,13 @@
   <data name="Comments" xml:space="preserve"><value>Comentarios</value></data>
   <data name="Comments (optional)" xml:space="preserve"><value>Comentarios (opcional)</value></data>
   <data name="Commercial" xml:space="preserve"><value>Comercial</value></data>
+  <data name="Commercial and customer-facing staff. Raises deviations, complaints, CAPAs and changes, and manages supplier details. Cannot approve or advance any workflow. No access to batch release, maintenance, regulatory modules, risks, audits, reports or settings." xml:space="preserve"><value>Personal comercial y de atención al cliente. Registra desviaciones, reclamaciones, CAPA y cambios, y gestiona los datos de proveedores. No puede aprobar ni hacer avanzar ningún flujo de trabajo. Sin acceso a liberación de lotes, mantenimiento, módulos regulatorios, riesgos, auditorías, informes ni configuración.</value></data>
   <data name="Commercial User" xml:space="preserve"><value>Usuario comercial</value></data>
   <data name="Community Pharmacy" xml:space="preserve"><value>Farmacia comunitaria</value></data>
   <data name="Company Registration / Tax ID" xml:space="preserve"><value>Registro mercantil / identificación fiscal</value></data>
   <data name="Competency" xml:space="preserve"><value>Competencia</value></data>
   <data name="Competency Assessment" xml:space="preserve"><value>Evaluación de competencia</value></data>
+  <data name="Competency assessment needed" xml:space="preserve"><value>Se necesita evaluación de competencia</value></data>
   <data name="Competency failed. A new training attempt has been created for the trainee." xml:space="preserve"><value>Competencia no superada. Se ha creado un nuevo intento de capacitación para el participante.</value></data>
   <data name="Competency Notes" xml:space="preserve"><value>Notas de competencia</value></data>
   <data name="Competency Verification Notes are required." xml:space="preserve"><value>Las notas de verificación de competencia son obligatorias.</value></data>
@@ -985,6 +1003,7 @@
   <data name="Completed On" xml:space="preserve"><value>Completado el</value></data>
   <data name="Completed On:" xml:space="preserve"><value>Completado el:</value></data>
   <data name="Completed {0} by {1}" xml:space="preserve"><value>Completada el {0} por {1}</value></data>
+  <data name="Completed — cannot be removed" xml:space="preserve"><value>Completado: no se puede retirar</value></data>
   <data name="Completion" xml:space="preserve"><value>Finalización</value></data>
   <data name="Completion Date:" xml:space="preserve"><value>Fecha de finalización:</value></data>
   <data name="Completion Notes" xml:space="preserve"><value>Notas de cierre</value></data>
@@ -1053,6 +1072,7 @@
   <data name="Confirm Rejection" xml:space="preserve"><value>Confirmar rechazo</value></data>
   <data name="Confirm Release" xml:space="preserve"><value>Confirmar liberación</value></data>
   <data name="Confirm Return" xml:space="preserve"><value>Confirmar devolución</value></data>
+  <data name="Confirm selected" xml:space="preserve"><value>Confirmar seleccionadas</value></data>
   <data name="Confirm Send Back" xml:space="preserve"><value>Confirmar devolución</value></data>
   <data name="Confirm Signal" xml:space="preserve"><value>Confirmar señal</value></data>
   <data name="Confirm Start" xml:space="preserve"><value>Confirmar inicio</value></data>
@@ -1060,6 +1080,7 @@
   <data name="Confirm Submit" xml:space="preserve"><value>Confirmar envío</value></data>
   <data name="Confirm Suspend" xml:space="preserve"><value>Confirmar suspensión</value></data>
   <data name="Confirm Suspension" xml:space="preserve"><value>Confirmar suspensión</value></data>
+  <data name="Confirm the selected trainings" xml:space="preserve"><value>Confirmar las capacitaciones seleccionadas</value></data>
   <data name="Confirm Transfer to Saleable Stock" xml:space="preserve"><value>Confirmar transferencia a existencias vendibles</value></data>
   <data name="Confirm Void" xml:space="preserve"><value>Confirmar anulación</value></data>
   <data name="Confirm Waiver" xml:space="preserve"><value>Confirmar dispensa</value></data>
@@ -1241,6 +1262,7 @@
   <data name="Days To Expiry" xml:space="preserve"><value>Días hasta el vencimiento</value></data>
   <data name="Days to wait after removing a Retention Hold before disposal is allowed." xml:space="preserve"><value>Días de espera tras retirar una retención antes de permitir la eliminación.</value></data>
   <data name="Days Until Due" xml:space="preserve"><value>Días hasta el vencimiento</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>Desactivado</value></data>
   <data name="Deadline" xml:space="preserve"><value>Plazo</value></data>
   <data name="Deadline approaching:" xml:space="preserve"><value>Plazo próximo:</value></data>
   <data name="Deadline Status" xml:space="preserve"><value>Estado del plazo</value></data>
@@ -1251,7 +1273,11 @@
   <data name="Decide" xml:space="preserve"><value>Decidir</value></data>
   <data name="Decide on cancellation" xml:space="preserve"><value>Decidir sobre la cancelación</value></data>
   <data name="Decide on suspension" xml:space="preserve"><value>Decidir sobre la suspensión</value></data>
+  <data name="Decision" xml:space="preserve"><value>Decisión</value></data>
   <data name="Decision Rationale" xml:space="preserve"><value>Justificación de la decisión</value></data>
+  <data name="Decline selected" xml:space="preserve"><value>Rechazar seleccionadas</value></data>
+  <data name="Decline the selected trainings" xml:space="preserve"><value>Rechazar las capacitaciones seleccionadas</value></data>
+  <data name="Declined" xml:space="preserve"><value>Rechazada</value></data>
   <data name="Default CAPA Resolution (days)" xml:space="preserve"><value>Resolución de CAPA por defecto (días)</value></data>
   <data name="Default Complaint Resolution (days)" xml:space="preserve"><value>Resolución de reclamaciones por defecto (días)</value></data>
   <data name="Default Deviation Resolution (days)" xml:space="preserve"><value>Resolución de desviaciones por defecto (días)</value></data>
@@ -1426,6 +1452,7 @@
   <data name="Document Register" xml:space="preserve"><value>Registro de documentos</value></data>
   <data name="Document Retention (years)" xml:space="preserve"><value>Conservación de documentos (años)</value></data>
   <data name="Document Review Register" xml:space="preserve"><value>Registro de revisión de documentos</value></data>
+  <data name="Document Signing Certificate" xml:space="preserve"><value>Certificado de firma de documentos</value></data>
   <data name="Document Status" xml:space="preserve"><value>Estado del documento</value></data>
   <data name="Document the assessment rationale, data reviewed, and basis for conclusion..." xml:space="preserve"><value>Documente la justificación de la evaluación, los datos revisados y el fundamento de la conclusión...</value></data>
   <data name="Document the basis for accepting this risk assessment..." xml:space="preserve"><value>Documente el fundamento para aceptar esta evaluación de riesgos...</value></data>
@@ -1462,6 +1489,7 @@
   <data name="Documents for Review" xml:space="preserve"><value>Documentos para revisar</value></data>
   <data name="Documents in Progress" xml:space="preserve"><value>Documentos en curso</value></data>
   <data name="Documents Pending Approval" xml:space="preserve"><value>Documentos pendientes de aprobación</value></data>
+  <data name="Documents shown" xml:space="preserve"><value>Documentos mostrados</value></data>
   <data name="Documents with status '{0}' cannot be deleted. Use the Obsolete workflow to retire active documents." xml:space="preserve"><value>No se pueden eliminar documentos en estado «{0}». Use el flujo de obsolescencia para retirar documentos activos.</value></data>
   <data name="Documents — Periodic Review Overdue" xml:space="preserve"><value>Documentos — revisión periódica vencida</value></data>
   <data name="Documents — Review Due Within 30 Days" xml:space="preserve"><value>Documentos — revisión en los próximos 30 días</value></data>
@@ -1568,6 +1596,7 @@
   <data name="Each action needs an owner and a target date before submitting for acceptance — {0} still incomplete: {1}" xml:space="preserve"><value>Cada acción necesita un responsable y una fecha objetivo antes de enviar a aceptación; aún hay {0} incompleta(s): {1}</value></data>
   <data name="Each group creates one Training record. The document becomes &lt;strong&gt;{0}&lt;/strong&gt; once all groups are completed." xml:space="preserve"><value>Cada grupo crea un registro de capacitación. El documento pasa a &lt;strong&gt;{0}&lt;/strong&gt; cuando se completan todos los grupos.</value></data>
   <data name="Ear Drops" xml:space="preserve"><value>Gotas óticas</value></data>
+  <data name="Earlier changes ({0})" xml:space="preserve"><value>Cambios anteriores ({0})</value></data>
   <data name="eCTD" xml:space="preserve"><value>eCTD</value></data>
   <data name="eCTD Module" xml:space="preserve"><value>Módulo eCTD</value></data>
   <data name="Edit" xml:space="preserve"><value>Editar</value></data>
@@ -1702,6 +1731,9 @@
   <data name="Event Type must be selected before submitting for evaluation." xml:space="preserve"><value>Debe seleccionarse el tipo de evento antes de enviar a evaluación.</value></data>
   <data name="Event Type: {0}" xml:space="preserve"><value>Tipo de evento: {0}</value></data>
   <data name="Every open task has someone named." xml:space="preserve"><value>Todas las tareas abiertas tienen un responsable.</value></data>
+  <data name="Every role can write a document as its author and complete its own trainings." xml:space="preserve"><value>Todos los roles pueden redactar un documento como autor y completar sus propias capacitaciones.</value></data>
+  <data name="Every trainee has completed this re-opened training. Make the correction with Edit and save: it then completes again." xml:space="preserve"><value>Todos los participantes han completado esta capacitación reabierta. Haga la corrección con Editar y guarde: entonces vuelve a completarse.</value></data>
+  <data name="Every trainee was removed from this training: add trainees, or cancel the training." xml:space="preserve"><value>Se retiraron todos los participantes de esta capacitación: añada participantes o cancele la capacitación.</value></data>
   <data name="Evidence / reference" xml:space="preserve"><value>Evidencia / referencia</value></data>
   <data name="Evidence reviewed (batch records, complaints history, samples, distribution data)" xml:space="preserve"><value>Evidencia revisada (registros de lote, historial de reclamaciones, muestras, datos de distribución)</value></data>
   <data name="Evidence reviewed (records, samples, equipment logs)" xml:space="preserve"><value>Evidencia revisada (registros, muestras, bitácoras de equipos)</value></data>
@@ -1719,6 +1751,7 @@
   <data name="EXPIRED ({0}d ago)" xml:space="preserve"><value>VENCIDA (hace {0} d)</value></data>
   <data name="Expired / Overdue" xml:space="preserve"><value>Vencidas / atrasadas</value></data>
   <data name="Expired Contracts" xml:space="preserve"><value>Contratos vencidos</value></data>
+  <data name="Expires soon" xml:space="preserve"><value>Caduca pronto</value></data>
   <data name="Expiring" xml:space="preserve"><value>Por vencer</value></data>
   <data name="Expiring (90d)" xml:space="preserve"><value>Por vencer (90 d)</value></data>
   <data name="Expiring Authorisations (≤ 90 days)" xml:space="preserve"><value>Autorizaciones que vencen (≤ 90 días)</value></data>
@@ -1735,6 +1768,7 @@
   <data name="Expiry / use-by date confirmed acceptable for intended use" xml:space="preserve"><value>Fecha de caducidad confirmada como aceptable para el uso previsto</value></data>
   <data name="Expiry Date" xml:space="preserve"><value>Fecha de vencimiento</value></data>
   <data name="Expiry Date:" xml:space="preserve"><value>Fecha de vencimiento:</value></data>
+  <data name="Expiry date: {0}." xml:space="preserve"><value>Fecha de caducidad: {0}.</value></data>
   <data name="Expiry Reason" xml:space="preserve"><value>Motivo del vencimiento</value></data>
   <data name="Expiry Report (30d)" xml:space="preserve"><value>Informe de vencimientos (30 d)</value></data>
   <data name="Expiry Report (90d)" xml:space="preserve"><value>Informe de vencimientos (90 d)</value></data>
@@ -1812,6 +1846,7 @@
   <data name="Filter by status:" xml:space="preserve"><value>Filtrar por estado:</value></data>
   <data name="Filter by username" xml:space="preserve"><value>Filtrar por nombre de usuario</value></data>
   <data name="Filters" xml:space="preserve"><value>Filtros</value></data>
+  <data name="Filters: role {0}; person {1}; category {2}; document type {3}; document {4}; only people with training outstanding {5}; hide roles and people with nothing required {6}" xml:space="preserve"><value>Filtros: rol {0}; persona {1}; categoría {2}; tipo de documento {3}; documento {4}; solo personas con capacitación pendiente {5}; ocultar roles y personas sin requisitos {6}</value></data>
   <data name="Final product inspection and test results reviewed; all results comply with the approved product specification and acceptance criteria" xml:space="preserve"><value>Resultados de inspección y ensayos del producto final revisados; todos conformes con la especificación aprobada y los criterios de aceptación</value></data>
   <data name="Final Release Party" xml:space="preserve"><value>Responsable de la liberación final</value></data>
   <data name="Findings" xml:space="preserve"><value>Hallazgos</value></data>
@@ -1849,10 +1884,9 @@
   <data name="From Name" xml:space="preserve"><value>Nombre del remitente</value></data>
   <data name="From Status" xml:space="preserve"><value>Estado anterior</value></data>
   <data name="Full GMP" xml:space="preserve"><value>BPM completas</value></data>
-  <data name="Full management of Regulatory Intelligence, Licences &amp; Certifications, and all PV sub-modules. Can approve and close regulatory records. Can create and manage Training records. Can view Settings, Users and Roles. No access to Quality Event, Maintenance or Release workflows." xml:space="preserve"><value>Gestión completa de Inteligencia regulatoria, Licencias y certificaciones y todos los submódulos de FV. Puede aprobar y cerrar registros regulatorios. Puede crear y gestionar registros de capacitación. Puede ver configuración, usuarios y roles. Sin acceso a los flujos de Eventos de calidad, Mantenimiento ni Liberación.</value></data>
   <data name="Full Registration" xml:space="preserve"><value>Registro completo</value></data>
   <data name="Full Testing" xml:space="preserve"><value>Análisis completo</value></data>
-  <data name="Full, unrestricted access to every module, action, user, role and setting. Only role that can delete records, manage user roles, save system settings, and force-reopen closed records." xml:space="preserve"><value>Acceso completo y sin restricciones a todos los módulos, acciones, usuarios, roles y configuraciones. Único rol que puede eliminar registros, gestionar los roles de los usuarios, guardar la configuración del sistema y reabrir a la fuerza registros cerrados.</value></data>
+  <data name="Full training type" xml:space="preserve"><value>Tipo de capacitación completa</value></data>
   <data name="Gel" xml:space="preserve"><value>Gel</value></data>
   <data name="General Hospital Device" xml:space="preserve"><value>Dispositivo hospitalario general</value></data>
   <data name="General Notes" xml:space="preserve"><value>Notas generales</value></data>
@@ -1860,12 +1894,14 @@
   <data name="Generate Recovery Codes" xml:space="preserve"><value>Generar códigos de recuperación</value></data>
   <data name="Generate two-factor authentication (2FA) recovery codes" xml:space="preserve"><value>Generar códigos de recuperación de la autenticación de dos factores (2FA)</value></data>
   <data name="Generated From" xml:space="preserve"><value>Generado a partir de</value></data>
+  <data name="Generated {0} by {1}, from the live data. Documents: Approved or Effective versions with training requirements." xml:space="preserve"><value>Generado el {0} por {1}, a partir de los datos actuales. Documentos: versiones aprobadas o vigentes con requisitos de capacitación.</value></data>
   <data name="Generated:" xml:space="preserve"><value>Generado:</value></data>
   <data name="Generated: {0}" xml:space="preserve"><value>Generado: {0}</value></data>
   <data name="Generated: {0}   |   Created by: {1}   |   " xml:space="preserve"><value>Generado: {0}   |   Creado por: {1}   |   </value></data>
   <data name="Generated: {0} {1}." xml:space="preserve"><value>Generado: {0} {1}.</value></data>
   <data name="Generating new recovery codes does not change the keys used in authenticator apps. If you wish to change the key used in an authenticator app you should &lt;a href=&quot;{0}&quot;&gt;reset your authenticator keys.&lt;/a&gt;" xml:space="preserve"><value>Generar códigos de recuperación nuevos no cambia las claves usadas en las aplicaciones de autenticación. Si desea cambiar la clave usada en una aplicación de autenticación, debe &lt;a href="{0}"&gt;restablecer sus claves de autenticación.&lt;/a&gt;</value></data>
   <data name="Generic" xml:space="preserve"><value>Genérico</value></data>
+  <data name="Give the reason for change: it is required for a new version." xml:space="preserve"><value>Indique el motivo del cambio: es obligatorio para una nueva versión.</value></data>
   <data name="Glass Bottle" xml:space="preserve"><value>Frasco de vidrio</value></data>
   <data name="Glass Component" xml:space="preserve"><value>Componente de vidrio</value></data>
   <data name="Glass Jar" xml:space="preserve"><value>Tarro de vidrio</value></data>
@@ -1880,6 +1916,7 @@
   <data name="GMP note: disabling idle timeout is not recommended under 21 CFR Part 11 / EU Annex 11." xml:space="preserve"><value>Nota GMP: no se recomienda desactivar el cierre por inactividad según 21 CFR Part 11 / EU Anexo 11.</value></data>
   <data name="GMP note: with the four-eyes rule off, one person can do and approve the same work." xml:space="preserve"><value>Nota GMP: con el principio de los cuatro ojos desactivado, una misma persona puede realizar y aprobar el mismo trabajo.</value></data>
   <data name="GMP: Critical severity complaints require expedited resolution (typically 7 days)." xml:space="preserve"><value>GMP: las reclamaciones de gravedad crítica requieren una resolución urgente (normalmente 7 días).</value></data>
+  <data name="Goes into force with the approval" xml:space="preserve"><value>Entra en vigor con la aprobación</value></data>
   <data name="Government" xml:space="preserve"><value>Gobierno</value></data>
   <data name="Government &amp; Regulatory" xml:space="preserve"><value>Gobierno y organismos reguladores</value></data>
   <data name="Government / Public Health" xml:space="preserve"><value>Gobierno / salud pública</value></data>
@@ -1898,6 +1935,7 @@
   <data name="Healthcare Professional" xml:space="preserve"><value>Profesional de la salud</value></data>
   <data name="Height (cm)" xml:space="preserve"><value>Estatura (cm)</value></data>
   <data name="Hello {0}!" xml:space="preserve"><value>¡Hola, {0}!</value></data>
+  <data name="Hide roles and people with nothing required" xml:space="preserve"><value>Ocultar roles y personas sin requisitos</value></data>
   <data name="High" xml:space="preserve"><value>Alta</value></data>
   <data name="High Risk" xml:space="preserve"><value>Riesgo alto</value></data>
   <data name="High Risk (RPN ≥ 80)" xml:space="preserve"><value>Riesgo alto (NPR ≥ 80)</value></data>
@@ -1969,9 +2007,11 @@
   <data name="Import {0} spec line(s) from product master? Lines already present will be skipped." xml:space="preserve"><value>¿Importar {0} línea(s) de especificación de los datos maestros del producto? Se omitirán las líneas ya existentes.</value></data>
   <data name="IMPORTANT" xml:space="preserve"><value>IMPORTANTE</value></data>
   <data name="Improvement Opportunity" xml:space="preserve"><value>Oportunidad de mejora</value></data>
+  <data name="In force since" xml:space="preserve"><value>En vigor desde</value></data>
   <data name="In Preparation" xml:space="preserve"><value>En preparación</value></data>
   <data name="In Progress" xml:space="preserve"><value>En curso</value></data>
   <data name="In Vitro Diagnostic (IVD)" xml:space="preserve"><value>Diagnóstico in vitro (IVD)</value></data>
+  <data name="In-house" xml:space="preserve"><value>Interno</value></data>
   <data name="In-process control results reviewed and compliant" xml:space="preserve"><value>Resultados de los controles en proceso revisados y conformes</value></data>
   <data name="In-process inspection records reviewed; all results within acceptance criteria" xml:space="preserve"><value>Registros de inspección en proceso revisados; todos los resultados dentro de los criterios de aceptación</value></data>
   <data name="Inactive" xml:space="preserve"><value>Inactivo</value></data>
@@ -2085,6 +2125,8 @@
   <data name="Justification / Reason:" xml:space="preserve"><value>Justificación / motivo:</value></data>
   <data name="Justification for the risk acceptance decision must be completed before submitting for review." xml:space="preserve"><value>La justificación de la decisión de aceptación del riesgo debe completarse antes de enviar a revisión.</value></data>
   <data name="Justification is required when recording a risk acceptance decision." xml:space="preserve"><value>La justificación es obligatoria al registrar una decisión de aceptación del riesgo.</value></data>
+  <data name="Keep each row's trainer" xml:space="preserve"><value>Mantener el capacitador de cada fila</value></data>
+  <data name="Keep each row's type" xml:space="preserve"><value>Mantener el tipo de cada fila</value></data>
   <data name="Key Dates" xml:space="preserve"><value>Fechas clave</value></data>
   <data name="Key Metrics" xml:space="preserve"><value>Indicadores clave</value></data>
   <data name="Keywords and MeSH terms used..." xml:space="preserve"><value>Palabras clave y términos MeSH utilizados...</value></data>
@@ -2127,7 +2169,6 @@
   <data name="Legal entity or site name" xml:space="preserve"><value>Entidad legal o nombre del sitio</value></data>
   <data name="Legal ID" xml:space="preserve"><value>Identificación fiscal</value></data>
   <data name="Legal Name" xml:space="preserve"><value>Razón social</value></data>
-  <data name="Legally defined batch release sign-off role (PIC/S Annex 16). Sole authority to certify and reject batch releases and issue release certificates. Participates in Quality Event workflows (create, edit, approve). Cannot author or approve documents. Cannot access Regulatory or PV modules." xml:space="preserve"><value>Rol definido legalmente para firmar la liberación de lotes (PIC/S Anexo 16). Única autoridad para certificar y rechazar liberaciones de lotes y emitir certificados de liberación. Participa en los flujos de Eventos de calidad (crear, editar, aprobar). No puede redactar ni aprobar documentos. No puede acceder a los módulos regulatorios ni de FV.</value></data>
   <data name="Let Users Choose Their Language" xml:space="preserve"><value>Permitir que cada usuario elija su idioma</value></data>
   <data name="Letter of Access Available" xml:space="preserve"><value>Carta de acceso disponible</value></data>
   <data name="LicCert" xml:space="preserve"><value>LicCert</value></data>
@@ -2193,6 +2234,7 @@
   <data name="Linked On" xml:space="preserve"><value>Vinculado el</value></data>
   <data name="Linked Product (Master Data)" xml:space="preserve"><value>Producto vinculado (datos maestros)</value></data>
   <data name="Linked Quality Record" xml:space="preserve"><value>Registro de calidad vinculado</value></data>
+  <data name="Linked record (optional, e.g. a deviation or CAPA number)" xml:space="preserve"><value>Registro vinculado (opcional, p. ej. un número de desviación o CAPA)</value></data>
   <data name="Linked Record:" xml:space="preserve"><value>Registro vinculado:</value></data>
   <data name="Linked Records" xml:space="preserve"><value>Registros vinculados</value></data>
   <data name="Linked RegIntel Product Applications" xml:space="preserve"><value>Solicitudes de producto vinculadas (inteligencia regulatoria)</value></data>
@@ -2288,6 +2330,7 @@
   <data name="Management Review" xml:space="preserve"><value>Revisión por la dirección</value></data>
   <data name="Management Review Input" xml:space="preserve"><value>Entrada para la revisión por la dirección</value></data>
   <data name="Management Review Input Report" xml:space="preserve"><value>Informe de entrada para la revisión por la dirección</value></data>
+  <data name="Manages training: creates and assigns trainings, verifies competency, prepares training requirements and proposed trainings, asks for retraining, and uses the Training Matrix. A Quality Manager or Authorised Person approves requirement changes and confirms trainings. Takes no approval steps on other records." xml:space="preserve"><value>Gestiona la capacitación: crea y asigna capacitaciones, verifica la competencia, prepara requisitos de capacitación y capacitaciones propuestas, solicita recapacitaciones y usa la Matriz de capacitación. Un Gerente de calidad o una Persona Autorizada aprueba los cambios de requisitos y confirma las capacitaciones. No realiza pasos de aprobación en otros registros.</value></data>
   <data name="Manufacturing" xml:space="preserve"><value>Fabricación</value></data>
   <data name="Manufacturing &amp; Testing Sites" xml:space="preserve"><value>Sitios de fabricación y análisis</value></data>
   <data name="Manufacturing / Production" xml:space="preserve"><value>Fabricación / producción</value></data>
@@ -2396,7 +2439,15 @@
   <data name="Minor Findings" xml:space="preserve"><value>Hallazgos menores</value></data>
   <data name="Minor Severity (all time)" xml:space="preserve"><value>Gravedad menor (todo el período)</value></data>
   <data name="Minor Variation" xml:space="preserve"><value>Variación menor</value></data>
+  <data name="MintQMS cannot sign approved documents: the password of the signing certificate (CertPassword) is not set. Approving PDF documents will fail until it is set. See the setup guide, sections 3.3 and 3.4." xml:space="preserve"><value>MintQMS no puede firmar los documentos aprobados: no se ha configurado la contraseña del certificado de firma (CertPassword). La aprobación de documentos PDF fallará hasta que se configure. Consulte la guía de instalación, secciones 3.3 y 3.4.</value></data>
+  <data name="MintQMS cannot sign approved documents: the signing certificate (cert.pfx) is missing from the program folder. Approving PDF documents will fail until it is put back. See the setup guide, section 3.4." xml:space="preserve"><value>MintQMS no puede firmar los documentos aprobados: falta el certificado de firma (cert.pfx) en la carpeta del programa. La aprobación de documentos PDF fallará hasta que se reponga. Consulte la guía de instalación, sección 3.4.</value></data>
+  <data name="MintQMS cannot sign approved documents: the signing certificate cannot be opened with the password set in CertPassword (wrong password or damaged file). Approving PDF documents will fail until this is corrected. See the setup guide, section 3.4." xml:space="preserve"><value>MintQMS no puede firmar los documentos aprobados: el certificado de firma no se puede abrir con la contraseña configurada en CertPassword (contraseña incorrecta o archivo dañado). La aprobación de documentos PDF fallará hasta que se corrija. Consulte la guía de instalación, sección 3.4.</value></data>
+  <data name="MintQMS cannot sign approved documents: the signing certificate has expired. Approving PDF documents will fail until it is replaced. See the setup guide, section 3.4." xml:space="preserve"><value>MintQMS no puede firmar los documentos aprobados: el certificado de firma ha caducado. La aprobación de documentos PDF fallará hasta que se sustituya. Consulte la guía de instalación, sección 3.4.</value></data>
+  <data name="MintQMS has proposed {0} new training(s) from the documents' training requirements. They start only when a Quality Manager or Authorised Person confirms them." xml:space="preserve"><value>MintQMS ha propuesto {0} nueva(s) capacitación(es) a partir de los requisitos de capacitación de los documentos. Comienzan solo cuando un Gerente de calidad o una Persona Autorizada las confirma.</value></data>
+  <data name="MintQMS proposes a training when a person holds a role that a document's training requirements list and has no training on its current version. Retrainings asked for also appear here. Nothing starts until a Quality Manager or Authorised Person confirms it with an electronic signature." xml:space="preserve"><value>MintQMS propone una capacitación cuando una persona tiene un rol que figura en los requisitos de capacitación de un documento y no tiene capacitación en su versión actual. Las recapacitaciones solicitadas también aparecen aquí. Nada comienza hasta que un Gerente de calidad o una Persona Autorizada lo confirma con una firma electrónica.</value></data>
   <data name="MintQMS — Electronic Quality Management System" xml:space="preserve"><value>MintQMS — Sistema electrónico de gestión de la calidad</value></data>
+  <data name="MintQMS: a training requirement change to approve" xml:space="preserve"><value>MintQMS: un cambio de requisitos de capacitación por aprobar</value></data>
+  <data name="MintQMS: {0} new training(s) to confirm" xml:space="preserve"><value>MintQMS: {0} nueva(s) capacitación(es) por confirmar</value></data>
   <data name="MintQMS: {0} {1} — {2}" xml:space="preserve"><value>MintQMS: {0} {1} — {2}</value></data>
   <data name="minutes" xml:space="preserve"><value>minutos</value></data>
   <data name="Missing required ICSR elements: {0}." xml:space="preserve"><value>Faltan elementos obligatorios del ICSR: {0}.</value></data>
@@ -2452,6 +2503,7 @@
   <data name="My Open Changes" xml:space="preserve"><value>Mis cambios abiertos</value></data>
   <data name="My Open Deviations" xml:space="preserve"><value>Mis desviaciones abiertas</value></data>
   <data name="My Open Risks" xml:space="preserve"><value>Mis riesgos abiertos</value></data>
+  <data name="My roles" xml:space="preserve"><value>Mis roles</value></data>
   <data name="My Scheduled Trainings" xml:space="preserve"><value>Mis capacitaciones programadas</value></data>
   <data name="My Tasks" xml:space="preserve"><value>Mis tareas</value></data>
   <data name="My Training" xml:space="preserve"><value>Mi capacitación</value></data>
@@ -2544,6 +2596,7 @@
   <data name="No approved documents have a review due within the next 30 days." xml:space="preserve"><value>Ningún documento aprobado tiene revisión en los próximos 30 días.</value></data>
   <data name="No approved documents with a periodic review date are currently tracked." xml:space="preserve"><value>Actualmente no hay documentos aprobados con fecha de revisión periódica.</value></data>
   <data name="No approved documents yet." xml:space="preserve"><value>Aún no hay documentos aprobados.</value></data>
+  <data name="No Approved or Effective document lists training requirements yet. Add them on each document's page (Training Requirements)." xml:space="preserve"><value>Ningún documento aprobado o vigente tiene aún requisitos de capacitación. Agréguelos en la página de cada documento (Requisitos de capacitación).</value></data>
   <data name="No approved/qualified suppliers yet." xml:space="preserve"><value>Aún no hay proveedores aprobados/calificados.</value></data>
   <data name="No attachments uploaded yet." xml:space="preserve"><value>Aún no se cargaron adjuntos.</value></data>
   <data name="No attachments uploaded. Upload the PSUR document, appendices, or authority correspondence here." xml:space="preserve"><value>No hay adjuntos. Suba aquí el documento del PSUR, los anexos o la correspondencia con la autoridad.</value></data>
@@ -2644,7 +2697,10 @@
   <data name="No related documents linked." xml:space="preserve"><value>No hay documentos relacionados vinculados.</value></data>
   <data name="No reviews due within 30 days." xml:space="preserve"><value>No hay revisiones que venzan en 30 días.</value></data>
   <data name="No risks pending your action." xml:space="preserve"><value>No hay riesgos pendientes de su acción.</value></data>
+  <data name="No role" xml:space="preserve"><value>Sin rol</value></data>
   <data name="No roles assigned" xml:space="preserve"><value>Sin roles asignados</value></data>
+  <data name="No roles listed yet. The roles chosen in the approval training groups will become the requirements." xml:space="preserve"><value>Aún no hay roles. Los roles elegidos en los grupos de capacitación de la aprobación pasarán a ser los requisitos.</value></data>
+  <data name="No roles listed." xml:space="preserve"><value>No hay roles.</value></data>
   <data name="No scheduled trainings." xml:space="preserve"><value>No hay capacitaciones programadas.</value></data>
   <data name="No settings changes have been recorded yet." xml:space="preserve"><value>Aún no se ha registrado ningún cambio de configuración.</value></data>
   <data name="No signal reviews yet. Signals are auto-detected by the background monitor." xml:space="preserve"><value>Aún no hay revisiones de señales. El monitor en segundo plano detecta las señales automáticamente.</value></data>
@@ -2663,7 +2719,9 @@
   <data name="No tasks are available for your roles." xml:space="preserve"><value>No hay tareas disponibles para sus roles.</value></data>
   <data name="No test results recorded yet." xml:space="preserve"><value>Aún no hay resultados de ensayo registrados.</value></data>
   <data name="No trainees assigned." xml:space="preserve"><value>No hay participantes asignados.</value></data>
+  <data name="No training arranged" xml:space="preserve"><value>Sin capacitación organizada</value></data>
   <data name="No training sessions found in this period." xml:space="preserve"><value>No se encontraron sesiones de capacitación en este período.</value></data>
+  <data name="No trainings waiting for confirmation." xml:space="preserve"><value>No hay capacitaciones pendientes de confirmación.</value></data>
   <data name="No trainings were auto-generated from this document version." xml:space="preserve"><value>No se generaron capacitaciones automáticamente a partir de esta versión del documento.</value></data>
   <data name="No upcoming audits." xml:space="preserve"><value>No hay auditorías próximas.</value></data>
   <data name="No variations recorded. Click &lt;strong&gt;Add Variation&lt;/strong&gt; to log a post-approval variation application." xml:space="preserve"><value>No hay variaciones registradas. Haga clic en &lt;strong&gt;Añadir variación&lt;/strong&gt; para registrar una solicitud de variación posterior a la aprobación.</value></data>
@@ -2681,6 +2739,7 @@
   <data name="None pending." xml:space="preserve"><value>Nada pendiente.</value></data>
   <data name="Not Applicable" xml:space="preserve"><value>No aplica</value></data>
   <data name="Not Assessed" xml:space="preserve"><value>No evaluado</value></data>
+  <data name="Not assigned" xml:space="preserve"><value>No asignada</value></data>
   <data name="Not authorised to accept this CAPA in its current status." xml:space="preserve"><value>No está autorizado para aceptar esta CAPA en su estado actual.</value></data>
   <data name="Not authorised to approve this CAPA in its current status." xml:space="preserve"><value>No está autorizado para aprobar esta CAPA en su estado actual.</value></data>
   <data name="Not authorised to submit this CAPA for acceptance." xml:space="preserve"><value>No está autorizado para enviar esta CAPA para aceptación.</value></data>
@@ -2694,8 +2753,11 @@
   <data name="Not Read" xml:space="preserve"><value>No leído</value></data>
   <data name="Not Recovered / Ongoing" xml:space="preserve"><value>No recuperado / en curso</value></data>
   <data name="Not Required" xml:space="preserve"><value>No requerido</value></data>
+  <data name="Not required for this person's roles" xml:space="preserve"><value>No requerida para los roles de esta persona</value></data>
+  <data name="Not required for this role" xml:space="preserve"><value>No requerida para este rol</value></data>
   <data name="Not Reviewed" xml:space="preserve"><value>No revisado</value></data>
   <data name="Not started" xml:space="preserve"><value>No iniciado</value></data>
+  <data name="Not working" xml:space="preserve"><value>No funciona</value></data>
   <data name="Not yet assessed." xml:space="preserve"><value>Aún no evaluado.</value></data>
   <data name="Not yet completed." xml:space="preserve"><value>Aún no completado.</value></data>
   <data name="Not yet submitted" xml:space="preserve"><value>Aún no presentado</value></data>
@@ -2718,6 +2780,7 @@
   <data name="OBSOLETE DOCUMENT - FOR REVIEW ONLY" xml:space="preserve"><value>DOCUMENTO OBSOLETO - SOLO PARA CONSULTA</value></data>
   <data name="Obsoleted On" xml:space="preserve"><value>Declarado obsoleto el</value></data>
   <data name="OEM" xml:space="preserve"><value>OEM</value></data>
+  <data name="Of which retrainings" xml:space="preserve"><value>De ellas, recapacitaciones</value></data>
   <data name="Off (recommended): everyone sees the site language — one configuration to validate, and procedures and training match the screens. On: a language menu lets each user pick from the installed languages; validate each one used." xml:space="preserve"><value>Desactivado (recomendado): todos ven el idioma del sitio; una sola configuración que validar, y los procedimientos y la capacitación coinciden con las pantallas. Activado: un menú de idioma permite a cada usuario elegir entre los idiomas instalados; valide cada uno que se use.</value></data>
   <data name="Oil" xml:space="preserve"><value>Aceite</value></data>
   <data name="Ointment" xml:space="preserve"><value>Pomada</value></data>
@@ -2725,6 +2788,7 @@
   <data name="Old:" xml:space="preserve"><value>Anterior:</value></data>
   <data name="Oldest assignment" xml:space="preserve"><value>Asignación más antigua</value></data>
   <data name="Oldest raised" xml:space="preserve"><value>Abierto hace más tiempo</value></data>
+  <data name="On" xml:space="preserve"><value>El</value></data>
   <data name="On (recommended): a review, acceptance, approval, closure or certification must be signed by someone who did not do the work being reviewed. The person who raised a record may approve it when its review or acceptance was signed by someone else. Turn off only if your site is too small to separate these duties, and record that decision in your procedures." xml:space="preserve"><value>Activado (recomendado): una revisión, aceptación, aprobación, cierre o certificación debe firmarla alguien que no haya realizado el trabajo revisado. Quien registró un registro puede aprobarlo cuando su revisión o aceptación la firmó otra persona. Desactívelo solo si su sitio es demasiado pequeño para separar estas funciones, y deje constancia de esa decisión en sus procedimientos.</value></data>
   <data name="On Hold" xml:space="preserve"><value>En espera</value></data>
   <data name="on {0}" xml:space="preserve"><value>el {0}</value></data>
@@ -2732,12 +2796,14 @@
   <data name="once daily, etc." xml:space="preserve"><value>una vez al día, etc.</value></data>
   <data name="Once you have scanned the QR code or input the key above, your two factor authentication app will provide you with a unique code. Enter the code in the confirmation box below." xml:space="preserve"><value>Después de escanear el código QR o ingresar la clave anterior, su aplicación de autenticación de dos factores le dará un código único. Ingréselo en el cuadro de confirmación de abajo.</value></data>
   <data name="Oncology Centre" xml:space="preserve"><value>Centro oncológico</value></data>
+  <data name="One line per document. Open a document to prepare and confirm its people together." xml:space="preserve"><value>Una línea por documento. Abra un documento para preparar y confirmar a sus personas a la vez.</value></data>
   <data name="One or more issued certificates associated with this record will be automatically set to &lt;strong&gt;{0}&lt;/strong&gt;." xml:space="preserve"><value>Uno o más certificados emitidos asociados a este registro pasarán automáticamente a &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
   <data name="One or more selected roles have no active users." xml:space="preserve"><value>Uno o más de los roles seleccionados no tienen usuarios activos.</value></data>
   <data name="One-time" xml:space="preserve"><value>Única vez</value></data>
   <data name="Ongoing Monitoring" xml:space="preserve"><value>Monitoreo continuo</value></data>
   <data name="Ongoing stability programme confirmed in place; no adverse findings impacting this batch" xml:space="preserve"><value>Programa de estabilidad en curso confirmado; sin hallazgos adversos que afecten a este lote</value></data>
   <data name="Online Portal" xml:space="preserve"><value>Portal en línea</value></data>
+  <data name="Only active people can be added as trainees." xml:space="preserve"><value>Solo se pueden añadir como participantes personas activas.</value></data>
   <data name="Only assets under review can be approved." xml:space="preserve"><value>Solo se pueden aprobar activos en revisión.</value></data>
   <data name="Only assets under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador activos en revisión.</value></data>
   <data name="Only complete if the complainant is not recorded in the Customer Master. If entered here, no linked customer record will be created." xml:space="preserve"><value>Complete solo si el reclamante no está registrado en los datos maestros de clientes. Si lo ingresa aquí, no se creará un registro de cliente vinculado.</value></data>
@@ -2758,6 +2824,7 @@
   <data name="Only materials under review can be approved." xml:space="preserve"><value>Solo se pueden aprobar materiales en revisión.</value></data>
   <data name="Only materials under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador materiales en revisión.</value></data>
   <data name="Only people who can do each step are listed (role, active account and four-eyes rule). The note is sent in the notification e-mail: do not include confidential details." xml:space="preserve"><value>Solo se muestran las personas que pueden realizar cada paso (rol, cuenta activa y regla de los cuatro ojos). La nota se envía en el correo de aviso: no incluya datos confidenciales.</value></data>
+  <data name="Only people with training outstanding" xml:space="preserve"><value>Solo personas con capacitación pendiente</value></data>
   <data name="Only PNG, JPG, or GIF files are allowed." xml:space="preserve"><value>Solo se permiten archivos PNG, JPG o GIF.</value></data>
   <data name="Only processes under review can be approved." xml:space="preserve"><value>Solo se pueden aprobar procesos en revisión.</value></data>
   <data name="Only processes under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador procesos en revisión.</value></data>
@@ -2768,6 +2835,7 @@
   <data name="Only services under review can be approved." xml:space="preserve"><value>Solo se pueden aprobar servicios en revisión.</value></data>
   <data name="Only services under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador servicios en revisión.</value></data>
   <data name="Only suppliers in Pending or Under Assessment status can be deleted." xml:space="preserve"><value>Solo se pueden eliminar proveedores en estado Pendiente o En evaluación.</value></data>
+  <data name="Only trainees" xml:space="preserve"><value>Solo participantes</value></data>
   <data name="OOS" xml:space="preserve"><value>OOS</value></data>
   <data name="Open" xml:space="preserve"><value>Abierto</value></data>
   <data name="Open Adverse Events" xml:space="preserve"><value>Eventos adversos abiertos</value></data>
@@ -2788,8 +2856,11 @@
   <data name="Open Signal Reviews" xml:space="preserve"><value>Revisiones de señales abiertas</value></data>
   <data name="Open tasks" xml:space="preserve"><value>Tareas abiertas</value></data>
   <data name="Open the record" xml:space="preserve"><value>Abrir el registro</value></data>
+  <data name="Open to approve" xml:space="preserve"><value>Abrir para aprobar</value></data>
+  <data name="Open Trainings to confirm" xml:space="preserve"><value>Abrir Capacitaciones por confirmar</value></data>
   <data name="Opened in Period" xml:space="preserve"><value>Abiertos en el período</value></data>
   <data name="Operational" xml:space="preserve"><value>Operativo</value></data>
+  <data name="Operations and shop-floor staff. Raises deviations, complaints, CAPAs and changes; performs and records maintenance work; enters draft batch-release records; manages supplier details. Cannot approve anything, or move deviations, complaints, CAPAs, changes or batch releases forward. No access to regulatory modules, risks, audits, reports or settings." xml:space="preserve"><value>Personal de operaciones y planta. Registra desviaciones, reclamaciones, CAPA y cambios; realiza y registra trabajos de mantenimiento; introduce registros de liberación de lotes en borrador; gestiona los datos de proveedores. No puede aprobar nada ni hacer avanzar desviaciones, reclamaciones, CAPA, cambios o liberaciones de lotes. Sin acceso a módulos regulatorios, riesgos, auditorías, informes ni configuración.</value></data>
   <data name="Operations User" xml:space="preserve"><value>Usuario de operaciones</value></data>
   <data name="Ophthalmic Device" xml:space="preserve"><value>Dispositivo oftálmico</value></data>
   <data name="Optimistic concurrency failure, object has been modified." xml:space="preserve"><value>Error de concurrencia: el registro fue modificado por otra persona.</value></data>
@@ -2946,6 +3017,7 @@
   <data name="Permanent" xml:space="preserve"><value>Permanente</value></data>
   <data name="Permanent / Temporary / Emergency" xml:space="preserve"><value>Permanente / temporal / de emergencia</value></data>
   <data name="Person" xml:space="preserve"><value>Persona</value></data>
+  <data name="Person x Document" xml:space="preserve"><value>Persona x Documento</value></data>
   <data name="Personal Data" xml:space="preserve"><value>Datos personales</value></data>
   <data name="Personnel" xml:space="preserve"><value>Personal</value></data>
   <data name="Personnel involved" xml:space="preserve"><value>Personal involucrado</value></data>
@@ -2971,6 +3043,7 @@
   <data name="Planned next" xml:space="preserve"><value>Planificado después</value></data>
   <data name="Planned Start" xml:space="preserve"><value>Inicio planificado</value></data>
   <data name="Planned Start Date" xml:space="preserve"><value>Fecha de inicio prevista</value></data>
+  <data name="Plans and conducts audits up to Under Review, and raises and edits CAPAs and risks from findings. Views quality, regulatory and training records, reports and settings. Cannot approve or close audits or any other record." xml:space="preserve"><value>Planifica y realiza auditorías hasta En revisión, y registra y edita CAPA y riesgos a partir de los hallazgos. Consulta registros de calidad, regulatorios y de capacitación, informes y configuración. No puede aprobar ni cerrar auditorías ni ningún otro registro.</value></data>
   <data name="Plastic Bottle" xml:space="preserve"><value>Frasco de plástico</value></data>
   <data name="Plastic Component" xml:space="preserve"><value>Componente de plástico</value></data>
   <data name="Plastic Jar" xml:space="preserve"><value>Tarro de plástico</value></data>
@@ -3007,7 +3080,12 @@
   <data name="Pregnant?" xml:space="preserve"><value>¿Embarazada?</value></data>
   <data name="Preparation" xml:space="preserve"><value>Preparación</value></data>
   <data name="Prepare" xml:space="preserve"><value>Preparar</value></data>
+  <data name="Prepare selected" xml:space="preserve"><value>Preparar seleccionadas</value></data>
   <data name="Prepare the release record" xml:space="preserve"><value>Preparar el registro de liberación</value></data>
+  <data name="Prepare the selected proposals" xml:space="preserve"><value>Preparar las propuestas seleccionadas</value></data>
+  <data name="Prepared" xml:space="preserve"><value>Preparado</value></data>
+  <data name="Prepared by" xml:space="preserve"><value>Preparado por</value></data>
+  <data name="Prepared by {0} on {1}" xml:space="preserve"><value>Preparado por {0} el {1}</value></data>
   <data name="Prescriber ID" xml:space="preserve"><value>ID del prescriptor</value></data>
   <data name="Prescriber Name" xml:space="preserve"><value>Nombre del prescriptor</value></data>
   <data name="Presentation / Form" xml:space="preserve"><value>Presentación / forma</value></data>
@@ -3026,6 +3104,7 @@
   <data name="Primary Contact" xml:space="preserve"><value>Contacto principal</value></data>
   <data name="PRIME" xml:space="preserve"><value>PRIME</value></data>
   <data name="Print" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="Print / PDF" xml:space="preserve"><value>Imprimir / PDF</value></data>
   <data name="Print / Save as PDF" xml:space="preserve"><value>Imprimir / guardar como PDF</value></data>
   <data name="Printed/downloaded copies are uncontrolled and may become outdated." xml:space="preserve"><value>Las copias impresas o descargadas no están controladas y pueden quedar desactualizadas.</value></data>
   <data name="Printed/downloaded copies are uncontrolled." xml:space="preserve"><value>Las copias impresas o descargadas no están controladas.</value></data>
@@ -3097,11 +3176,15 @@
   <data name="Proposal is required." xml:space="preserve"><value>La propuesta es obligatoria.</value></data>
   <data name="Proposal must include:" xml:space="preserve"><value>La propuesta debe incluir:</value></data>
   <data name="Proposal text must be completed before submitting for assessment." xml:space="preserve"><value>El texto de la propuesta debe completarse antes de enviar a evaluación.</value></data>
+  <data name="Proposal updated." xml:space="preserve"><value>Propuesta actualizada.</value></data>
   <data name="Propose a change, describe the rationale, and link to affected processes or products." xml:space="preserve"><value>Proponga un cambio, describa su justificación y vincúlelo a los procesos o productos afectados.</value></data>
+  <data name="Propose retraining" xml:space="preserve"><value>Proponer recapacitación</value></data>
   <data name="Proposed" xml:space="preserve"><value>Propuesto</value></data>
   <data name="Proposed By" xml:space="preserve"><value>Propuesto por</value></data>
   <data name="Proposed in Period" xml:space="preserve"><value>Propuestos en el período</value></data>
   <data name="Proposed On" xml:space="preserve"><value>Propuesto el</value></data>
+  <data name="Proposed requirements" xml:space="preserve"><value>Requisitos propuestos</value></data>
+  <data name="Proposed trainings" xml:space="preserve"><value>Capacitaciones propuestas</value></data>
   <data name="Prosthetic &amp; Orthotic" xml:space="preserve"><value>Prótesis y órtesis</value></data>
   <data name="Protocol" xml:space="preserve"><value>Protocolo</value></data>
   <data name="Provide a clear title, set a target implementation date, and link to all affected products, processes or other records (multiple selections allowed)." xml:space="preserve"><value>Indique un título claro, fije una fecha objetivo de implementación y vincule todos los productos, procesos u otros registros afectados (se permite selección múltiple).</value></data>
@@ -3164,6 +3247,7 @@
   <data name="Quality records are locked while the supplier is {0} — start a new review to change them." xml:space="preserve"><value>Los registros de calidad están bloqueados mientras el proveedor está en estado {0} — inicie una nueva revisión para cambiarlos.</value></data>
   <data name="Quality Records at Time of Completion" xml:space="preserve"><value>Registros de calidad al momento de completarse</value></data>
   <data name="Quality records can only be linked while the supplier is not locked." xml:space="preserve"><value>Solo se pueden vincular registros de calidad mientras el proveedor no está bloqueado.</value></data>
+  <data name="Quality staff. Raises and progresses quality records (deviations, complaints, CAPAs, changes, risks, maintenance work, suppliers, reference data), raises audits and prepares batch releases. Cannot approve, accept or close quality records." xml:space="preserve"><value>Personal de calidad. Registra y hace avanzar registros de calidad (desviaciones, reclamaciones, CAPA, cambios, riesgos, trabajos de mantenimiento, proveedores, datos maestros), registra auditorías y prepara liberaciones de lotes. No puede aprobar, aceptar ni cerrar registros de calidad.</value></data>
   <data name="Quality System" xml:space="preserve"><value>Sistema de calidad</value></data>
   <data name="Quality Systems" xml:space="preserve"><value>Sistemas de calidad</value></data>
   <data name="Quality Systems Certificate" xml:space="preserve"><value>Certificado del sistema de calidad</value></data>
@@ -3174,6 +3258,8 @@
   <data name="Quarantine" xml:space="preserve"><value>Cuarentena</value></data>
   <data name="Quarantine controls in place during transit (if applicable — Release Under Quarantine type)" xml:space="preserve"><value>Controles de cuarentena establecidos durante el tránsito (si aplica — tipo Liberación en cuarentena)</value></data>
   <data name="Quarterly" xml:space="preserve"><value>Trimestral</value></data>
+  <data name="R&amp;A" xml:space="preserve"><value>LyC</value></data>
+  <data name="R&amp;A: Read &amp; Acknowledge. Competency: Competency Assessment (the full training for a person new to the document)." xml:space="preserve"><value>LyC: Leer y confirmar. Competencia: Evaluación de competencia (la capacitación completa para una persona nueva en el documento).</value></data>
   <data name="Raise Adverse Event" xml:space="preserve"><value>Registrar evento adverso</value></data>
   <data name="Raise CAPA" xml:space="preserve"><value>Abrir CAPA</value></data>
   <data name="Raised" xml:space="preserve"><value>Abierto</value></data>
@@ -3192,6 +3278,7 @@
   <data name="Read &amp; Ack" xml:space="preserve"><value>Lectura y conf.</value></data>
   <data name="Read &amp; Acknowledge" xml:space="preserve"><value>Leer y confirmar</value></data>
   <data name="Read Only" xml:space="preserve"><value>Solo lectura</value></data>
+  <data name="Read this version; the role requires a Competency Assessment." xml:space="preserve"><value>Leyó esta versión; el rol requiere una evaluación de competencia.</value></data>
   <data name="Reason" xml:space="preserve"><value>Motivo</value></data>
   <data name="Reason / Comments" xml:space="preserve"><value>Motivo / Comentarios</value></data>
   <data name="Reason / Justification" xml:space="preserve"><value>Motivo / justificación</value></data>
@@ -3205,11 +3292,14 @@
   <data name="Reason for Reassignment" xml:space="preserve"><value>Motivo de la reasignación</value></data>
   <data name="Reason for Rejection" xml:space="preserve"><value>Motivo del rechazo</value></data>
   <data name="Reason for removing hold" xml:space="preserve"><value>Motivo para levantar el bloqueo</value></data>
+  <data name="Reason for removing trainees" xml:space="preserve"><value>Motivo para retirar participantes</value></data>
   <data name="Reason for Return" xml:space="preserve"><value>Motivo de la devolución</value></data>
   <data name="Reason for Return (required)" xml:space="preserve"><value>Motivo de la devolución (obligatorio)</value></data>
   <data name="Reason for Review" xml:space="preserve"><value>Motivo de la revisión</value></data>
   <data name="Reason for Review:" xml:space="preserve"><value>Motivo de la revisión:</value></data>
   <data name="Reason for sending back" xml:space="preserve"><value>Motivo de la devolución</value></data>
+  <data name="Reason for the change" xml:space="preserve"><value>Motivo del cambio</value></data>
+  <data name="Reason for the retraining" xml:space="preserve"><value>Motivo de la recapacitación</value></data>
   <data name="Reason for time-limited approval" xml:space="preserve"><value>Motivo de la aprobación por tiempo limitado</value></data>
   <data name="Reason this licence type is not required for the current operating model..." xml:space="preserve"><value>Motivo por el que este tipo de licencia no es necesario para el modelo operativo actual...</value></data>
   <data name="Reason:" xml:space="preserve"><value>Motivo:</value></data>
@@ -3224,6 +3314,7 @@
   <data name="Received On" xml:space="preserve"><value>Recibido el</value></data>
   <data name="Received {0} days ago and not yet closed." xml:space="preserve"><value>Recibida hace {0} días y aún no cerrada.</value></data>
   <data name="Recent Activity" xml:space="preserve"><value>Actividad reciente</value></data>
+  <data name="Recent decisions" xml:space="preserve"><value>Decisiones recientes</value></data>
   <data name="Recent Release Records" xml:space="preserve"><value>Registros de liberación recientes</value></data>
   <data name="Recently Approved" xml:space="preserve"><value>Aprobados recientemente</value></data>
   <data name="Recently Completed" xml:space="preserve"><value>Completadas recientemente</value></data>
@@ -3325,6 +3416,7 @@
   <data name="Regulatory Action Notes:" xml:space="preserve"><value>Notas sobre medidas regulatorias:</value></data>
   <data name="Regulatory action, inspection finding, authority-directed suspension..." xml:space="preserve"><value>Medida regulatoria, hallazgo de inspección, suspensión ordenada por la autoridad...</value></data>
   <data name="Regulatory and compliance obligations" xml:space="preserve"><value>Obligaciones regulatorias y de cumplimiento</value></data>
+  <data name="Regulatory and pharmacovigilance staff. Works on regulatory intelligence and pharmacovigilance records (adverse events, literature, signals, periodic reports), including approving adverse-event cases; raises risks. Views licences and certifications but cannot issue, suspend or withdraw them. Views quality records and suppliers; no access to maintenance." xml:space="preserve"><value>Personal regulatorio y de farmacovigilancia. Trabaja en registros de inteligencia regulatoria y de farmacovigilancia (eventos adversos, literatura, señales, informes periódicos), incluida la aprobación de casos de eventos adversos; registra riesgos. Consulta las licencias y certificaciones, pero no puede emitirlas, suspenderlas ni retirarlas. Consulta los registros de calidad y los proveedores; sin acceso a mantenimiento.</value></data>
   <data name="Regulatory Application Retention (years)" xml:space="preserve"><value>Conservación de solicitudes regulatorias (años)</value></data>
   <data name="Regulatory Approval" xml:space="preserve"><value>Aprobación regulatoria</value></data>
   <data name="Regulatory Authority" xml:space="preserve"><value>Autoridad regulatoria</value></data>
@@ -3352,6 +3444,7 @@
   <data name="Reject Application" xml:space="preserve"><value>Rechazar solicitud</value></data>
   <data name="Reject Batch" xml:space="preserve"><value>Rechazar lote</value></data>
   <data name="Reject Document" xml:space="preserve"><value>Rechazar documento</value></data>
+  <data name="Reject the change to the training requirements" xml:space="preserve"><value>Rechazar el cambio de los requisitos de capacitación</value></data>
   <data name="Reject — Return to Medical Review" xml:space="preserve"><value>Rechazar — volver a revisión médica</value></data>
   <data name="Rejected" xml:space="preserve"><value>Rechazado</value></data>
   <data name="Rejection overridden. Record returned to Under Review." xml:space="preserve"><value>Rechazo anulado. El registro volvió a En revisión.</value></data>
@@ -3450,6 +3543,7 @@
   <data name="Required for valid ICSR." xml:space="preserve"><value>Obligatorio para un ICSR válido.</value></data>
   <data name="Required for valid ICSR. Do not enter full name." xml:space="preserve"><value>Obligatorio para un ICSR válido. No ingrese el nombre completo.</value></data>
   <data name="Required if Reportable = No." xml:space="preserve"><value>Obligatorio si Notificable = No.</value></data>
+  <data name="Required training" xml:space="preserve"><value>Capacitación requerida</value></data>
   <data name="Required — set review date below" xml:space="preserve"><value>Requerida: fije la fecha de revisión abajo</value></data>
   <data name="requires priority handling." xml:space="preserve"><value>requiere atención prioritaria.</value></data>
   <data name="Requiring CAPA" xml:space="preserve"><value>Requieren CAPA</value></data>
@@ -3509,6 +3603,9 @@
   <data name="Retention hold set on {0} record {1}." xml:space="preserve"><value>Bloqueo de retención aplicado al registro {1} ({0}).</value></data>
   <data name="Retest Date" xml:space="preserve"><value>Fecha de reanálisis</value></data>
   <data name="Retest Date:" xml:space="preserve"><value>Fecha de reanálisis:</value></data>
+  <data name="Retraining" xml:space="preserve"><value>Recapacitación</value></data>
+  <data name="Retraining can be asked for an active person on an Approved or Effective document." xml:space="preserve"><value>La recapacitación se puede solicitar para una persona activa en un documento aprobado o vigente.</value></data>
+  <data name="Retraining proposed. A Quality Manager or Authorised Person confirms it under Training → Trainings to confirm." xml:space="preserve"><value>Recapacitación propuesta. Un Gerente de calidad o una Persona Autorizada la confirma en Capacitación → Capacitaciones por confirmar.</value></data>
   <data name="Return for Revision" xml:space="preserve"><value>Devolver para revisión</value></data>
   <data name="Return for Rework" xml:space="preserve"><value>Devolver para corrección</value></data>
   <data name="Return Record To" xml:space="preserve"><value>Devolver el registro a</value></data>
@@ -3625,7 +3722,12 @@
   <data name="RMP" xml:space="preserve"><value>PGR (RMP)</value></data>
   <data name="Role" xml:space="preserve"><value>Rol</value></data>
   <data name="Role / job title" xml:space="preserve"><value>Rol / cargo</value></data>
+  <data name="Role requires this document" xml:space="preserve"><value>El rol requiere este documento</value></data>
+  <data name="Role x Document" xml:space="preserve"><value>Rol x Documento</value></data>
+  <data name="Role: {0}" xml:space="preserve"><value>Rol: {0}</value></data>
   <data name="Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Roles decide what you can see and do in MintQMS. If a role is missing or wrong, ask your Administrator." xml:space="preserve"><value>Los roles deciden lo que puede ver y hacer en MintQMS. Si falta un rol o es incorrecto, consulte a su Administrador.</value></data>
+  <data name="Roles that must be trained" xml:space="preserve"><value>Roles que deben capacitarse</value></data>
   <data name="Roll-on" xml:space="preserve"><value>Roll-on</value></data>
   <data name="Root Cause" xml:space="preserve"><value>Causa raíz</value></data>
   <data name="Root Cause By" xml:space="preserve"><value>Causa raíz determinada por</value></data>
@@ -3667,6 +3769,7 @@
   <data name="Save work details" xml:space="preserve"><value>Guardar detalles del trabajo</value></data>
   <data name="Saved to the audit trail. Then use Complete Work when finished." xml:space="preserve"><value>Se guarda en el registro de auditoría. Luego use Completar trabajo al terminar.</value></data>
   <data name="Saving will create a new draft and lock the current approved version." xml:space="preserve"><value>Al guardar se creará un nuevo borrador y se bloqueará la versión aprobada actual.</value></data>
+  <data name="Saving will create a new draft version. The current version stays Effective until the new one takes over." xml:space="preserve"><value>Al guardar se creará una nueva versión en borrador. La versión actual sigue Vigente hasta que la nueva la sustituya.</value></data>
   <data name="Scan the QR Code or enter this key &lt;kbd&gt;{0}&lt;/kbd&gt; into your two factor authenticator app. Spaces and casing do not matter." xml:space="preserve"><value>Escanee el código QR o introduzca esta clave &lt;kbd&gt;{0}&lt;/kbd&gt; en su aplicación de autenticación de dos factores. Los espacios y las mayúsculas no importan.</value></data>
   <data name="Schedule" xml:space="preserve"><value>Programación</value></data>
   <data name="Schedule Maintenance" xml:space="preserve"><value>Programar mantenimiento</value></data>
@@ -3691,10 +3794,13 @@
   <data name="Search:" xml:space="preserve"><value>Buscar:</value></data>
   <data name="Searched By" xml:space="preserve"><value>Búsqueda realizada por</value></data>
   <data name="Security Policy" xml:space="preserve"><value>Política de seguridad</value></data>
+  <data name="Select" xml:space="preserve"><value>Seleccionar</value></data>
   <data name="Select a product registration that depends on this licence/certification being current." xml:space="preserve"><value>Seleccione un registro de producto que dependa de que esta licencia/certificación esté vigente.</value></data>
+  <data name="Select all" xml:space="preserve"><value>Seleccionar todo</value></data>
   <data name="Select All Eligible" xml:space="preserve"><value>Seleccionar todos los elegibles</value></data>
   <data name="Select an existing adverse event to associate with this complaint. Only unlinked, non-voided cases are listed." xml:space="preserve"><value>Seleccione un evento adverso existente para asociarlo a esta reclamación. Solo se muestran casos no vinculados y no anulados.</value></data>
   <data name="Select an open complaint to associate with this adverse event." xml:space="preserve"><value>Seleccione una reclamación abierta para asociarla a este evento adverso.</value></data>
+  <data name="Select at least one proposal." xml:space="preserve"><value>Seleccione al menos una propuesta.</value></data>
   <data name="Select conclusion once assessment is complete." xml:space="preserve"><value>Seleccione la conclusión cuando termine la evaluación.</value></data>
   <data name="Select File" xml:space="preserve"><value>Seleccionar archivo</value></data>
   <data name="Select File:" xml:space="preserve"><value>Seleccionar archivo:</value></data>
@@ -3720,6 +3826,8 @@
   <data name="Send this product back to Draft for rework?" xml:space="preserve"><value>¿Devolver este producto a borrador para retrabajo?</value></data>
   <data name="Send this service back to Draft for rework?" xml:space="preserve"><value>¿Devolver este servicio a borrador para retrabajo?</value></data>
   <data name="Send verification email" xml:space="preserve"><value>Enviar correo de verificación</value></data>
+  <data name="Senior quality approver. Raises, progresses and approves or closes quality records (deviations, complaints, CAPAs, changes, risks, audits, maintenance, suppliers, reference data); approves documents and issues or obsoletes them; approves training-requirement changes and confirms trainings; prepares batch releases for the Authorised Person; takes part in pharmacovigilance signal reviews and periodic reports. Cannot delete records." xml:space="preserve"><value>Aprobador sénior de calidad. Registra, hace avanzar y aprueba o cierra registros de calidad (desviaciones, reclamaciones, CAPA, cambios, riesgos, auditorías, mantenimiento, proveedores, datos maestros); aprueba documentos y los emite o declara obsoletos; aprueba cambios de requisitos de capacitación y confirma capacitaciones; prepara las liberaciones de lotes para la Persona Autorizada; participa en las revisiones de señales y los informes periódicos de farmacovigilancia. No puede eliminar registros.</value></data>
+  <data name="Senior regulatory role. Manages regulatory intelligence, licences and certifications (including issuing, suspending and withdrawing them) and pharmacovigilance (adverse events, literature, signals, periodic reports), including approving adverse-event cases; manages training records; raises risks. Views quality records and suppliers; no access to maintenance." xml:space="preserve"><value>Rol regulatorio sénior. Gestiona la inteligencia regulatoria, las licencias y certificaciones (incluida su emisión, suspensión y retirada) y la farmacovigilancia (eventos adversos, literatura, señales, informes periódicos), incluida la aprobación de casos de eventos adversos; gestiona registros de capacitación; registra riesgos. Consulta los registros de calidad y los proveedores; sin acceso a mantenimiento.</value></data>
   <data name="Serious" xml:space="preserve"><value>Grave</value></data>
   <data name="Serious Adverse Event Reporting Deadline (days)" xml:space="preserve"><value>Plazo de notificación de eventos adversos graves (días)</value></data>
   <data name="Serious Cases" xml:space="preserve"><value>Casos graves</value></data>
@@ -3772,12 +3880,15 @@
   <data name="SHA-256" xml:space="preserve"><value>SHA-256</value></data>
   <data name="Share" xml:space="preserve"><value>Proporción</value></data>
   <data name="Show _MENU_ entries" xml:space="preserve"><value>Mostrar _MENU_ registros</value></data>
+  <data name="Show role" xml:space="preserve"><value>Mostrar rol</value></data>
   <data name="Showing 0 to 0 of 0 entries" xml:space="preserve"><value>Mostrando 0 a 0 de 0 registros</value></data>
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve"><value>Mostrando _START_ a _END_ de _TOTAL_ registros</value></data>
   <data name="Showing period: &lt;strong&gt;{0}&lt;/strong&gt; to &lt;strong&gt;{1}&lt;/strong&gt;" xml:space="preserve"><value>Período mostrado: &lt;strong&gt;{0}&lt;/strong&gt; a &lt;strong&gt;{1}&lt;/strong&gt;</value></data>
   <data name="Showing {0} effective document(s)." xml:space="preserve"><value>Se muestran {0} documento(s) vigente(s).</value></data>
   <data name="SIG#" xml:space="preserve"><value>N.º SEÑ</value></data>
+  <data name="Sign" xml:space="preserve"><value>Firmar</value></data>
   <data name="Sign in to MintQMS and open record {0}." xml:space="preserve"><value>Inicie sesión en MintQMS y abra el registro {0}.</value></data>
+  <data name="Sign in to MintQMS and open Training → Trainings to confirm." xml:space="preserve"><value>Inicie sesión en MintQMS y abra Capacitación → Capacitaciones por confirmar.</value></data>
   <data name="Signal Details" xml:space="preserve"><value>Detalles de la señal</value></data>
   <data name="Signal Detected" xml:space="preserve"><value>Señal detectada</value></data>
   <data name="Signal Flags" xml:space="preserve"><value>Señales detectadas</value></data>
@@ -3819,6 +3930,7 @@
   <data name="Solution" xml:space="preserve"><value>Solución</value></data>
   <data name="Solution for Infusion" xml:space="preserve"><value>Solución para perfusión</value></data>
   <data name="Solution for Injection" xml:space="preserve"><value>Solución inyectable</value></data>
+  <data name="Source" xml:space="preserve"><value>Origen</value></data>
   <data name="Source / Origin" xml:space="preserve"><value>Fuente / origen</value></data>
   <data name="Source code" xml:space="preserve"><value>Código fuente</value></data>
   <data name="Source Document" xml:space="preserve"><value>Documento de origen</value></data>
@@ -4034,6 +4146,7 @@
   <data name="Technical Agreement in place and current (if applicable)" xml:space="preserve"><value>Acuerdo técnico establecido y vigente (si aplica)</value></data>
   <data name="Technical Agreement Ref." xml:space="preserve"><value>Ref. del acuerdo técnico</value></data>
   <data name="Technical Agreement Reference" xml:space="preserve"><value>Referencia del acuerdo técnico</value></data>
+  <data name="Technical system role: manages users, their roles and system settings, and can read every module. Does no GMP work: does not create, edit, submit, send back, accept, approve, reject, close or certify records, author documents, or run trainings. Only at the Quality Manager's written request: deletes records, re-opens closed records and disposes of data." xml:space="preserve"><value>Rol técnico del sistema: gestiona los usuarios, sus roles y la configuración del sistema, y puede consultar todos los módulos. No realiza trabajo GMP: no crea, edita, envía, devuelve, acepta, aprueba, rechaza, cierra ni certifica registros, no es autor de documentos y no gestiona capacitaciones. Solo a petición escrita del Gerente de calidad: elimina registros, reabre registros cerrados y realiza la eliminación de datos.</value></data>
   <data name="Template" xml:space="preserve"><value>Plantilla</value></data>
   <data name="Temporary" xml:space="preserve"><value>Temporal</value></data>
   <data name="Terminal Date" xml:space="preserve"><value>Fecha final</value></data>
@@ -4071,8 +4184,13 @@
   <data name="The approval will be revoked. The audit will return to &lt;strong&gt;{0}&lt;/strong&gt; status." xml:space="preserve"><value>Se revocará la aprobación. La auditoría volverá al estado &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
   <data name="The audit will be returned to &lt;strong&gt;{0}&lt;/strong&gt; so the auditor can revise and resubmit." xml:space="preserve"><value>La auditoría se devolverá a &lt;strong&gt;{0}&lt;/strong&gt; para que el auditor la revise y la vuelva a enviar.</value></data>
   <data name="The authority's own identifier for this application or product, used in all correspondence. Examples: &lt;strong&gt;ARTG&lt;/strong&gt; number (TGA), &lt;strong&gt;NDA/BLA&lt;/strong&gt; number (FDA), &lt;strong&gt;EMA/H/C/…&lt;/strong&gt; (EMA), &lt;strong&gt;HSA&lt;/strong&gt; registration number. Leave blank until the authority assigns one." xml:space="preserve"><value>El identificador propio de la autoridad para esta solicitud o producto, usado en toda la correspondencia. Ejemplos: número &lt;strong&gt;ARTG&lt;/strong&gt; (TGA), número &lt;strong&gt;NDA/BLA&lt;/strong&gt; (FDA), &lt;strong&gt;EMA/H/C/…&lt;/strong&gt; (EMA), número de registro &lt;strong&gt;HSA&lt;/strong&gt;. Déjelo en blanco hasta que la autoridad lo asigne.</value></data>
+  <data name="The change is waiting for approval by a Quality Manager or Authorised Person." xml:space="preserve"><value>El cambio está pendiente de aprobación por un Gerente de calidad o una Persona Autorizada.</value></data>
+  <data name="The change takes effect only when a Quality Manager or Authorised Person approves it with an electronic signature." xml:space="preserve"><value>El cambio surte efecto solo cuando un Gerente de calidad o una Persona Autorizada lo aprueba con una firma electrónica.</value></data>
+  <data name="The change was rejected." xml:space="preserve"><value>El cambio fue rechazado.</value></data>
+  <data name="The change was withdrawn." xml:space="preserve"><value>El cambio fue retirado.</value></data>
   <data name="The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code." xml:space="preserve"><value>Se olvidó este navegador. Cuando vuelva a iniciar sesión desde él, se le pedirá el código de 2FA.</value></data>
   <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve"><value>El entorno Development no debe habilitarse en aplicaciones desplegadas.</value></data>
+  <data name="The document cannot be changed. If it is wrong, cancel this training and create a new one." xml:space="preserve"><value>El documento no se puede cambiar. Si es incorrecto, cancele esta capacitación y cree una nueva.</value></data>
   <data name="the document's author" xml:space="preserve"><value>el autor del documento</value></data>
   <data name="The due date cannot be in the past." xml:space="preserve"><value>La fecha de vencimiento no puede estar en el pasado.</value></data>
   <data name="The expected benefit (quality, regulatory, efficiency)" xml:space="preserve"><value>El beneficio esperado (calidad, regulatorio, eficiencia)</value></data>
@@ -4087,6 +4205,7 @@
   <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>El campo {0} debe tener entre {2} y {1} caracteres.</value></data>
   <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>El campo {0} debe estar entre {1} y {2}.</value></data>
   <data name="The file is removed from the list but retained in the system for traceability. The deletion and its reason are recorded in the audit trail." xml:space="preserve"><value>El archivo se quita de la lista, pero se conserva en el sistema por trazabilidad. La eliminación y su motivo quedan registrados en la pista de auditoría.</value></data>
+  <data name="The groups are filled in from the document's training requirements. For this version you may change the training type (for example Read &amp; Acknowledge for a minor change), add people or groups and set due dates; the requirements themselves stay as listed on the document." xml:space="preserve"><value>Los grupos se completan a partir de los requisitos de capacitación del documento. Para esta versión puede cambiar el tipo de capacitación (por ejemplo, Leer y confirmar para un cambio menor), agregar personas o grupos y fijar fechas límite; los requisitos mismos quedan como figuran en el documento.</value></data>
   <data name="The language every screen is shown in. Stored records never change language. Languages installed on this server are set in appsettings.json (Localization:Languages)." xml:space="preserve"><value>El idioma en que se muestran todas las pantallas. Los registros guardados nunca cambian de idioma. Los idiomas instalados en este servidor se definen en appsettings.json (Localization:Languages).</value></data>
   <data name="The last backup run reported a failure." xml:space="preserve"><value>La última ejecución de la copia de seguridad informó de un fallo.</value></data>
   <data name="The new password and confirmation password do not match." xml:space="preserve"><value>La nueva contraseña y su confirmación no coinciden.</value></data>
@@ -4094,6 +4213,7 @@
   <data name="The number of days must be between 1 and 365." xml:space="preserve"><value>El número de días debe estar entre 1 y 365.</value></data>
   <data name="The password and confirmation password do not match." xml:space="preserve"><value>La contraseña y su confirmación no coinciden.</value></data>
   <data name="The password is stored encrypted and is never shown. After restoring the database without its data-protection keys folder, enter it again." xml:space="preserve"><value>La contraseña se guarda cifrada y nunca se muestra. Si restaura la base de datos sin su carpeta de claves de protección de datos, vuelva a introducirla.</value></data>
+  <data name="The person legally responsible for certifying batches for release under the applicable GMP rules (called, for example, Authorised Person or Qualified Person, depending on the country). The only role that certifies or rejects batches and issues release certificates. Also a senior quality approver with the same approval rights as a Quality Manager for quality records (except approving audits), documents, suppliers, reference data and training." xml:space="preserve"><value>La persona legalmente responsable de certificar los lotes para su liberación según las normas GMP aplicables (llamada, por ejemplo, Persona Autorizada o Persona Cualificada, según el país). Único rol que certifica o rechaza lotes y emite certificados de liberación. También es aprobador sénior de calidad, con los mismos derechos de aprobación que un Gerente de calidad para registros de calidad (salvo la aprobación de auditorías), documentos, proveedores, datos maestros y capacitación.</value></data>
   <data name="The person named for a later step is told by e-mail when the record reaches that step. Naming someone records who is responsible; anyone allowed to sign the step can still do it." xml:space="preserve"><value>A la persona indicada para un paso posterior se le avisa por correo cuando el registro llega a ese paso. Indicar a alguien registra quién es responsable; cualquier persona autorizada a firmar el paso puede seguir realizándolo.</value></data>
   <data name="The person planned for the next step can no longer do it (role, account or four-eyes rule): no one is named for it now." xml:space="preserve"><value>La persona planificada para el siguiente paso ya no puede realizarlo (rol, cuenta o regla de los cuatro ojos): ahora no hay nadie indicado.</value></data>
   <data name="The person responsible for each action" xml:space="preserve"><value>La persona responsable de cada acción</value></data>
@@ -4104,7 +4224,10 @@
   <data name="The required pre-implementation actions (capture them in the Action Plan tab if a detailed plan is needed)" xml:space="preserve"><value>Las acciones previas a la implementación necesarias (regístrelas en la pestaña Plan de acción si se necesita un plan detallado)</value></data>
   <data name="The responsibilities have been saved." xml:space="preserve"><value>Se han guardado las responsabilidades.</value></data>
   <data name="The responsible person for each action" xml:space="preserve"><value>La persona responsable de cada acción</value></data>
+  <data name="The retraining is proposed; a Quality Manager or Authorised Person confirms it with an electronic signature under Training → Trainings to confirm." xml:space="preserve"><value>La recapacitación se propone; un Gerente de calidad o una Persona Autorizada la confirma con una firma electrónica en Capacitación → Capacitaciones por confirmar.</value></data>
   <data name="The selected person cannot do this step of the record (role, account or four-eyes rule)." xml:space="preserve"><value>La persona seleccionada no puede realizar este paso del registro (rol, cuenta o regla de los cuatro ojos).</value></data>
+  <data name="The signing certificate for approved documents expires soon. Replace it before then, or approving PDF documents will stop working. See the setup guide, section 3.4." xml:space="preserve"><value>El certificado de firma de los documentos aprobados caduca pronto. Sustitúyalo antes de esa fecha o la aprobación de documentos PDF dejará de funcionar. Consulte la guía de instalación, sección 3.4.</value></data>
+  <data name="The signing certificate for approved documents is in place and can be used." xml:space="preserve"><value>El certificado de firma de los documentos aprobados está instalado y se puede usar.</value></data>
   <data name="The stored copy of this attendance list does not match the checksum recorded when it was fixed, so it is not shown. The event has been recorded in the audit trail. Contact your administrator." xml:space="preserve"><value>La copia guardada de esta lista de asistencia no coincide con la suma de verificación registrada cuando se fijó, por lo que no se muestra. El hecho quedó registrado en la pista de auditoría. Contacte a su administrador.</value></data>
   <data name="The stored copy of this certificate does not match the checksum recorded when it was issued, so it is not shown. The event has been recorded in the audit trail. Contact your administrator." xml:space="preserve"><value>La copia guardada de este certificado no coincide con la suma de verificación registrada en su emisión, por lo que no se muestra. El hecho quedó registrado en la pista de auditoría. Contacte a su administrador.</value></data>
   <data name="The supplied value is invalid for {0}." xml:space="preserve"><value>El valor indicado no es válido para {0}.</value></data>
@@ -4112,6 +4235,8 @@
   <data name="the supplier approval expired on {0}." xml:space="preserve"><value>la aprobación del proveedor venció el {0}.</value></data>
   <data name="the supplier approval expires on {0}." xml:space="preserve"><value>la aprobación del proveedor vence el {0}.</value></data>
   <data name="The test e-mail could not be sent: {0}" xml:space="preserve"><value>No se pudo enviar el correo de prueba: {0}</value></data>
+  <data name="The training requirements are unchanged." xml:space="preserve"><value>Los requisitos de capacitación no cambiaron.</value></data>
+  <data name="The trainings start: one training record per document, training type, trainer and due date." xml:space="preserve"><value>Las capacitaciones comienzan: un registro de capacitación por documento, tipo de capacitación, capacitador y fecha límite.</value></data>
   <data name="The value '{0}' is invalid." xml:space="preserve"><value>El valor «{0}» no es válido.</value></data>
   <data name="The value '{0}' is not valid for {1}." xml:space="preserve"><value>El valor «{0}» no es válido para {1}.</value></data>
   <data name="The value '{0}' is not valid." xml:space="preserve"><value>El valor «{0}» no es válido.</value></data>
@@ -4154,6 +4279,7 @@
   <data name="This case is locked (finalised) — documents can be viewed but not added or removed." xml:space="preserve"><value>Este caso está bloqueado (finalizado) — los documentos se pueden ver, pero no añadir ni eliminar.</value></data>
   <data name="This case is locked and cannot be modified." xml:space="preserve"><value>Este caso está bloqueado y no se puede modificar.</value></data>
   <data name="This change is approved. No new attachments can be uploaded." xml:space="preserve"><value>Este cambio está aprobado. No se pueden cargar nuevos adjuntos.</value></data>
+  <data name="This change is no longer waiting for approval." xml:space="preserve"><value>Este cambio ya no está pendiente de aprobación.</value></data>
   <data name="This complaint has multiple linked adverse events from before one-to-one linking was enforced. Unlink extras to keep a single association." xml:space="preserve"><value>Esta reclamación tiene varios eventos adversos vinculados de antes de que se exigiera la vinculación uno a uno. Desvincule los adicionales para mantener una sola asociación.</value></data>
   <data name="This complaint is already linked to an adverse event." xml:space="preserve"><value>Esta reclamación ya está vinculada a un evento adverso.</value></data>
   <data name="This complaint is already linked to an adverse event. Unlink it first." xml:space="preserve"><value>Esta reclamación ya está vinculada a un evento adverso. Desvincúlelo primero.</value></data>
@@ -4161,10 +4287,12 @@
   <data name="This customer has uploaded Documents. Remove them before deleting." xml:space="preserve"><value>Este cliente tiene documentos subidos. Quítelos antes de eliminarlo.</value></data>
   <data name="This customer is currently under review and cannot be edited." xml:space="preserve"><value>Este cliente está en revisión y no se puede editar.</value></data>
   <data name="This deviation is approved. No new attachments can be uploaded." xml:space="preserve"><value>Esta desviación está aprobada. No se pueden cargar nuevos adjuntos.</value></data>
+  <data name="This document cannot be approved now: MintQMS's document-signing certificate is not set up correctly. Nothing has been changed. Please tell your Administrator." xml:space="preserve"><value>Este documento no se puede aprobar ahora: el certificado de firma de documentos de MintQMS no está configurado correctamente. No se ha cambiado nada. Informe a su Administrador.</value></data>
   <data name="This document is &lt;strong&gt;pending training completion&lt;/strong&gt; before it becomes Effective." xml:space="preserve"><value>Este documento está &lt;strong&gt;pendiente de que se complete la capacitación&lt;/strong&gt; antes de pasar a Vigente.</value></data>
   <data name="This document is currently under review and cannot be edited." xml:space="preserve"><value>Este documento está en revisión y no se puede editar.</value></data>
   <data name="This document is due for review on &lt;strong&gt;{0}&lt;/strong&gt; ({1} days remaining)." xml:space="preserve"><value>Este documento debe revisarse el &lt;strong&gt;{0}&lt;/strong&gt; (faltan {1} días).</value></data>
   <data name="This document is marked as requiring periodic review. You must set the next review date before approving." xml:space="preserve"><value>Este documento requiere revisión periódica. Debe fijar la próxima fecha de revisión antes de aprobarlo.</value></data>
+  <data name="This document lists no training requirements yet: the roles you choose below, with their training type, become its requirements when you approve." xml:space="preserve"><value>Este documento aún no tiene requisitos de capacitación: los roles que elija abajo, con su tipo de capacitación, pasan a ser sus requisitos al aprobar.</value></data>
   <data name="This document was due for review on &lt;strong&gt;{0}&lt;/strong&gt; ({1} days ago)." xml:space="preserve"><value>Este documento debía revisarse el &lt;strong&gt;{0}&lt;/strong&gt; (hace {1} días).</value></data>
   <data name="This document was due for review on &lt;strong&gt;{0}&lt;/strong&gt;." xml:space="preserve"><value>Este documento debía revisarse el &lt;strong&gt;{0}&lt;/strong&gt;.</value></data>
   <data name="This email address is already confirmed. Please log in normally." xml:space="preserve"><value>Esta dirección de correo ya está confirmada. Inicie sesión normalmente.</value></data>
@@ -4178,7 +4306,9 @@
   <data name="This marks &lt;strong&gt;{0}&lt;/strong&gt; as &lt;strong class=&quot;text-success&quot;&gt;{1}&lt;/strong&gt; and locks the report. Confirm with your credentials." xml:space="preserve"><value>Esto marca &lt;strong&gt;{0}&lt;/strong&gt; como &lt;strong class="text-success"&gt;{1}&lt;/strong&gt; y bloquea el informe. Confirme con sus credenciales.</value></data>
   <data name="This material has linked Changes, Deviations, CAPAs, or uploaded Documents. Remove them before deleting." xml:space="preserve"><value>Este material tiene cambios, desviaciones o CAPA vinculados, o documentos subidos. Quítelos antes de eliminarlo.</value></data>
   <data name="This material is currently under review and cannot be edited." xml:space="preserve"><value>Este material está en revisión y no se puede editar.</value></data>
+  <data name="This message contains no record content; sign in to see it. Please do not reply." xml:space="preserve"><value>Este mensaje no contiene contenido de registros; inicie sesión para verlo. Por favor, no responda.</value></data>
   <data name="This page was automatically generated by the Quality Management System on {0}." xml:space="preserve"><value>Esta página fue generada automáticamente por el sistema de gestión de la calidad el {0}.</value></data>
+  <data name="This person already has an open proposal for this document." xml:space="preserve"><value>Esta persona ya tiene una propuesta abierta para este documento.</value></data>
   <data name="This process disables 2FA until you verify your authenticator app. If you do not complete your authenticator app configuration you may lose access to your account." xml:space="preserve"><value>Este proceso desactiva la 2FA hasta que verifique su aplicación de autenticación. Si no completa la configuración de la aplicación, podría perder el acceso a su cuenta.</value></data>
   <data name="This process has linked Changes, Deviations, CAPAs, or uploaded Documents. Remove them before deleting." xml:space="preserve"><value>Este proceso tiene cambios, desviaciones o CAPA vinculados, o documentos subidos. Quítelos antes de eliminarlo.</value></data>
   <data name="This process is currently under review and cannot be edited." xml:space="preserve"><value>Este proceso está en revisión y no se puede editar.</value></data>
@@ -4187,6 +4317,7 @@
   <data name="This product is currently under review and cannot be edited." xml:space="preserve"><value>Este producto está en revisión y no se puede editar.</value></data>
   <data name="This product is linked to &lt;strong&gt;1 adverse event&lt;/strong&gt;." xml:space="preserve"><value>Este producto está vinculado a &lt;strong&gt;1 evento adverso&lt;/strong&gt;.</value></data>
   <data name="This product is linked to &lt;strong&gt;{0} adverse events&lt;/strong&gt;." xml:space="preserve"><value>Este producto está vinculado a &lt;strong&gt;{0} eventos adversos&lt;/strong&gt;.</value></data>
+  <data name="This proposal is no longer open." xml:space="preserve"><value>Esta propuesta ya no está abierta.</value></data>
   <data name="This record cannot be edited in its current state." xml:space="preserve"><value>Este registro no puede editarse en su estado actual.</value></data>
   <data name="This record has been Rejected. Core fields cannot be modified — you may upload supporting documents before closing." xml:space="preserve"><value>Este registro ha sido Rechazado. Los campos principales no pueden modificarse — puede cargar documentos de respaldo antes de cerrarlo.</value></data>
   <data name="This record has open conditions that require action." xml:space="preserve"><value>Este registro tiene condiciones abiertas que requieren acción.</value></data>
@@ -4249,6 +4380,7 @@
   <data name="This will revert the record to Scheduled so the basic fields can be corrected. The action will be logged in the audit trail." xml:space="preserve"><value>Esto devolverá el registro a Programado para corregir los campos básicos. La acción quedará en el registro de auditoría.</value></data>
   <data name="Three Yearly" xml:space="preserve"><value>Trienal</value></data>
   <data name="Tick this when a change needs several tracked pre-implementation tasks. An &lt;strong&gt;{0}&lt;/strong&gt; tab appears where you list each task (owner, target/completed dates, status, evidence) and can load the suggested actions for the selected change type. Every applicable action must be completed before the change can be submitted for approval. Leave unticked for a simple change and describe the plan in the Assessment field." xml:space="preserve"><value>Márquelo cuando un cambio necesite varias tareas previas a la implementación con seguimiento. Aparece una pestaña &lt;strong&gt;{0}&lt;/strong&gt; donde se enumera cada tarea (responsable, fechas objetivo y de finalización, estado, evidencia) y se pueden cargar las acciones sugeridas para el tipo de cambio seleccionado. Todas las acciones aplicables deben completarse antes de poder enviar el cambio a aprobación. Déjelo sin marcar para un cambio sencillo y describa el plan en el campo Evaluación.</value></data>
+  <data name="Tick to add a person; untick to remove them. Removing cancels their part in this training (it stays in the record and the audit trail) and needs a reason. A person who completed the training cannot be removed." xml:space="preserve"><value>Marque para añadir a una persona; desmarque para retirarla. Retirarla cancela su participación en esta capacitación (queda en el registro y en la pista de auditoría) y requiere un motivo. No se puede retirar a una persona que completó la capacitación.</value></data>
   <data name="Tick to track structured pre-implementation tasks on a dedicated &lt;strong&gt;{0}&lt;/strong&gt; tab. Leave unticked to document the plan in the Assessment field above (for a simple change)." xml:space="preserve"><value>Márquelo para hacer seguimiento de tareas previas a la implementación en una pestaña &lt;strong&gt;{0}&lt;/strong&gt; propia. Déjelo sin marcar para documentar el plan en el campo Evaluación de arriba (para un cambio sencillo).</value></data>
   <data name="Time" xml:space="preserve"><value>Hora</value></data>
   <data name="Timeline of events" xml:space="preserve"><value>Cronología de los hechos</value></data>
@@ -4297,6 +4429,9 @@
   <data name="Traceability" xml:space="preserve"><value>Trazabilidad</value></data>
   <data name="Traceability records complete — lot / batch, serial numbers, and component / raw material traceability documented" xml:space="preserve"><value>Registros de trazabilidad completos — lote, números de serie y trazabilidad de componentes / materias primas documentados</value></data>
   <data name="Trading Name" xml:space="preserve"><value>Nombre comercial</value></data>
+  <data name="Trained" xml:space="preserve"><value>Capacitado</value></data>
+  <data name="Trained on an earlier version." xml:space="preserve"><value>Capacitado en una versión anterior.</value></data>
+  <data name="Trained: completed on the current version (and the full training type at least once). Competency assessment needed: the current version was read, but the Competency Assessment the role requires has not been done and nothing is arranged. Waiting for confirmation: a training is proposed and waits for a Quality Manager or Authorised Person (Training → Trainings to confirm). In progress: a training is running. Waiting for trainer: the person has read the document; the trainer has not yet confirmed their competency. Overdue: the training's due date has passed. No training arranged: required, with no training or proposal yet. —: not required for the person's roles." xml:space="preserve"><value>Capacitado: completado en la versión actual (y el tipo de capacitación completa al menos una vez). Se necesita evaluación de competencia: se leyó la versión actual, pero no se ha realizado la evaluación de competencia que exige el rol y no hay nada organizado. En espera de confirmación: una capacitación está propuesta y espera a un Gerente de calidad o una Persona Autorizada (Capacitación → Capacitaciones por confirmar). En curso: hay una capacitación en marcha. En espera del capacitador: la persona leyó el documento; el capacitador aún no ha confirmado su competencia. Vencido: pasó la fecha límite de la capacitación. Sin capacitación organizada: requerida, sin capacitación ni propuesta aún. —: no requerida para los roles de la persona.</value></data>
   <data name="Trainee" xml:space="preserve"><value>Participante</value></data>
   <data name="Trainee:" xml:space="preserve"><value>Participante:</value></data>
   <data name="Trainees" xml:space="preserve"><value>Participantes</value></data>
@@ -4322,13 +4457,20 @@
   <data name="Training ID:" xml:space="preserve"><value>ID de la capacitación:</value></data>
   <data name="Training is not in Scheduled status." xml:space="preserve"><value>La capacitación no está en estado Programado.</value></data>
   <data name="Training Material" xml:space="preserve"><value>Material de capacitación</value></data>
+  <data name="Training Matrix" xml:space="preserve"><value>Matriz de capacitación</value></data>
+  <data name="Training Matrix — detail" xml:space="preserve"><value>Matriz de capacitación — detalle</value></data>
+  <data name="Training Matrix — required training by role" xml:space="preserve"><value>Matriz de capacitación — capacitación requerida por rol</value></data>
+  <data name="Training Matrix — status by person" xml:space="preserve"><value>Matriz de capacitación — estado por persona</value></data>
   <data name="Training Name:" xml:space="preserve"><value>Nombre de la capacitación:</value></data>
   <data name="Training or documentation updates required" xml:space="preserve"><value>Actualizaciones de capacitación o documentación requeridas</value></data>
   <data name="Training record has been administratively reopened to Scheduled stage." xml:space="preserve"><value>El registro de capacitación se ha reabierto administrativamente en la etapa Programado.</value></data>
   <data name="Training Register" xml:space="preserve"><value>Registro de capacitación</value></data>
   <data name="Training Required" xml:space="preserve"><value>Capacitación requerida</value></data>
   <data name="Training Required on Approval" xml:space="preserve"><value>Capacitación requerida al aprobar</value></data>
+  <data name="Training requirement changes waiting for approval" xml:space="preserve"><value>Cambios de requisitos de capacitación pendientes de aprobación</value></data>
   <data name="Training Requirements" xml:space="preserve"><value>Requisitos de capacitación</value></data>
+  <data name="Training requirements changed." xml:space="preserve"><value>Requisitos de capacitación cambiados.</value></data>
+  <data name="Training requirements saved." xml:space="preserve"><value>Requisitos de capacitación guardados.</value></data>
   <data name="Training Retention (years)" xml:space="preserve"><value>Conservación de capacitaciones (años)</value></data>
   <data name="Training session completion rates by session and by individual user for a selected period. Demonstrates workforce competency for regulatory audits. Exportable to Excel with per-session and per-user sheets." xml:space="preserve"><value>Tasas de finalización de las sesiones de capacitación por sesión y por usuario para un período. Demuestra la competencia del personal en auditorías regulatorias. Exportable a Excel con hojas por sesión y por usuario.</value></data>
   <data name="Training session completion rates for the selected period, by session and by individual user." xml:space="preserve"><value>Tasas de finalización de las sesiones de capacitación del período seleccionado, por sesión y por usuario.</value></data>
@@ -4342,6 +4484,7 @@
   <data name="Training — {0}" xml:space="preserve"><value>Capacitación — {0}</value></data>
   <data name="Trainings" xml:space="preserve"><value>Capacitaciones</value></data>
   <data name="Trainings Dashboard" xml:space="preserve"><value>Panel de capacitación</value></data>
+  <data name="Trainings to confirm" xml:space="preserve"><value>Capacitaciones por confirmar</value></data>
   <data name="Transdermal Patch" xml:space="preserve"><value>Parche transdérmico</value></data>
   <data name="Transfer ownership of &lt;strong&gt;{0}&lt;/strong&gt; v{1} to another user — for example, when the current author has left the company or can no longer work on the draft." xml:space="preserve"><value>Transfiera la autoría de &lt;strong&gt;{0}&lt;/strong&gt; v{1} a otro usuario; por ejemplo, cuando el autor actual dejó la empresa o ya no puede trabajar en el borrador.</value></data>
   <data name="Transition from {0} to {1} is not permitted." xml:space="preserve"><value>No se permite el paso de {0} a {1}.</value></data>
@@ -4470,7 +4613,7 @@
   <data name="View register" xml:space="preserve"><value>Ver registro</value></data>
   <data name="View Report" xml:space="preserve"><value>Ver informe</value></data>
   <data name="View Training Records" xml:space="preserve"><value>Ver registros de capacitación</value></data>
-  <data name="View-only access to registers, dashboards and record details across accessible modules. Cannot create, edit, submit, upload, delete or approve anything. Intended for internal auditors (view-only), authorised non-QA personnel or observers." xml:space="preserve"><value>Acceso de solo lectura a registros, paneles y detalles en los módulos accesibles. No puede crear, editar, enviar, subir, eliminar ni aprobar nada. Pensado para auditores internos (solo lectura), personal autorizado ajeno a calidad u observadores.</value></data>
+  <data name="Views registers, dashboards and records in the modules it can open. Cannot create, change, submit, upload, approve or delete anything." xml:space="preserve"><value>Consulta registros, paneles y fichas en los módulos que puede abrir. No puede crear, cambiar, enviar, subir, aprobar ni eliminar nada.</value></data>
   <data name="Visual Inspection" xml:space="preserve"><value>Inspección visual</value></data>
   <data name="Visual inspection completed; packaging intact, no visible damage, contamination or deterioration observed" xml:space="preserve"><value>Inspección visual completada; envase íntegro, sin daños, contaminación ni deterioro visibles</value></data>
   <data name="Void Adverse Event" xml:space="preserve"><value>Anular evento adverso</value></data>
@@ -4478,6 +4621,10 @@
   <data name="Void this record" xml:space="preserve"><value>Anular este registro</value></data>
   <data name="Voided" xml:space="preserve"><value>Anulado</value></data>
   <data name="Voluntary surrender, business model change, superseded by new record..." xml:space="preserve"><value>Renuncia voluntaria, cambio de modelo de negocio, sustituido por un nuevo registro...</value></data>
+  <data name="Waiting" xml:space="preserve"><value>En espera</value></data>
+  <data name="Waiting for confirmation" xml:space="preserve"><value>En espera de confirmación</value></data>
+  <data name="Waiting for trainer" xml:space="preserve"><value>En espera del capacitador</value></data>
+  <data name="Waiting since" xml:space="preserve"><value>En espera desde</value></data>
   <data name="Waive" xml:space="preserve"><value>Dispensar</value></data>
   <data name="Waive Condition" xml:space="preserve"><value>Dispensar condición</value></data>
   <data name="Waived" xml:space="preserve"><value>Dispensado</value></data>
@@ -4494,6 +4641,8 @@
   <data name="Weeks" xml:space="preserve"><value>Semanas</value></data>
   <data name="Weight (kg)" xml:space="preserve"><value>Peso (kg)</value></data>
   <data name="Weight / Height" xml:space="preserve"><value>Peso / estatura</value></data>
+  <data name="What does this role do?" xml:space="preserve"><value>¿Qué hace este rol?</value></data>
+  <data name="What each role does in MintQMS and what it cannot do. A person may hold several roles. Every role can write a document as its author and complete its own trainings." xml:space="preserve"><value>Lo que hace cada rol en MintQMS y lo que no puede hacer. Una persona puede tener varios roles. Todos los roles pueden redactar un documento como autor y completar sus propias capacitaciones.</value></data>
   <data name="What the complainant reported (verbatim or paraphrased)" xml:space="preserve"><value>Lo que informó el reclamante (textual o parafraseado)</value></data>
   <data name="When the issue was first observed" xml:space="preserve"><value>Cuándo se observó el problema por primera vez</value></data>
   <data name="Whether a batch recall or field safety action is needed" xml:space="preserve"><value>Si se necesita un retiro de lote o una acción de seguridad en campo</value></data>
@@ -4509,6 +4658,7 @@
   <data name="Who can do it:" xml:space="preserve"><value>Quién puede hacerlo:</value></data>
   <data name="Who is responsible for the next step of each open record. Assignment is information for accountability, never a permission: anyone allowed may still sign a step. This is a live snapshot — refresh the page to see the current state." xml:space="preserve"><value>Quién es responsable del siguiente paso de cada registro abierto. La asignación es información para la rendición de cuentas, nunca un permiso: cualquier persona autorizada puede seguir firmando un paso. Es una vista en tiempo real: actualice la página para ver el estado actual.</value></data>
   <data name="Who is responsible for the next step of each open record: open and overdue tasks per person, and the tasks no one is named for, by module and stage." xml:space="preserve"><value>Quién es responsable del siguiente paso de cada registro abierto: tareas abiertas y vencidas por persona, y las tareas sin responsable, por módulo y etapa.</value></data>
+  <data name="Why" xml:space="preserve"><value>Motivo</value></data>
   <data name="with expiring docs" xml:space="preserve"><value>con documentos por vencer</value></data>
   <data name="with expiry date" xml:space="preserve"><value>con fecha de vencimiento</value></data>
   <data name="with review date set" xml:space="preserve"><value>con fecha de revisión fijada</value></data>
@@ -4547,8 +4697,10 @@
   <data name="You can &lt;a href=&quot;{0}&quot;&gt;generate a new set of recovery codes&lt;/a&gt;." xml:space="preserve"><value>Puede &lt;a href="{0}"&gt;generar un nuevo juego de códigos de recuperación&lt;/a&gt;.</value></data>
   <data name="You can edit individual milestone dates after applying the template." xml:space="preserve"><value>Puede editar las fechas de cada hito después de aplicar la plantilla.</value></data>
   <data name="You can only acknowledge your own training record." xml:space="preserve"><value>Solo puede confirmar su propio registro de capacitación.</value></data>
+  <data name="You cannot confirm or decline your own training: another Quality Manager or Authorised Person must decide on it. Untick: {0}" xml:space="preserve"><value>No puede confirmar ni rechazar su propia capacitación: otro Gerente de calidad o Persona Autorizada debe decidir. Desmarque: {0}</value></data>
   <data name="You cannot deactivate your own account." xml:space="preserve"><value>No puede desactivar su propia cuenta.</value></data>
   <data name="You cannot reuse any of your last {0} passwords." xml:space="preserve"><value>No puede reutilizar ninguna de sus últimas {0} contraseñas.</value></data>
+  <data name="You cannot verify your own competency: another Trainer or Quality Manager must do it." xml:space="preserve"><value>No puede verificar su propia competencia: debe hacerlo otro Capacitador o Gerente de calidad.</value></data>
   <data name="you completed the evaluation" xml:space="preserve"><value>usted completó la evaluación</value></data>
   <data name="you did the assessment" xml:space="preserve"><value>usted hizo la evaluación</value></data>
   <data name="You do not have a local username/password for this site. Add a local account so you can log in without an external login." xml:space="preserve"><value>No tiene un usuario y contraseña locales en este sitio. Agregue una cuenta local para iniciar sesión sin un inicio de sesión externo.</value></data>
@@ -4560,6 +4712,7 @@
   <data name="You have been inactive for a while. For security, you will be logged out in:" xml:space="preserve"><value>Ha estado inactivo durante un tiempo. Por seguridad, su sesión se cerrará en:</value></data>
   <data name="You have generated new recovery codes." xml:space="preserve"><value>Generó nuevos códigos de recuperación.</value></data>
   <data name="You have no recovery codes left." xml:space="preserve"><value>No le quedan códigos de recuperación.</value></data>
+  <data name="You have no role yet. Ask your Administrator if you need one." xml:space="preserve"><value>Aún no tiene ningún rol. Pida uno a su Administrador si lo necesita.</value></data>
   <data name="You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at log in or disable 2FA and log in again." xml:space="preserve"><value>Solicitó iniciar sesión con un código de recuperación. Este inicio de sesión no se recordará hasta que ingrese un código de la aplicación de autenticación al iniciar sesión, o desactive la 2FA y vuelva a iniciar sesión.</value></data>
   <data name="You have selected &lt;strong id=&quot;selectedCount&quot;&gt;{0}&lt;/strong&gt; record(s) for disposal." xml:space="preserve"><value>Ha seleccionado &lt;strong id="selectedCount"&gt;{0}&lt;/strong&gt; registro(s) para eliminar.</value></data>
   <data name="You have successfully logged out of the application." xml:space="preserve"><value>Ha cerrado sesión correctamente.</value></data>
@@ -4627,16 +4780,21 @@
   <data name="{0} due within 30 days" xml:space="preserve"><value>{0} vencen en los próximos 30 días</value></data>
   <data name="{0} expired" xml:space="preserve"><value>{0} vencidos</value></data>
   <data name="{0} expiring soon" xml:space="preserve"><value>{0} vencen pronto</value></data>
+  <data name="{0} has completed this training and cannot be removed from it." xml:space="preserve"><value>{0} completó esta capacitación y no se le puede retirar de ella.</value></data>
   <data name="{0} has made you responsible for a task in MintQMS (reassigned)." xml:space="preserve"><value>{0} le ha hecho responsable de una tarea en MintQMS (reasignada).</value></data>
   <data name="{0} has made you responsible for a task in MintQMS." xml:space="preserve"><value>{0} le ha hecho responsable de una tarea en MintQMS.</value></data>
   <data name="{0} is also named for {1}: the four-eyes rule needs someone else here." xml:space="preserve"><value>{0} también figura en {1}: la regla de los cuatro ojos exige otra persona aquí.</value></data>
   <data name="{0} is named for “{1}” and for “{2}”: the four-eyes rule needs a different person for “{2}”." xml:space="preserve"><value>{0} figura en “{1}” y en “{2}”: la regla de los cuatro ojos exige otra persona para “{2}”.</value></data>
+  <data name="{0} is no longer the version in force; its proposals cannot be confirmed. Open the list again." xml:space="preserve"><value>{0} ya no es la versión vigente; sus propuestas no se pueden confirmar. Vuelva a abrir la lista.</value></data>
   <data name="{0} items" xml:space="preserve"><value>{0} elementos</value></data>
   <data name="{0} of {1} milestones complete" xml:space="preserve"><value>{0} de {1} hitos completados</value></data>
   <data name="{0} on {1}" xml:space="preserve"><value>{0} el {1}</value></data>
   <data name="{0} Outstanding checklist item(s)" xml:space="preserve"><value>{0} elemento(s) pendiente(s) de la lista de verificación</value></data>
   <data name="{0} overdue" xml:space="preserve"><value>{0} vencidos</value></data>
   <data name="{0} Pending analytical result(s)" xml:space="preserve"><value>{0} resultado(s) analítico(s) pendiente(s)</value></data>
+  <data name="{0} proposal(s) confirmed; {1} training record(s) created." xml:space="preserve"><value>{0} propuesta(s) confirmada(s); {1} registro(s) de capacitación creado(s).</value></data>
+  <data name="{0} proposal(s) declined." xml:space="preserve"><value>{0} propuesta(s) rechazada(s).</value></data>
+  <data name="{0} proposal(s) prepared." xml:space="preserve"><value>{0} propuesta(s) preparada(s).</value></data>
   <data name="{0} raised this record and is also named for {1}: choose someone else for one of the two." xml:space="preserve"><value>{0} creó este registro y también figura en {1}: elija a otra persona para uno de los dos.</value></data>
   <data name="{0} raised this record and is named for “{1}” and for “{2}”: they may do “{2}” only if someone else does “{1}”." xml:space="preserve"><value>{0} creó este registro y figura en “{1}” y en “{2}”: solo puede realizar “{2}” si otra persona realiza “{1}”.</value></data>
   <data name="{0} record(s) disposed." xml:space="preserve"><value>{0} registro(s) eliminado(s).</value></data>
@@ -4647,6 +4805,8 @@
   <data name="{0} supplier(s) overdue for review" xml:space="preserve"><value>{0} proveedor(es) con revisión vencida</value></data>
   <data name="{0} supplier(s) with an expired approval" xml:space="preserve"><value>{0} proveedor(es) con la aprobación vencida</value></data>
   <data name="{0} total" xml:space="preserve"><value>{0} en total</value></data>
+  <data name="{0} training requirement change(s) waiting for approval." xml:space="preserve"><value>{0} cambio(s) de requisitos de capacitación pendiente(s) de aprobación.</value></data>
+  <data name="{0} training(s) waiting for confirmation." xml:space="preserve"><value>{0} capacitación(es) pendiente(s) de confirmación.</value></data>
   <data name="{0} under re-review" xml:space="preserve"><value>{0} en revisión periódica</value></data>
   <data name="{0} waiting, {1} sent, {2} failed." xml:space="preserve"><value>{0} en espera, {1} enviados, {2} fallidos.</value></data>
   <data name="{0} — max 25 MB" xml:space="preserve"><value>{0} — máx. 25 MB</value></data>
@@ -4737,4 +4897,5 @@
   <data name="— Unexpected event or accident impacting quality" xml:space="preserve"><value>— Evento inesperado o accidente que afecta la calidad</value></data>
   <data name="— Unplanned event or &quot;close call&quot; that did not result in a Deviation but had the potential to impact quality" xml:space="preserve"><value>— Evento no planificado o «casi incidente» que no resultó en una desviación, pero pudo afectar la calidad</value></data>
   <data name="— Unplanned event that did not result in a Deviation but had the potential to impact quality" xml:space="preserve"><value>— Evento no planificado que no resultó en una desviación, pero pudo afectar la calidad</value></data>
+  <data name="—: not required for this role." xml:space="preserve"><value>—: no requerida para este rol.</value></data>
 </root>
