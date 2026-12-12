@@ -133,7 +133,7 @@ else
         <tbody>
         @foreach (var u in Model.People)
         {
-            <tr><td class="name">@TaskAssignmentService.DisplayName(u)<br /><span class="text-muted">@string.Join(", ", (Model.RolesOf.TryGetValue(u.Id, out var ur) ? ur : new()).OrderBy(x => x).Select(x => L.Role(x)))</span></td>
+            <tr><td class="name"><a asp-controller="TrainingRecords" asp-action="Index" asp-route-userId="@u.Id" title="@L["Training Record"]">@TaskAssignmentService.DisplayName(u)</a><br /><span class="text-muted">@string.Join(", ", (Model.RolesOf.TryGetValue(u.Id, out var ur) ? ur : new()).OrderBy(x => x).Select(x => L.Role(x)))</span></td>
                 @foreach (var d in Model.Documents)
                 {
                     var s = Model.States[(u.Id, d.Id)];

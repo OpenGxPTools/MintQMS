@@ -51,7 +51,8 @@
                         }
                     </ul>
                 }
-                <p class="small text-muted mb-1">@L["Every role can write a document as its author and complete its own trainings."]</p>
+                <p class="small text-muted mb-1">@L["Every role except the Administrator can write a document as its author, and everyone completes their own trainings."]</p>
+                <p class="small mb-1"><a asp-area="" asp-controller="TrainingRecords" asp-action="Mine" id="profileTrainingRecord"><i class="bi bi-person-lines-fill me-1"></i>@L["My training record"]</a></p>
                 <p class="small text-muted mb-0">@L["Roles decide what you can see and do in MintQMS. If a role is missing or wrong, ask your Administrator."]</p>
             </div>
         </div>

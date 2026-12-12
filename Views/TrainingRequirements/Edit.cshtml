@@ -32,7 +32,7 @@
 
 <p class="small text-muted" id="roleHelp">
     <i class="fas fa-info-circle me-1"></i>@L["Click ⓘ next to a role to see what that role does in MintQMS. Training needs depend on the person's work, in MintQMS and outside it."]
-    @L["Every role can write a document as its author and complete its own trainings."]
+    @L["Every role except the Administrator can write a document as its author, and everyone completes their own trainings."]
     @if (mayOpenRoles) { <a asp-controller="AppRoles" asp-action="Index" target="_blank">@L["All role descriptions"]</a> }
 </p>
 

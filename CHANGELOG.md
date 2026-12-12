@@ -1,5 +1,31 @@
 # Changelog
 
+## MintQMS 1.5.0 (2026-12-12)
+
+A training record per person: one printable, exportable training file for an inspector. No database change: the
+upgrade from 1.4.0 only needs the new program files (a backup first is still good practice).
+
+**Training record per person**
+
+- New page *Training → Training Records*: one person's whole training file, printable and exportable to Excel —
+  what their roles require now (the same status as the Training Matrix), every training they were in (one line per
+  attempt: failed attempts and cancelled places kept with the reason; acknowledgement, competency verification,
+  certificate and evidence), proposed trainings and retraining requests, and their role and account history.
+- Opened from the Training menu, a person's name in the Training Matrix, *Settings → Users*, and — for everyone's own
+  record — *My Training* and the Profile (**My training record**). Quality Managers, Authorised Persons, Trainers,
+  Regulatory Managers, Auditors and the Administrator (reading) open anyone's record, deactivated people included.
+- Made for long files: a summary at the top (documents required now and how many in each status, history lines,
+  proposals waiting); *Only show outstanding*; a search box and status filter on the history; proposals waiting for a
+  decision first, decided ones folded away; read and competency-verified dates in one column; a *Find a person* box
+  for long people lists. These change only the screen — print (landscape, every line, nothing cut off) and Excel
+  always hold everything. Checked with 150 required documents, 525 history lines and 250 people (page under 1 s).
+
+**Other**
+
+- The role texts said every role can write a document as its author; since 1.4.0 the Administrator cannot. Corrected
+  on the Roles page, the Profile and the training-requirements editor.
+- Tests: new `test_training_records.py`.
+
 ## MintQMS 1.4.0 (2026-12-06)
 
 Training requirements per document and role, proposed trainings, and a Training Matrix usable as audit evidence. The

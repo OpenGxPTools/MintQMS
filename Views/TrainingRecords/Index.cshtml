@@ -1,0 +1,304 @@
+@model OpenQMS.Controllers.TrainingRecordsController.RecordData?
+@using OpenQMS.Services
+@using OpenQMS.Services.Workflow
+@using OpenQMS.Models.Navigation
+@{
+    ViewData["Title"] = L["Training Record"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var people = ViewBag.People as List<AppUser>;           // null on "My training record"
+    var rolesOf = ViewBag.RolesOf as Dictionary<int, HashSet<string>> ?? new();
+    string D(DateTime? d) => d.HasValue ? d.Value.ToSite().ToString("dd MMM yyyy", DisplayDates.Culture) : "—";
+    string Css(MatrixCell c) => c switch
+    {
+        MatrixCell.Trained => "cell-ok",
+        MatrixCell.Overdue or MatrixCell.NotAssigned or MatrixCell.FullTrainingMissing => "cell-gap",
+        MatrixCell.InProgress or MatrixCell.WaitingForTrainer or MatrixCell.Proposed => "cell-open",
+        _ => ""
+    };
+}
+<style>
+    .record td, .record th { font-size: .85rem; vertical-align: top; }
+    .record td.cell-ok   { background-color: #d1e7dd !important; }
+    .record td.cell-gap  { background-color: #f8d7da !important; }
+    .record td.cell-open { background-color: #fff3cd !important; }
+    .record td.read-verified, .record td.date { white-space: nowrap; }
+    #recordSummary .cell-ok   { background-color: #d1e7dd; }
+    #recordSummary .cell-gap  { background-color: #f8d7da; }
+    #recordSummary .cell-open { background-color: #fff3cd; }
+    .record td.notes { min-width: 10rem; overflow-wrap: anywhere; }
+    @@media screen { .record tr.f-out { display: none; } }
+    @@media print {
+        @@page { size: A4 landscape; margin: 12mm; }
+        nav, footer, .no-print { display: none !important; }
+        .table-responsive { overflow: visible !important; }
+        .record td, .record th { font-size: .7rem; padding: .15rem .25rem; }
+        .record td.read-verified { white-space: normal; }
+        .record thead { display: table-header-group; }
+        .record tr { break-inside: avoid; }
+        .record td.cell-ok, .record td.cell-gap, .record td.cell-open, #recordSummary .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        h5 { break-after: avoid; }
+        table { break-inside: auto; }
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">@L["Training Record"]</h4>
+    @if (Model != null)
+    {
+        <div class="d-flex gap-2 no-print">
+            <a asp-action="Export" asp-route-id="@Model.Person.Id" class="btn btn-outline-success btn-sm" id="exportRecord"><i class="fas fa-file-excel me-1"></i>@L["Export to Excel"]</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>@L["Print / PDF"]</button>
+        </div>
+    }
+</div>
+
+@if (people != null)
+{
+    <form method="get" class="row g-2 align-items-end mb-3 no-print" id="personPicker">
+        <div class="col-md-3">
+            <label class="form-label small" for="personSearch">@L["Find a person"]</label>
+            <input type="search" id="personSearch" class="form-control form-control-sm" autocomplete="off" placeholder="@L["Name, e-mail or role"]" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label small" for="userId">@L["Person"] <span class="text-muted" id="personCount"></span></label>
+            <select name="userId" id="userId" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">@L["-- Select a person --"]</option>
+                @foreach (var u in people)
+                {
+                    var active = TaskAssignmentService.IsActive(u);
+                    var r = rolesOf.TryGetValue(u.Id, out var rs) && rs.Count > 0 ? string.Join(", ", rs.OrderBy(x => x).Select(x => L.Role(x))) : L["no role"].Value;
+                    <option value="@u.Id" selected="@(ViewBag.UserId is int sel && sel == u.Id)">@TaskAssignmentService.DisplayName(u) — @u.Email — @r@(active ? "" : " — " + L["Deactivated"].Value)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary btn-sm">@L["Show"]</button></div>
+    </form>
+}
+
+@if (Model == null)
+{
+    <p class="text-muted" id="recordEmpty">@L["Choose a person to see their training record: what their roles require now, every training they were in, proposed trainings and retraining, and their role history. Print it or export it to Excel for an audit."]</p>
+}
+else
+{
+    var p = Model.Person;
+    <div class="card mb-3" id="recordHeader">
+        <div class="card-body py-2">
+            <div class="fw-semibold fs-5">@TaskAssignmentService.DisplayName(p)</div>
+            <div class="small">@p.Email ·
+                @if (Model.Active) { <span class="badge bg-success">@L["Active"]</span> } else { <span class="badge bg-secondary">@L["Deactivated"]</span> }
+            </div>
+            <div class="small" id="recordRoles"><strong>@L["Roles"]:</strong> @(Model.Roles.Count == 0 ? L["no role"].Value : string.Join(", ", Model.Roles.Select(r => L.Role(r))))</div>
+            <div class="small text-muted" id="recordGenerated">@L["Generated {0} by {1}, from the live data.", (string)ViewBag.Generated, (string)ViewBag.GeneratedBy]</div>
+        </div>
+    </div>
+
+    var counts = OpenQMS.Controllers.TrainingRecordsController.CurrentCounts(Model).ToList();
+    var openProposals = Model.Proposals.Count(x => x.Status == TrainingProposalStatus.Proposed);
+    var decidedProposals = Model.Proposals.Count - openProposals;
+    <div class="card mb-3" id="recordSummary">
+        <div class="card-body py-2 small">
+            <div id="summaryCurrent"><strong>@L["Required now: {0} documents", Model.Current.Count]</strong>
+                @foreach (var x in counts)
+                {
+                    <span class="badge border text-dark ms-1 @Css(x.Cell)" data-cell="@x.Cell" data-count="@x.Count">@L.Enum(x.Cell) @x.Count</span>
+                }
+            </div>
+            <div id="summaryHistory">@L["Training history: {0} lines", Model.History.Count]</div>
+            <div id="summaryProposals">@L["Proposed trainings waiting for a decision: {0}", openProposals]</div>
+            <div class="text-muted no-print">@L["Filters change only the screen: Print and Excel always include every line."]</div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">@L["1. Required now"]</h5>
+    <p class="small text-muted">@L["The documents in force whose training requirements include one of this person's roles, with the same status as the Training Matrix."]</p>
+    @if (Model.Current.Count == 0)
+    {
+        <p class="text-muted" id="currentEmpty">@L["No document requires training for this person's roles."]</p>
+    }
+    else
+    {
+        <div class="form-check mb-1 no-print">
+            <input type="checkbox" class="form-check-input" id="onlyOutstanding" />
+            <label class="form-check-label small" for="onlyOutstanding">@L["Only show outstanding"]</label>
+        </div>
+        <div class="table-responsive"><table class="table table-sm table-bordered record" id="currentTable">
+            <thead class="table-light"><tr><th>@L["Document"]</th><th>@L["Title"]</th><th>@L["Required training"]</th><th>@L["Status"]</th><th>@L["Training ID"]</th><th>@L["Due Date"]</th><th>@L["Completed On"]</th></tr></thead>
+            <tbody>
+            @foreach (var c in Model.Current)
+            {
+                <tr data-outstanding="@(OpenQMS.Controllers.TrainingRecordsController.Outstanding(c.State.Cell) ? "1" : "0")">
+                    <td class="text-nowrap"><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@c.Document.Id">@c.Document.DocumentId</a> v@(c.Document.Version.ToString("0.00"))</td>
+                    <td>@c.Document.Title</td>
+                    <td>@(c.State.Needed == null ? L["Not required"].Value : L.Enum(c.State.Needed))</td>
+                    <td class="@Css(c.State.Cell)" data-cell="@c.State.Cell">@L.Enum(c.State.Cell)</td>
+                    <td class="text-nowrap">@if (c.State.TrainingId is int tid) { <a asp-controller="Trainings" asp-action="Details" asp-route-id="@tid">@(c.TrainingNo ?? "—")</a> } else { <text>—</text> }</td>
+                    <td class="date">@(c.State.DueDate?.ToString("dd MMM yyyy", DisplayDates.Culture) ?? "—")</td>
+                    <td class="date">@D(c.State.CompletedOn)</td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
+    <h5 class="mt-4">@L["2. Training history"]</h5>
+    <p class="small text-muted">@L["Every training this person was in, newest first. Each attempt has its own line: failed attempts and cancelled places are kept, with the reason."]</p>
+    @if (Model.History.Count == 0)
+    {
+        <p class="text-muted" id="historyEmpty">@L["No training yet."]</p>
+    }
+    else
+    {
+        <div class="row g-2 align-items-end mb-1 no-print" id="historyFilters">
+            <div class="col-md-4"><input type="search" id="historySearch" class="form-control form-control-sm" autocomplete="off" placeholder="@L["Search training, document or notes"]" aria-label="@L["Search training, document or notes"]" /></div>
+            <div class="col-md-3">
+                <select id="historyStatus" class="form-select form-select-sm" aria-label="@L["Status"]">
+                    <option value="">@L["All statuses"]</option>
+                    @foreach (var st in Model.History.Select(h => h.Row.Status).Distinct().OrderBy(x => x))
+                    {
+                        <option value="@st">@L.Enum(st)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5 small text-muted" id="historyShown" data-template="@L["Showing {0} of {1} lines"]"></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm table-bordered record" id="historyTable">
+            <thead class="table-light"><tr>
+                <th>@L["Training ID"]</th><th>@L["Document"]</th><th>@L["Type"]</th><th>@L["Through role"]</th><th>@L["Status"]</th>
+                <th>@L["Due Date"]</th><th>@L["Read / competency verified"]</th><th>@L["Notes"]</th><th>@L["Certificate"]</th><th>@L["Evidence files"]</th>
+            </tr></thead>
+            <tbody>
+            @foreach (var h in Model.History)
+            {
+                var st = h.Row.Status;
+                var rowCss = st == UserTrainingStatus.Completed ? "cell-ok" : st == UserTrainingStatus.Failed ? "cell-gap" : st == UserTrainingStatus.Cancelled ? "" : "cell-open";
+                var search = $"{h.Training.TrainingId} {h.Training.Name} {h.Document?.DocumentId} {h.Document?.Title} {h.CancelNote ?? h.Row.CompetencyNotes} {h.Row.CompetencyVerifiedBy}";
+                <tr data-row="@h.Row.Id" data-status="@st" data-search="@search.ToLowerInvariant()">
+                    <td class="text-nowrap"><a asp-controller="Trainings" asp-action="Details" asp-route-id="@h.Training.Id">@h.Training.TrainingId</a><br /><span class="small text-muted">@h.Training.Name</span></td>
+                    <td class="text-nowrap">@if (h.Document != null) { <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@h.Document.Id">@h.Document.DocumentId</a> } else { <text>—</text> } v@(h.Training.SourceDocumentVersion?.ToString("0.00") ?? h.Document?.Version.ToString("0.00") ?? "—")</td>
+                    <td>@L.Enum(h.Training.TrainingType)</td>
+                    <td>@(h.Row.AssignedViaRole == null ? L["Named"].Value : L.Role(h.Row.AssignedViaRole))</td>
+                    <td class="@rowCss">@L.Enum(st)</td>
+                    <td class="date">@(h.Training.DueDate?.ToString("dd MMM yyyy", DisplayDates.Culture) ?? "—")</td>
+                    <td class="read-verified">
+                        @if (h.Row.ReadAcknowledgedOn == null && h.Row.CompetencyVerifiedOn == null) { <text>—</text> }
+                        @if (h.Row.ReadAcknowledgedOn != null) { <div>@L["Read {0}", D(h.Row.ReadAcknowledgedOn)]</div> }
+                        @if (h.Row.CompetencyVerifiedOn != null) { <div>@L["Verified {0} by {1}", D(h.Row.CompetencyVerifiedOn), string.IsNullOrWhiteSpace(h.Row.CompetencyVerifiedBy) ? "—" : h.Row.CompetencyVerifiedBy]</div> }
+                    </td>
+                    <td class="small notes">@(string.IsNullOrWhiteSpace(h.CancelNote ?? h.Row.CompetencyNotes) ? "—" : (h.CancelNote ?? h.Row.CompetencyNotes))</td>
+                    <td class="small">
+                        @if (h.Certificate == null) { <text>—</text> }
+                        else
+                        {
+                            @D(h.Certificate.CreatedOn)<br /><span class="text-muted">SHA-256 @h.Certificate.Sha256.Substring(0, 16)…</span>
+                            @if (Model.Own) { <br /><a class="no-print" asp-controller="Trainings" asp-action="ExportTrainingCertificate" asp-route-id="@h.Training.Id">@L["My Certificate"]</a> }
+                        }
+                    </td>
+                    <td>@h.Evidence</td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
+    <h5 class="mt-4">@L["3. Proposed trainings and retraining"]</h5>
+    @if (Model.Proposals.Count == 0)
+    {
+        <p class="text-muted" id="proposalsEmpty">@L["No proposed training or retraining."]</p>
+    }
+    else
+    {
+        @if (decidedProposals > 0)
+        {
+            <div class="form-check mb-1 no-print">
+                <input type="checkbox" class="form-check-input" id="showDecided" checked="@(openProposals == 0)" />
+                <label class="form-check-label small" for="showDecided">@L["Show decided proposals ({0})", decidedProposals]</label>
+            </div>
+        }
+        <div class="table-responsive"><table class="table table-sm table-bordered record" id="proposalsTable">
+            <thead class="table-light"><tr><th>@L["Proposed on"]</th><th>@L["Document"]</th><th>@L["Reason"]</th><th>@L["Type"]</th><th>@L["Status"]</th><th>@L["Decided by"]</th><th>@L["Decided on"]</th><th>@L["Notes"]</th></tr></thead>
+            <tbody>
+            @foreach (var pr in Model.Proposals)
+            {
+                <tr data-decided="@(pr.Status == TrainingProposalStatus.Proposed ? "0" : "1")" class="@(pr.Status != TrainingProposalStatus.Proposed && openProposals > 0 ? "f-out" : "")">
+                    <td class="date">@D(pr.CreatedOn)</td>
+                    <td class="text-nowrap">@(pr.Document?.DocumentId ?? "—") v@(pr.Document?.Version.ToString("0.00") ?? "—")</td>
+                    <td>@L.Enum(pr.Reason)</td>
+                    <td>@L.Enum(pr.TrainingType)</td>
+                    <td>@L.Enum(pr.Status)</td>
+                    <td>@(pr.DecidedBy == null ? "—" : TaskAssignmentService.DisplayName(pr.DecidedBy))</td>
+                    <td class="date">@D(pr.DecidedOn)</td>
+                    <td class="small notes">@(string.IsNullOrWhiteSpace(pr.DecisionNote ?? pr.Note) ? "—" : (pr.DecisionNote ?? pr.Note))</td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+    }
+
+    <h5 class="mt-4">@L["4. Roles and account"]</h5>
+    @if (Model.Account.Count == 0)
+    {
+        <p class="text-muted" id="accountEmpty">@L["No recorded changes."]</p>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table table-sm table-bordered record" id="accountTable">
+            <thead class="table-light"><tr><th>@L["Date"]</th><th>@L["Change"]</th><th>@L["Detail"]</th><th>@L["By"]</th></tr></thead>
+            <tbody>
+            @foreach (var a in Model.Account)
+            {
+                <tr>
+                    <td class="date">@D(a.PerformedOn)</td>
+                    <td>@L[a.Action]</td>
+                    <td>@(a.Action.StartsWith("Role") && a.Detail != null ? L.Role(a.Detail) : (string.IsNullOrWhiteSpace(a.Detail) ? "—" : a.Detail))</td>
+                    <td>@(string.IsNullOrWhiteSpace(a.PerformedBy) ? "—" : a.PerformedBy)</td>
+                </tr>
+            }
+            </tbody>
+        </table></div>
+    }
+}
+
+<script>
+(function () {
+    // person picker: type to narrow the list (works in every browser: options are rebuilt, not hidden)
+    var search = document.getElementById("personSearch"), sel = document.getElementById("userId");
+    if (search && sel) {
+        var all = Array.prototype.slice.call(sel.options).map(function (o) { return { v: o.value, t: o.text, s: o.selected }; });
+        var count = document.getElementById("personCount");
+        search.addEventListener("input", function () {
+            var q = search.value.trim().toLowerCase(), cur = sel.value, n = 0;
+            sel.innerHTML = "";
+            all.forEach(function (o) {
+                if (o.v && q && o.t.toLowerCase().indexOf(q) < 0 && o.v !== cur) return;
+                var opt = new Option(o.t, o.v, false, o.v === cur);
+                sel.add(opt);
+                if (o.v) n++;
+            });
+            count.textContent = q ? "(" + n + ")" : "";
+        });
+    }
+    function rows(id) { var t = document.getElementById(id); return t ? Array.prototype.slice.call(t.tBodies[0].rows) : []; }
+    // 1. only outstanding
+    var only = document.getElementById("onlyOutstanding");
+    if (only) only.addEventListener("change", function () {
+        rows("currentTable").forEach(function (r) { r.classList.toggle("f-out", only.checked && r.dataset.outstanding !== "1"); });
+    });
+    // 2. history search and status
+    var hs = document.getElementById("historySearch"), hst = document.getElementById("historyStatus"), shown = document.getElementById("historyShown");
+    function filterHistory() {
+        var q = hs.value.trim().toLowerCase(), st = hst.value, list = rows("historyTable"), n = 0;
+        list.forEach(function (r) {
+            var out = (q && r.dataset.search.indexOf(q) < 0) || (st && r.dataset.status !== st);
+            r.classList.toggle("f-out", !!out); if (!out) n++;
+        });
+        shown.textContent = (q || st) ? shown.dataset.template.replace("{0}", n).replace("{1}", list.length) : "";
+    }
+    if (hs && hst) { hs.addEventListener("input", filterHistory); hst.addEventListener("change", filterHistory); }
+    // 3. decided proposals
+    var dec = document.getElementById("showDecided");
+    if (dec) dec.addEventListener("change", function () {
+        rows("proposalsTable").forEach(function (r) { if (r.dataset.decided === "1") r.classList.toggle("f-out", !dec.checked); });
+    });
+})();
+</script>

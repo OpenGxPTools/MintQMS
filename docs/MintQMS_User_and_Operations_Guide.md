@@ -1730,6 +1730,7 @@ names.
 | See *Trainings to confirm*; prepare a proposal; ask for a **retraining** | Trainer, Quality Manager, Authorised Person |
 | **Confirm or decline** a proposed training (signed) | **Quality Manager, Authorised Person** — never their own training |
 | See the **Training Matrix** | Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person, Auditor |
+| See anyone's **Training Record** (print, Excel) | Admin, Quality Manager, Regulatory Manager, Trainer, Authorised Person, Auditor — and everyone their own |
 | Delete | **Administrator**, at the Quality Manager's written request |
 | Administratively re-open | **Administrator**, at the Quality Manager's written request |
 
@@ -1826,6 +1827,31 @@ Effective); if the account is reactivated, MintQMS proposes the role-based train
   **Print / PDF** from the browser, or
   **Export to Excel** (role × document, person × document, a detail list, and an export-info sheet with who
   exported it and when, in the site time zone).
+
+**Training record per person (Training → Training Records).** One page with everything about one person's training —
+the "training file" an inspector asks for. Choose the person (deactivated people are listed too, marked; type part of a name, e-mail or role in
+*Find a person* to narrow the list); the page shows, with the date, time zone and who generated it, a **summary**
+(how many documents are required now and how many are in each status, how many history lines, how many proposals
+wait for a decision), then:
+1. **Required now** — each document in force whose requirements include one of the person's roles, with the same
+   status as the Training Matrix (Trained, In progress, Overdue, Competency assessment needed…). *Only show
+   outstanding* hides the trained lines.
+2. **Training history** — every training the person was in, newest first, one line per attempt: type, the role it
+   came through (or *Named*), status, due date, when it was read and when and by whom competency was verified (one
+   column), notes (a failed attempt's notes, or why a place was cancelled), the training certificate (date and
+   SHA-256) and the number of evidence files. Failed attempts and cancelled places are kept. A search box (training,
+   document or notes) and a status filter narrow a long history.
+3. **Proposed trainings and retraining** — each proposal with its reason, status, who decided and when, and the note.
+   Proposals still waiting for a decision come first; decided ones are folded away (*Show decided proposals*) while
+   any wait.
+4. **Roles and account** — when the account was created, each role added or removed and by whom, activations.
+
+The search, filters and folding change only the screen: **Print / PDF** (landscape, headings repeated on every page)
+and **Export to Excel** (four sheets — the first with the summary — and the export information) always include
+every line. Open it from *Training → Training
+Records*, from a person's name in the Training Matrix (*By person*), or from *Settings → Users* (*Training record*).
+Quality Managers, Authorised Persons, Trainers, Regulatory Managers, Auditors and the Administrator (reading only)
+open anyone's record; everyone opens **their own** with **My training record** in *My Training* or the Profile.
 
 **Notes.** A trainee can only act on **their own** assignment — no one can acknowledge training on someone else's
 behalf. Trainers and Quality Managers confirm competency (never their own); a training completes by itself when its

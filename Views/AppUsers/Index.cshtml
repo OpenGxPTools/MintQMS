@@ -92,6 +92,7 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
                             <a asp-action="ManageRoles" asp-route-userId="@item.UserId" class="btn btn-sm btn-outline-secondary">@L["Manage Roles"]</a>
                         }
                         <a asp-action="History" asp-route-userId="@item.UserId" class="btn btn-sm btn-outline-info ms-1">@L["History"]</a>
+                        <a asp-controller="TrainingRecords" asp-action="Index" asp-route-userId="@item.UserId" class="btn btn-sm btn-outline-secondary ms-1">@L["Training record"]</a>
                     </td>
                 }
             </tr>

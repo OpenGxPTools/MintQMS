@@ -14,6 +14,7 @@
 
 <div class="d-flex align-items-center justify-content-between mb-2">
     <h4 class="mb-0">@L["My Training"]</h4>
+    <a asp-controller="TrainingRecords" asp-action="Mine" class="btn btn-outline-secondary btn-sm" id="myTrainingRecord"><i class="bi bi-person-lines-fill me-1"></i>@L["My training record"]</a>
     @if (outstanding.Any(r => r.Training?.DueDate.HasValue == true && r.Training.DueDate!.Value.Date < SiteTime.Today))
     {
         <span class="badge bg-danger fs-6"><i class="bi bi-exclamation-circle me-1"></i>@L["Overdue items"]</span>
