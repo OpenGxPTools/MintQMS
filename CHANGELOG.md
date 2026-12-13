@@ -1,5 +1,18 @@
 # Changelog
 
+## MintQMS 1.6.1 (2026-12-13)
+
+A security update of the Microsoft libraries MintQMS is built on. No database change and no change to the screens.
+
+**Security update**
+
+- Microsoft ASP.NET Core and Entity Framework Core libraries updated from 10.0.13 to 10.0.16. This fixes a published
+  weakness (CVE-2026-136581, moderate) that could let someone slow down or stop the application with crafted
+  requests. The matching SQLite (2.1.14) and SQL Server (6.1.8) database drivers were updated with them.
+- Also update the server's .NET 10 runtime to 10.0.16 or later (on Ubuntu/Debian: `sudo apt update && sudo apt
+  install --only-upgrade aspnetcore-runtime-10.0`), so the parts of ASP.NET Core that come with the runtime are
+  fixed too.
+
 ## MintQMS 1.6.0 (2026-12-13)
 
 Withdrawn documents can be reinstated, documents linked from master data keep their approved version with a clear
