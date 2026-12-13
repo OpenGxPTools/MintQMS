@@ -1,0 +1,31 @@
+@model (int DocumentId, string Mode)
+@inject OpenQMS.Services.DocumentLinkService Links
+@inject OpenQMS.Data.ApplicationDbContext Db
+@*
+    Information only (nothing to confirm): the master-data records that link to this document. They keep their link —
+    each is reviewed and, where needed, revised by its owner (Reports → Document Links Review).
+    Mode "approve": records linking an older version, which this version will replace.
+    Mode "obsolete": records linking any version of this document number.
+*@
+@{
+    var doc = await Db.AppDocument.FindAsync(Model.DocumentId);
+    var links = doc == null ? new List<OpenQMS.Services.MasterDataLink>()
+        : (await Links.LinksAsync(doc.DocumentId))
+            .Where(l => l.RecordStatus.ToString() != "Obsolete" && (Model.Mode != "approve" || l.Document.Id != doc.Id))
+            .OrderBy(l => l.Module).ThenBy(l => l.RecordNumber).ToList();
+}
+@if (links.Count > 0)
+{
+    <div class="alert alert-info small py-2 doc-link-note" id="docLinkNote-@Model.Mode">
+        <div class="fw-semibold mb-1"><i class="bi bi-link-45deg me-1"></i>@(Model.Mode == "approve"
+            ? L["When this version takes over, these records will still link an older version:"]
+            : L["These records link to this document:"])</div>
+        <ul class="mb-1">
+            @foreach (var l in links)
+            {
+                <li data-module="@l.Module" data-record="@l.RecordId">@L[l.Module]: <a asp-controller="@l.Controller" asp-action="Details" asp-route-id="@l.RecordId" target="_blank">@l.RecordNumber</a> — @(string.IsNullOrWhiteSpace(l.RecordName) ? "—" : l.RecordName) (@L["links v{0}", l.Document.Version.ToString("0.00")])</li>
+            }
+        </ul>
+        <div>@L["They keep their link; review them afterwards in Reports → Document Links Review, and revise the records that need the new link."]</div>
+    </div>
+}

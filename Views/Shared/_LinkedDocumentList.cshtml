@@ -1,0 +1,37 @@
+@model IEnumerable<AppDocument>
+@inject OpenQMS.Services.DocumentLinkService Links
+@*
+    Documents linked from a master-data record: each stays on the version the record was approved with; this shows
+    where that version stands now (in force, superseded by which version, withdrawn). Updating a link is a revision
+    of the record (Edit), never automatic.
+*@
+@{
+    var docs = Model.Where(d => d != null).ToList();
+    var states = await Links.StatesAsync(docs);
+    Func<string, object[], string> t = (k, a) => L[k, a].Value;
+}
+<ul class="list-unstyled mb-0 linked-docs">
+    @foreach (var d in docs.OrderBy(d => d.DocumentId))
+    {
+        var i = states[d.Id];
+        var css = i.State switch
+        {
+            OpenQMS.Services.LinkState.Current => "bg-success",
+            OpenQMS.Services.LinkState.Superseded => "bg-warning text-dark",
+            OpenQMS.Services.LinkState.Pending => "bg-info text-dark",
+            _ => "bg-danger"
+        };
+        <li data-doc="@d.Id" data-state="@i.State">
+            <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@d.Id" class="fw-semibold">@d.DocumentId</a> v@(d.Version.ToString("0.00")) — @d.Title
+            <span class="badge @css ms-1">@OpenQMS.Services.DocumentLinkService.StateText(i, t)</span>
+            @if (i.State == OpenQMS.Services.LinkState.Superseded && i.InForce != null)
+            {
+                <span class="small text-muted ms-1">@L["Version in force:"] <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@i.InForce.Id">v@(i.InForce.Version.ToString("0.00"))</a></span>
+            }
+        </li>
+    }
+</ul>
+@if (states.Values.Any(i => i.State is OpenQMS.Services.LinkState.Superseded or OpenQMS.Services.LinkState.Withdrawn or OpenQMS.Services.LinkState.Retired))
+{
+    <div class="small text-muted mt-1 linked-docs-note">@L["A link stays on the version this record was approved with. To link the version in force, revise this record (Edit): the change is reviewed and approved like any other."]</div>
+}

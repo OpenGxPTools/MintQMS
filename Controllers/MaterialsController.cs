@@ -68,29 +68,26 @@ namespace OpenQMS.Controllers
                 _context.MaterialProcess.Add(new MaterialProcess { MaterialId = materialId, ProcessId = id });
         }
 
-        private async Task SyncMaterialRelatedDocs(int materialId, int[] docIds)
+        private async Task<string?> SyncMaterialRelatedDocs(int materialId, int[] docIds)
         {
-            _context.MaterialLinkedDocument.RemoveRange(
-                await _context.MaterialLinkedDocument.Where(x => x.MaterialId == materialId).ToListAsync());
+            var existingLinks = await _context.MaterialLinkedDocument.Where(x => x.MaterialId == materialId).ToListAsync();
+            var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            _context.MaterialLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
                 var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == docId);
-                if (doc != null)
+                // newly linked: Effective only; a version already linked is kept whatever its state now
+                if (doc != null && OpenQMS.Services.DocumentLinkService.MayLink(doc, alreadyLinked))
                     _context.MaterialLinkedDocument.Add(new MaterialLinkedDocument
                         { MaterialId = materialId, AppDocumentId = docId, LinkedVersion = doc.Version });
             }
+            return await OpenQMS.Services.DocumentLinkService.ChangeNoteAsync(_context, alreadyLinked, docIds);
         }
 
         private void PopulateMaterialRelatedDocsViewData(int[]? selectedIds = null)
         {
-            ViewData["EffectiveDocs"] = _context.AppDocument
-                .Where(d => !d.IsDeleted && d.Status == AppDocument.DocumentStatus.Effective)
-                .OrderBy(d => d.DocumentId)
-                .Select(d => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
-                {
-                    Value = d.Id.ToString(),
-                    Text  = $"{d.DocumentId} v{d.Version.ToString("0.00")} — {d.Title}"
-                }).ToList();
+            ViewData["EffectiveDocs"] = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>()
+                .PickerItems(selectedIds, (k, a) => this.T(k, a));
             ViewBag.SelectedRelatedDocIds = selectedIds?.ToList() ?? new System.Collections.Generic.List<int>();
         }
 
@@ -324,7 +321,9 @@ namespace OpenQMS.Controllers
                     await _context.SaveChangesAsync();
 
                     await SyncMaterialJunctions(material.Id, selectedProducts ?? Array.Empty<int>(), selectedProcesses ?? Array.Empty<int>());
-                    await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    var linkNote = await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    if (linkNote != null) AddAuditLog(material.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                    await _context.SaveChangesAsync();
                     AddAuditLog(material.Id, "Created", null, "Draft",
                         $"ID: {material.MaterialId}; Name: {material.Name}");
                     await _context.SaveChangesAsync();
@@ -471,7 +470,9 @@ namespace OpenQMS.Controllers
                         _context.Update(material1);
                         await _context.SaveChangesAsync();
                         await SyncMaterialJunctions(material.Id, selectedProducts ?? Array.Empty<int>(), selectedProcesses ?? Array.Empty<int>());
-                        await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(material.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         AddAuditLog(material.Id, "Edited (new revision)", "Approved", "Draft", editNotes);
                         await _context.SaveChangesAsync();
                     }
@@ -480,7 +481,9 @@ namespace OpenQMS.Controllers
                         material.Status = MaterialStatus.Draft;
                         _context.Update(material);
                         await SyncMaterialJunctions(material.Id, selectedProducts ?? Array.Empty<int>(), selectedProcesses ?? Array.Empty<int>());
-                        await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(material.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         if (diff.Count > 0) AddAuditLog(material.Id, "Edited", "Draft", "Draft", editNotes);
                         await _context.SaveChangesAsync();
                     }

@@ -73,6 +73,9 @@ namespace OpenQMS.Controllers
             return true;
         }
 
+        private OpenQMS.Services.DocumentLinkService Links =>
+            HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>();
+
         private OpenQMS.Services.Trainings.TrainingRequirementService Requirements =>
             HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.Trainings.TrainingRequirementService>();
 
@@ -113,31 +116,13 @@ namespace OpenQMS.Controllers
         // GET: Documents
         public async Task<IActionResult> Index()
         {
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole)
-                            || User.IsInRole(Constants.AdministratorsRole)
-                            || User.IsInRole(Constants.AuthorisedPersonRole);
-
-            IQueryable<AppDocument> documents;
-
-            if (isAuthorized)
-            {
-                // Managers/Admins: current working set (unlocked) plus Obsolete for the full register.
-                // Locked-Approved docs (with a draft in progress) are hidden — the draft shows instead.
-                documents = _context.AppDocument.Where(d => !d.IsDeleted
-                    && (!d.IsLocked || d.Status == AppDocument.DocumentStatus.Obsolete));
-            }
-            else
-            {
-                // Other users: show Effective and Approved documents, plus their own drafts
-                var currentUserName = _userManager.GetUserName(User);
-                documents = _context.AppDocument
-                    .Where(d => !d.IsDeleted && d.Status != AppDocument.DocumentStatus.Obsolete)
-                    .Where(d => d.Status == AppDocument.DocumentStatus.Approved
-                             || d.Status == AppDocument.DocumentStatus.Effective
-                             || d.AuthoredBy == currentUserName);
-            }
-
-            return View(await documents.ToListAsync());
+            // One register for everyone (1.6.0): every approved version — in force, superseded or withdrawn — and the
+            // version in force while a new one is being written; unapproved versions only for their author and for
+            // Quality Managers, Authorised Persons and the Administrator. Seeing a version never allows acting on it.
+            var list = await DocumentWorkflowService.Visible(_context.AppDocument.Where(d => !d.IsDeleted),
+                DocumentWorkflowService.SeesAllVersions(User), _userManager.GetUserName(User)).ToListAsync();
+            ViewBag.ObsoleteKinds = await Links.KindsAsync(list);
+            return View(list);
         }
 
         // GET: Documents/Details/5
@@ -156,14 +141,9 @@ namespace OpenQMS.Controllers
                 return NotFound();
             }
 
-            var isAuthorized = User.IsInRole(Constants.QualityManagerRole)
-                            || User.IsInRole(Constants.AdministratorsRole)
-                            || User.IsInRole(Constants.AuthorisedPersonRole);
+            var isAuthorized = DocumentWorkflowService.SeesAllVersions(User);
             var currentUserName = _userManager.GetUserName(User);
-            if (!isAuthorized
-                && currentUserName != document.AuthoredBy
-                && document.Status != AppDocument.DocumentStatus.Approved
-                && document.Status != AppDocument.DocumentStatus.Effective)
+            if (!DocumentWorkflowService.MayView(document, isAuthorized, currentUserName))
             {
                 return Forbid();
             }
@@ -173,7 +153,11 @@ namespace OpenQMS.Controllers
             var versionHistory = await _context.AppDocument
                 .Where(d => d.DocumentId == document.DocumentId)
                 .ToListAsync();
-            ViewBag.VersionHistory = versionHistory.OrderByDescending(d => d.Version).ToList();
+            // the history lists only the versions this person may open (same rule as the register)
+            ViewBag.VersionHistory = versionHistory.Where(d => DocumentWorkflowService.MayView(d, isAuthorized, currentUserName))
+                .OrderByDescending(d => d.Version).ToList();
+            ViewBag.CanReinstate = DocumentWorkflowService.IsWithdrawnLatest(document, versionHistory);
+            ViewBag.ObsoleteKinds = await Links.KindsAsync(versionHistory);
 
             // Trainings auto-generated from this specific document version
             var linkedTrainings = await _context.DocumentTrainingRequirement
@@ -223,14 +207,8 @@ namespace OpenQMS.Controllers
             }
 
             // Critical #2: enforce same access control as Details GET
-            var dlAuthorized = User.IsInRole(Constants.QualityManagerRole)
-                            || User.IsInRole(Constants.AdministratorsRole)
-                            || User.IsInRole(Constants.AuthorisedPersonRole);
             var dlUser = _userManager.GetUserName(User);
-            if (!dlAuthorized
-                && dlUser != document.AuthoredBy
-                && document.Status != AppDocument.DocumentStatus.Approved
-                && document.Status != AppDocument.DocumentStatus.Effective)
+            if (!DocumentWorkflowService.MayView(document, DocumentWorkflowService.SeesAllVersions(User), dlUser))
             {
                 return Forbid();
             }
@@ -325,14 +303,8 @@ namespace OpenQMS.Controllers
             }
 
             // Same access control as DownloadFile.
-            var dlAuthorized = User.IsInRole(Constants.QualityManagerRole)
-                            || User.IsInRole(Constants.AdministratorsRole)
-                            || User.IsInRole(Constants.AuthorisedPersonRole);
             var dlUser = _userManager.GetUserName(User);
-            if (!dlAuthorized
-                && dlUser != document.AuthoredBy
-                && document.Status != AppDocument.DocumentStatus.Approved
-                && document.Status != AppDocument.DocumentStatus.Effective)
+            if (!DocumentWorkflowService.MayView(document, DocumentWorkflowService.SeesAllVersions(User), dlUser))
             {
                 return Forbid();
             }
@@ -365,14 +337,8 @@ namespace OpenQMS.Controllers
             var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
             if (document == null) return NotFound();
 
-            var authorized = User.IsInRole(Constants.QualityManagerRole)
-                          || User.IsInRole(Constants.AdministratorsRole)
-                          || User.IsInRole(Constants.AuthorisedPersonRole);
             var userName = _userManager.GetUserName(User);
-            if (!authorized
-                && userName != document.AuthoredBy
-                && document.Status != AppDocument.DocumentStatus.Approved
-                && document.Status != AppDocument.DocumentStatus.Effective)
+            if (!DocumentWorkflowService.MayView(document, DocumentWorkflowService.SeesAllVersions(User), userName))
             {
                 return Forbid();
             }
@@ -647,6 +613,7 @@ namespace OpenQMS.Controllers
 
             await _docWorkflow.EndOpenTrainingOnAsync(document, _userManager.GetUserName(User),
                 $"Document {document.DocumentId} v{document.Version:0.00} made obsolete.");
+            await _docWorkflow.RetireRejectedRevisionsAsync(document, _userManager.GetUserName(User));
 
             // An Approved revision withdrawn before it took over: the Effective version it would have replaced
             // can be revised again.
@@ -673,6 +640,97 @@ namespace OpenQMS.Controllers
 
             TempData["Success"] = this.T("Document has been marked as Obsolete.");
             return RedirectToAction(nameof(Details), new { id });
+        }
+
+        // POST: Documents/ReinstateDocument/5 — a withdrawn document (made obsolete, not replaced by a newer version) is
+        // brought back as a NEW draft version under the same number, from its latest version: reason + electronic
+        // signature, then the normal review, approval and training. The obsolete version stays obsolete.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "QualityManager,AuthorisedPerson")]
+        public async Task<IActionResult> ReinstateDocument(int id, string InputEmail, string InputPassword, string? ReinstateReason = null)
+        {
+            var document = await _context.AppDocument.FirstOrDefaultAsync(m => m.Id == id);
+            if (document == null) return NotFound();
+
+            var isAuthorized = await _authorizationService.AuthorizeAsync(User, document, DocumentOperations.Approve);
+            if (!isAuthorized.Succeeded) return Forbid();
+
+            var versions = await _context.AppDocument.Where(d => d.DocumentId == document.DocumentId).ToListAsync();
+            if (!DocumentWorkflowService.IsWithdrawnLatest(document, versions))
+            {
+                TempData["WorkflowError"] = this.T("Only the latest version of a withdrawn document can be reinstated, and only while no other version of it is in progress or in force.");
+                return RedirectToAction(nameof(Details), new { id });
+            }
+            if (string.IsNullOrWhiteSpace(ReinstateReason))
+            {
+                TempData["WorkflowError"] = this.T("A reason for reinstatement is required.");
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            var userSigning = await _userManager.FindByEmailAsync(InputEmail);
+            var loggedUser = _userManager.GetUserName(User);
+            if (userSigning == null || userSigning.UserName != loggedUser
+                || _passwordHasher.VerifyHashedPassword(userSigning, userSigning.PasswordHash ?? string.Empty, InputPassword) != PasswordVerificationResult.Success)
+            {
+                TempData["WorkflowError"] = this.T("Invalid email or password.");
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            var reason = ReinstateReason.Trim();
+            // The next number after every version this document number ever had (deleted drafts included), so no two
+            // versions share a number; approval rounds it up to the next whole version as for any revision.
+            var newVersion = versions.Max(v => v.Version) + 0.01m;
+            var now = DateTime.UtcNow;
+            var newDoc = new AppDocument
+            {
+                DocumentId           = document.DocumentId,
+                Title                = document.Title,
+                Description          = document.Description,
+                Version              = newVersion,
+                Content              = document.Content,
+                FileType             = document.FileType,
+                FileExtension        = document.FileExtension,
+                FileHash             = document.FileHash,
+                AuthoredBy           = loggedUser!,
+                AuthoredOn           = now,
+                GeneratedFrom        = id.ToString(),
+                IsLocked             = false,
+                Status               = AppDocument.DocumentStatus.Draft,
+                Category             = document.Category,
+                DocType              = document.DocType,
+                ReasonForChange      = $"Reinstated: {reason}",
+                TrainingRequired     = document.TrainingRequired,
+                PeriodicReviewRequired = document.PeriodicReviewRequired,
+                IsExternal           = document.IsExternal,
+                ExternalSource       = document.ExternalSource,
+                ExternalVersion      = document.ExternalVersion,
+                ExternalAuthorName   = document.ExternalAuthorName,
+                ExternalAuthoredOn   = document.ExternalAuthoredOn,
+                ExternalApproverName = document.ExternalApproverName,
+                ExternalApprovedOn   = document.ExternalApprovedOn
+            };
+            _context.Add(newDoc);
+            await _context.SaveChangesAsync();      // newDoc.Id for the requirement lines and the audit trail
+            // the training requirements the withdrawn version had (the author can change them while it is a draft)
+            await Requirements.CopyToNewVersionAsync(document, newDoc, loggedUser ?? "System");
+
+            _context.DocumentAuditLog.Add(new DocumentAuditLog
+            {
+                AppDocumentId = document.Id, Action = "Reinstatement Started", FromStatus = "Obsolete", ToStatus = "Obsolete",
+                PerformedBy = loggedUser, PerformedOn = now,
+                Notes = $"Draft v{newVersion:0.00} created to reinstate the document. Reason: {reason}. This version stays obsolete."
+            });
+            _context.DocumentAuditLog.Add(new DocumentAuditLog
+            {
+                AppDocumentId = newDoc.Id, Action = "New version drafted", FromStatus = "Obsolete", ToStatus = "Draft",
+                PerformedBy = loggedUser, PerformedOn = now,
+                Notes = $"Reinstatement of withdrawn v{document.Version:0.00} — {reason}"
+            });
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = this.T("Draft v{0} created to reinstate the document. It goes through review, approval and training as usual.", newVersion.ToString("0.00"));
+            return RedirectToAction(nameof(Details), new { id = newDoc.Id });
         }
 
         // POST: Documents/ReassignAuthor/5
@@ -1597,6 +1655,12 @@ namespace OpenQMS.Controllers
             {
                 return Forbid();
             }
+            if (DocumentWorkflowService.IsRevisionOfWithdrawn(document,
+                    await _context.AppDocument.AsNoTracking().Where(d => d.DocumentId == document.DocumentId).ToListAsync()))
+            {
+                TempData["WorkflowError"] = this.T("This rejected revision belongs to a document that has been withdrawn. A Quality Manager or Authorised Person can reinstate the document instead.");
+                return RedirectToAction(nameof(Details), new { id = document.Id });
+            }
 
             if (document.Status == AppDocument.DocumentStatus.UnderReview)
             {
@@ -1632,6 +1696,9 @@ namespace OpenQMS.Controllers
                     var dbDoc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
                     if (dbDoc == null) return NotFound();
                     if (dbDoc.IsLocked || dbDoc.Status == AppDocument.DocumentStatus.Obsolete)
+                        return Forbid();
+                    if (DocumentWorkflowService.IsRevisionOfWithdrawn(dbDoc,
+                            await _context.AppDocument.AsNoTracking().Where(d => d.DocumentId == dbDoc.DocumentId).ToListAsync()))
                         return Forbid();
 
                     // Mirror the GET guard: content under review must not change. The route back
@@ -2046,6 +2113,7 @@ namespace OpenQMS.Controllers
                 .ToListAsync();
             // "Generated From" stores the earlier version's internal id: show its document number and version instead
             var byId = await _context.AppDocument.ToDictionaryAsync(d => d.Id.ToString(), d => $"{d.DocumentId} v{d.Version:0.00}");
+            var obsoleteKinds = await Links.KindsAsync(documents);
             const string none = "—";   // no blank cells (an empty cell could be read as missing data)
             static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? none : v;
 
@@ -2076,7 +2144,7 @@ namespace OpenQMS.Controllers
                 ws.Cell(row, 4).Value = d.DocType.HasValue ? R(GetDocTypeDisplayName(d.DocType.Value)) : none;
                 ws.Cell(row, 5).Value = Or(d.Description);
                 ws.Cell(row, 6).Value = d.Version.ToString("0.00");
-                ws.Cell(row, 7).Value = RE(d.Status);
+                ws.Cell(row, 7).Value = obsoleteKinds.TryGetValue(d.Id, out var ok) ? R(OpenQMS.Services.DocumentLinkService.KindLabel(ok)) : RE(d.Status);
                 ws.Cell(row, 8).Value = Or(d.FileExtension?.TrimStart('.').ToUpperInvariant());
                 ws.Cell(row, 9).Value = d.IsLocked ? R("Yes") : R("No");
                 ws.Cell(row, 10).Value = d.GeneratedFrom != null && byId.TryGetValue(d.GeneratedFrom, out var from) ? from : Or(d.GeneratedFrom);

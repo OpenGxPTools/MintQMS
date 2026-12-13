@@ -153,6 +153,8 @@
   <data name="A justification is required when marking a record as Not Applicable." xml:space="preserve"><value>Se requiere una justificación al marcar un registro como No aplicable.</value></data>
   <data name="A justification reason is required." xml:space="preserve"><value>Se requiere un motivo de justificación.</value></data>
   <data name="A Licence / Certificate Number must be recorded before issuing." xml:space="preserve"><value>Debe registrarse el número de licencia / certificado antes de emitir.</value></data>
+  <data name="A link stays on the version this record was approved with. To link the version in force, revise this record (Edit): the change is reviewed and approved like any other." xml:space="preserve"><value>Un vínculo se mantiene en la versión con la que se aprobó este registro. Para vincular la versión vigente, revise este registro (Editar): el cambio se revisa y aprueba como cualquier otro.</value></data>
+  <data name="A reason for reinstatement is required." xml:space="preserve"><value>Se requiere un motivo de reincorporación.</value></data>
   <data name="A reason for return is required." xml:space="preserve"><value>Se requiere un motivo de devolución.</value></data>
   <data name="A reason for the change is required." xml:space="preserve"><value>Se requiere un motivo para el cambio.</value></data>
   <data name="A reason for the retraining is required." xml:space="preserve"><value>Se requiere un motivo para la recapacitación.</value></data>
@@ -1457,6 +1459,8 @@
   <data name="Document ID" xml:space="preserve"><value>ID del documento</value></data>
   <data name="Document ID:" xml:space="preserve"><value>ID del documento:</value></data>
   <data name="Document Library" xml:space="preserve"><value>Biblioteca de documentos</value></data>
+  <data name="Document links" xml:space="preserve"><value>Vínculos a documentos</value></data>
+  <data name="Document Links Review" xml:space="preserve"><value>Revisión de vínculos a documentos</value></data>
   <data name="Document Periodic Review Period (months)" xml:space="preserve"><value>Período de revisión periódica de documentos (meses)</value></data>
   <data name="Document Provenance" xml:space="preserve"><value>Procedencia del documento</value></data>
   <data name="Document Provenance (Original)" xml:space="preserve"><value>Procedencia del documento (original)</value></data>
@@ -1465,6 +1469,7 @@
   <data name="Document Retention (years)" xml:space="preserve"><value>Conservación de documentos (años)</value></data>
   <data name="Document Review Register" xml:space="preserve"><value>Registro de revisión de documentos</value></data>
   <data name="Document Signing Certificate" xml:space="preserve"><value>Certificado de firma de documentos</value></data>
+  <data name="Document state" xml:space="preserve"><value>Estado del documento</value></data>
   <data name="Document Status" xml:space="preserve"><value>Estado del documento</value></data>
   <data name="Document the assessment rationale, data reviewed, and basis for conclusion..." xml:space="preserve"><value>Documente la justificación de la evaluación, los datos revisados y el fundamento de la conclusión...</value></data>
   <data name="Document the basis for accepting this risk assessment..." xml:space="preserve"><value>Documente el fundamento para aceptar esta evaluación de riesgos...</value></data>
@@ -1531,6 +1536,7 @@
   <data name="Downtime (hrs)" xml:space="preserve"><value>Tiempo de inactividad (h)</value></data>
   <data name="Draft" xml:space="preserve"><value>Borrador</value></data>
   <data name="Draft (major rework required)" xml:space="preserve"><value>Borrador (se requiere retrabajo importante)</value></data>
+  <data name="Draft v{0} created to reinstate the document. It goes through review, approval and training as usual." xml:space="preserve"><value>Se creó el borrador v{0} para reincorporar el documento. Pasa por revisión, aprobación y capacitación como de costumbre.</value></data>
   <data name="Drug withdrawn permanently" xml:space="preserve"><value>Medicamento retirado definitivamente</value></data>
   <data name="Drug withdrawn temporarily" xml:space="preserve"><value>Medicamento retirado temporalmente</value></data>
   <data name="Dry Powder Inhaler (DPI)" xml:space="preserve"><value>Inhalador de polvo seco (DPI)</value></data>
@@ -2024,6 +2030,7 @@
   <data name="Import {0} spec line(s) from product master? Lines already present will be skipped." xml:space="preserve"><value>¿Importar {0} línea(s) de especificación de los datos maestros del producto? Se omitirán las líneas ya existentes.</value></data>
   <data name="IMPORTANT" xml:space="preserve"><value>IMPORTANTE</value></data>
   <data name="Improvement Opportunity" xml:space="preserve"><value>Oportunidad de mejora</value></data>
+  <data name="In force" xml:space="preserve"><value>Vigente</value></data>
   <data name="In force since" xml:space="preserve"><value>En vigor desde</value></data>
   <data name="In Preparation" xml:space="preserve"><value>En preparación</value></data>
   <data name="In Progress" xml:space="preserve"><value>En curso</value></data>
@@ -2263,8 +2270,10 @@
   <data name="Linked To" xml:space="preserve"><value>Vinculado a</value></data>
   <data name="Linked to complaint {0}." xml:space="preserve"><value>Vinculado a la reclamación {0}.</value></data>
   <data name="Linked Trainings" xml:space="preserve"><value>Capacitaciones vinculadas</value></data>
+  <data name="Linked version" xml:space="preserve"><value>Versión vinculada</value></data>
   <data name="Links to Master Data" xml:space="preserve"><value>Vínculos con datos maestros</value></data>
   <data name="Links to Reference Data" xml:space="preserve"><value>Vínculos con datos de referencia</value></data>
+  <data name="links v{0}" xml:space="preserve"><value>vincula la v{0}</value></data>
   <data name="Liquid" xml:space="preserve"><value>Líquido</value></data>
   <data name="Literature" xml:space="preserve"><value>Literatura</value></data>
   <data name="Literature Monitoring" xml:space="preserve"><value>Monitoreo de literatura</value></data>
@@ -2384,6 +2393,8 @@
   <data name="Mark Under Assessment" xml:space="preserve"><value>Marcar en evaluación</value></data>
   <data name="Mask" xml:space="preserve"><value>Mascarilla</value></data>
   <data name="Master Batch Record" xml:space="preserve"><value>Registro maestro de lote</value></data>
+  <data name="Master-data links to documents no longer in force" xml:space="preserve"><value>Vínculos de datos maestros a documentos que ya no están vigentes</value></data>
+  <data name="Master-data links to documents — all links" xml:space="preserve"><value>Vínculos de datos maestros a documentos — todos los vínculos</value></data>
   <data name="Material" xml:space="preserve"><value>Material</value></data>
   <data name="Material / component / specification" xml:space="preserve"><value>Material / componente / especificación</value></data>
   <data name="Material approved for release to stores / production use" xml:space="preserve"><value>Material aprobado para su liberación a almacén / uso en producción</value></data>
@@ -2678,6 +2689,8 @@
   <data name="No linked records." xml:space="preserve"><value>No hay registros vinculados.</value></data>
   <data name="No literature search records yet." xml:space="preserve"><value>Aún no hay registros de búsquedas bibliográficas.</value></data>
   <data name="No logo uploaded." xml:space="preserve"><value>No se ha subido ningún logotipo.</value></data>
+  <data name="No master-data record links to a document no longer in force." xml:space="preserve"><value>Ningún registro de datos maestros está vinculado a un documento que ya no esté vigente.</value></data>
+  <data name="No master-data record links to a document." xml:space="preserve"><value>Ningún registro de datos maestros está vinculado a un documento.</value></data>
   <data name="No matching records found" xml:space="preserve"><value>No se encontraron registros coincidentes</value></data>
   <data name="No milestones recorded. Use &lt;strong&gt;Apply Standard Template&lt;/strong&gt; for a jurisdiction-specific set, or &lt;strong&gt;Add Milestone&lt;/strong&gt; to add manually." xml:space="preserve"><value>No hay hitos registrados. Use &lt;strong&gt;Aplicar plantilla estándar&lt;/strong&gt; para un conjunto propio de la jurisdicción, o &lt;strong&gt;Añadir hito&lt;/strong&gt; para añadirlos manualmente.</value></data>
   <data name="No one named" xml:space="preserve"><value>Sin responsable</value></data>
@@ -2784,6 +2797,7 @@
   <data name="Not working" xml:space="preserve"><value>No funciona</value></data>
   <data name="Not yet assessed." xml:space="preserve"><value>Aún no evaluado.</value></data>
   <data name="Not yet completed." xml:space="preserve"><value>Aún no completado.</value></data>
+  <data name="Not yet in force ({0})" xml:space="preserve"><value>Aún no vigente ({0})</value></data>
   <data name="Not yet submitted" xml:space="preserve"><value>Aún no presentado</value></data>
   <data name="Note" xml:space="preserve"><value>Nota</value></data>
   <data name="Note (optional)" xml:space="preserve"><value>Nota (opcional)</value></data>
@@ -2801,6 +2815,9 @@
   <data name="NZD" xml:space="preserve"><value>NZD</value></data>
   <data name="Observations" xml:space="preserve"><value>Observaciones</value></data>
   <data name="Obsolete" xml:space="preserve"><value>Obsoleto</value></data>
+  <data name="Obsolete (retired)" xml:space="preserve"><value>Obsoleto (cerrado)</value></data>
+  <data name="Obsolete (superseded)" xml:space="preserve"><value>Obsoleto (reemplazado)</value></data>
+  <data name="Obsolete (withdrawn)" xml:space="preserve"><value>Obsoleto (retirado)</value></data>
   <data name="OBSOLETE DOCUMENT - FOR REVIEW ONLY" xml:space="preserve"><value>DOCUMENTO OBSOLETO - SOLO PARA CONSULTA</value></data>
   <data name="Obsoleted On" xml:space="preserve"><value>Declarado obsoleto el</value></data>
   <data name="OEM" xml:space="preserve"><value>OEM</value></data>
@@ -2833,6 +2850,7 @@
   <data name="Only complete if the complainant is not recorded in the Customer Master. If entered here, no linked customer record will be created." xml:space="preserve"><value>Complete solo si el reclamante no está registrado en los datos maestros de clientes. Si lo ingresa aquí, no se creará un registro de cliente vinculado.</value></data>
   <data name="Only customers under review can be approved." xml:space="preserve"><value>Solo se pueden aprobar clientes en revisión.</value></data>
   <data name="Only customers under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador clientes en revisión.</value></data>
+  <data name="Only documents in force can be added. A version this record already links to stays linked, with its state in brackets; to link the version in force instead, remove it and add the current version." xml:space="preserve"><value>Solo se pueden añadir documentos vigentes. Una versión ya vinculada a este registro se mantiene vinculada, con su estado entre corchetes; para vincular la versión vigente, quítela y añada la versión actual.</value></data>
   <data name="Only Draft assets can be deleted." xml:space="preserve"><value>Solo se pueden eliminar activos en Borrador.</value></data>
   <data name="Only Draft assets can be submitted for review." xml:space="preserve"><value>Solo se pueden enviar a revisión activos en Borrador.</value></data>
   <data name="Only Draft customers can be deleted." xml:space="preserve"><value>Solo se pueden eliminar clientes en Borrador.</value></data>
@@ -2860,6 +2878,7 @@
   <data name="Only services under review can be sent back to draft." xml:space="preserve"><value>Solo se pueden devolver a borrador servicios en revisión.</value></data>
   <data name="Only show outstanding" xml:space="preserve"><value>Mostrar solo lo pendiente</value></data>
   <data name="Only suppliers in Pending or Under Assessment status can be deleted." xml:space="preserve"><value>Solo se pueden eliminar proveedores en estado Pendiente o En evaluación.</value></data>
+  <data name="Only the latest version of a withdrawn document can be reinstated, and only while no other version of it is in progress or in force." xml:space="preserve"><value>Solo se puede reincorporar la última versión de un documento retirado, y solo mientras ninguna otra versión esté en curso o vigente.</value></data>
   <data name="Only trainees" xml:space="preserve"><value>Solo participantes</value></data>
   <data name="OOS" xml:space="preserve"><value>OOS</value></data>
   <data name="Open" xml:space="preserve"><value>Abierto</value></data>
@@ -3192,6 +3211,8 @@
   <data name="Products" xml:space="preserve"><value>Productos</value></data>
   <data name="Products / Materials / Services" xml:space="preserve"><value>Productos / Materiales / Servicios</value></data>
   <data name="Products Supplied" xml:space="preserve"><value>Productos suministrados</value></data>
+  <data name="Products, materials, processes, assets, customers and services keep the document version they were approved with. This list shows the records (not obsolete) whose linked version is no longer in force — superseded by a newer version or withdrawn — so each can be reviewed and, where needed, revised to link the version in force." xml:space="preserve"><value>Los productos, materiales, procesos, activos, clientes y servicios conservan la versión del documento con la que se aprobaron. Esta lista muestra los registros (no obsoletos) cuya versión vinculada ya no está vigente —reemplazada por una versión más nueva o retirada— para revisar cada uno y, si es necesario, revisarlo para vincular la versión vigente.</value></data>
+  <data name="Products, materials, processes, assets, customers and services still linked to a document version that was superseded or withdrawn — the list to review and revise. Printable and exportable to Excel." xml:space="preserve"><value>Productos, materiales, procesos, activos, clientes y servicios aún vinculados a una versión de documento reemplazada o retirada: la lista para revisar. Imprimible y exportable a Excel.</value></data>
   <data name="Profile" xml:space="preserve"><value>Perfil</value></data>
   <data name="Progress" xml:space="preserve"><value>Avance</value></data>
   <data name="Progress to Qualified" xml:space="preserve"><value>Avanzar a Calificado</value></data>
@@ -3319,6 +3340,7 @@
   <data name="Reason for Obsolescence" xml:space="preserve"><value>Motivo de la obsolescencia</value></data>
   <data name="Reason for Override" xml:space="preserve"><value>Motivo de la anulación</value></data>
   <data name="Reason for Reassignment" xml:space="preserve"><value>Motivo de la reasignación</value></data>
+  <data name="Reason for reinstatement" xml:space="preserve"><value>Motivo de la reincorporación</value></data>
   <data name="Reason for Rejection" xml:space="preserve"><value>Motivo del rechazo</value></data>
   <data name="Reason for removing hold" xml:space="preserve"><value>Motivo para levantar el bloqueo</value></data>
   <data name="Reason for removing trainees" xml:space="preserve"><value>Motivo para retirar participantes</value></data>
@@ -3389,6 +3411,7 @@
   <data name="Record rejected." xml:space="preserve"><value>Registro rechazado.</value></data>
   <data name="Record returned for review." xml:space="preserve"><value>Registro devuelto para revisión.</value></data>
   <data name="Record returned to Draft." xml:space="preserve"><value>Registro devuelto a Borrador.</value></data>
+  <data name="Record status" xml:space="preserve"><value>Estado del registro</value></data>
   <data name="Record submitted for review." xml:space="preserve"><value>Registro enviado a revisión.</value></data>
   <data name="Record submitted to Authorised Person." xml:space="preserve"><value>Registro enviado a la Persona Autorizada.</value></data>
   <data name="Record the complaint source, product involved, and the full description of the issue reported." xml:space="preserve"><value>Registre el origen de la reclamación, el producto involucrado y la descripción completa del problema informado.</value></data>
@@ -3396,6 +3419,7 @@
   <data name="Record Type" xml:space="preserve"><value>Tipo de registro</value></data>
   <data name="Record updated successfully." xml:space="preserve"><value>Registro actualizado correctamente.</value></data>
   <data name="Record updated." xml:space="preserve"><value>Registro actualizado.</value></data>
+  <data name="Record version" xml:space="preserve"><value>Versión del registro</value></data>
   <data name="Record what happened, classify the event, and submit for evaluation." xml:space="preserve"><value>Registre lo ocurrido, clasifique el evento y envíelo a evaluación.</value></data>
   <data name="Record what happened, when, where, and the immediate actions taken." xml:space="preserve"><value>Registre qué ocurrió, cuándo, dónde y las acciones inmediatas tomadas.</value></data>
   <data name="Record Work" xml:space="preserve"><value>Registrar trabajo</value></data>
@@ -3467,8 +3491,11 @@
   <data name="Regulatory Submission" xml:space="preserve"><value>Presentación regulatoria</value></data>
   <data name="Regulatory User" xml:space="preserve"><value>Usuario regulatorio</value></data>
   <data name="Regulatory-driven" xml:space="preserve"><value>Por requisito regulatorio</value></data>
+  <data name="Reinstate" xml:space="preserve"><value>Reincorporar</value></data>
   <data name="Reinstate (Re-review)" xml:space="preserve"><value>Reactivar (nueva revisión)</value></data>
+  <data name="Reinstate as New Version" xml:space="preserve"><value>Reincorporar como nueva versión</value></data>
   <data name="Reinstate {0} and re-open it for review?" xml:space="preserve"><value>¿Reactivar {0} y reabrirla para revisión?</value></data>
+  <data name="Reinstatement Started" xml:space="preserve"><value>Reincorporación iniciada</value></data>
   <data name="Reject" xml:space="preserve"><value>Rechazar</value></data>
   <data name="Reject Application" xml:space="preserve"><value>Rechazar solicitud</value></data>
   <data name="Reject Batch" xml:space="preserve"><value>Rechazar lote</value></data>
@@ -3482,6 +3509,7 @@
   <data name="Related CAPAs" xml:space="preserve"><value>CAPA relacionadas</value></data>
   <data name="Related Deviations" xml:space="preserve"><value>Desviaciones relacionadas</value></data>
   <data name="Related Documents" xml:space="preserve"><value>Documentos relacionados</value></data>
+  <data name="Related Documents Changed" xml:space="preserve"><value>Documentos relacionados modificados</value></data>
   <data name="Related QMS Records" xml:space="preserve"><value>Registros del SGC relacionados</value></data>
   <data name="Related QMS Records (Optional)" xml:space="preserve"><value>Registros del SGC relacionados (opcional)</value></data>
   <data name="Release" xml:space="preserve"><value>Liberación</value></data>
@@ -3634,6 +3662,7 @@
   <data name="Retention hold set on {0} record {1}." xml:space="preserve"><value>Bloqueo de retención aplicado al registro {1} ({0}).</value></data>
   <data name="Retest Date" xml:space="preserve"><value>Fecha de reanálisis</value></data>
   <data name="Retest Date:" xml:space="preserve"><value>Fecha de reanálisis:</value></data>
+  <data name="Retired" xml:space="preserve"><value>Cerrado</value></data>
   <data name="Retraining" xml:space="preserve"><value>Recapacitación</value></data>
   <data name="Retraining can be asked for an active person on an Approved or Effective document." xml:space="preserve"><value>La recapacitación se puede solicitar para una persona activa en un documento aprobado o vigente.</value></data>
   <data name="Retraining proposed. A Quality Manager or Authorised Person confirms it under Training → Trainings to confirm." xml:space="preserve"><value>Recapacitación propuesta. Un Gerente de calidad o una Persona Autorizada la confirma en Capacitación → Capacitaciones por confirmar.</value></data>
@@ -3917,6 +3946,7 @@
   <data name="Show" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Show _MENU_ entries" xml:space="preserve"><value>Mostrar _MENU_ registros</value></data>
   <data name="Show decided proposals ({0})" xml:space="preserve"><value>Mostrar propuestas decididas ({0})</value></data>
+  <data name="Show every link, including those in force" xml:space="preserve"><value>Mostrar todos los vínculos, incluidos los vigentes</value></data>
   <data name="Show role" xml:space="preserve"><value>Mostrar rol</value></data>
   <data name="Showing 0 to 0 of 0 entries" xml:space="preserve"><value>Mostrando 0 a 0 de 0 registros</value></data>
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve"><value>Mostrando _START_ a _END_ de _TOTAL_ registros</value></data>
@@ -4093,6 +4123,7 @@
   <data name="Summarise how the complaint was resolved, confirm all actions are complete, and document the outcome for the customer." xml:space="preserve"><value>Resuma cómo se resolvió la reclamación, confirme que todas las acciones están completas y documente el resultado para el cliente.</value></data>
   <data name="Summary of findings, or 'Nil relevant results identified'..." xml:space="preserve"><value>Resumen de hallazgos, o 'No se identificaron resultados relevantes'...</value></data>
   <data name="Superseded" xml:space="preserve"><value>Reemplazado</value></data>
+  <data name="Superseded by v{0}" xml:space="preserve"><value>Reemplazado por la v{0}</value></data>
   <data name="SUPERSEDED — this certificate has been replaced by a later one and is no longer valid." xml:space="preserve"><value>SUSTITUIDO — este certificado fue reemplazado por uno posterior y ya no es válido.</value></data>
   <data name="Supplier" xml:space="preserve"><value>Proveedor</value></data>
   <data name="Supplier / manufacturer / contract service" xml:space="preserve"><value>Proveedor / fabricante / servicio contratado</value></data>
@@ -4288,8 +4319,10 @@
   <data name="There are no open complaints available to link." xml:space="preserve"><value>No hay reclamaciones abiertas disponibles para vincular.</value></data>
   <data name="There are {0} open condition(s) of approval. Close or waive all conditions before approving." xml:space="preserve"><value>Hay {0} condición(es) de aprobación abierta(s). Cierre o dispense todas las condiciones antes de aprobar.</value></data>
   <data name="These files were deleted and are no longer part of the current record. They are kept, unchanged, for audit purposes. Each deletion is also recorded in the audit trail." xml:space="preserve"><value>Estos archivos se eliminaron y ya no forman parte del registro vigente. Se conservan sin cambios para fines de auditoría. Cada eliminación también queda registrada en la pista de auditoría.</value></data>
+  <data name="These records link to this document:" xml:space="preserve"><value>Estos registros están vinculados a este documento:</value></data>
   <data name="These statements pre-populate the Certification Statement field in the AP Certification modal when approving a release record. The system selects the appropriate statement based on the release type and product type of the record being certified. The AP can edit the statement before signing." xml:space="preserve"><value>Estas declaraciones rellenan previamente el campo Declaración de certificación en la ventana de certificación de la PA al aprobar un registro de liberación. El sistema elige la declaración según el tipo de liberación y el tipo de producto del registro. La PA puede editarla antes de firmar.</value></data>
   <data name="These values pre-populate target completion dates when creating new records. Existing records are not affected." xml:space="preserve"><value>Estos valores rellenan de antemano las fechas objetivo al crear registros nuevos. Los registros existentes no se ven afectados.</value></data>
+  <data name="They keep their link; review them afterwards in Reports → Document Links Review, and revise the records that need the new link." xml:space="preserve"><value>Conservan su vínculo; revíselos después en Informes → Revisión de vínculos a documentos y revise los registros que necesiten el nuevo vínculo.</value></data>
   <data name="Third Party" xml:space="preserve"><value>Tercero</value></data>
   <data name="Third Party / CMO / CDMO" xml:space="preserve"><value>Tercero / CMO / CDMO</value></data>
   <data name="Third Party Certification" xml:space="preserve"><value>Certificación de terceros</value></data>
@@ -4323,6 +4356,7 @@
   <data name="This complaint is already linked to an adverse event." xml:space="preserve"><value>Esta reclamación ya está vinculada a un evento adverso.</value></data>
   <data name="This complaint is already linked to an adverse event. Unlink it first." xml:space="preserve"><value>Esta reclamación ya está vinculada a un evento adverso. Desvincúlelo primero.</value></data>
   <data name="This complaint is closed. No new attachments can be uploaded." xml:space="preserve"><value>Esta reclamación está cerrada. No se pueden cargar nuevos adjuntos.</value></data>
+  <data name="This creates a new draft version of {0} from v{1}. The draft goes through review, approval and training as usual; v{1} stays obsolete. You become the author of the draft (it can be reassigned)." xml:space="preserve"><value>Se crea una nueva versión en borrador de {0} a partir de la v{1}. El borrador pasa por revisión, aprobación y capacitación como de costumbre; la v{1} sigue obsoleta. Usted pasa a ser el autor del borrador (puede reasignarse).</value></data>
   <data name="This customer has uploaded Documents. Remove them before deleting." xml:space="preserve"><value>Este cliente tiene documentos subidos. Quítelos antes de eliminarlo.</value></data>
   <data name="This customer is currently under review and cannot be edited." xml:space="preserve"><value>Este cliente está en revisión y no se puede editar.</value></data>
   <data name="This deviation is approved. No new attachments can be uploaded." xml:space="preserve"><value>Esta desviación está aprobada. No se pueden cargar nuevos adjuntos.</value></data>
@@ -4376,6 +4410,7 @@
   <data name="This record would otherwise be transitioned automatically within {0} day(s) of its expiry ({1}). Use this to start the renewal early." xml:space="preserve"><value>De lo contrario, este registro pasaría automáticamente {0} día(s) antes de su vencimiento ({1}). Use esto para iniciar la renovación antes.</value></data>
   <data name="This records &lt;strong&gt;{0}&lt;/strong&gt; as &lt;strong class=&quot;text-primary&quot;&gt;{1}&lt;/strong&gt;. Confirm with your credentials." xml:space="preserve"><value>Esto registra &lt;strong&gt;{0}&lt;/strong&gt; como &lt;strong class="text-primary"&gt;{1}&lt;/strong&gt;. Confirme con sus credenciales.</value></data>
   <data name="This RegIntel application is already linked." xml:space="preserve"><value>Esta solicitud de inteligencia regulatoria ya está vinculada.</value></data>
+  <data name="This rejected revision belongs to a document that has been withdrawn. A Quality Manager or Authorised Person can reinstate the document instead." xml:space="preserve"><value>Esta revisión rechazada pertenece a un documento que ha sido retirado. Un Gerente de calidad o una Persona Autorizada puede reincorporar el documento.</value></data>
   <data name="This release is linked to a product with &lt;strong&gt;{0}&lt;/strong&gt; specification line(s)." xml:space="preserve"><value>Esta liberación está vinculada a un producto con &lt;strong&gt;{0}&lt;/strong&gt; línea(s) de especificación.</value></data>
   <data name="This report has been accepted by the authority and is finalised — attachments cannot be added." xml:space="preserve"><value>La autoridad ha aceptado este informe y está finalizado — no se pueden añadir adjuntos.</value></data>
   <data name="This report has been accepted by the authority and is finalised — attachments cannot be removed." xml:space="preserve"><value>La autoridad ha aceptado este informe y está finalizado — no se pueden eliminar adjuntos.</value></data>
@@ -4646,6 +4681,8 @@
   <data name="Version after approval" xml:space="preserve"><value>Versión tras la aprobación</value></data>
   <data name="Version as shown on the document. An internal version will also be assigned." xml:space="preserve"><value>Versión tal como figura en el documento. También se asignará una versión interna.</value></data>
   <data name="Version History" xml:space="preserve"><value>Historial de versiones</value></data>
+  <data name="Version in force" xml:space="preserve"><value>Versión vigente</value></data>
+  <data name="Version in force:" xml:space="preserve"><value>Versión vigente:</value></data>
   <data name="Version Trained On" xml:space="preserve"><value>Versión capacitada</value></data>
   <data name="Version:" xml:space="preserve"><value>Versión:</value></data>
   <data name="Veterinary" xml:space="preserve"><value>Veterinaria</value></data>
@@ -4695,6 +4732,7 @@
   <data name="What each role does in MintQMS and what it cannot do. A person may hold several roles. Every role except the Administrator can write a document as its author, and everyone completes their own trainings." xml:space="preserve"><value>Lo que hace cada rol en MintQMS y lo que no puede hacer. Una persona puede tener varios roles. Todos los roles excepto el Administrador pueden redactar un documento como autor, y cada persona completa sus propias capacitaciones.</value></data>
   <data name="What the complainant reported (verbatim or paraphrased)" xml:space="preserve"><value>Lo que informó el reclamante (textual o parafraseado)</value></data>
   <data name="When the issue was first observed" xml:space="preserve"><value>Cuándo se observó el problema por primera vez</value></data>
+  <data name="When this version takes over, these records will still link an older version:" xml:space="preserve"><value>Cuando esta versión entre en vigor, estos registros seguirán vinculados a una versión anterior:</value></data>
   <data name="Whether a batch recall or field safety action is needed" xml:space="preserve"><value>Si se necesita un retiro de lote o una acción de seguridad en campo</value></data>
   <data name="Whether a formal CAPA record has been raised (link below)" xml:space="preserve"><value>Si se abrió un registro formal de CAPA (vínculo abajo)</value></data>
   <data name="Whether a regulatory report (e.g. MDR, PSUR) is required" xml:space="preserve"><value>Si se requiere una notificación regulatoria (p. ej., MDR, PSUR)</value></data>

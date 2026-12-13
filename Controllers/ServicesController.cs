@@ -33,29 +33,26 @@ namespace OpenQMS.Controllers
             _signInManager = signInManager;
         }
 
-        private async Task SyncServiceRelatedDocs(int serviceId, int[] docIds)
+        private async Task<string?> SyncServiceRelatedDocs(int serviceId, int[] docIds)
         {
-            _context.ServiceLinkedDocument.RemoveRange(
-                await _context.ServiceLinkedDocument.Where(x => x.ServiceId == serviceId).ToListAsync());
+            var existingLinks = await _context.ServiceLinkedDocument.Where(x => x.ServiceId == serviceId).ToListAsync();
+            var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            _context.ServiceLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
                 var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == docId);
-                if (doc != null)
+                // newly linked: Effective only; a version already linked is kept whatever its state now
+                if (doc != null && OpenQMS.Services.DocumentLinkService.MayLink(doc, alreadyLinked))
                     _context.ServiceLinkedDocument.Add(new ServiceLinkedDocument
                         { ServiceId = serviceId, AppDocumentId = docId, LinkedVersion = doc.Version });
             }
+            return await OpenQMS.Services.DocumentLinkService.ChangeNoteAsync(_context, alreadyLinked, docIds);
         }
 
         private void PopulateServiceRelatedDocsViewData(int[]? selectedIds = null)
         {
-            ViewData["EffectiveDocs"] = _context.AppDocument
-                .Where(d => !d.IsDeleted && d.Status == AppDocument.DocumentStatus.Effective)
-                .OrderBy(d => d.DocumentId)
-                .Select(d => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
-                {
-                    Value = d.Id.ToString(),
-                    Text  = $"{d.DocumentId} v{d.Version.ToString("0.00")} — {d.Title}"
-                }).ToList();
+            ViewData["EffectiveDocs"] = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>()
+                .PickerItems(selectedIds, (k, a) => this.T(k, a));
             ViewBag.SelectedRelatedDocIds = selectedIds?.ToList() ?? new System.Collections.Generic.List<int>();
         }
 
@@ -254,7 +251,9 @@ namespace OpenQMS.Controllers
 
                     _context.Add(service);
                     await _context.SaveChangesAsync();
-                    await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    var linkNote = await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    if (linkNote != null) AddAuditLog(service.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                    await _context.SaveChangesAsync();
                     AddAuditLog(service.Id, "Created", null, "Draft",
                         $"ID: {service.ServiceId}; Name: {service.Name}");
                     await _context.SaveChangesAsync();
@@ -368,7 +367,9 @@ namespace OpenQMS.Controllers
                         await _context.SaveChangesAsync();
                         AddAuditLog(service.Id, "Edited (new revision)", "Approved", "Draft", editNotes);
                         await _context.SaveChangesAsync();
-                        await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(service.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                     }
                     else
                     {
@@ -376,7 +377,9 @@ namespace OpenQMS.Controllers
                         _context.Update(service);
                         if (diff.Count > 0) AddAuditLog(service.Id, "Edited", "Draft", "Draft", editNotes);
                         await _context.SaveChangesAsync();
-                        await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(service.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                     }
                 }
                 catch (DbUpdateConcurrencyException)

@@ -56,29 +56,26 @@ namespace OpenQMS.Controllers
             _signInManager = signInManager;
         }
 
-        private async Task SyncProductRelatedDocs(int productId, int[] docIds)
+        private async Task<string?> SyncProductRelatedDocs(int productId, int[] docIds)
         {
-            _context.ProductLinkedDocument.RemoveRange(
-                await _context.ProductLinkedDocument.Where(x => x.ProductId == productId).ToListAsync());
+            var existingLinks = await _context.ProductLinkedDocument.Where(x => x.ProductId == productId).ToListAsync();
+            var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            _context.ProductLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
                 var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == docId);
-                if (doc != null)
+                // newly linked: Effective only; a version already linked is kept whatever its state now
+                if (doc != null && OpenQMS.Services.DocumentLinkService.MayLink(doc, alreadyLinked))
                     _context.ProductLinkedDocument.Add(new ProductLinkedDocument
                         { ProductId = productId, AppDocumentId = docId, LinkedVersion = doc.Version });
             }
+            return await OpenQMS.Services.DocumentLinkService.ChangeNoteAsync(_context, alreadyLinked, docIds);
         }
 
         private void PopulateProductRelatedDocsViewData(int[]? selectedIds = null)
         {
-            ViewData["EffectiveDocs"] = _context.AppDocument
-                .Where(d => !d.IsDeleted && d.Status == AppDocument.DocumentStatus.Effective)
-                .OrderBy(d => d.DocumentId)
-                .Select(d => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
-                {
-                    Value = d.Id.ToString(),
-                    Text  = $"{d.DocumentId} v{d.Version.ToString("0.00")} — {d.Title}"
-                }).ToList();
+            ViewData["EffectiveDocs"] = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>()
+                .PickerItems(selectedIds, (k, a) => this.T(k, a));
             ViewBag.SelectedRelatedDocIds = selectedIds?.ToList() ?? new System.Collections.Generic.List<int>();
         }
 
@@ -297,7 +294,9 @@ namespace OpenQMS.Controllers
 
                     _context.Add(product);
                     await _context.SaveChangesAsync();
-                    await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    var linkNote = await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    if (linkNote != null) AddAuditLog(product.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                    await _context.SaveChangesAsync();
                     AddAuditLog(product.Id, "Created", null, ProductStatus.Draft.ToString(),
                         $"ID: {product.ProductId}; Name: {product.Name}");
                     await _context.SaveChangesAsync();
@@ -433,7 +432,9 @@ namespace OpenQMS.Controllers
                         await _context.SaveChangesAsync();
                         AddAuditLog(product.Id, "Edited (new revision)", ProductStatus.Approved.ToString(), ProductStatus.Draft.ToString(), editNotes);
                         await _context.SaveChangesAsync();
-                        await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(product.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                     }
                     else
                     {
@@ -441,7 +442,9 @@ namespace OpenQMS.Controllers
                         _context.Update(product);
                         if (diff.Count > 0) AddAuditLog(product.Id, "Edited", ProductStatus.Draft.ToString(), ProductStatus.Draft.ToString(), editNotes);
                         await _context.SaveChangesAsync();
-                        await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncProductRelatedDocs(product.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(product.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                     }
                 }
                 catch (DbUpdateConcurrencyException)

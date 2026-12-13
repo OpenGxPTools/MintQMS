@@ -4,6 +4,7 @@
 @inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
 
 @{
+    var obsoleteKinds = ViewBag.ObsoleteKinds as Dictionary<int, OpenQMS.Services.ObsoleteKind> ?? new();
     var assignedMap = await AssignSvc.CurrentByRecordAsync("AppDocuments");
     ViewData["MeId"] = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     ViewData["Title"] = L["Documents"].Value;
@@ -15,6 +16,8 @@
     <script>
         $(document).ready(function () {
             var table = $('#docsTable').DataTable({ stateSave: true,
+                // the register lists every version: always show the Version column, also over a remembered layout
+                stateLoadParams: function (settings, data) { if (data.columns && data.columns[4]) data.columns[4].visible = true; },
                 initComplete: function () {
                     MintAssignedFilter(this.api());
                     // Status filter pills
@@ -24,7 +27,12 @@
                         var val = $(this).data('status');
                         table.column(9).search(val ? '^' + val + '$' : '', true, false).draw();
                     });
-                    $('.status-filter[data-status=""]').addClass('active');
+                    // The register remembers its filters between visits: mark the filter actually applied
+                    // (marking "All" while another status was still applied hid rows without saying so).
+                    var api = this.api(), savedStatus = (api.column(9).search() || '').replace(/^\^/, '').replace(/\$$/, '');
+                    var pill = $('.status-filter').filter(function () { return String($(this).data('status') || '') === savedStatus; });
+                    (pill.length ? pill : $('.status-filter[data-status=""]')).first().addClass('active');
+                    if (api.column(10).search() === '^true$') $('#externalFilterBtn').addClass('active').data('external', 'true');
 
                     // External filter toggle
                     $('#externalFilterBtn').on('click', function () {
@@ -40,7 +48,7 @@
                 },
                 columns: [
                     null, null, null, null,
-                    { visible: false }, // Version
+                    null,               // Version
                     { visible: false }, // Authored By
                     { visible: false }, // Authored On
                     { visible: false }, // Approved By
@@ -149,7 +157,7 @@
                 <td>@item.AuthoredOn.ToSite().ToString("dd/MM/yyyy")</td>
                 <td>@(item.ApprovedBy ?? "-")</td>
                 <td>@(item.ApprovedOn.HasValue ? item.ApprovedOn.Value.ToSite().ToString("dd/MM/yyyy") : "-")</td>
-                <td>@L.Enum(item.Status)</td>
+                <td data-search="@L.Enum(item.Status)">@(obsoleteKinds.TryGetValue(item.Id, out var ok) ? L[OpenQMS.Services.DocumentLinkService.KindLabel(ok)].Value : L.Enum(item.Status))</td>
                 <td data-search="@item.IsExternal.ToString().ToLower()">@(item.IsExternal ? L["External"] : L["In-house"])</td>
                 <partial name="_AssignedToCell" model="@(OpenQMS.Services.Workflow.TaskAssignmentService.For(assignedMap, item.Id, (int)item.Status))" />
                 <td>

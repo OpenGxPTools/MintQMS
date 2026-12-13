@@ -179,12 +179,7 @@
                     <dd class="col-sm-9">
                         @if (Model.RelatedDocuments?.Any() == true)
                         {
-                            <ul class="list-unstyled mb-0">
-                                @foreach (var rd in Model.RelatedDocuments)
-                                {
-                                    <li><span class="fw-semibold">@rd.Document?.DocumentId</span> v@rd.LinkedVersion.ToString("0.00") — @rd.Document?.Title</li>
-                                }
-                            </ul>
+                            <partial name="_LinkedDocumentList" model="@Model.RelatedDocuments.Select(rd => rd.Document!)" />
                         }
                         else { <span>-</span> }
                     </dd>

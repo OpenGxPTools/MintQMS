@@ -64,29 +64,26 @@ namespace OpenQMS.Controllers
                 _context.ProcessProduct.Add(new ProcessProduct { ProcessId = processId, ProductId = id });
         }
 
-        private async Task SyncProcessRelatedDocs(int processId, int[] docIds)
+        private async Task<string?> SyncProcessRelatedDocs(int processId, int[] docIds)
         {
-            _context.ProcessLinkedDocument.RemoveRange(
-                await _context.ProcessLinkedDocument.Where(x => x.ProcessId == processId).ToListAsync());
+            var existingLinks = await _context.ProcessLinkedDocument.Where(x => x.ProcessId == processId).ToListAsync();
+            var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            _context.ProcessLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
                 var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == docId);
-                if (doc != null)
+                // newly linked: Effective only; a version already linked is kept whatever its state now
+                if (doc != null && OpenQMS.Services.DocumentLinkService.MayLink(doc, alreadyLinked))
                     _context.ProcessLinkedDocument.Add(new ProcessLinkedDocument
                         { ProcessId = processId, AppDocumentId = docId, LinkedVersion = doc.Version });
             }
+            return await OpenQMS.Services.DocumentLinkService.ChangeNoteAsync(_context, alreadyLinked, docIds);
         }
 
         private void PopulateProcessRelatedDocsViewData(int[]? selectedIds = null)
         {
-            ViewData["EffectiveDocs"] = _context.AppDocument
-                .Where(d => !d.IsDeleted && d.Status == AppDocument.DocumentStatus.Effective)
-                .OrderBy(d => d.DocumentId)
-                .Select(d => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
-                {
-                    Value = d.Id.ToString(),
-                    Text  = $"{d.DocumentId} v{d.Version.ToString("0.00")} — {d.Title}"
-                }).ToList();
+            ViewData["EffectiveDocs"] = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>()
+                .PickerItems(selectedIds, (k, a) => this.T(k, a));
             ViewBag.SelectedRelatedDocIds = selectedIds?.ToList() ?? new System.Collections.Generic.List<int>();
         }
 
@@ -313,7 +310,9 @@ namespace OpenQMS.Controllers
                     await _context.SaveChangesAsync();
 
                     await SyncProcessJunctions(process.Id, selectedProducts ?? Array.Empty<int>());
-                    await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    var linkNote = await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    if (linkNote != null) AddAuditLog(process.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                    await _context.SaveChangesAsync();
                     AddAuditLog(process.Id, "Created", null, "Draft",
                         $"ID: {process.ProcessId}; Name: {process.Name}");
                     await _context.SaveChangesAsync();
@@ -454,7 +453,9 @@ namespace OpenQMS.Controllers
                         _context.Update(process1);
                         await _context.SaveChangesAsync();
                         await SyncProcessJunctions(process.Id, selectedProducts ?? Array.Empty<int>());
-                        await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(process.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         AddAuditLog(process.Id, "Edited (new revision)", "Approved", "Draft", editNotes);
                         await _context.SaveChangesAsync();
                     }
@@ -464,7 +465,9 @@ namespace OpenQMS.Controllers
                         process.IsLocked = current.IsLocked;
                         _context.Update(process);
                         await SyncProcessJunctions(process.Id, selectedProducts ?? Array.Empty<int>());
-                        await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(process.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         if (diff.Count > 0) AddAuditLog(process.Id, "Edited", "Draft", "Draft", editNotes);
                         await _context.SaveChangesAsync();
                     }

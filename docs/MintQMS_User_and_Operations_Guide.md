@@ -1599,12 +1599,14 @@ download is watermarked with the document's status.
 
 | Action | Who can do it |
 |---|---|
+| **See and open** a version in the Document Register (page, version history, file) | **Everyone**: every approved version — in force, superseded or withdrawn. Drafts, versions under review and rejected versions: their **author**, Quality Managers, Authorised Persons and the Administrator. Seeing a version gives no right to act on it |
 | Create a document | Any signed-in user except the Administrator (you become the document's **author**) |
 | Edit a document | The document's **author** |
 | Submit for review | The author |
 | **Approve** | **Quality Manager or Authorised Person** |
 | Reject | Quality Manager or Authorised Person |
 | **Issue manually; Obsolete** | **Quality Manager or Authorised Person** (GMP decisions — not the Administrator) |
+| **Reinstate a withdrawn document** (signed, with a reason) | **Quality Manager or Authorised Person** |
 | Return for rework | Quality Manager / Authorised Person |
 | Edit the **training requirements** of a draft | The author, Trainer, Quality Manager or Authorised Person |
 | Prepare a change to the training requirements of an approved/effective document | Trainer, Quality Manager or Authorised Person |
@@ -1626,6 +1628,7 @@ download is watermarked with the document's status.
 | Previous version replaced | Effective → Obsolete, when the new version becomes Effective | system |
 | Initiate periodic review | Effective → new draft version | Author/QM/AP |
 | Obsolete | Approved/Effective → Obsolete | **QM/AP** |
+| Reinstate (withdrawn document) | Obsolete → **new** draft version (the obsolete version stays obsolete) | **QM/AP** |
 
 **In-house and external documents.** A document is either written in-house or **external** (ticked *This is an
 externally-sourced document* when it is created, for example a supplier's or an authority's document; this cannot be
@@ -1658,7 +1661,12 @@ cells with no value show **—**, never a blank.
 **Versions, periodic review & history.** A document keeps a stable **document number** (its ID) across every
 revision, plus a **version number** that advances each time it is revised. All versions sharing that number are
 retained and listed newest-first in the document's **version history**, so superseded versions are never lost
-and you can always see what was effective at any point.
+and you can always see what was effective at any point. The **Document Register** lists every version for everyone
+— the version in force, versions under review (for those who may see them, see *Who can do what*), and obsolete
+versions with their status and version number; use the status filter (e.g. *Effective*) to see only what is in force
+(the register remembers the filter you chose until you change it). To *use* a
+document, take it from the **Document Library**, which shows only documents in force; an obsolete copy is
+watermarked "OBSOLETE DOCUMENT - FOR REVIEW ONLY".
 
 - **How a review is prompted.** If a document is marked for **periodic review**, a **review-due date** is set
   when it is approved. The home dashboard then flags documents whose review is **overdue** or **due within 30
@@ -1683,7 +1691,21 @@ and you can always see what was effective at any point.
 - **Periodic review:** see *Versions, periodic review & history* above.
 - **Obsolete:** retire a document (Quality Manager or Authorised Person, with a reason, signed); this cancels any
   outstanding training for it. Only an Approved or Effective version that is not being revised can be made
-  obsolete. Obsolete is final: the version cannot be edited, revised or made Effective again.
+  obsolete. Obsolete is final: the version cannot be edited, revised or made Effective again. The register, its Excel
+  export and the document page say **Obsolete (withdrawn)** — made obsolete by hand — or **Obsolete (superseded)** —
+  replaced by a newer version (the register's *Obsolete* filter finds both). A **rejected revision**
+  still waiting for rework is retired with it (made Obsolete, audit-trailed) when nothing of the document stays in
+  force, so the document can only come back through a signed reinstatement.
+- **Reinstate a withdrawn document:** a document made obsolete by hand (*withdrawn* — not replaced by a newer
+  version) can be brought back. On its latest approved version, a Quality Manager or Authorised Person clicks
+  **Reinstate as New Version**, gives a reason and signs. MintQMS creates a **new draft version** under the same
+  number (numbered after every earlier version), with that version's file, details and training requirements; the
+  person who reinstated it is the author (*Reassign author* can hand it on). The draft then goes through the normal
+  review, approval and training; the obsolete version stays obsolete, and the audit trail of both shows the
+  reinstatement and the reason. Not offered on a version replaced by a newer one (revise the current version
+  instead), while any version of the number is in progress or in force, or twice at the same time. To bring back
+  the wording of an older version, reinstate the latest one and upload the older file into the draft, saying so in
+  the reason for change.
 - **Changing the training requirements of an approved or effective document** (no new version needed):
   *Change training requirements* in the Training Requirements box. A Trainer, Quality Manager or Authorised Person
   prepares the change with a reason; it takes effect only when a **Quality Manager or Authorised Person approves
@@ -1908,6 +1930,20 @@ records refer to — for example a deviation about a product, or a release again
 to complaints; *Services, Assets, Processes* and *Materials* carry linked documents and connect to the quality
 records that affect them. Behaviour is otherwise identical.
 
+**Linked controlled documents.** A record can be linked to controlled documents (*Related Documents*; only
+documents **in force** can be added). A link stays on the **version the record was approved with**: when that
+document gets a new version or is withdrawn, MintQMS does **not** move the link by itself — that would change the
+approved record without review. Instead:
+- the record's page shows each linked version's state: **In force**, **Superseded by vX.XX** (amber, with a link to
+  the version in force) or **Obsolete (withdrawn)** (red);
+- *Reports → Document Links Review* lists every record (not obsolete) still linked to a superseded or withdrawn
+  version, to review on a regular basis (print, Excel);
+- to update a link, **revise the record** (Edit): the old link stays shown with its state in brackets; remove it and
+  add the version in force. The revision is then reviewed and approved as usual. A link is never dropped without
+  someone removing it, and every change of links is in the record's audit log (*Related Documents Changed* — added
+  and removed versions);
+- when a document is approved or made obsolete, its page lists the records linked to it (information only).
+
 **Versioning & change history.** Each reference record carries a **version number** that advances as it is
 revised — a minor increment while in draft, rounded up to the next whole number when it is re-approved. Because
 an approved record is **locked**, changing one means unlocking it, editing and re-approving. Unlike controlled
@@ -1934,6 +1970,9 @@ Auditor, Trainer and Read-Only.
 - **Training Compliance** — who is up to date and who is outstanding on training (Excel export).
 - **Overdue Items** — records past their due dates across modules, with who is **assigned** to each (§2.10).
 - **Supporting Document Expiry** — supporting documents approaching or past expiry.
+- **Document Links Review** — products, materials, processes, assets, customers and services (not obsolete) still
+  linked to a document version that was superseded or withdrawn, with the version in force; optionally every link
+  (print, Excel). See §9, *Linked controlled documents*.
 - **Task Assignments** — who is responsible for the step every open record in the workflow modules with task assignment is at, and
   who is planned next: open and overdue tasks **by person** (with their oldest assignment), the tasks **no one is
   named for** by module and stage, and the full list with the task, the person, *Planned next*, the due date and an
@@ -2220,7 +2259,8 @@ Expired→Applied; Suspended→Applied; Withdrawn→Draft; Not Applicable→Draf
 **Documents (state machine):** Draft → Under Review → Approved → Effective; plus Rejected and Obsolete.
 Approved→Effective is automatic on training completion, or manual via Issue (QM/AP). When a new version becomes
 Effective, the previous one goes Effective→Obsolete. Effective→new draft version (periodic review / new version).
-Approved/Effective→Obsolete (QM/AP).
+Approved/Effective→Obsolete (QM/AP). Withdrawn document (latest approved version Obsolete, nothing of its number in
+progress or in force)→new draft version by Reinstate (QM/AP, reason, signed).
 
 **Reference data (Products, Materials, Processes, Assets, Services, Customers):** Draft → Under Review → Approved
 → Obsolete. Send back: Under Review→Draft.

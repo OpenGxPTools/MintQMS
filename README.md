@@ -23,9 +23,9 @@ tamper-resistant history. It runs in an ordinary web browser and you host it you
 | Quality Assurance | Change Control · Audits · Risk |
 | Quality Operations | Suppliers (approval, qualification, periodic review) · Maintenance & calibration · Batch Release (Authorised Person certification) |
 | Regulatory | Pharmacovigilance: adverse events, literature monitoring, signal review, periodic reports (PSUR) · Regulatory Intelligence (submissions, access pathways) · Licences & Certifications |
-| Documents & Training | Controlled documents (review, approval, effective dates, periodic review) · Training requirements per document and role, with trainings proposed for new people, role changes and new versions · Read-and-understood acknowledgement and competency sign-off · Training Matrix by role and by person, and a training record per person, printable and exportable as audit evidence |
-| Reference data | Products · Materials · Processes · Assets · Services · Customers |
-| Oversight | Dashboards per module · Your work on the home page (my tasks, available tasks, coming up, raised by me) · Management review, training compliance, overdue-items and task-assignment reports · Excel, CSV and PDF exports |
+| Documents & Training | Controlled documents (review, approval, effective dates, periodic review, withdrawal and reinstatement) · Training requirements per document and role, with trainings proposed for new people, role changes and new versions · Read-and-understood acknowledgement and competency sign-off · Training Matrix by role and by person, and a training record per person, printable and exportable as audit evidence |
+| Reference data | Products · Materials · Processes · Assets · Services · Customers, each linked to the document versions it relies on |
+| Oversight | Dashboards per module · Your work on the home page (my tasks, available tasks, coming up, raised by me) · Management review, training compliance, overdue-items, task-assignment and document-links reports · Excel, CSV and PDF exports |
 | Administration | Users and 11 pre-defined roles · System settings · Login history · Retention and controlled disposal |
 | Languages | English, Spanish and Portuguese (Brazil), set by an Administrator for the whole site |
 

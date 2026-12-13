@@ -1,0 +1,59 @@
+@model List<(OpenQMS.Services.MasterDataLink Link, OpenQMS.Services.DocumentLinkService.LinkInfo Info)>
+@{
+    ViewData["Title"] = L["Document Links Review"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var all = ViewBag.All is true;
+    Func<string, object[], string> t = (k, a) => L[k, a].Value;
+}
+<style>
+    @@media print { nav, footer, .no-print { display: none !important; } .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">@L["Document Links Review"]</h4>
+    <div class="d-flex gap-2 no-print">
+        <a asp-action="ExportDocumentLinks" asp-route-all="@all" class="btn btn-outline-success btn-sm" id="exportLinks"><i class="fas fa-file-excel me-1"></i>@L["Export to Excel"]</a>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>@L["Print / PDF"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@L["Reports Hub"]</a>
+    </div>
+</div>
+<p class="text-muted small mb-2">@L["Products, materials, processes, assets, customers and services keep the document version they were approved with. This list shows the records (not obsolete) whose linked version is no longer in force — superseded by a newer version or withdrawn — so each can be reviewed and, where needed, revised to link the version in force."]</p>
+<p class="small text-muted" id="linksGenerated">@L["Generated {0} by {1}, from the live data.", (string)ViewBag.Generated, User.Identity?.Name ?? ""]</p>
+<form method="get" class="mb-2 no-print">
+    <div class="form-check">
+        <input type="checkbox" class="form-check-input" name="all" value="true" id="showAll" checked="@all" onchange="this.form.submit()" />
+        <label class="form-check-label small" for="showAll">@L["Show every link, including those in force"]</label>
+    </div>
+</form>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-success" id="linksEmpty">@(all ? L["No master-data record links to a document."] : L["No master-data record links to a document no longer in force."])</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-sm table-bordered" id="linksTable">
+        <thead class="table-light"><tr>
+            <th>@L["Module"]</th><th>@L["Record"]</th><th>@L["Record status"]</th><th>@L["Document"]</th><th>@L["Title"]</th><th>@L["Document state"]</th><th>@L["Version in force"]</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var (l, i) in Model)
+        {
+            var css = i.State switch
+            {
+                OpenQMS.Services.LinkState.Current => "bg-success",
+                OpenQMS.Services.LinkState.Superseded => "bg-warning text-dark",
+                OpenQMS.Services.LinkState.Pending => "bg-info text-dark",
+                _ => "bg-danger"
+            };
+            <tr data-module="@l.Module" data-record="@l.RecordId" data-doc="@l.Document.Id" data-state="@i.State">
+                <td>@L[l.Module]</td>
+                <td class="text-nowrap"><a asp-controller="@l.Controller" asp-action="Details" asp-route-id="@l.RecordId">@l.RecordNumber</a> v@(l.RecordVersion.ToString("0.00"))<br /><span class="small text-muted">@(string.IsNullOrWhiteSpace(l.RecordName) ? "—" : l.RecordName)</span></td>
+                <td>@L.Enum(l.RecordStatus)</td>
+                <td class="text-nowrap"><a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@l.Document.Id">@l.Document.DocumentId</a> v@(l.Document.Version.ToString("0.00"))</td>
+                <td>@l.Document.Title</td>
+                <td><span class="badge @css">@OpenQMS.Services.DocumentLinkService.StateText(i, t)</span></td>
+                <td>@if (i.InForce != null) { <a asp-controller="AppDocuments" asp-action="Details" asp-route-id="@i.InForce.Id">v@(i.InForce.Version.ToString("0.00"))</a> } else { <text>—</text> }</td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+}

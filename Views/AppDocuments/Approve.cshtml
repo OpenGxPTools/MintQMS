@@ -93,6 +93,8 @@ function updateRemoveButtons() {
     <script>document.getElementById('approveError')?.scrollIntoView({ behavior: 'smooth', block: 'center' });</script>
 }
 
+@await Html.PartialAsync("_DocumentLinkNote", (Model.DocumentId, "approve"))
+
 <form asp-action="Approve" asp-route-id="@Model.DocumentId" method="post" novalidate>
     @Html.AntiForgeryToken()
 

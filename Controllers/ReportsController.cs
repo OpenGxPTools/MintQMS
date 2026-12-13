@@ -7,6 +7,7 @@ using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Models.Navigation;
 using OpenQMS.Models.ViewModels;
+using OpenQMS.Services;
 using OpenQMS.Services.Workflow;
 
 using static OpenQMS.Localization.RecordText;
@@ -525,6 +526,64 @@ namespace OpenQMS.Controllers
             ViewBag.Today = today;
 
             return View();
+        }
+
+        /// <summary>Master-data links to document versions no longer in force (superseded, withdrawn, retired), for
+        /// records that are not obsolete: the review list — each record is updated by its own revision.</summary>
+        private async Task<List<(MasterDataLink Link, OpenQMS.Services.DocumentLinkService.LinkInfo Info)>> OutdatedLinksAsync(bool all)
+        {
+            var svc = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>();
+            var links = (await svc.LinksAsync()).Where(l => l.RecordStatus.ToString() != "Obsolete").ToList();
+            var states = await svc.StatesAsync(links.Select(l => l.Document));
+            return links.Select(l => (l, states[l.Document.Id]))
+                .Where(x => all || x.Item2.State is not (OpenQMS.Services.LinkState.Current or OpenQMS.Services.LinkState.Pending))
+                .OrderBy(x => x.l.Module).ThenBy(x => x.l.RecordNumber).ThenBy(x => x.l.Document.DocumentId).ToList();
+        }
+
+        // GET: Reports/DocumentLinks — master-data records linked to superseded or withdrawn documents
+        public async Task<IActionResult> DocumentLinks(bool all = false)
+        {
+            ViewBag.All = all;
+            ViewBag.Generated = $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}";
+            return View(await OutdatedLinksAsync(all));
+        }
+
+        // GET: Reports/ExportDocumentLinks
+        [RecordLanguage]
+        public async Task<IActionResult> ExportDocumentLinks(bool all = false)
+        {
+            var rows = await OutdatedLinksAsync(all);
+            using var wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add(Sheet(R("Document links")));
+            ws.Cell(1, 1).Value = all ? R("Master-data links to documents — all links") : R("Master-data links to documents no longer in force");
+            ws.Cell(1, 1).Style.Font.Bold = true; ws.Cell(1, 1).Style.Font.FontSize = 14;
+            ws.Cell(2, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}") + " — " + (User.Identity?.Name ?? "");
+            var heads = new[] { R("Module"), R("Record"), R("Name"), R("Record status"), R("Record version"), R("Document"),
+                                R("Linked version"), R("Title"), R("Document state"), R("Version in force") };
+            for (int i = 0; i < heads.Length; i++)
+            {
+                var c = ws.Cell(4, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true;
+                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F"); c.Style.Font.FontColor = XLColor.White;
+            }
+            int r = 5;
+            foreach (var (l, info) in rows)
+            {
+                ws.Cell(r, 1).Value = R(l.Module); ws.Cell(r, 2).Value = l.RecordNumber; ws.Cell(r, 3).Value = string.IsNullOrWhiteSpace(l.RecordName) ? "—" : l.RecordName;
+                ws.Cell(r, 4).Value = RE(l.RecordStatus); ws.Cell(r, 5).Value = l.RecordVersion.ToString("0.00");
+                ws.Cell(r, 6).Value = l.Document.DocumentId; ws.Cell(r, 7).Value = l.Document.Version.ToString("0.00");
+                ws.Cell(r, 8).Value = l.Document.Title;
+                ws.Cell(r, 9).Value = OpenQMS.Services.DocumentLinkService.StateText(info, (k, a) => R(k, a));
+                ws.Cell(r, 10).Value = info.InForce == null ? "—" : info.InForce.Version.ToString("0.00");
+                r++;
+            }
+            if (rows.Count == 0) ws.Cell(5, 1).Value = R("No master-data record links to a document no longer in force.");
+            ws.SheetView.FreezeRows(4);
+            ws.Columns().AdjustToContents(8, 60);
+            ExcelExportHelper.AddExportInfoSheet(wb, User.Identity?.Name ?? "Unknown", R("Document links"), rows.Count);
+            using var stream = new MemoryStream();
+            wb.SaveAs(stream);
+            return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"DocumentLinks_{SiteTime.Today:yyyyMMdd}.xlsx");
         }
 
         // GET: Reports/SupportingDocumentExpiry

@@ -150,29 +150,31 @@ namespace OpenQMS.Controllers
         }
 
         // GET: Customers/Details/5
-        private async Task SyncCustomerRelatedDocs(int customerId, int[] docIds)
+        /// <param name="previousId">A revision is a new customer row: the links of the version it replaces count as
+        /// already linked (kept whatever their state; the change note compares with them).</param>
+        private async Task<string?> SyncCustomerRelatedDocs(int customerId, int[] docIds, int? previousId = null)
         {
-            _context.CustomerLinkedDocument.RemoveRange(
-                await _context.CustomerLinkedDocument.Where(x => x.CustomerId == customerId).ToListAsync());
+            var existingLinks = await _context.CustomerLinkedDocument.Where(x => x.CustomerId == customerId).ToListAsync();
+            var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            if (previousId != null)
+                alreadyLinked.AddRange(await _context.CustomerLinkedDocument.Where(x => x.CustomerId == previousId)
+                    .Select(x => x.AppDocumentId).ToListAsync());
+            _context.CustomerLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
                 var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == docId);
-                if (doc != null)
+                // newly linked: Effective only; a version already linked is kept whatever its state now
+                if (doc != null && OpenQMS.Services.DocumentLinkService.MayLink(doc, alreadyLinked))
                     _context.CustomerLinkedDocument.Add(new CustomerLinkedDocument
                         { CustomerId = customerId, AppDocumentId = docId, LinkedVersion = doc.Version });
             }
+            return await OpenQMS.Services.DocumentLinkService.ChangeNoteAsync(_context, alreadyLinked, docIds);
         }
 
         private void PopulateCustomerRelatedDocsViewData(int[]? selectedIds = null)
         {
-            ViewData["EffectiveDocs"] = _context.AppDocument
-                .Where(d => !d.IsDeleted && d.Status == AppDocument.DocumentStatus.Effective)
-                .OrderBy(d => d.DocumentId)
-                .Select(d => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
-                {
-                    Value = d.Id.ToString(),
-                    Text  = $"{d.DocumentId} v{d.Version.ToString("0.00")} — {d.Title}"
-                }).ToList();
+            ViewData["EffectiveDocs"] = HttpContext.RequestServices.GetRequiredService<OpenQMS.Services.DocumentLinkService>()
+                .PickerItems(selectedIds, (k, a) => this.T(k, a));
             ViewBag.SelectedRelatedDocIds = selectedIds?.ToList() ?? new System.Collections.Generic.List<int>();
         }
 
@@ -369,7 +371,9 @@ namespace OpenQMS.Controllers
 
                     _context.Add(customer);
                     await _context.SaveChangesAsync();
-                    await SyncCustomerRelatedDocs(customer.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    var linkNote = await SyncCustomerRelatedDocs(customer.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                    if (linkNote != null) AddAuditLog(customer.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                    await _context.SaveChangesAsync();
                     AddAuditLog(customer.Id, "Created", null, "Draft",
                         $"ID: {customer.CustomerId}; Legal name: {customer.LegalName}");
                     await _context.SaveChangesAsync();
@@ -513,7 +517,9 @@ namespace OpenQMS.Controllers
                         };
                         _context.Add(newCustomer);
                         await _context.SaveChangesAsync();
-                        await SyncCustomerRelatedDocs(newCustomer.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncCustomerRelatedDocs(newCustomer.Id, selectedRelatedDocs ?? Array.Empty<int>(), customer.Id);
+                        if (linkNote != null) AddAuditLog(newCustomer.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         AddAuditLog(newCustomer.Id, "Edited (new revision)", "Approved", "Draft", editNotes);
                         await _context.SaveChangesAsync();
 
@@ -529,7 +535,9 @@ namespace OpenQMS.Controllers
                     {
                         customer.Status = CustomerStatus.Draft;
                         _context.Update(customer);
-                        await SyncCustomerRelatedDocs(customer.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncCustomerRelatedDocs(customer.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        if (linkNote != null) AddAuditLog(customer.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
+                        await _context.SaveChangesAsync();
                         if (diff.Count > 0) AddAuditLog(customer.Id, "Edited", "Draft", "Draft", editNotes);
                         await _context.SaveChangesAsync();
                     }

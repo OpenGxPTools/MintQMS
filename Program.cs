@@ -182,6 +182,7 @@ builder.Services.AddHostedService<RenewalLeadTimeMonitorService>();
 // Release Services
 builder.Services.AddScoped<ReleaseWorkflowService>();
 builder.Services.AddScoped<DocumentWorkflowService>();
+builder.Services.AddScoped<OpenQMS.Services.DocumentLinkService>();
 builder.Services.AddScoped<OpenQMS.Services.Trainings.TrainingRequirementService>();
 
 // Gap 6: password expiry and reuse prevention

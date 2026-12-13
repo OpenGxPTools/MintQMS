@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using OpenQMS.Data;
 using OpenQMS.Models;
 using OpenQMS.Models.Navigation;
+using OpenQMS.Authorization;
 
 namespace OpenQMS.Services;
 
@@ -12,6 +13,85 @@ public class DocumentWorkflowService
     public DocumentWorkflowService(ApplicationDbContext context)
     {
         _context = context;
+    }
+
+    /// <summary>Quality Managers, Authorised Persons and the Administrator see every version, drafts included.</summary>
+    public static bool SeesAllVersions(System.Security.Claims.ClaimsPrincipal user) =>
+        user.IsInRole(Constants.QualityManagerRole) || user.IsInRole(Constants.AuthorisedPersonRole)
+        || user.IsInRole(Constants.AdministratorsRole);
+
+    /// <summary>
+    /// Who may see a document version (register, page, version history, file) — seeing only, never acting: every
+    /// workflow action keeps its own role and status checks. Everyone sees every version that was approved (in force,
+    /// superseded or withdrawn); unapproved text (draft, under review, rejected, a retired rejected revision) only its
+    /// author and those who see all versions (1.6.0).
+    /// </summary>
+    public static bool MayView(AppDocument d, bool seesAll, string? userName) =>
+        seesAll || (userName != null && d.AuthoredBy == userName)
+        || d.Status == AppDocument.DocumentStatus.Approved || d.Status == AppDocument.DocumentStatus.Effective
+        || (d.Status == AppDocument.DocumentStatus.Obsolete && d.ApprovedOn != null);
+
+    /// <summary>The same rule as <see cref="MayView"/>, for database queries.</summary>
+    public static IQueryable<AppDocument> Visible(IQueryable<AppDocument> q, bool seesAll, string? userName) =>
+        seesAll ? q : q.Where(d => d.AuthoredBy == userName
+            || d.Status == AppDocument.DocumentStatus.Approved || d.Status == AppDocument.DocumentStatus.Effective
+            || (d.Status == AppDocument.DocumentStatus.Obsolete && d.ApprovedOn != null));
+
+    /// <summary>
+    /// A withdrawn document can be reinstated (as a new draft version) from this version: it is Obsolete and was
+    /// approved, it is the highest-numbered approved version of its document number, and every other version of that
+    /// number (not deleted) is Obsolete too — so the document was withdrawn, not replaced by a newer version, nothing
+    /// of it is in progress or in force, and no reinstatement is under way. Unapproved text (a retired rejected
+    /// revision) is never the starting point.
+    /// </summary>
+    public static bool IsWithdrawnLatest(AppDocument d, IEnumerable<AppDocument> sameNumber)
+    {
+        if (d.IsDeleted || d.Status != AppDocument.DocumentStatus.Obsolete || d.ApprovedOn == null) return false;
+        var others = sameNumber.Where(v => v.Id != d.Id && !v.IsDeleted).ToList();
+        return others.All(v => v.Status == AppDocument.DocumentStatus.Obsolete)
+            && !others.Any(v => v.ApprovedOn != null && v.Version > d.Version);
+    }
+
+    /// <summary>A rejected revision of a document that has since been withdrawn (nothing of its number in force, the
+    /// version it came from obsolete): it may not be reworked — the document comes back only by reinstatement.</summary>
+    public static bool IsRevisionOfWithdrawn(AppDocument d, IEnumerable<AppDocument> sameNumber)
+    {
+        if (d.Status != AppDocument.DocumentStatus.Rejected || !int.TryParse(d.GeneratedFrom, out var prevId)) return false;
+        var list = sameNumber.Where(v => !v.IsDeleted).ToList();
+        var prev = list.FirstOrDefault(v => v.Id == prevId);
+        return prev != null && prev.Status == AppDocument.DocumentStatus.Obsolete
+            && !list.Any(v => v.Status is AppDocument.DocumentStatus.Effective or AppDocument.DocumentStatus.Approved);
+    }
+
+    /// <summary>
+    /// A document withdrawn by hand: a rejected revision of it left waiting for rework would otherwise bring the
+    /// document back if edited and approved later, without a signed reinstatement — it is retired (Obsolete, locked,
+    /// audit-trailed).
+    /// </summary>
+    public async Task RetireRejectedRevisionsAsync(AppDocument withdrawn, string? performedBy)
+    {
+        // only when the number has nothing left in force (an Approved revision withdrawn while its predecessor stays
+        // Effective leaves the document in force: its rejected revisions may still be reworked)
+        if (await _context.AppDocument.AnyAsync(v => v.DocumentId == withdrawn.DocumentId && v.Id != withdrawn.Id && !v.IsDeleted
+                && (v.Status == AppDocument.DocumentStatus.Effective || v.Status == AppDocument.DocumentStatus.Approved)))
+            return;
+        var now = DateTime.UtcNow;
+        var settings = await _context.SystemSettings.FindAsync(1) ?? new SystemSettings();
+        foreach (var r in await _context.AppDocument
+                     .Where(v => v.DocumentId == withdrawn.DocumentId && v.Id != withdrawn.Id && !v.IsDeleted
+                                 && v.Status == AppDocument.DocumentStatus.Rejected).ToListAsync())
+        {
+            r.Status = AppDocument.DocumentStatus.Obsolete;
+            r.IsLocked = true;
+            r.ObsoletedOn = now;
+            r.RetainUntil = now.AddYears(settings.DocumentRetentionYears);
+            _context.DocumentAuditLog.Add(new DocumentAuditLog
+            {
+                AppDocumentId = r.Id, Action = "Retired", FromStatus = "Rejected", ToStatus = "Obsolete",
+                PerformedBy = performedBy ?? "System", PerformedOn = now,
+                Notes = $"Rejected revision retired: document {withdrawn.DocumentId} v{withdrawn.Version:0.00} was made obsolete."
+            });
+        }
     }
 
     public async Task ApplyEffectiveTransition(AppDocument document, string? performedBy, string? commentary)

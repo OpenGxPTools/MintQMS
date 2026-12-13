@@ -26,6 +26,9 @@
         ? (int)(Model.ReviewDueDate.Value.Date - SiteTime.Today).TotalDays
         : (int?)null;
 
+    var obsoleteKinds = ViewBag.ObsoleteKinds as Dictionary<int, OpenQMS.Services.ObsoleteKind> ?? new();
+    string StatusText(AppDocument d) => obsoleteKinds.TryGetValue(d.Id, out var k)
+        ? L[OpenQMS.Services.DocumentLinkService.KindLabel(k)].Value : L.Enum(d.Status);
     bool canSubmit   = (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Create)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.Draft;
     bool canApprove  = OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "AppDocuments", "Approve") && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
@@ -38,6 +41,9 @@
     bool isQmOrAp    = User.IsInRole(Constants.QualityManagerRole) || User.IsInRole(Constants.AuthorisedPersonRole);
     bool canObsolete = isQmOrAp && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
                        && (Model.Status == AppDocument.DocumentStatus.Approved || Model.Status == AppDocument.DocumentStatus.Effective);
+    // Reinstating a withdrawn document (a new draft version from its latest version): Quality Manager or Authorised Person
+    bool canReinstate = isQmOrAp && ViewBag.CanReinstate is true
+                        && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded;
     bool canIssue    = isQmOrAp && (await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Approve)).Succeeded
                        && Model.Status == AppDocument.DocumentStatus.Approved;
     bool canInitiateReview = ((await AuthorizationService.AuthorizeAsync(User, Model, DocumentOperations.Update)).Succeeded
@@ -64,7 +70,7 @@
         {
             <span class="badge bg-warning text-dark fs-6"><i class="fas fa-file-import me-1"></i>@L["External"]</span>
         }
-        <span class="badge @statusBadge fs-6">@L.Enum(Model.Status)</span>
+        <span class="badge @statusBadge fs-6" id="docStatus">@StatusText(Model)</span>
     </div>
 </div>
 <hr />
@@ -128,7 +134,7 @@
 }
 
 @* Workflow panel — only when action is available *@
-@if (canSubmit || canApprove || canReject || canReturn || canObsolete || canInitiateReview || canIssue || canReassign)
+@if (canSubmit || canApprove || canReject || canReturn || canObsolete || canInitiateReview || canIssue || canReassign || canReinstate)
 {
     <div class="card border-primary mb-3">
         <div class="card-header bg-primary text-white"><i class="fas fa-tasks me-1"></i> @L["Workflow Actions"]</div>
@@ -167,6 +173,12 @@
             {
                 <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#obsoleteModal">
                     <i class="fas fa-archive me-1"></i>@L["Mark as Obsolete"]
+                </button>
+            }
+            @if (canReinstate)
+            {
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#reinstateModal" id="reinstateBtn">
+                    <i class="fas fa-redo me-1"></i>@L["Reinstate as New Version"]
                 </button>
             }
             @if (canInitiateReview)
@@ -260,7 +272,7 @@
             <dd class="col-sm-9">@Model.Version.ToString("0.00")</dd>
 
             <dt class="col-sm-3">@L["Status"]</dt>
-            <dd class="col-sm-9"><span class="badge @statusBadge">@L.Enum(Model.Status)</span></dd>
+            <dd class="col-sm-9"><span class="badge @statusBadge">@StatusText(Model)</span></dd>
 
             <dt class="col-sm-3">@L["File Type"]</dt>
             <dd class="col-sm-9">@(Model.FileExtension?.TrimStart('.').ToUpperInvariant() ?? "-")</dd>
@@ -513,7 +525,7 @@
                         var isCurrent = v.Id == Model.Id;
                         <tr class="@(isCurrent ? "table-primary fw-bold" : "")">
                             <td>@v.Version.ToString("0.00") @if (isCurrent) { <span class="badge bg-primary ms-1">@L["current"]</span> }</td>
-                            <td><span class="badge @vBadge">@L.Enum(v.Status)</span></td>
+                            <td><span class="badge @vBadge">@StatusText(v)</span></td>
                             <td>@v.AuthoredBy</td>
                             <td>@(SiteTime.ToSite((DateTime)v.AuthoredOn).ToString("dd MMM yyyy", DisplayDates.Culture))</td>
                             <td>@(v.ApprovedBy ?? "-")</td>
@@ -777,6 +789,7 @@
                     </div>
                     <div class="modal-body">
                         <p>This will retire <strong>@Model.Title</strong> v@(Model.Version.ToString("0.00")) without creating a new version. The document will be locked.</p>
+                        @await Html.PartialAsync("_DocumentLinkNote", (Model.Id, "obsolete"))
                         <div class="mb-3">
                             <label class="form-label fw-semibold">@L["Reason for Obsolescence"]</label>
                             <textarea name="ObsoleteReason" class="form-control" rows="2"
@@ -795,6 +808,45 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">@L["Cancel"]</button>
                         <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-archive me-1"></i>@L["Mark Obsolete"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@* Reinstate Modal *@
+@if (canReinstate)
+{
+    <div class="modal fade" id="reinstateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form asp-action="ReinstateDocument" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title"><i class="fas fa-redo me-1"></i>@L["Reinstate as New Version"]</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>@L["This creates a new draft version of {0} from v{1}. The draft goes through review, approval and training as usual; v{1} stays obsolete. You become the author of the draft (it can be reassigned).", Model.DocumentId, Model.Version.ToString("0.00")]</p>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="ReinstateReason">@L["Reason for reinstatement"]</label>
+                            <textarea name="ReinstateReason" id="ReinstateReason" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <hr />
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">@L["Your Email"]</label>
+                            <input type="email" name="InputEmail" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">@L["Password"]</label>
+                            <input type="password" name="InputPassword" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">@L["Cancel"]</button>
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-redo me-1"></i>@L["Reinstate"]</button>
                     </div>
                 </form>
             </div>

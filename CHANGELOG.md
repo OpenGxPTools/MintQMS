@@ -1,5 +1,57 @@
 # Changelog
 
+## MintQMS 1.6.0 (2026-12-13)
+
+Withdrawn documents can be reinstated, documents linked from master data keep their approved version with a clear
+status, and the Document Register is the same for everyone. No database change: the upgrade from 1.5.0 only needs
+the new program files (a backup first is still good practice).
+
+**Reinstating a withdrawn document**
+
+- A document made obsolete by hand (withdrawn, not replaced by a newer version) can be brought back: on its latest
+  approved version a Quality Manager or Authorised Person clicks **Reinstate as New Version**, gives a reason and
+  signs. A new draft version is created under the same number (numbered after every earlier version) with that
+  version's file, details and training requirements; it goes through the normal review, approval and training. The
+  obsolete version stays obsolete; both audit trails record the reinstatement and the reason.
+- Not offered on a superseded version, while any version of the number is in progress or in force, or twice at the
+  same time; never from unapproved text.
+- Withdrawing a document now also retires a rejected revision of it still waiting for rework (it could otherwise have
+  brought the document back without a signed reinstatement); such a revision of an already withdrawn document can
+  no longer be edited.
+
+**Documents linked from products, materials, processes, assets, customers and services**
+
+- A record keeps the document version it was approved with: MintQMS never moves the link by itself (the record's
+  content would change without review). The record's page now shows where each linked version stands — **in force**,
+  **superseded by vX.XX** (with a link to the version in force), **withdrawn** — and how to update it (revise the
+  record).
+- Fixed: editing a record dropped, without a word, any link to a document no longer in force; on Products and
+  Services, changes to the related documents were not saved at all. Now a link already there is kept (its state
+  shown in brackets) until removed on purpose; only documents in force can be newly linked; every link change is in
+  the record's audit trail ("Related Documents Changed: Added …; Removed …").
+- New report *Reports → Document Links Review*: the records (not obsolete) still linked to a superseded or withdrawn
+  version, to review and revise; optionally every link; print and Excel.
+- When a document is approved or made obsolete, the page lists the records that link to it (information only).
+- Obsolete versions now say why: **Obsolete (withdrawn)** or **Obsolete (superseded)** — Document Register, its Excel
+  export and the document page (the register's Obsolete filter still finds both).
+
+**Document Register: the same versions for everyone**
+
+- Everyone now sees every approved version in the Document Register — in force, superseded and withdrawn — and can
+  open it and its file (obsolete copies keep the "OBSOLETE DOCUMENT - FOR REVIEW ONLY" watermark; the Document
+  Library still shows only documents in force). Before, people other than Quality Managers, Authorised Persons and
+  the Administrator saw no obsolete versions, and could open an old version only if they had written it.
+- Fixed: for Quality Managers, Authorised Persons and the Administrator the register hid the version in force while
+  a new version was under review; both are now listed.
+- Drafts, versions under review and rejected versions stay visible only to their author and to Quality Managers,
+  Authorised Persons and the Administrator. The register, the document page, its version history and the file
+  links follow the same rule, so no link leads to "access denied".
+- Seeing a version gives no new rights: every workflow button and action keeps its own role and status checks.
+- The register now shows the **Version** column, so the versions of one document can be told apart.
+- Fixed: the register remembers its status filter between visits but then highlighted **All**, so rows could be
+  hidden without the screen saying so; the filter actually applied is now the one highlighted.
+- Tests: new `test_document_reinstate.py`, `test_document_links.py` and `test_document_register_visibility.py`.
+
 ## MintQMS 1.5.0 (2026-12-12)
 
 A training record per person: one printable, exportable training file for an inspector. No database change: the
