@@ -1,0 +1,197 @@
+@using OpenQMS.Services.Mentions
+@model MentionResult?
+@{
+    ViewData["Title"] = L["Where is this document mentioned?"].Value;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var picked = ViewBag.Picked as SelectListItem;
+    var includeObsolete = ViewBag.IncludeObsolete is true;
+    var rows = Model?.Rows ?? new List<MentionRow>();
+    var docs = rows.Where(r => r.Section == MentionSection.Documents).ToList();
+    var atts = rows.Where(r => r.Section == MentionSection.Attachments).ToList();
+    var links = rows.Where(r => r.Section == MentionSection.MasterData).ToList();
+    string KindCss(MentionKind k) => k switch { MentionKind.InUse => "bg-warning text-dark", MentionKind.Event => "bg-secondary", _ => "bg-primary" };
+}
+<link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
+<style>
+    #mentionsForm .select2-container .select2-selection--single { height: calc(1.5em + .5rem + 2px); border: 1px solid #ced4da; border-radius: .25rem; }
+    #mentionsForm .select2-container .select2-selection--single .select2-selection__rendered { line-height: calc(1.5em + .5rem); font-size: .875rem; }
+    #mentionsForm .select2-container .select2-selection--single .select2-selection__arrow { height: calc(1.5em + .5rem); }
+    @@media print { nav, footer, .no-print, .dataTables_length, .dataTables_filter, .dataTables_paginate, .dt-buttons { display: none !important; } .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .collapse { display: block !important; } }
+</style>
+
+@functions {
+    string Ask(MentionRow r) { var (k, a) = MentionTexts.NoAccessText(r); return a == null ? L[k].Value : L[k, a].Value; }
+    // Number cell: a link for a record the person may open; otherwise the number and who to ask (no dead links).
+    Microsoft.AspNetCore.Html.IHtmlContent Num(MentionRow r) => r.MayOpen
+        ? new Microsoft.AspNetCore.Html.HtmlString($"<a href=\"{Url.Action("Details", r.Controller, new { id = r.RecordId })}\" class=\"mention-link\">{System.Net.WebUtility.HtmlEncode(r.Number)}</a>")
+        : new Microsoft.AspNetCore.Html.HtmlString($"<span class=\"mention-noaccess\">{System.Net.WebUtility.HtmlEncode(r.Number)}</span><br /><span class=\"small text-muted mention-contact\">{System.Net.WebUtility.HtmlEncode(Ask(r))}</span>");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">@L["Where is this document mentioned?"]</h4>
+    <div class="d-flex gap-2 no-print">
+        @if (Model != null)
+        {
+            <a asp-action="ExportMentions" asp-route-id="@Model.Document.Id" asp-route-obsolete="@includeObsolete" class="btn btn-outline-success btn-sm" id="exportMentions"><i class="fas fa-file-excel me-1"></i>@L["Export to Excel"]</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>@L["Print / PDF"]</button>
+            <a asp-action="Details" asp-route-id="@Model.Document.Id" class="btn btn-outline-secondary btn-sm">@L["Back to the document"]</a>
+        }
+    </div>
+</div>
+
+<form method="get" asp-action="Mentions" class="row g-2 align-items-end mb-3 no-print" id="mentionsForm">
+    <div class="col-md-7">
+        <label class="form-label small fw-semibold" for="mentionDoc">@L["Document"]</label>
+        <select class="form-select form-select-sm" name="id" id="mentionDoc" data-source="@Url.Action("MentionDocuments")">
+            <option value="">@L["Choose a document…"]</option>
+            @if (picked != null) { <option value="@picked.Value" selected>@picked.Text</option> }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" name="obsolete" value="true" id="includeObsolete" checked="@includeObsolete" />
+            <label class="form-check-label small" for="includeObsolete">@L["Include obsolete versions"]</label>
+        </div>
+    </div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary btn-sm w-100">@L["Search"]</button></div>
+    <div class="col-12 form-text mt-1">@L["Click the box and type part of a document number or title to find it."]</div>
+</form>
+
+<div class="alert alert-light border small" id="mentionsDisclaimer"><i class="bi bi-info-circle me-1"></i>@L[MentionTexts.Disclaimer]</div>
+
+@if (Model == null)
+{
+    <p class="text-muted">@L["Choose a document to see where its number is mentioned: in other documents, in files attached to records of every module, and in master-data links."]</p>
+}
+else
+{
+    <p class="small text-muted mb-1" id="mentionsGenerated">@L["Generated {0} by {1}, from the live data.", (string)ViewBag.Generated, User.Identity?.Name ?? ""]</p>
+    <h5 class="mt-2">@Model.Document.DocumentId — @Model.Document.Title</h5>
+
+    @if (!Model.Progress.Complete)
+    {
+        <div class="alert alert-warning small" id="mentionsProgress"><i class="bi bi-hourglass-split me-1"></i>@L["Reading files: {0} of {1} done; results may be incomplete. Try again later.", Model.Progress.Done, Model.Progress.Total]</div>
+    }
+    @if (!Model.Searchable)
+    {
+        <div class="alert alert-warning small" id="mentionsTooShort">@L["The number {0} is too short to search reliably (fewer than {1} characters): only master-data links are listed.", Model.Number, MentionSearch.MinNumberLength]</div>
+    }
+
+    <div class="d-flex flex-wrap gap-2 mb-3" id="mentionsSummary">
+        <span class="badge bg-primary fs-6" id="countDocs">@L["Documents: {0}", docs.Count]</span>
+        <span class="badge bg-info text-dark fs-6" id="countAtts">@L["Attachments: {0} (records: {1})", atts.Count, atts.Select(a => a.Controller + a.RecordId).Distinct().Count()]</span>
+        <span class="badge bg-secondary fs-6" id="countLinks">@L["Master-data records: {0}", links.Select(a => a.Controller + a.RecordId).Distinct().Count()]</span>
+        <a class="badge bg-light text-dark border fs-6 text-decoration-none" data-bs-toggle="collapse" href="#notSearched" id="countNotSearched">@L["Files that cannot be searched (whole system): {0}", Model.NotSearched.Count]</a>
+    </div>
+    @if (Model.HiddenObsolete > 0)
+    {
+        <p class="small text-muted" id="hiddenObsolete">@L["{0} obsolete versions of other documents also mention it; tick \"Include obsolete versions\" to list them (history, no action needed).", Model.HiddenObsolete]</p>
+    }
+    <div class="collapse mb-3" id="notSearched">
+        <div class="card card-body small">
+            <p class="mb-1">@L["These are files anywhere in MintQMS (photos, scans, old Office formats, zip files, damaged files) whose text cannot be read, so they could not be checked for this number. The total is the same whichever document you search. Totals by reason and module:"]</p>
+            @if (Model.NotSearched.Count == 0) { <p class="mb-0">@L["Every file could be searched."]</p> }
+            else
+            {
+                <ul class="mb-0">
+                    @foreach (var g in Model.NotSearched.GroupBy(n => n.Reason))
+                    {
+                        <li>@L[MentionTexts.Reason(g.Key)]: @g.Count() <span class="text-muted">(@string.Join(", ", g.GroupBy(n => n.Module).Select(m => $"{L[m.Key].Value}: {m.Count()}")))</span></li>
+                    }
+                </ul>
+                <p class="mb-0 mt-1 text-muted">@L["The Excel export lists each file."]</p>
+            }
+        </div>
+    </div>
+
+    <h6 class="mt-3">1. @L["Controlled documents"] <span class="badge bg-primary">@docs.Count</span></h6>
+    @if (docs.Count == 0) { <p class="small text-muted" id="docsEmpty">@L["No other document mentions this number."]</p> }
+    else
+    {
+        <table class="table table-sm table-bordered mention-table" id="mentionDocs">
+            <thead class="table-light"><tr><th>@L["Number"]</th><th>@L["Version"]</th><th>@L["Title"]</th><th>@L["Status"]</th><th>@L["File"]</th></tr></thead>
+            <tbody>
+            @foreach (var r in docs)
+            {
+                <tr data-source="doc" data-id="@r.RecordId" data-may-open="@r.MayOpen.ToString().ToLower()">
+                    <td class="text-nowrap">@Num(r)</td><td>@r.Version</td><td>@(r.Title ?? "—")</td><td>@L[r.Status]</td><td>@(r.FileName ?? "—")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+
+    <h6 class="mt-4">2. @L["Attachments in other records"] <span class="badge bg-info text-dark">@atts.Count</span></h6>
+    @if (atts.Count == 0) { <p class="small text-muted" id="attsEmpty">@L["No attachment mentions this number."]</p> }
+    else
+    {
+        <div class="no-print mb-1 small">
+            <span class="text-muted me-1">@L["Show:"]</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm kind-filter active" data-kind="">@L["All"]</button>
+            <button type="button" class="btn btn-outline-warning btn-sm kind-filter" data-kind="InUse">@L[MentionTexts.Kind(MentionKind.InUse)]</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm kind-filter" data-kind="Event">@L[MentionTexts.Kind(MentionKind.Event)]</button>
+        </div>
+        <table class="table table-sm table-bordered mention-table" id="mentionAtts">
+            <thead class="table-light"><tr><th>@L["Module"]</th><th>@L["Record"]</th><th>@L["Title"]</th><th>@L["Status"]</th><th>@L["Kind"]</th><th>@L["File"]</th><th class="d-none">kind</th></tr></thead>
+            <tbody>
+            @foreach (var r in atts)
+            {
+                <tr data-source="att" data-controller="@r.Controller" data-id="@r.RecordId" data-kind="@r.Kind" data-may-open="@r.MayOpen.ToString().ToLower()">
+                    <td>@L[r.Module]</td><td class="text-nowrap">@Num(r)</td><td>@(r.Title ?? "—")</td><td>@L[r.Status]</td>
+                    <td><span class="badge @KindCss(r.Kind)">@L[MentionTexts.Kind(r.Kind)]</span>@if (r.Note != null) { <br /><span class="small text-muted">@L[r.Note]</span> }</td>
+                    <td>@(r.FileName ?? "—")</td><td class="d-none">@r.Kind</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+
+    <h6 class="mt-4">3. @L["Master-data links"] <span class="badge bg-secondary">@links.Count</span></h6>
+    @if (links.Count == 0) { <p class="small text-muted" id="linksEmpty">@L["No master-data record links to this document."]</p> }
+    else
+    {
+        <table class="table table-sm table-bordered mention-table" id="mentionLinks">
+            <thead class="table-light"><tr><th>@L["Module"]</th><th>@L["Record"]</th><th>@L["Name"]</th><th>@L["Status"]</th><th>@L["Kind"]</th><th>@L["Linked version"]</th></tr></thead>
+            <tbody>
+            @foreach (var r in links)
+            {
+                <tr data-source="link" data-controller="@r.Controller" data-id="@r.RecordId" data-kind="@r.Kind" data-may-open="@r.MayOpen.ToString().ToLower()">
+                    <td>@L[r.Module]</td><td class="text-nowrap">@Num(r) v@(r.Version)</td><td>@(r.Title ?? "—")</td><td>@L[r.Status]</td>
+                    <td><span class="badge @KindCss(r.Kind)">@L[MentionTexts.Kind(r.Kind)]</span></td><td>@r.Note?.Replace("links ", "")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}
+
+@section Scripts {
+    <script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
+    <script>
+        $(function () {
+            // Search as you type: the server returns the matching documents 20 at a time (more load on scrolling).
+            var $doc = $('#mentionDoc');
+            $doc.select2({
+                width: '100%',
+                placeholder: @Json.Serialize(L["Choose a document…"].Value),
+                ajax: { url: $doc.data('source'), dataType: 'json', delay: 250,
+                        data: function (p) { return { q: p.term || '', page: p.page || 1 }; } },
+                language: {
+                    searching: function () { return @Json.Serialize(L["Searching…"].Value); },
+                    loadingMore: function () { return @Json.Serialize(L["Loading more…"].Value); },
+                    noResults: function () { return @Json.Serialize(L["No document found."].Value); },
+                    errorLoading: function () { return @Json.Serialize(L["The list could not be loaded."].Value); }
+                }
+            });
+            var tables = {};
+            $('.mention-table').each(function () {
+                tables[this.id] = $(this).DataTable({ paging: true, pageLength: 25, order: [], lengthMenu: [[25, 100, -1], [25, 100, @Json.Serialize(L["All"].Value)]] });
+            });
+            $('.kind-filter').on('click', function () {
+                $('.kind-filter').removeClass('active'); $(this).addClass('active');
+                var k = $(this).data('kind');
+                tables['mentionAtts'].column(6).search(k ? '^' + k + '$' : '', true, false).draw();
+            });
+        });
+    </script>
+}

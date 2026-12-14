@@ -1373,6 +1373,138 @@ namespace OpenQMS.Controllers
             return RedirectToAction(nameof(Details), new { id });
         }
 
+        // ── Where is this document mentioned? (1.7.0) ─────────────────────────────────────────────────────────
+        // Everyone may run it; for a record the person may not open only its number, type and status are shown.
+
+        /// <summary>The documents the person may pick: one entry per number, its latest version they may see. Filtered by
+        /// <paramref name="q"/> (number or title, any case) and returned a page at a time, so the list stays quick however
+        /// many documents there are.</summary>
+        async Task<(List<SelectListItem> Items, bool More)> MentionPickerAsync(string? q, int page, int pageSize = 20)
+        {
+            var seesAll = DocumentWorkflowService.SeesAllVersions(User);
+            var me = _userManager.GetUserName(User);
+            var query = DocumentWorkflowService.Visible(_context.AppDocument.AsNoTracking().Where(d => !d.IsDeleted), seesAll, me);
+            q = q?.Trim();
+            if (!string.IsNullOrEmpty(q))
+            {
+                var ql = q.ToLower();
+                query = query.Where(d => (d.DocumentId != null && d.DocumentId.ToLower().Contains(ql)) || (d.Title != null && d.Title.ToLower().Contains(ql)));
+            }
+            var docs = await query.Select(d => new { d.Id, d.DocumentId, d.Title, d.Version }).ToListAsync();
+            var all = docs.GroupBy(d => d.DocumentId).Select(g => g.OrderByDescending(d => d.Version).First())
+                .OrderBy(d => d.DocumentId, StringComparer.OrdinalIgnoreCase).ToList();
+            page = Math.Max(1, page);
+            var items = all.Skip((page - 1) * pageSize).Take(pageSize)
+                .Select(d => new SelectListItem { Value = d.Id.ToString(), Text = $"{d.DocumentId} — {d.Title}" }).ToList();
+            return (items, all.Count > page * pageSize);
+        }
+
+        // GET: AppDocuments/MentionDocuments?q=T201&page=1 — the search-as-you-type list of the document box
+        public async Task<IActionResult> MentionDocuments(string? q, int page = 1)
+        {
+            var (items, more) = await MentionPickerAsync(q, page);
+            return Json(new { results = items.Select(i => new { id = i.Value, text = i.Text }), pagination = new { more } });
+        }
+
+        // GET: AppDocuments/Mentions/5 — where this document's number is mentioned
+        public async Task<IActionResult> Mentions(int? id, bool obsolete, [FromServices] OpenQMS.Services.Mentions.MentionSearch mentions)
+        {
+            AppDocument? doc = null;
+            if (id != null)
+            {
+                doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && !d.IsDeleted);
+                if (doc == null) return NotFound();
+                if (!DocumentWorkflowService.MayView(doc, DocumentWorkflowService.SeesAllVersions(User), _userManager.GetUserName(User))) return Forbid();
+            }
+            ViewBag.Picked = doc == null ? null : new SelectListItem { Value = doc.Id.ToString(), Text = $"{doc.DocumentId} — {doc.Title}", Selected = true };
+            ViewBag.IncludeObsolete = obsolete;
+            ViewBag.Generated = $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}";
+            return View(doc == null ? null : await mentions.FindAsync(doc, User, obsolete));
+        }
+
+        // GET: AppDocuments/ExportMentions/5 — every row (filters on the screen do not apply), what was not searched, info
+        [RecordLanguage]
+        public async Task<IActionResult> ExportMentions(int id, bool obsolete, [FromServices] OpenQMS.Services.Mentions.MentionSearch mentions)
+        {
+            var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && !d.IsDeleted);
+            if (doc == null) return NotFound();
+            if (!DocumentWorkflowService.MayView(doc, DocumentWorkflowService.SeesAllVersions(User), _userManager.GetUserName(User))) return Forbid();
+            var res = await mentions.FindAsync(doc, User, obsolete);
+            const string none = "—";
+            using var wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add(Sheet(R("Mentions")));
+            ws.Cell(1, 1).Value = R("Where is {0} mentioned?", doc.DocumentId);
+            ws.Cell(1, 1).Style.Font.Bold = true; ws.Cell(1, 1).Style.Font.FontSize = 14;
+            ws.Cell(2, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}") + " — " + (User.Identity?.Name ?? "");
+            ws.Cell(3, 1).Value = R(OpenQMS.Services.Mentions.MentionTexts.Disclaimer);
+            ws.Cell(3, 1).Style.Alignment.WrapText = false;
+            var heads = new[] { R("Section"), R("Kind"), R("Module"), R("Number"), R("Version"), R("Title"), R("Status"), R("File"), R("Note") };
+            for (int i = 0; i < heads.Length; i++)
+            {
+                var c = ws.Cell(5, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true;
+                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F"); c.Style.Font.FontColor = XLColor.White;
+            }
+            int r = 6;
+            foreach (var m in res.Rows)
+            {
+                ws.Cell(r, 1).Value = R(OpenQMS.Services.Mentions.MentionTexts.Section(m.Section));
+                ws.Cell(r, 2).Value = R(OpenQMS.Services.Mentions.MentionTexts.Kind(m.Kind));
+                ws.Cell(r, 3).Value = R(m.Module);
+                ws.Cell(r, 4).Value = m.Number;
+                ws.Cell(r, 5).Value = m.Version ?? none;
+                ws.Cell(r, 6).Value = m.MayOpen ? (m.Title ?? none) : NoAccessText(m);
+                ws.Cell(r, 7).Value = R(m.Status);
+                ws.Cell(r, 8).Value = m.FileName ?? none;
+                ws.Cell(r, 9).Value = m.Note == null ? none : R(m.Note);
+                r++;
+            }
+            if (res.Rows.Count == 0) ws.Cell(r, 1).Value = R("No mention found.");
+            ws.SheetView.FreezeRows(5);
+            ws.Columns().AdjustToContents(8, 60);
+            var ns = wb.Worksheets.Add(Sheet(R("Not searched")));
+            ns.Cell(1, 1).Value = R("Files in MintQMS that could not be searched (whole system)"); ns.Cell(1, 1).Style.Font.Bold = true;
+            var nh = new[] { R("Module"), R("File"), R("Reason") };
+            for (int i = 0; i < nh.Length; i++) { ns.Cell(3, i + 1).Value = nh[i]; ns.Cell(3, i + 1).Style.Font.Bold = true; }
+            r = 4;
+            foreach (var n in res.NotSearched)
+            {
+                ns.Cell(r, 1).Value = R(n.Module); ns.Cell(r, 2).Value = n.FileName;
+                ns.Cell(r, 3).Value = R(OpenQMS.Services.Mentions.MentionTexts.Reason(n.Reason)); r++;
+            }
+            if (res.NotSearched.Count == 0) ns.Cell(4, 1).Value = R("Every file could be searched.");
+            ns.Columns().AdjustToContents(8, 60);
+            ExcelExportHelper.AddExportInfoSheet(wb, User.Identity?.Name ?? "Unknown", R("Where is {0} mentioned?", doc.DocumentId), res.Rows.Count);
+            using var stream = new MemoryStream();
+            wb.SaveAs(stream);
+            return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"Mentions_{doc.DocumentId}_{SiteTime.Today:yyyyMMdd}.xlsx");
+        }
+
+        string NoAccessText(OpenQMS.Services.Mentions.MentionRow m)
+        {
+            var (k, a) = OpenQMS.Services.Mentions.MentionTexts.NoAccessText(m);
+            return a == null ? R(k) : R(k, a);
+        }
+
+        // GET: AppDocuments/MentionsNote/5 — the information note in the Obsolete window (loaded when it opens)
+        public async Task<IActionResult> MentionsNote(int id, [FromServices] OpenQMS.Services.Mentions.MentionSearch mentions)
+        {
+            var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && !d.IsDeleted);
+            if (doc == null) return NotFound();
+            if (!DocumentWorkflowService.MayView(doc, DocumentWorkflowService.SeesAllVersions(User), _userManager.GetUserName(User))) return Forbid();
+            return PartialView("_DocumentMentionsNote", await mentions.FindAsync(doc, User, includeObsolete: false));
+        }
+
+        // GET: AppDocuments/ReferenceCheck/5 — documents this version mentions that are not in force (information only)
+        public async Task<IActionResult> ReferenceCheck(int id, [FromServices] OpenQMS.Services.Mentions.MentionSearch mentions)
+        {
+            var doc = await _context.AppDocument.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && !d.IsDeleted);
+            if (doc == null) return NotFound();
+            if (!DocumentWorkflowService.MayView(doc, DocumentWorkflowService.SeesAllVersions(User), _userManager.GetUserName(User))) return Forbid();
+            ViewBag.Problems = await mentions.ReferenceProblemsAsync(doc, User);
+            return PartialView("_DocumentReferenceCheck", doc);
+        }
+
         // GET: AppDocuments/Library
         public async Task<IActionResult> Library(string? category, string? docType, string? search)
         {

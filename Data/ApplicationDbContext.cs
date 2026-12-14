@@ -195,6 +195,8 @@ namespace OpenQMS.Data
             modelBuilder.Entity<ProcessLinkedDocument>().HasKey(t => new { t.ProcessId, t.AppDocumentId });
             modelBuilder.Entity<ProductLinkedDocument>().HasKey(t => new { t.ProductId, t.AppDocumentId });
             modelBuilder.Entity<ServiceLinkedDocument>().HasKey(t => new { t.ServiceId, t.AppDocumentId });
+            // Document-mentions search (1.7.0): one row per stored file
+            modelBuilder.Entity<FileTextIndex>().HasIndex(t => new { t.Source, t.SourceId }).IsUnique();
 
             // Maintenance self-reference (recurring chain) — no cascade to avoid cycles
             modelBuilder.Entity<Maintenance>()
@@ -494,6 +496,7 @@ namespace OpenQMS.Data
         public DbSet<MaterialProduct> MaterialProduct { get; set; }
         public DbSet<ProcessProduct>  ProcessProduct  { get; set; }
         // Master data related documents
+        public DbSet<FileTextIndex>          FileTextIndex          { get; set; }
         public DbSet<AssetLinkedDocument>    AssetLinkedDocument    { get; set; }
         public DbSet<CustomerLinkedDocument> CustomerLinkedDocument { get; set; }
         public DbSet<MaterialLinkedDocument> MaterialLinkedDocument { get; set; }

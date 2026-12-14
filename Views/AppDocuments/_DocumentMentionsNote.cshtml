@@ -1,0 +1,42 @@
+@using OpenQMS.Services.Mentions
+@model MentionResult
+@*
+    Information only, in the Obsolete window (loaded when the window opens): where this document's number is mentioned
+    in other documents in force or in progress and in attachments — no tick box, nothing blocks. Obsolete versions of
+    other documents are left out (nothing can be done about them); master-data links are listed by _DocumentLinkNote.
+*@
+@{
+    var rows = Model.Rows.Where(r => r.Section != MentionSection.MasterData).ToList();
+    const int shown = 10;
+}
+<div class="alert @(rows.Count > 0 ? "alert-warning" : "alert-light border") small py-2" id="mentionsNote" data-count="@rows.Count">
+    @if (rows.Count > 0)
+    {
+        <div class="fw-semibold mb-1">@L[MentionTexts.BeforeObsolete]</div>
+        <div class="mb-1">@L["Documents: {0}", rows.Count(r => r.Section == MentionSection.Documents)] · @L["Attachments: {0} (records: {1})", rows.Count(r => r.Section == MentionSection.Attachments), rows.Where(r => r.Section == MentionSection.Attachments).Select(r => r.Controller + r.RecordId).Distinct().Count()]</div>
+        <ul class="mb-1">
+            @foreach (var r in rows.Take(shown))
+            {
+                <li data-source="@(r.Section == MentionSection.Documents ? "doc" : "att")" data-id="@r.RecordId">
+                    @L[r.Module]:
+                    @if (r.MayOpen) { <a asp-controller="@r.Controller" asp-action="Details" asp-route-id="@r.RecordId" target="_blank">@r.Number</a> }
+                    else { <span>@r.Number</span> <span class="text-muted mention-contact">(@{ var (k, a) = MentionTexts.NoAccessText(r); }@(a == null ? L[k] : L[k, a]))</span> }
+                    @if (r.Version != null) { <text>v@(r.Version)</text> }
+                    @if (r.MayOpen && !string.IsNullOrWhiteSpace(r.Title)) { <text>— </text><span class="mention-title">@r.Title</span> }
+                    — @L[r.Status]@if (r.Kind == MentionKind.Event) { <text> · </text><span class="text-muted">@L[MentionTexts.Kind(r.Kind)]</span> }
+                </li>
+            }
+        </ul>
+        @if (rows.Count > shown) { <div class="mb-1">@L["… and {0} more.", rows.Count - shown]</div> }
+    }
+    else
+    {
+        <div class="mb-1">@L["No other document in force or in progress, and no attachment, mentions this document's number."]</div>
+    }
+    @if (!Model.Progress.Complete)
+    {
+        <div class="mb-1">@L["Reading files: {0} of {1} done; results may be incomplete. Try again later.", Model.Progress.Done, Model.Progress.Total]</div>
+    }
+    <div class="mb-1"><a asp-action="Mentions" asp-route-id="@Model.Document.Id" target="_blank" id="mentionsNoteReport">@L["Open the full list (Where is this document mentioned?)"]</a></div>
+    <div class="text-muted">@L[MentionTexts.Disclaimer]</div>
+</div>

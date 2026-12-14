@@ -23,6 +23,10 @@
 var groupIndex = @Model.TrainingGroups.Count;
 
 $(document).ready(function () {
+    // documents this version mentions that are not in force (information only, 1.7.0)
+    var rc = document.getElementById('referenceCheckHost');
+    if (rc) fetch(rc.dataset.url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) { rc.innerHTML = h; });
+
     initAllSelect2();
     $('.training-type-select').each(function () { toggleTrainer($(this)); });
     updateRemoveButtons();
@@ -94,6 +98,7 @@ function updateRemoveButtons() {
 }
 
 @await Html.PartialAsync("_DocumentLinkNote", (Model.DocumentId, "approve"))
+<div id="referenceCheckHost" data-url="@Url.Action("ReferenceCheck", new { id = Model.DocumentId })"><span class="small text-muted">@L["Checking the documents this version mentions…"]</span></div>
 
 <form asp-action="Approve" asp-route-id="@Model.DocumentId" method="post" novalidate>
     @Html.AntiForgeryToken()

@@ -1,5 +1,32 @@
 # Changelog
 
+## MintQMS 1.7.0 (2026-12-14)
+
+**Where is this document mentioned?**
+
+- New report, open to everyone (*Documents → Where is a document mentioned?*, a button on every document page, and
+  *Reports*): choose a document and see where its **number** is mentioned — in other controlled documents (drafts
+  included, with their status; obsolete versions on request), in files attached to records of **every** module, and
+  in master-data links. The document box searches as you type (number or title), so it stays quick with thousands of
+  documents. Attachments are marked *In use: check whether an update is needed* or *Records an event:
+  usually information only*. Whole numbers only (SOP-001 is not found in SOP-0010 or SOP-001-F01); each file once.
+- Reads PDF (with text), .docx, .xlsx, .pptx, .odt, .ods, .odp and .csv. Images, scanned PDFs, old Office formats,
+  ZIP archives and damaged or protected files are counted as *files that cannot be searched (whole system)*, with
+  the reason and module. Limits on size, unpacked
+  size and reading time protect the server; uploads are never slowed or refused because of this.
+- A record the person may not open is shown with its number, type and status only, and who to ask: the person
+  assigned to it, else its named person (author, lead auditor, risk owner, regulatory lead, responsible person,
+  trainer, creator), else the Quality Managers. Print and Excel (every row and the files not searched). Information only, not a GMP control: the screens
+  say what is not covered.
+- Making a document obsolete now also lists, for information, the documents and attachments that mention it (with
+  their titles, where the person may open them).
+- Submitting a new version for review and the Approve page list the MintQMS documents the version mentions that are
+  not in force (withdrawn, or not yet in force).
+- **Database change:** one new table, created automatically at start-up. After the upgrade every existing file is
+  read once in the background (see DEPLOYMENT.md, section 6). Back up first.
+- Tests: new `test_document_mentions.py`. `test_file_integrity.py` now removes its placeholder records and
+  `test_issued_documents.py` puts the organisation name, address and logo back, so later checks start clean.
+
 ## MintQMS 1.6.1 (2026-12-13)
 
 A security update of the Microsoft libraries MintQMS is built on. No database change and no change to the screens.

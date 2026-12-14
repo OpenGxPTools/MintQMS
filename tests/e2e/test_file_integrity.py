@@ -100,8 +100,10 @@ def integrity_logged(fname):
 
 s = login()
 content = f"a,b\n1,{run}\n".encode()
+FILLER = []   # placeholder parent records (links point nowhere): removed at the end so later page walks never meet them
 for table, ptable, pcol, pathcol, dl, view in TYPES:
     parent = raw_insert(ptable, {"IsDeleted": 0} if "IsDeleted" in [c[1] for c in sqlite3.connect(DB).execute(f'pragma table_info("{ptable}")')] else {})
+    FILLER.append((table, ptable, pcol, parent))
     short = table.replace("Attachments", "").replace("Attachment", "").replace("Documents", "").replace("Document", "")
 
     ok_id, _ = plant(table, pcol, parent, pathcol, f"ok-{short}-{run}.csv", content)
@@ -180,5 +182,11 @@ for mod, table, pcol in [("Assets", "Asset", "assetId"), ("Customers", "Customer
     row = q1(f'select FileHash from "{table}Document" where FileName=?', (fname,))
     check(f"{mod}: upload records SHA-256", row is not None and row["FileHash"] == hashlib.sha256(body).hexdigest(),
           (r.status_code, row and row["FileHash"]))
+
+# remove the placeholder records and their files' rows (this test's own data only)
+for table, ptable, pcol, parent in FILLER:
+    exec_sql(f'delete from "{table}" where "{pcol}"=?', (parent,))
+    exec_sql(f'delete from "{ptable}" where Id=?', (parent,))
+check("placeholder records removed", all(q1(f'select count(*) n from "{pt}" where Id=?', (pid,))["n"] == 0 for _, pt, _, pid in FILLER))
 
 sys.exit(summary())

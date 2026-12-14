@@ -1706,6 +1706,37 @@ watermarked "OBSOLETE DOCUMENT - FOR REVIEW ONLY".
   instead), while any version of the number is in progress or in force, or twice at the same time. To bring back
   the wording of an older version, reinstate the latest one and upload the older file into the draft, saying so in
   the reason for change.
+- **Where is this document mentioned?** (everyone; *Documents → Where is a document mentioned?*, the button of the
+  same name on every document page, and *Reports*). Choose a document — click the box and type part of its number or
+  title; matching documents appear as you type, 20 at a time, more as you scroll — and MintQMS lists where its **number** is
+  mentioned —
+  1. **in other controlled documents** (number, version, title, status; drafts and documents under review included,
+     obsolete versions only when *Include obsolete versions* is ticked, as history);
+  2. **in files attached to records of every module**, each marked either *In use: check whether an update is
+     needed* (products, materials, processes, assets, customers, services, suppliers, regulatory applications,
+     licences — while current) or *Records an event: usually information only* (deviations, CAPA, changes,
+     complaints, audits, risks, maintenance, trainings, batch release, pharmacovigilance; also ended records and files
+     of an earlier approval cycle or supplier approval);
+  3. **in master-data links** (as in *Document Links Review*).
+
+  The whole file is searched, each file is listed once, and only the **whole number** counts (*SOP-001* is not found
+  in *SOP-0010* or *SOP-001-F01*). Readable files: PDF with text, Word, Excel, PowerPoint (.docx, .xlsx, .pptx),
+  OpenDocument (.odt, .ods, .odp) and CSV. **Not searched** — and counted as such, with the reason and module, in the summary
+  (*Files that cannot be searched (whole system)*: the same total for every document, because these files could not
+  be checked for any number) and the Excel export, which names each file: images, scanned PDFs, old .doc/.xls/.ppt files, ZIP archives, damaged or
+  password-protected files. A record you may not open is listed with its number, type and status only, and the person to ask
+  (*No access: ask …*): whoever is assigned to the record's current step; otherwise the record's named person (document
+  author, lead auditor, risk owner, regulatory lead, licence responsible person, trainer, or who created the supplier or
+  release record); otherwise the Quality Managers. Deactivated people are skipped. Filters, print and Excel (every row, plus the files not searched). **Information only:**
+  the list may be incomplete (a document mentioned by title only is not found); it is not a GMP control. Each file's
+  text is read once, in the background, shortly after it is uploaded — after an upgrade to 1.7.0 every existing file
+  is read once (the report says when this is still in progress).
+- **When making a document obsolete**, the dialog also lists (information only, nothing to confirm) the other
+  documents in force or in progress and the attachments that mention it, with a link to the full list: check whether
+  making it obsolete affects any of them, and tell or ask the people responsible.
+- **When a new version is submitted for review and on the Approve page**, MintQMS lists the MintQMS documents the
+  version mentions by number that are **not in force** — withdrawn, or not yet in force — so the references can be
+  checked (information only; a mistyped number cannot be recognised).
 - **Changing the training requirements of an approved or effective document** (no new version needed):
   *Change training requirements* in the Training Requirements box. A Trainer, Quality Manager or Authorised Person
   prepares the change with a reason; it takes effect only when a **Quality Manager or Authorised Person approves
@@ -1973,6 +2004,8 @@ Auditor, Trainer and Read-Only.
 - **Document Links Review** — products, materials, processes, assets, customers and services (not obsolete) still
   linked to a document version that was superseded or withdrawn, with the version in force; optionally every link
   (print, Excel). See §9, *Linked controlled documents*.
+- **Where is a document mentioned?** — the documents, attachments of every module and master-data links that mention
+  a document's number (information only; print, Excel). Open to **everyone** — it lives under *Documents*. See §8.1.
 - **Task Assignments** — who is responsible for the step every open record in the workflow modules with task assignment is at, and
   who is planned next: open and overdue tasks **by person** (with their oldest assignment), the tasks **no one is
   named for** by module and stage, and the full list with the task, the person, *Planned next*, the due date and an

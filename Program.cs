@@ -183,6 +183,10 @@ builder.Services.AddHostedService<RenewalLeadTimeMonitorService>();
 builder.Services.AddScoped<ReleaseWorkflowService>();
 builder.Services.AddScoped<DocumentWorkflowService>();
 builder.Services.AddScoped<OpenQMS.Services.DocumentLinkService>();
+// Document mentions (1.7.0): the text of every stored file, read once in the background, for "Where is this document mentioned?"
+builder.Services.AddScoped<OpenQMS.Services.Mentions.MentionIndexer>();
+builder.Services.AddScoped<OpenQMS.Services.Mentions.MentionSearch>();
+builder.Services.AddHostedService<OpenQMS.Services.Mentions.MentionIndexWorker>();
 builder.Services.AddScoped<OpenQMS.Services.Trainings.TrainingRequirementService>();
 
 // Gap 6: password expiry and reuse prevention

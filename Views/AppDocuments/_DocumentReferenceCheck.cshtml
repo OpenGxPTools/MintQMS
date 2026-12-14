@@ -1,0 +1,35 @@
+@using OpenQMS.Services.Mentions
+@model OpenQMS.Models.AppDocument
+@*
+    Information only, at submission for review and on the Approve page (1.7.0): documents this version mentions by number
+    that are not in force — withdrawn, or not yet in force. Only numbers that exist in MintQMS can be checked.
+*@
+@{
+    var problems = ViewBag.Problems as List<ReferenceProblem>;
+}
+<div class="alert @(problems is { Count: > 0 } ? "alert-warning" : "alert-light border") small py-2" id="referenceCheck" data-count="@(problems?.Count ?? -1)">
+    <div class="fw-semibold mb-1"><i class="bi bi-journal-check me-1"></i>@L["Documents this version mentions"]</div>
+    @if (problems == null)
+    {
+        <div>@L["The file of this version could not be read (for example a scanned file), so its references were not checked."]</div>
+    }
+    else if (problems.Count == 0)
+    {
+        <div>@L["Every MintQMS document this version mentions by number has a version in force."]</div>
+    }
+    else
+    {
+        <div class="mb-1">@L["This version mentions documents that are not in force. Check whether the references are right:"]</div>
+        <ul class="mb-1">
+            @foreach (var p in problems)
+            {
+                <li data-number="@p.Number">
+                    @if (p.MayOpen) { <a asp-action="Details" asp-route-id="@p.Latest.Id" target="_blank">@p.Number</a> <text>— @p.Latest.Title</text> }
+                    else { <span>@p.Number</span> }
+                    (@L[p.State])
+                </li>
+            }
+        </ul>
+    }
+    <div class="text-muted">@L["Information only: only document numbers registered in MintQMS can be checked, so a mistyped number or a document mentioned by title only is not found."]</div>
+</div>

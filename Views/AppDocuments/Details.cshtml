@@ -492,6 +492,9 @@
             <a class="btn btn-outline-secondary btn-sm" asp-action="ExportDetailInCSV" asp-route-id="@Model.Id">
                 <i class="fas fa-file-csv me-1"></i>@L["Export CSV"]
             </a>
+            <a class="btn btn-outline-info btn-sm" asp-action="Mentions" asp-route-id="@Model.Id" id="mentionsBtn">
+                <i class="bi bi-search me-1"></i>@L["Where is this document mentioned?"]
+            </a>
         </div>
     </div>
 
@@ -668,6 +671,7 @@
                     </div>
                     <div class="modal-body">
                         <p>@H["You are submitting <strong>{0}</strong> v{1} for review. The document will be locked from further editing.", Model.Title, Model.Version.ToString("0.00")]</p>
+                        <div class="lazy-note" data-url="@Url.Action("ReferenceCheck", new { id = Model.Id })"><span class="small text-muted">@L["Checking the documents this version mentions…"]</span></div>
                         <hr />
                         <p class="text-muted small mb-2">@L["Enter your credentials to confirm this action (electronic signature)."]</p>
                         <div class="mb-3">
@@ -790,6 +794,7 @@
                     <div class="modal-body">
                         <p>This will retire <strong>@Model.Title</strong> v@(Model.Version.ToString("0.00")) without creating a new version. The document will be locked.</p>
                         @await Html.PartialAsync("_DocumentLinkNote", (Model.Id, "obsolete"))
+                        <div class="lazy-note" data-url="@Url.Action("MentionsNote", new { id = Model.Id })"><span class="small text-muted">@L["Looking for documents and attachments that mention this document…"]</span></div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold">@L["Reason for Obsolescence"]</label>
                             <textarea name="ObsoleteReason" class="form-control" rows="2"
@@ -994,6 +999,18 @@
 
 @section Scripts {
     <script>
+        // Information notes in dialogs (where the document is mentioned; what a new version mentions): loaded when the
+        // dialog opens, so the page itself stays fast.
+        document.querySelectorAll('.modal').forEach(function (m) {
+            m.addEventListener('show.bs.modal', function () {
+                m.querySelectorAll('.lazy-note[data-url]').forEach(function (host) {
+                    if (host.dataset.loaded) return;
+                    host.dataset.loaded = '1';
+                    fetch(host.dataset.url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; })
+                        .then(function (html) { host.innerHTML = html; });
+                });
+            });
+        });
         var tabMap = { 'overview': '#tab-overview', 'versions': '#tab-versions', 'trainings': '#tab-trainings', 'auditlog': '#tab-auditlog' };
         var tabEl = document.querySelector(tabMap['@activeTab'] || '#tab-overview');
         if (tabEl) { new bootstrap.Tab(tabEl).show(); }

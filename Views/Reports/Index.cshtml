@@ -72,6 +72,21 @@
         </div>
     </div>
 
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm" id="document-mentions-card">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">@L["Compliance"]</span>
+                </div>
+                <h5 class="card-title">@L["Where is a document mentioned?"]</h5>
+                <p class="card-text text-muted flex-grow-1">
+                    @L["Choose a document to see where its number is mentioned: in other documents, in files attached to records of every module, and in master-data links. Information only. Printable and exportable to Excel."]
+                </p>
+                <a asp-controller="AppDocuments" asp-action="Mentions" class="btn btn-warning mt-3">@L["View Report"]</a>
+            </div>
+        </div>
+    </div>
+
     @if (OpenQMS.Controllers.ReportsController.TaskReportRoles.Split(',').Any(User.IsInRole))
     {
         <div class="col-md-4">

@@ -58,6 +58,7 @@ os.makedirs(logo_dir, exist_ok=True)
 logo_file = os.path.join(logo_dir, f"e2e-issued-{run}.png")
 png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
 open(logo_file, "wb").write(png)
+ORIG = q1("select OrganisationName, OrganisationAddress, LogoPath from SystemSettings")   # put back at the end
 exec_sql("update SystemSettings set OrganisationName=?, OrganisationAddress='1 Test St', LogoPath=?, SiteLanguage='en', AllowUserLanguageChoice=0",
          (f"Org One {run}", f"/uploads/logo/e2e-issued-{run}.png"))
 since = q1("select IssuedCopiesSince from SystemSettings")["IssuedCopiesSince"]
@@ -254,4 +255,7 @@ check("passed attempt: certificate issued for that attempt", second != first and
 check("…and the training's attendance list is fixed", active("AttendanceList", ca) is not None)
 
 site("en")
+# put the organisation name, address and logo back (the made-up logo would otherwise break every later page)
+exec_sql("update SystemSettings set OrganisationName=?, OrganisationAddress=?, LogoPath=?",
+         (ORIG["OrganisationName"], ORIG["OrganisationAddress"], ORIG["LogoPath"]))
 sys.exit(summary())
