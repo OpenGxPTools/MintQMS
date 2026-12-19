@@ -20,7 +20,7 @@
         </div>
         <div class="col-md-4">
             <label asp-for="ProductId" class="form-label fw-bold">@L["Product"]</label>
-            <select asp-for="ProductId" asp-items="productItems" class="form-select">
+            <select data-search asp-for="ProductId" asp-items="productItems" class="form-select">
                 <option value="">@L["— All Products —"]</option>
             </select>
         </div>

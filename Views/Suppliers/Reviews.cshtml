@@ -64,9 +64,9 @@ else
                             var snapBadge = snap.ApprovalStatus switch
                             {
                                 OpenQMS.Models.SupplierStatus.Approved => "badge bg-success",
-                                OpenQMS.Models.SupplierStatus.Qualified => "badge bg-primary",
-                                OpenQMS.Models.SupplierStatus.Suspended => "badge bg-warning text-dark",
-                                OpenQMS.Models.SupplierStatus.Cancelled => "badge bg-secondary",
+                                OpenQMS.Models.SupplierStatus.Qualified => "badge bg-success",
+                                OpenQMS.Models.SupplierStatus.Suspended => "badge bg-hold",
+                                OpenQMS.Models.SupplierStatus.Cancelled => "badge bg-ended",
                                 _ => "badge bg-light text-dark"
                             };
                         }

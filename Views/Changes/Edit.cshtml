@@ -29,9 +29,9 @@
     {
         Change.ChangeStatus.Proposal          => "bg-secondary",
         Change.ChangeStatus.Assessment        => "bg-info text-dark",
-        Change.ChangeStatus.PendingAssessment => "bg-primary",
+        Change.ChangeStatus.PendingAssessment => "bg-warning text-dark",
         Change.ChangeStatus.Accepted          => "bg-primary",
-        Change.ChangeStatus.Implementation    => "bg-warning text-dark",
+        Change.ChangeStatus.Implementation    => "bg-primary",
         Change.ChangeStatus.PendingApproval   => "bg-warning text-dark",
         Change.ChangeStatus.Approved          => "bg-success",
         _                                     => "bg-secondary"
@@ -201,13 +201,9 @@
                                 <!-- CAPAs -->
                                 <div class="col-md-6">
                                     <label class="form-label">@L["Linked CAPAs"]</label>
-                                    <select id="capaDropdown" class="form-select form-select-sm">
+                                    <select id="capaDropdown" class="form-select form-select-sm" data-source="@Url.Action("PickList", new { list = "change-capas" })">
                                         <option value="">@L["-- Add CAPA --"]</option>
-                                        @foreach (var item in capas)
-                                        {
-                                            <option value="@item.Value" data-text="@item.Text">@item.Text</option>
-                                        }
-                                    </select>
+                            </select>
                                     <div id="capaTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                                     <div id="capaHidden" class="d-none"></div>
                                 </div>
@@ -413,85 +409,33 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script>
-    function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-        var selected = {};
-        preselected = preselected || [];
-
-        function renderTags() {
-            var tagsDiv = document.getElementById(tagsId);
-            var hiddenDiv = document.getElementById(hiddenId);
-            if (!tagsDiv || !hiddenDiv) return;
-            tagsDiv.innerHTML = '';
-            hiddenDiv.innerHTML = '';
-            Object.keys(selected).forEach(function(id) {
-                var text = selected[id];
-                var chip = document.createElement('span');
-                chip.style.cssText = 'display:inline-block;background:#0d6efd;color:white;padding:2px 8px;border-radius:12px;margin:2px;font-size:12px;cursor:pointer;';
-                chip.innerHTML = text + ' &times;';
-                chip.title = @Json.Serialize(L["Click to remove"].Value);
-                chip.addEventListener('click', function() {
-                    delete selected[id];
-                    var opt = document.querySelector('#' + dropdownId + ' option[value="' + id + '"]');
-                    if (opt) opt.disabled = false;
-                    renderTags();
-                });
-                tagsDiv.appendChild(chip);
-                var hidden = document.createElement('input');
-                hidden.type = 'hidden';
-                hidden.name = inputName;
-                hidden.value = id;
-                hiddenDiv.appendChild(hidden);
-            });
-        }
-
-        preselected.forEach(function(item) {
-            selected[item.id] = item.text;
-            var opt = document.querySelector('#' + dropdownId + ' option[value="' + item.id + '"]');
-            if (opt) opt.disabled = true;
-        });
-        renderTags();
-
-        var dd = document.getElementById(dropdownId);
-        if (dd) {
-            dd.addEventListener('change', function() {
-                var id = dd.value;
-                var text = dd.options[dd.selectedIndex].dataset.text;
-                if (id && !selected[id]) {
-                    selected[id] = text;
-                    dd.options[dd.selectedIndex].disabled = true;
-                    renderTags();
-                }
-                dd.value = '';
-            });
-        }
-    }
 
     document.addEventListener('DOMContentLoaded', function () {
         var selProducts  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            products.Where(x => selProductIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(products, selProductIds, "product")
                     .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selProcesses = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            processes.Where(x => selProcessIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(processes, selProcessIds, "process")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selAssets    = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            assets.Where(x => selAssetIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(assets, selAssetIds, "asset")
                   .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selMaterials = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            materials.Where(x => selMaterialIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(materials, selMaterialIds, "material")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selSuppliers = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            suppliers.Where(x => selSupplierIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(suppliers, selSupplierIds, "supplier")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selCapas     = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            capas.Where(x => selCapaIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(capas, selCapaIds, "change-capas")
                  .Select(x => new { id = x.Value, text = x.Text }).ToList()));
 
-        setupPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  selProducts);
-        setupPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', selProcesses);
-        setupPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    selAssets);
-        setupPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', selMaterials);
-        setupPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', selSuppliers);
-        setupPicker('capaDropdown',     'capaTags',     'capaHidden',     'selectedCapas',     selCapas);
+        MQ.tagPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  selProducts);
+        MQ.tagPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', selProcesses);
+        MQ.tagPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    selAssets);
+        MQ.tagPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', selMaterials);
+        MQ.tagPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', selSuppliers);
+        MQ.tagPicker('capaDropdown',     'capaTags',     'capaHidden',     'selectedCapas',     selCapas);
 
         document.querySelectorAll('.help-btn').forEach(function (btn) {
             var contentEl = document.getElementById('help-' + btn.dataset.help);

@@ -151,34 +151,6 @@ namespace OpenQMS.Controllers
                 .OrderBy(x => x.LegalName)
                 .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.LegalName })
                 .ToList();
-            ViewData["Deviations"] = _context.Deviation
-                .Where(x => !x.IsDeleted && (
-                    x.Status == Deviation.DeviationStatus.Accepted ||
-                    x.Status == Deviation.DeviationStatus.Resolution ||
-                    x.Status == Deviation.DeviationStatus.Approved))
-                .OrderByDescending(x => x.IdentifiedOn)
-                .Take(100)
-                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = $"{x.DeviationId} - {x.Title}" })
-                .ToList();
-            ViewData["Complaints"] = _context.Complaint
-                .Where(x => !x.IsDeleted && (
-                    x.Status == Complaint.ComplaintStatus.Accepted ||
-                    x.Status == Complaint.ComplaintStatus.Resolution ||
-                    x.Status == Complaint.ComplaintStatus.Closed))
-                .OrderByDescending(x => x.ReceivedOn)
-                .Take(100)
-                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = $"{x.ComplaintId} - {x.Title}" })
-                .ToList();
-            ViewData["Audits"] = _context.Audit
-                .Where(x => !x.IsDeleted && (
-                    x.Status == Audit.AuditStatus.InProgress ||
-                    x.Status == Audit.AuditStatus.ReportDraft ||
-                    x.Status == Audit.AuditStatus.UnderReview ||
-                    x.Status == Audit.AuditStatus.Approved))
-                .OrderByDescending(x => x.ScheduledOn)
-                .Take(100)
-                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = $"{x.AuditId} - {x.Title}" })
-                .ToList();
         }
 
         private async Task SyncCapaJunctions(int capaId,
@@ -226,6 +198,14 @@ namespace OpenQMS.Controllers
             if (junctions?.Any() == true)
                 return string.Join("; ", junctions.Select(getName).Where(n => !string.IsNullOrEmpty(n)));
             return legacyFallback ?? "";
+        }
+
+        // GET: Capas/PickList?list=…&q=…&page=1 — search-as-you-type for the deviation, complaint and audit boxes (1.8.0)
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,Auditor,OperationsUser,CommercialUser")]
+        public async Task<IActionResult> PickList(string list, string? q, int page, [FromServices] OpenQMS.Services.Search.PickLists picks)
+        {
+            if (!new[] { "capa-deviations", "capa-complaints", "capa-audits" }.Contains(list)) return NotFound();
+            return Json(await picks.SearchAsync(list, q, page));
         }
 
         // GET: Capas/Create
@@ -1303,7 +1283,7 @@ namespace OpenQMS.Controllers
             {
                 ws.Cell(1, i + 1).Value = headers[i];
                 ws.Cell(1, i + 1).Style.Font.Bold = true;
-                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = XLColor.FromHtml("#1565C0");
+                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 ws.Cell(1, i + 1).Style.Font.FontColor = XLColor.White;
             }
 
@@ -1338,7 +1318,7 @@ namespace OpenQMS.Controllers
                 ws.Cell(row, 26).Value = c.ApprovedOn.ToSite()?.ToString("yyyy-MM-dd") ?? "";
 
                 if (row % 2 == 0)
-                    ws.Row(row).Style.Fill.BackgroundColor = XLColor.FromHtml("#F5F5F5");
+                    ws.Row(row).Style.Fill.BackgroundColor = XLColor.FromHtml("#F2F2F2");
 
                 row++;
             }

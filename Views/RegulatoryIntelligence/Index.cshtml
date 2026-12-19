@@ -91,17 +91,17 @@
             var statusBadge = app.Status switch
             {
                 RIApplicationStatus.Strategy          => "secondary",
-                RIApplicationStatus.Preparation       => "info",
-                RIApplicationStatus.Submitted         => "primary",
-                RIApplicationStatus.UnderReview       => "warning",
-                RIApplicationStatus.ClockStop         => "warning",
+                RIApplicationStatus.Preparation       => "secondary",
+                RIApplicationStatus.Submitted         => "info",
+                RIApplicationStatus.UnderReview       => "info",
+                RIApplicationStatus.ClockStop         => "hold",
                 RIApplicationStatus.Approved          => "success",
                 RIApplicationStatus.ConditionsActive  => "success",
                 RIApplicationStatus.VariationRequired => "warning",
                 RIApplicationStatus.RenewalDue        => "warning",
                 RIApplicationStatus.Rejected          => "danger",
-                RIApplicationStatus.Withdrawn         => "dark",
-                RIApplicationStatus.Suspended         => "danger",
+                RIApplicationStatus.Withdrawn         => "ended",
+                RIApplicationStatus.Suspended         => "hold",
                 _                                     => "secondary"
             };
             var targetClass = (app.TargetDecisionDate < SiteTime.Today &&

@@ -84,11 +84,6 @@ namespace OpenQMS.Controllers
                 .OrderBy(x => x.LegalName)
                 .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.LegalName })
                 .ToList();
-            ViewData["Capas"] = _context.Capa
-                .Where(x => !x.IsDeleted && x.Status == Capa.CapaStatus.Approved)
-                .OrderBy(x => x.CapaId)
-                .Select(x => new SelectListItem { Value = x.Id.ToString(), Text = $"{x.CapaId} - {x.Title}" })
-                .ToList();
         }
 
         private async Task SyncChangeJunctions(int changeId,
@@ -299,6 +294,14 @@ namespace OpenQMS.Controllers
             [ChangeTypeCategory.StorageDistribution] = new[] { "Risk assessment", "(Re)qualification of conditions", "Temperature-mapping / monitoring impact", "Agreement / supplier impact", "SOP updates", "Training" },
             [ChangeTypeCategory.Other] = Array.Empty<string>(),
         };
+
+        // GET: Changes/PickList?list=…&q=…&page=1 — search-as-you-type for the CAPA boxes (1.8.0)
+        [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]
+        public async Task<IActionResult> PickList(string list, string? q, int page, [FromServices] OpenQMS.Services.Search.PickLists picks)
+        {
+            if (!new[] { "change-capas" }.Contains(list)) return NotFound();
+            return Json(await picks.SearchAsync(list, q, page));
+        }
 
         // GET: Changes/Create
         [Authorize(Roles = "QualityManager,QualityUser,AuthorisedPerson,OperationsUser,CommercialUser")]   // same roles as the check in the code below: lets screens hide links to it
@@ -1217,7 +1220,7 @@ namespace OpenQMS.Controllers
 
             var headerRow = ws.Row(1);
             headerRow.Style.Font.Bold = true;
-            headerRow.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E79");
+            headerRow.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             headerRow.Style.Font.FontColor = XLColor.White;
 
             int row = 2;

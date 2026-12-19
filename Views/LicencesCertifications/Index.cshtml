@@ -118,16 +118,16 @@
                     string statusBadge = r.Status switch
                     {
                         LCStatus.IssuedActive     => "bg-success",
-                        LCStatus.ConditionsApplied=> "bg-warning text-dark",
+                        LCStatus.ConditionsApplied=> "bg-success",
                         LCStatus.RenewalDue       => "bg-warning text-dark",
                         LCStatus.VariationRequired=> "bg-warning text-dark",
                         LCStatus.Expired          => "bg-danger",
-                        LCStatus.Suspended        => "bg-danger",
-                        LCStatus.Withdrawn        => "bg-secondary",
-                        LCStatus.Draft            => "bg-light text-dark border",
+                        LCStatus.Suspended        => "bg-hold",
+                        LCStatus.Withdrawn        => "bg-ended",
+                        LCStatus.Draft            => "bg-secondary",
                         LCStatus.Applied          => "bg-info text-dark",
                         LCStatus.UnderAssessment  => "bg-info text-dark",
-                        LCStatus.NotApplicable    => "bg-secondary",
+                        LCStatus.NotApplicable    => "bg-ended",
                         _                         => "bg-secondary"
                     };
                     var canEdit = !r.IsLocked && (User.IsInRole("RegulatoryManager") || User.IsInRole("RegulatoryUser"));

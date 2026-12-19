@@ -211,7 +211,7 @@ namespace OpenQMS.Controllers
                 for (int i = 0; i < heads.Length; i++)
                 {
                     var c = ws.Cell(5, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true;
-                    c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F"); c.Style.Font.FontColor = XLColor.White;
+                    c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill; c.Style.Font.FontColor = XLColor.White;
                 }
                 ws.SheetView.FreezeRows(5);
                 return ws;

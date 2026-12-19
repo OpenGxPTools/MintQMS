@@ -147,7 +147,7 @@
                         </div>
                         <div class="mb-2">
                             <label asp-for="ProductName" class="form-label"></label>
-                            <select id="editProductNameSelect" asp-for="ProductName" class="form-select" asp-items="ViewBag.ProductsList">
+                            <select data-search id="editProductNameSelect" asp-for="ProductName" class="form-select" asp-items="ViewBag.ProductsList">
                                 <option value="">@L["-- Select Product --"]</option>
                             </select>
                             <span asp-validation-for="ProductName" class="text-danger small"></span>

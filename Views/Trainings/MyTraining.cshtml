@@ -74,8 +74,8 @@
                             : latestEffectiveDocs.GetValueOrDefault(doc.Id);
 
                     var statusBadge = row.Status switch {
-                        UserTrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
-                        UserTrainingStatus.InProgress                 => "bg-warning text-dark",
+                        UserTrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
+                        UserTrainingStatus.InProgress                 => "bg-primary",
                         _                                              => "bg-secondary"
                     };
 
@@ -135,7 +135,7 @@
                                 var docRef = doc != null
                                     ? $"{doc.DocumentId} v{(training.SourceDocumentVersion ?? (effectiveDoc ?? doc).Version).ToString("0.00")} — {doc.Title}"
                                     : training.PolicyTitle ?? string.Empty;
-                                <button class="btn btn-success btn-sm"
+                                <button class="btn btn-primary btn-sm"
                                         data-bs-toggle="modal" data-bs-target="#acknowledgeModal"
                                         data-ut-id="@row.Id"
                                         data-training-name="@training.Name"
@@ -244,7 +244,7 @@ else
             <form asp-action="AcknowledgeReading" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" id="ackUserTrainingId" name="userTrainingId" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title" id="ackModalTitle">@L["Acknowledge Reading"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -268,7 +268,7 @@ else
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success" id="ackSubmitBtn">@L["Acknowledge"]</button>
+                    <button type="submit" class="btn btn-primary" id="ackSubmitBtn">@L["Acknowledge"]</button>
                 </div>
             </form>
         </div>

@@ -130,7 +130,7 @@ namespace OpenQMS.Controllers
             }
 
             ws.Row(1).Style.Font.Bold = true;
-            ws.Row(1).Style.Fill.BackgroundColor = XLColor.FromHtml("#343a40");
+            ws.Row(1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             ws.Row(1).Style.Font.FontColor = XLColor.White;
             ws.Columns().AdjustToContents();
 

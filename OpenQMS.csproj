@@ -66,6 +66,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Status colours by meaning (badges, filters, charts): built into the program. -->
+    <EmbeddedResource Include="Resources\StatusColours\status-colours.json" />
+    <Content Remove="Resources\StatusColours\status-colours.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="QRCoder" Version="1.6.0" />
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="ClosedXML" Version="0.102.3" />

@@ -175,7 +175,7 @@ namespace OpenQMS.Controllers
                 var cell = ws.Cell(1, i + 1);
                 cell.Value = headers[i];
                 cell.Style.Font.Bold = true;
-                cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#4472C4");
+                cell.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 cell.Style.Font.FontColor = XLColor.White;
             }
 
@@ -251,7 +251,7 @@ namespace OpenQMS.Controllers
             {
                 var c = ws.Cell(1, i + 1);
                 c.Value = h1[i]; c.Style.Font.Bold = true;
-                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#4472C4");
+                c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 c.Style.Font.FontColor = XLColor.White;
             }
             int r = 2;
@@ -287,7 +287,7 @@ namespace OpenQMS.Controllers
             {
                 var c = ws2.Cell(1, i + 1);
                 c.Value = h2[i]; c.Style.Font.Bold = true;
-                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#4472C4");
+                c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 c.Style.Font.FontColor = XLColor.White;
             }
             int r2 = 2;

@@ -21,7 +21,7 @@
         AdverseEvent.AEStatus.UnderMedicalReview => "info",
         AdverseEvent.AEStatus.PendingApproval => "warning",
         AdverseEvent.AEStatus.Approved => "success",
-        AdverseEvent.AEStatus.Closed => "dark",
+        AdverseEvent.AEStatus.Closed => "success",
         AdverseEvent.AEStatus.Voided => "voided",
         _ => "secondary"
     };
@@ -526,7 +526,7 @@
                 <div class="row g-2">
                     <div class="col-md-4"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
                     <div class="col-md-4"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
-                    <div class="col-md-4"><button type="submit" class="btn btn-success w-100">@L["Complete Evaluation"]</button></div>
+                    <div class="col-md-4"><button type="submit" class="btn btn-primary w-100">@L["Complete Evaluation"]</button></div>
                 </div>
             </form>
         </div>
@@ -542,7 +542,7 @@
                     <div class="col-md-3"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
                     <div class="col-md-3"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
                     <div class="col-md-4"><input type="text" name="comment" class="form-control" placeholder="@L["Reason for sending back"]" /></div>
-                    <div class="col-md-2"><button type="submit" class="btn btn-warning w-100">@L["Send Back"]</button></div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-outline-danger w-100">@L["Send Back"]</button></div>
                 </div>
             </form>
         </div>
@@ -559,7 +559,7 @@
                 <div class="row g-2">
                     <div class="col-md-4"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
                     <div class="col-md-4"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
-                    <div class="col-md-4"><button type="submit" class="btn btn-success w-100">@L["Approve"]</button></div>
+                    <div class="col-md-4"><button type="submit" class="btn btn-primary w-100">@L["Approve"]</button></div>
                 </div>
             </form>
         </div>
@@ -609,7 +609,7 @@
                 <div class="row g-2">
                     <div class="col-md-4"><input type="email" name="email" class="form-control" placeholder="@L["Your email"]" required /></div>
                     <div class="col-md-4"><input type="password" name="pwd" class="form-control" placeholder="@L["Your password"]" required /></div>
-                    <div class="col-md-4"><button type="submit" class="btn btn-info w-100">@L["Create Follow-up"]</button></div>
+                    <div class="col-md-4"><button type="submit" class="btn btn-primary w-100">@L["Create Follow-up"]</button></div>
                 </div>
             </form>
         </div>
@@ -660,7 +660,7 @@
             <form mint-only-if-allowed asp-action="LinkComplaint" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="aeId" value="@Model.Id" />
-                <div class="modal-header bg-info text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-link me-1"></i>@L["Link to Complaint"] — @Model.AENumber</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -692,7 +692,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
                     @if (anyComplaint)
                     {
-                        <button type="submit" class="btn btn-info text-white"><i class="fas fa-link me-1"></i>@L["Link"]</button>
+                        <button type="submit" class="btn btn-primary text-white"><i class="fas fa-link me-1"></i>@L["Link"]</button>
                     }
                 </div>
             </form>

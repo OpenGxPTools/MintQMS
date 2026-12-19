@@ -37,7 +37,7 @@
                         </div>
                         <div class="col-md-6">
                             <label asp-for="AssetId" class="form-label">@L["Asset (Required)"]</label>
-                            <select asp-for="AssetId" class="form-select">
+                            <select data-search asp-for="AssetId" class="form-select">
                                 <option value="">@L["-- Select Asset --"]</option>
                                 @foreach (var asset in assets ?? new())
                                 { <option value="@asset.Id">@asset.AssetId - @asset.Name</option> }
@@ -46,7 +46,7 @@
                         </div>
                         <div class="col-md-6">
                             <label asp-for="ProcessId" class="form-label">@L["Process (Optional)"]</label>
-                            <select asp-for="ProcessId" class="form-select">
+                            <select data-search asp-for="ProcessId" class="form-select">
                                 <option value="">@L["-- Select Process --"]</option>
                                 @foreach (var p in processes ?? new())
                                 { <option value="@p.Id">@p.ProcessId - @p.Name</option> }
@@ -77,20 +77,16 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label">@L["Related Deviations"]</label>
-                            <select id="deviationDropdown" class="form-select">
+                            <select id="deviationDropdown" class="form-select" data-source="@Url.Action("PickList", new { list = "maintenance-deviations" })">
                                 <option value="">@L["-- Add Deviation --"]</option>
-                                @foreach (var d in deviations)
-                                { <option value="@d.Value" data-text="@d.Text">@d.Text</option> }
                             </select>
                             <div id="deviationTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                             <div id="deviationHidden" class="d-none"></div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">@L["Related CAPAs"]</label>
-                            <select id="capaDropdown" class="form-select">
+                            <select id="capaDropdown" class="form-select" data-source="@Url.Action("PickList", new { list = "maintenance-capas" })">
                                 <option value="">@L["-- Add CAPA --"]</option>
-                                @foreach (var c in capas)
-                                { <option value="@c.Value" data-text="@c.Text">@c.Text</option> }
                             </select>
                             <div id="capaTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                             <div id="capaHidden" class="d-none"></div>
@@ -147,43 +143,15 @@
         filterFrequency();
     });
 
-    function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-        var selected = {};
-        preselected.forEach(function (item) { selected[item.id] = item.text; });
-        function render() {
-            var tagsDiv   = document.getElementById(tagsId);
-            var hiddenDiv = document.getElementById(hiddenId);
-            tagsDiv.innerHTML = ''; hiddenDiv.innerHTML = '';
-            Object.keys(selected).forEach(function (id) {
-                var badge = document.createElement('span');
-                badge.className = 'badge bg-primary d-flex align-items-center gap-1';
-                badge.textContent = selected[id];
-                var btn = document.createElement('button');
-                btn.type = 'button'; btn.className = 'btn-close btn-close-white btn-sm ms-1';
-                btn.style.fontSize = '0.6rem';
-                btn.addEventListener('click', function () { delete selected[id]; render(); });
-                badge.appendChild(btn); tagsDiv.appendChild(badge);
-                var input = document.createElement('input');
-                input.type = 'hidden'; input.name = inputName; input.value = id;
-                hiddenDiv.appendChild(input);
-            });
-        }
-        document.getElementById(dropdownId).addEventListener('change', function () {
-            var id = this.value, text = this.options[this.selectedIndex].dataset.text;
-            if (id && !selected[id]) { selected[id] = text; render(); }
-            this.value = '';
-        });
-        render();
-    }
 
     document.addEventListener('DOMContentLoaded', function () {
         var devsData  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            deviations.Where(d => selDeviations.Contains(int.Parse(d.Value))).Select(d => new { id = d.Value, text = d.Text }).ToList()));
+            Picks.Chosen(null, selDeviations, "maintenance-deviations").Select(d => new { id = d.Value, text = d.Text }).ToList()));
         var capasData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            capas.Where(c => selCapas.Contains(int.Parse(c.Value))).Select(c => new { id = c.Value, text = c.Text }).ToList()));
+            Picks.Chosen(null, selCapas, "maintenance-capas").Select(c => new { id = c.Value, text = c.Text }).ToList()));
 
-        setupPicker('deviationDropdown', 'deviationTags', 'deviationHidden', 'selectedDeviations', devsData);
-        setupPicker('capaDropdown',      'capaTags',      'capaHidden',      'selectedCapas',      capasData);
+        MQ.tagPicker('deviationDropdown', 'deviationTags', 'deviationHidden', 'selectedDeviations', devsData);
+        MQ.tagPicker('capaDropdown',      'capaTags',      'capaHidden',      'selectedCapas',      capasData);
     });
     </script>
 }

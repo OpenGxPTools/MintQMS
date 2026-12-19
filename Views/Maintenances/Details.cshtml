@@ -7,13 +7,13 @@
 
     var statusBadge = Model.Status switch
     {
-        OpenQMS.Models.Maintenance.MaintenanceStatus.Scheduled  => "bg-light text-dark border",
-        OpenQMS.Models.Maintenance.MaintenanceStatus.InProgress => "bg-info text-dark",
-        OpenQMS.Models.Maintenance.MaintenanceStatus.Completed  => "bg-warning text-dark",
+        OpenQMS.Models.Maintenance.MaintenanceStatus.Scheduled  => "bg-secondary",
+        OpenQMS.Models.Maintenance.MaintenanceStatus.InProgress => "bg-primary",
+        OpenQMS.Models.Maintenance.MaintenanceStatus.Completed  => "bg-success",
         OpenQMS.Models.Maintenance.MaintenanceStatus.Reviewed   => "bg-success",
         OpenQMS.Models.Maintenance.MaintenanceStatus.Approved   => "bg-success",
         OpenQMS.Models.Maintenance.MaintenanceStatus.Overdue    => "bg-danger",
-        OpenQMS.Models.Maintenance.MaintenanceStatus.Suspended  => "bg-secondary",
+        OpenQMS.Models.Maintenance.MaintenanceStatus.Suspended  => "bg-hold",
         _                                                        => "bg-secondary"
     };
     var statusLabel = L.Enum(Model.Status);
@@ -79,15 +79,15 @@
                 @if (isQU && (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Scheduled
                   || Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Overdue))
                 {
-                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#startWorkModal">@L["Start Work"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#startWorkModal">@L["Start Work"]</button>
                 }
                 @if (isQU && Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.InProgress)
                 {
-                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#completeWorkModal">@L["Complete Work"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#completeWorkModal">@L["Complete Work"]</button>
                 }
                 @if (Model.Status == OpenQMS.Models.Maintenance.MaintenanceStatus.Completed && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Maintenances", "ReviewWork"))
                 {
-                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#reviewWorkModal">@L["Review & Close"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewWorkModal">@L["Review & Close"]</button>
                 }
 
                 @* Send-back actions *@
@@ -116,7 +116,7 @@
             @* Suspend / Reactivate *@
             @if (isSuspended && isQM)
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#reactivateModal">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reactivateModal">
                     <i class="fas fa-play me-1"></i>@L["Reactivate"]
                 </button>
             }
@@ -412,7 +412,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-info">@L["Start Work"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Start Work"]</button>
                 </div>
             </form>
         </div></div>
@@ -433,7 +433,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning">@L["Complete Work"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Complete Work"]</button>
                 </div>
             </form>
         </div></div>
@@ -454,7 +454,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Review & Close"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Review & Close"]</button>
                 </div>
             </form>
         </div></div>
@@ -550,7 +550,7 @@
 {
     <div class="modal fade" id="reactivateModal" tabindex="-1">
         <div class="modal-dialog"><div class="modal-content">
-            <div class="modal-header bg-success text-white"><h5 class="modal-title"><i class="fas fa-play me-2"></i>@L["Reactivate Maintenance Schedule"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+            <div class="modal-header bg-primary text-white"><h5 class="modal-title"><i class="fas fa-play me-2"></i>@L["Reactivate Maintenance Schedule"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
             <form asp-action="Reactivate" asp-route-id="@Model.Id" method="post">
                 @Html.AntiForgeryToken()
                 <div class="modal-body">
@@ -561,7 +561,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Reactivate"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Reactivate"]</button>
                 </div>
             </form>
         </div></div>

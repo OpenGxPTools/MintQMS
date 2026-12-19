@@ -125,7 +125,7 @@
                                 <div class="row g-2">
                                     <div class="col-md-5">
                                         <label class="form-label small mb-0" for="@sid">@L["Person"]</label>
-                                        <select class="form-select form-select-sm plan-user" name="steps[@i].UserId" id="@sid">
+                                        <select data-search class="form-select form-select-sm plan-user" name="steps[@i].UserId" id="@sid">
                                             <option value="0">@L["No one — anyone allowed can do it"]</option>
                                             @foreach (var p in r.Eligible)
                                             {

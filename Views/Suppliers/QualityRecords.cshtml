@@ -62,7 +62,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">@L["Quality Record"]</label>
-                        <select id="qualityRecordSelect" class="form-select">
+                        <select id="qualityRecordSelect" data-search data-placeholder="none" class="form-select">
                             <option value="">@L["-- Select Record Type first --"]</option>
                         </select>
                         <small class="text-muted">@L["Select record type above to load available records."]</small>
@@ -186,18 +186,19 @@ else
             function loadRecords() {
                 var type = $('#recordType').val();
                 var select = $('#qualityRecordSelect');
-                select.html('<option value="">-- Loading... --</option>');
+                select.html('<option value="">-- Loading... --</option>').trigger('change.select2');
                 $('#deviationId, #capaId, #changeId, #complaintId, #riskId, #auditId').val('');
 
                 $.getJSON('/Suppliers/GetQualityRecords', { type: type }, function (data) {
                     select.html('<option value="">-- Select a record --</option>');
                     if (data.length === 0) {
-                        select.html('<option value="">-- No records found --</option>');
+                        select.html('<option value="">-- No records found --</option>').trigger('change.select2');
                         return;
                     }
-                    $.each(data, function (i, item) {
-                        select.append('<option value="' + item.id + '">' + item.code + ' — ' + item.title + '</option>');
+                    $.each(data, function (i, item) {   // built as text, never as HTML: a title cannot inject markup
+                        select.append($('<option>').val(item.id).text(item.code + ' — ' + item.title));
                     });
+                    select.trigger('change.select2');
                 });
             }
 

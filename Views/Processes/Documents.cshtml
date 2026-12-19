@@ -7,7 +7,7 @@
                  && Model.Status != OpenQMS.Models.Process.ProcessStatus.UnderReview;
     var statusBadge = Model.Status switch {
         OpenQMS.Models.Process.ProcessStatus.Approved => "bg-success",
-        OpenQMS.Models.Process.ProcessStatus.Obsolete => "bg-secondary",
+        OpenQMS.Models.Process.ProcessStatus.Obsolete => "bg-ended",
         _ => "bg-warning text-dark"
     };
 }

@@ -42,7 +42,7 @@
         <div class="card-body">
             <div class="mb-3">
                 <label class="form-label fw-bold" asp-for="AssignedTo">@L["Assigned To"]</label>
-                <select asp-for="AssignedTo" asp-items='@(ViewBag.UsersList as SelectList)' class="form-select">
+                <select data-search asp-for="AssignedTo" asp-items='@(ViewBag.UsersList as SelectList)' class="form-select">
                     <option value="">@L["— Unassigned —"]</option>
                 </select>
             </div>

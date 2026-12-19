@@ -279,7 +279,7 @@
     <script>
         var labels  = @Json.Serialize(statusCounts.Keys.Select(k => L.Enum(k)).ToList());
         var counts  = [@string.Join(",", statusCounts.Values)];
-        var colors  = ['#ffc107','#198754','#dc3545','#6c757d'];
+        var colors  = MQ.statusColours(@Json.Serialize(statusCounts.Keys.Select(k => k.ToString()).ToList()));
 
         new Chart(document.getElementById('statusDoughnut'), {
             type: 'doughnut',

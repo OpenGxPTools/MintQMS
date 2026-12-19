@@ -6,10 +6,10 @@
 
     var statusClass = Model.Status switch
     {
-        PVSignalReview.SignalStatus.Open         => "danger",
-        PVSignalReview.SignalStatus.UnderReview  => "warning",
-        PVSignalReview.SignalStatus.Confirmed    => "dark",
-        PVSignalReview.SignalStatus.Refuted      => "secondary",
+        PVSignalReview.SignalStatus.Open         => "secondary",
+        PVSignalReview.SignalStatus.UnderReview  => "info",
+        PVSignalReview.SignalStatus.Confirmed    => "danger",
+        PVSignalReview.SignalStatus.Refuted      => "ended",
         PVSignalReview.SignalStatus.Closed       => "success",
         _                                        => "secondary"
     };
@@ -70,7 +70,7 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
-                    <button type="submit" class="btn btn-sm btn-warning"><i class="fas fa-search me-1"></i>@L["Start Review"]</button>
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-search me-1"></i>@L["Start Review"]</button>
                 </form>
             }
         }
@@ -99,7 +99,7 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="Closed" />
-                    <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-check-circle me-1"></i>@L["Close Signal"]</button>
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-check-circle me-1"></i>@L["Close Signal"]</button>
                 </form>
             }
         }

@@ -467,7 +467,7 @@ namespace OpenQMS.Controllers
 
             var headerRow = ws.Row(1);
             headerRow.Style.Font.Bold = true;
-            headerRow.Style.Fill.BackgroundColor = XLColor.FromHtml("#2196F3");
+            headerRow.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             headerRow.Style.Font.FontColor = XLColor.White;
 
             int row = 2;
@@ -485,7 +485,7 @@ namespace OpenQMS.Controllers
                 ws.Cell(row, 10).SetValue(t.CompletedOn.HasValue ? t.CompletedOn.Value.ToSite().ToString("dd/MM/yyyy HH:mm") : "-");
 
                 if (row % 2 == 0)
-                    ws.Row(row).Style.Fill.BackgroundColor = XLColor.FromHtml("#F5F5F5");
+                    ws.Row(row).Style.Fill.BackgroundColor = XLColor.FromHtml("#F2F2F2");
                 row++;
             }
 

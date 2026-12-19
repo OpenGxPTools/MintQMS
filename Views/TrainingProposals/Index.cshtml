@@ -163,7 +163,7 @@ else
                     <select name="bulkType" class="form-select form-select-sm"><option value="">@L["Keep each row's type"]</option>
                         <option value="1">@L["Read & Acknowledge"]</option><option value="2">@L["Competency Assessment"]</option></select></div>
                 <div class="mb-2"><label class="form-label small">@L["Trainer"]</label>
-                    <select name="bulkTrainerId" class="form-select form-select-sm"><option value="">@L["Keep each row's trainer"]</option>
+                    <select data-search name="bulkTrainerId" class="form-select form-select-sm"><option value="">@L["Keep each row's trainer"]</option>
                         @foreach (var t in trainers) { <option value="@t.Id">@Name(t)</option> }</select></div>
                 <div class="mb-2"><label class="form-label small">@L["Due Date"]</label><input type="date" name="bulkDueDate" class="form-control form-control-sm" /></div>
                 <div class="mb-2"><label class="form-label small">@L["Note"]</label><input type="text" name="bulkNote" class="form-control form-control-sm" /></div>
@@ -208,7 +208,7 @@ else
                             <option value="2" selected="@(p.TrainingType == TrainingType.CompetencyAssessment)">@L["Competency Assessment"]</option>
                         </select></div>
                     <div class="col-md-3"><label class="form-label small">@L["Trainer"]</label>
-                        <select name="trainerId" class="form-select form-select-sm">
+                        <select data-search name="trainerId" class="form-select form-select-sm">
                             <option value="">@L["— None —"]</option>
                             @foreach (var t in trainers) { <option value="@t.Id" selected="@(p.TrainerId == t.Id.ToString())">@Name(t)</option> }
                         </select></div>

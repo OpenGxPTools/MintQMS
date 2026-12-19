@@ -15,6 +15,9 @@ namespace OpenQMS.Services
     /// </summary>
     public static class ExcelExportHelper
     {
+        /// <summary>Header row and title colour of every Excel export: the MintQMS brand teal (1.8.0), white bold text.</summary>
+        public static readonly XLColor HeaderFill = XLColor.FromHtml("#0F766E");
+
         public static void AddExportInfoSheet(IXLWorkbook wb, string exportedBy, string reportTitle, int recordCount)
         {
             var ws = wb.Worksheets.Add(Sheet(R("Export Info")));

@@ -26,13 +26,13 @@
 @if (canIssueCert)
 {
     <div class="mb-3">
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#issueCertModal">@L["Issue Certificate"]</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#issueCertModal">@L["Issue Certificate"]</button>
     </div>
 }
 @if (canIssueQO)
 {
     <div class="mb-3">
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#issueQOModal">@L["Issue QO Report"]</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#issueQOModal">@L["Issue QO Report"]</button>
     </div>
 }
 
@@ -61,8 +61,8 @@ else
                 var cbadge = cert.Status switch
                 {
                     CertificateStatus.Issued     => "bg-success",
-                    CertificateStatus.Superseded => "bg-secondary",
-                    CertificateStatus.Withdrawn  => "bg-danger",
+                    CertificateStatus.Superseded => "bg-ended",
+                    CertificateStatus.Withdrawn  => "bg-ended",
                     _                            => "bg-secondary"
                 };
                 <tr>
@@ -89,7 +89,7 @@ else
         <div class="modal-dialog modal-lg"><div class="modal-content">
             <form asp-action="IssueCertificate" asp-route-releaseRecordId="@Model.Id" method="post">
                 @Html.AntiForgeryToken()
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title">@L["Issue Certificate — Electronic Signature"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -129,7 +129,7 @@ else
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Issue Certificate"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Issue Certificate"]</button>
                 </div>
             </form>
         </div></div>
@@ -169,7 +169,7 @@ else
             <form asp-action="IssueCertificate" asp-route-releaseRecordId="@Model.Id" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="type" value="@((int)CertificateType.CoC)" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title">@L["Issue Quality Oversight Report — Electronic Signature"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -195,7 +195,7 @@ else
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Issue QO Report"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Issue QO Report"]</button>
                 </div>
             </form>
         </div></div>

@@ -62,7 +62,7 @@
             @foreach (var r in Model.Roles) { <option value="@r" selected="@(r == Model.Role)">@L.Role(r)</option> }
         </select></div>
     <div class="col-md-3"><label class="form-label small">@L["Person"]</label>
-        <select name="personId" class="form-select form-select-sm"><option value="">@L["All"]</option>
+        <select data-search name="personId" class="form-select form-select-sm"><option value="">@L["All"]</option>
             @foreach (var u in Model.AllPeople) { <option value="@u.Id" selected="@(u.Id == Model.PersonId)">@TaskAssignmentService.DisplayName(u)</option> }
         </select></div>
     <div class="col-md-2"><label class="form-label small">@L["Category"]</label>
@@ -74,7 +74,7 @@
             @foreach (var t in Model.AllDocuments.Where(d => d.DocType != null).Select(d => d.DocType!.Value).Distinct().OrderBy(t => t)) { <option value="@t" selected="@(t.ToString() == Model.DocType)">@L.Enum(t)</option> }
         </select></div>
     <div class="col-md-4"><label class="form-label small">@L["Document"]</label>
-        <select name="documentId" class="form-select form-select-sm" id="documentFilter"><option value="">@L["All"]</option>
+        <select data-search name="documentId" class="form-select form-select-sm" id="documentFilter"><option value="">@L["All"]</option>
             @foreach (var d in Model.AllDocuments) { <option value="@d.Id" selected="@(d.Id == Model.DocumentId)">@d.DocumentId — @d.Title</option> }
         </select></div>
     <div class="col-md-4 form-check ms-2"><input type="checkbox" class="form-check-input" name="gapsOnly" value="true" id="gapsOnly" checked="@Model.GapsOnly" />

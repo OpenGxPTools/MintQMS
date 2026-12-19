@@ -17,8 +17,6 @@
 }
 
 @section Scripts {
-<link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
-<script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
 <script>
 var groupIndex = @Model.TrainingGroups.Count;
 
@@ -37,6 +35,7 @@ $(document).ready(function () {
         var $card = $(html);
         $('#groupsContainer').append($card);
         initSelect2($card.find('.user-select2'));
+        MQ.searchBox($card.find('.trainer-select')[0]);
         toggleTrainer($card.find('.training-type-select'));
         $card.find('.group-num').text(groupIndex + 1);
         groupIndex++;
@@ -52,7 +51,10 @@ $(document).ready(function () {
 });
 
 // Only initialise Select2 on real group cards — never on the hidden template
-function initAllSelect2() { $('#groupsContainer .user-select2').each(function () { initSelect2($(this)); }); }
+function initAllSelect2() {
+    $('#groupsContainer .user-select2').each(function () { initSelect2($(this)); });
+    $('#groupsContainer .trainer-select').each(function () { MQ.searchBox(this); });   // search box (1.8.0)
+}
 function initSelect2($el) {
     $el.select2({ placeholder: @Json.Serialize(L["Select users…"].Value), allowClear: true, width: '100%',
         dropdownParent: $el.closest('.card') });
@@ -258,7 +260,7 @@ function updateRemoveButtons() {
         </div>
         <div class="card-footer d-flex justify-content-end gap-2">
             <a asp-action="Details" asp-route-id="@Model.DocumentId" class="btn btn-outline-secondary">@L["Cancel"]</a>
-            <button type="submit" class="btn btn-success">
+            <button type="submit" class="btn btn-primary">
                 <i class="bi bi-check2-circle me-1"></i>
                 @(document?.IsExternal == true ? L["Accept into QMS & Sign"] : L["Approve & Sign"])
             </button>

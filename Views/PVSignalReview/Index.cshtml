@@ -37,10 +37,10 @@
         {
             var statusClass = s.Status switch
             {
-                PVSignalReview.SignalStatus.Open         => "danger",
-                PVSignalReview.SignalStatus.UnderReview  => "warning",
-                PVSignalReview.SignalStatus.Confirmed    => "dark",
-                PVSignalReview.SignalStatus.Refuted      => "secondary",
+                PVSignalReview.SignalStatus.Open         => "secondary",
+                PVSignalReview.SignalStatus.UnderReview  => "info",
+                PVSignalReview.SignalStatus.Confirmed    => "danger",
+                PVSignalReview.SignalStatus.Refuted      => "ended",
                 PVSignalReview.SignalStatus.Closed       => "success",
                 _                                        => "secondary"
             };

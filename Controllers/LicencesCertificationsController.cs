@@ -1215,7 +1215,7 @@ namespace OpenQMS.Controllers
                     var renewalStart = r.ExpiryDate.Value.Date.AddDays(-r.RenewalLeadTimeDays);
                     if (renewalStart <= windowEnd)
                     {
-                        string renColor = renewalStart < today ? "#fd7e14" : "#0dcaf0";
+                        string renColor = renewalStart < today ? "#fd7e14" : "#5b7fa6";
                         events.Add(new {
                             id       = $"ren-{r.Id}",
                             title    = $"Renewal Start: {r.LCNumber}",
@@ -1346,7 +1346,7 @@ namespace OpenQMS.Controllers
             }
 
             ws.Row(1).Style.Font.Bold = true;
-            ws.Row(1).Style.Fill.BackgroundColor = XLColor.FromHtml("#343a40");
+            ws.Row(1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             ws.Row(1).Style.Font.FontColor = XLColor.White;
             ws.Columns().AdjustToContents();
 
@@ -1377,7 +1377,7 @@ namespace OpenQMS.Controllers
             }
 
             ws2.Row(1).Style.Font.Bold = true;
-            ws2.Row(1).Style.Fill.BackgroundColor = XLColor.FromHtml("#343a40");
+            ws2.Row(1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             ws2.Row(1).Style.Font.FontColor = XLColor.White;
             ws2.Columns().AdjustToContents();
 
@@ -1452,7 +1452,7 @@ namespace OpenQMS.Controllers
             }
 
             ws.Row(1).Style.Font.Bold = true;
-            ws.Row(1).Style.Fill.BackgroundColor = XLColor.FromHtml("#343a40");
+            ws.Row(1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             ws.Row(1).Style.Font.FontColor = XLColor.White;
             ws.Columns().AdjustToContents();
 

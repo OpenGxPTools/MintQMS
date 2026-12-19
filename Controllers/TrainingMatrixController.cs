@@ -146,7 +146,7 @@ namespace OpenQMS.Controllers
             {
                 c.Value = v;
                 c.Style.Font.Bold = true;
-                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 c.Style.Font.FontColor = XLColor.White;
                 c.Style.Alignment.WrapText = true;
             }

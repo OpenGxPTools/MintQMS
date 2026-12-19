@@ -22,9 +22,9 @@
     var statusBadge = Model.Status switch
     {
         OpenQMS.Models.SupplierStatus.Approved         => "bg-success",
-        OpenQMS.Models.SupplierStatus.Qualified        => "bg-primary",
-        OpenQMS.Models.SupplierStatus.Suspended        => "bg-warning text-dark",
-        OpenQMS.Models.SupplierStatus.Cancelled        => "bg-secondary",
+        OpenQMS.Models.SupplierStatus.Qualified        => "bg-success",
+        OpenQMS.Models.SupplierStatus.Suspended        => "bg-hold",
+        OpenQMS.Models.SupplierStatus.Cancelled        => "bg-ended",
         OpenQMS.Models.SupplierStatus.Rejected         => "bg-danger",
         OpenQMS.Models.SupplierStatus.UnderAssessment  => "bg-info text-dark",
         OpenQMS.Models.SupplierStatus.PendingSuspension => "bg-warning text-dark",
@@ -66,8 +66,8 @@
             {
                 OpenQMS.Models.SupplierStatus.Approved  => "bg-success",
                 OpenQMS.Models.SupplierStatus.Qualified => "bg-success",
-                OpenQMS.Models.SupplierStatus.Suspended => "bg-warning text-dark",
-                OpenQMS.Models.SupplierStatus.Cancelled => "bg-danger",
+                OpenQMS.Models.SupplierStatus.Suspended => "bg-hold",
+                OpenQMS.Models.SupplierStatus.Cancelled => "bg-ended",
                 _                                       => "bg-secondary"
             };
             <span class="badge @approvalBadge fs-6">@L["Approval: {0}", L.Enum(Model.ApprovalStatus.Value)]</span>
@@ -157,13 +157,13 @@
             }
             @if (isSuspended && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Suppliers", "Reactivate"))
             {
-                <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#reactivateModal">@L["Reactivate"]</button>
+                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reactivateModal">@L["Reactivate"]</button>
             }
             @if (isUnderAssessment && canApprove)
             {
                 @if (canDecide)
                 {
-                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approveModal">@L["Approve"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#approveModal">@L["Approve"]</button>
                 }
                 <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#returnToAssessmentModal">@L["Return to Assessment"]</button>
             }
@@ -491,8 +491,8 @@
                             OpenQMS.Models.LC.LCStatus.ConditionsApplied => "bg-success",
                             OpenQMS.Models.LC.LCStatus.RenewalDue        => "bg-warning text-dark",
                             OpenQMS.Models.LC.LCStatus.Expired           => "bg-danger",
-                            OpenQMS.Models.LC.LCStatus.Suspended         => "bg-warning text-dark",
-                            OpenQMS.Models.LC.LCStatus.Withdrawn         => "bg-secondary",
+                            OpenQMS.Models.LC.LCStatus.Suspended         => "bg-hold",
+                            OpenQMS.Models.LC.LCStatus.Withdrawn         => "bg-ended",
                             _                                            => "bg-light text-dark"
                         };
                         <tr>
@@ -601,7 +601,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Approve"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Approve"]</button>
                 </div>
             </form>
         </div>
@@ -811,7 +811,7 @@
         <div class="modal-content">
             <form asp-action="Reactivate" asp-route-id="@Model.Id" method="post">
                 @Html.AntiForgeryToken()
-                <div class="modal-header bg-success text-white"><h5 class="modal-title">@L["Reactivate Supplier"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-header bg-primary text-white"><h5 class="modal-title">@L["Reactivate Supplier"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
                 <div class="modal-body">
                     <p class="text-muted">@L["This will reactivate the supplier and return it to pending status for a new assessment cycle."]</p>
                     <div class="mb-3"><label class="form-label">@L["Reason / Notes"]</label><textarea name="notes" class="form-control" rows="2"></textarea></div>
@@ -822,7 +822,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Reactivate"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Reactivate"]</button>
                 </div>
             </form>
         </div>

@@ -305,34 +305,6 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script>
-    function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-        var selected = {};
-        preselected.forEach(function (item) { selected[item.id] = item.text; });
-        function render() {
-            var tagsDiv   = document.getElementById(tagsId);
-            var hiddenDiv = document.getElementById(hiddenId);
-            tagsDiv.innerHTML = ''; hiddenDiv.innerHTML = '';
-            Object.keys(selected).forEach(function (id) {
-                var badge = document.createElement('span');
-                badge.className = 'badge bg-primary d-flex align-items-center gap-1';
-                badge.textContent = selected[id];
-                var btn = document.createElement('button');
-                btn.type = 'button'; btn.className = 'btn-close btn-close-white btn-sm ms-1';
-                btn.style.fontSize = '0.6rem';
-                btn.addEventListener('click', function () { delete selected[id]; render(); });
-                badge.appendChild(btn); tagsDiv.appendChild(badge);
-                var input = document.createElement('input');
-                input.type = 'hidden'; input.name = inputName; input.value = id;
-                hiddenDiv.appendChild(input);
-            });
-        }
-        document.getElementById(dropdownId).addEventListener('change', function () {
-            var id = this.value, text = this.options[this.selectedIndex].dataset.text;
-            if (id && !selected[id]) { selected[id] = text; render(); }
-            this.value = '';
-        });
-        render();
-    }
 
     document.addEventListener('DOMContentLoaded', function () {
         // Supplier show/hide
@@ -360,26 +332,26 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         var selProducts  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            products.Where(x => selProductIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(products, selProductIds, "product")
                     .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selProcesses = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            processes.Where(x => selProcessIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(processes, selProcessIds, "process")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selAssets    = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            assets.Where(x => selAssetIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(assets, selAssetIds, "asset")
                   .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selMaterials = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            materials.Where(x => selMaterialIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(materials, selMaterialIds, "material")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
         var selSuppliers = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            suppliers.Where(x => selSupplierIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(suppliers, selSupplierIds, "supplier")
                      .Select(x => new { id = x.Value, text = x.Text }).ToList()));
 
-        setupPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  selProducts);
-        setupPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', selProcesses);
-        setupPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    selAssets);
-        setupPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', selMaterials);
-        setupPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', selSuppliers);
+        MQ.tagPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  selProducts);
+        MQ.tagPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', selProcesses);
+        MQ.tagPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    selAssets);
+        MQ.tagPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', selMaterials);
+        MQ.tagPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', selSuppliers);
     });
     </script>
 }

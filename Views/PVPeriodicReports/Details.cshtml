@@ -8,7 +8,7 @@
     var statusClass = Model.Status switch {
         PVPeriodicReport.PSURStatus.InPreparation => "secondary",
         PVPeriodicReport.PSURStatus.UnderReview   => "info",
-        PVPeriodicReport.PSURStatus.Submitted     => "primary",
+        PVPeriodicReport.PSURStatus.Submitted     => "info",
         PVPeriodicReport.PSURStatus.Accepted      => "success",
         _ => "secondary"
     };
@@ -61,7 +61,7 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" name="newStatus" value="UnderReview" />
-                    <button type="submit" class="btn btn-sm btn-info"><i class="fas fa-search me-1"></i>@L["Move to Under Review"]</button>
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-search me-1"></i>@L["Move to Under Review"]</button>
                 </form>
             }
         }
@@ -400,7 +400,7 @@
             <form asp-action="AcceptReport" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>@L["Mark PSUR Accepted"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -417,7 +417,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success"><i class="fas fa-check-circle me-1"></i>@L["Confirm Acceptance"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check-circle me-1"></i>@L["Confirm Acceptance"]</button>
                 </div>
             </form>
         </div>

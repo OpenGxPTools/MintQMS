@@ -1,0 +1,40 @@
+{
+  "_about": "MintQMS status colours (1.8.0): one colour per MEANING of a status, the same in every module, on badges, status filters and dashboard charts. Status names are matched without spaces, case or punctuation ('Pending Approval' = 'PendingApproval'). Used by Services/StatusColours.cs (badges, filters, Home), wwwroot/js/chart-colours.js (charts, via _Layout) and tests/e2e/test_status_colours.py (every screen follows this file).",
+  "overrides": {
+    "_about": "Where one module gives a common name another meaning: EnumType.Member → group.",
+    "PSURStatus.Accepted": "done",
+    "SignalStatus.Confirmed": "bad",
+    "RiskStatus.Review": "wait"
+  },
+  "groups": {
+    "start":  { "meaning": "new / draft / not started", "badge": "bg-secondary", "name": "secondary", "outline": "btn-outline-secondary",
+                "chart": ["#6c757d", "#9aa1a8", "#495057"],
+                "statuses": ["Draft", "Identification", "Proposal", "Determination", "Scheduled", "Received", "Planned", "New", "Open",
+                             "Preparation", "InPreparation", "Strategy", "NotStarted", "Requested", "NotReviewed"] },
+    "assess": { "meaning": "being assessed or reviewed", "badge": "bg-info text-dark", "name": "info", "outline": "btn-outline-info",
+                "chart": ["#5b7fa6", "#8fabc9", "#3e6189"],
+                "statuses": ["Evaluation", "Assessment", "Investigation", "Review", "UnderReview", "UnderAssessment", "UnderMedicalReview",
+                             "Applied", "Submitted", "ReportDraft", "EligibilityAssessment", "SubmittedToTGA", "FollowUpSubmitted"] },
+    "wait":   { "meaning": "waiting for a decision or for someone", "badge": "bg-warning text-dark", "name": "warning", "outline": "btn-outline-warning",
+                "chart": ["#ffc107", "#ffd65a", "#e0a800"],
+                "statuses": ["Pending", "PendingAcceptance", "PendingAssessment", "PendingApproval", "PendingReview", "PendingAPDecision",
+                             "PendingAP", "PendingConfirmation", "PendingTrainerConfirmation", "PendingSuspension", "PendingCancellation",
+                             "RenewalDue", "VariationRequired", "Outstanding", "Warning", "ApprovedPendingClosure", "Expiring", "PendingSubmission", "Proposed"] },
+    "work":   { "meaning": "work in progress", "badge": "bg-primary", "name": "primary", "outline": "btn-outline-primary",
+                "chart": ["#0f766e", "#14b8a6", "#5eead4"],
+                "statuses": ["Accepted", "Implementation", "Resolution", "InProgress", "Mitigation", "Action"] },
+    "done":   { "meaning": "done / approved / in force", "badge": "bg-success", "name": "success", "outline": "btn-outline-success",
+                "chart": ["#198754", "#4caf7d", "#a3cfbb"],
+                "statuses": ["Approved", "Closed", "Completed", "Reviewed", "Effective", "Certified", "Released", "IssuedActive", "Issued",
+                             "Qualified", "Active", "ConditionsActive", "OnTrack", "Valid", "Pass", "Complete", "AcknowledgedByTGA", "Satisfactory", "SatisfactoryWithComment", "Confirmed", "ConditionsApplied"] },
+    "hold":   { "meaning": "on hold / suspended", "badge": "bg-hold", "name": "hold", "outline": "btn-outline-hold",
+                "chart": ["#fd7e14", "#feb272"],
+                "statuses": ["Suspended", "OnHold", "Quarantine", "ClockStop", "SuspendedPendingRenewal"] },
+    "bad":    { "meaning": "rejected / failed / expired / overdue", "badge": "bg-danger", "name": "danger", "outline": "btn-outline-danger",
+                "chart": ["#dc3545", "#ea868f"],
+                "statuses": ["Rejected", "Failed", "Expired", "Overdue", "Critical", "Fail"] },
+    "ended":  { "meaning": "ended without effect (obsolete, withdrawn, cancelled)", "badge": "bg-ended", "name": "ended", "outline": "btn-outline-secondary",
+                "chart": ["#adb5bd", "#ced4da", "#dee2e6"],
+                "statuses": ["Obsolete", "Withdrawn", "Cancelled", "Voided", "NotApplicable", "Superseded", "Skipped", "Waived", "Refuted", "NotRequired", "Declined"] }
+  }
+}

@@ -68,11 +68,11 @@
     <span class="text-muted small me-1">@L["Filter by status:"]</span>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="">@L["All"]</button>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="@L["Identification"]">@L["Identification"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Assessment"]">@L["Assessment"]</button>
-    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["Pending Assessment"]">@L["Pending Assessment"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Mitigation"]">@L["Mitigation"]</button>
-    <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["Pending Review"]">@L["Pending Review"]</button>
-    <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["Review"]">@L["Review"]</button>
+    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["Assessment"]">@L["Assessment"]</button>
+    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Pending Assessment"]">@L["Pending Assessment"]</button>
+    <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["Mitigation"]">@L["Mitigation"]</button>
+    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Pending Review"]">@L["Pending Review"]</button>
+    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Review"]">@L["Review"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="@L["Closed"]">@L["Closed"]</button>
     <partial name="_AssignedToMeFilter" model="8" />
 </div>
@@ -113,11 +113,11 @@
             var statusBadge = item.Status switch
             {
                 OpenQMS.Models.Risk.RiskStatus.Identification    => "bg-secondary",
-                OpenQMS.Models.Risk.RiskStatus.Assessment        => "bg-warning text-dark",
-                OpenQMS.Models.Risk.RiskStatus.PendingAssessment => "bg-info text-dark",
-                OpenQMS.Models.Risk.RiskStatus.Mitigation        => "bg-warning text-dark",
-                OpenQMS.Models.Risk.RiskStatus.PendingReview     => "bg-primary",
-                OpenQMS.Models.Risk.RiskStatus.Review            => "bg-primary",
+                OpenQMS.Models.Risk.RiskStatus.Assessment        => "bg-info text-dark",
+                OpenQMS.Models.Risk.RiskStatus.PendingAssessment => "bg-warning text-dark",
+                OpenQMS.Models.Risk.RiskStatus.Mitigation        => "bg-primary",
+                OpenQMS.Models.Risk.RiskStatus.PendingReview     => "bg-warning text-dark",
+                OpenQMS.Models.Risk.RiskStatus.Review            => "bg-warning text-dark",
                 OpenQMS.Models.Risk.RiskStatus.Closed            => "bg-success",
                 _                                                 => "bg-secondary"
             };

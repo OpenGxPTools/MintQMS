@@ -45,12 +45,12 @@
 
     var statusBadge = Model.Status switch
     {
-        OpenQMS.Models.Risk.RiskStatus.Identification    => "bg-light text-dark border",
-        OpenQMS.Models.Risk.RiskStatus.Assessment        => "bg-warning text-dark",
-        OpenQMS.Models.Risk.RiskStatus.PendingAssessment => "bg-info text-dark",
-        OpenQMS.Models.Risk.RiskStatus.Mitigation        => "bg-warning text-dark",
-        OpenQMS.Models.Risk.RiskStatus.Review            => "bg-primary",
-        OpenQMS.Models.Risk.RiskStatus.PendingReview     => "bg-primary",
+        OpenQMS.Models.Risk.RiskStatus.Identification    => "bg-secondary",
+        OpenQMS.Models.Risk.RiskStatus.Assessment        => "bg-info text-dark",
+        OpenQMS.Models.Risk.RiskStatus.PendingAssessment => "bg-warning text-dark",
+        OpenQMS.Models.Risk.RiskStatus.Mitigation        => "bg-primary",
+        OpenQMS.Models.Risk.RiskStatus.Review            => "bg-warning text-dark",
+        OpenQMS.Models.Risk.RiskStatus.PendingReview     => "bg-warning text-dark",
         OpenQMS.Models.Risk.RiskStatus.Closed            => "bg-success",
         _                                                 => "bg-secondary"
     };
@@ -130,7 +130,7 @@ else if (isApproaching)
             @if (canSubmitAssess && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "SubmitForAssessment"))
             {
                 <p class="text-muted small mb-2">@L["Complete the risk identification and initial assessment, then submit for formal Quality Manager assessment."]</p>
-                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#submitForAssessmentModal">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitForAssessmentModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Assessment"]
                 </button>
             }
@@ -142,7 +142,7 @@ else if (isApproaching)
                     <div class="d-flex gap-2">
                         @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "AcceptAssessment"))
                         {
-                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#acceptAssessmentModal">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#acceptAssessmentModal">
                                 <i class="fas fa-check me-1"></i>@L["Accept Assessment"]
                             </button>
                         }
@@ -176,7 +176,7 @@ else if (isApproaching)
                     <div class="d-flex gap-2">
                         @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Risks", "CloseRisk"))
                         {
-                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closeRiskModal">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#closeRiskModal">
                                 <i class="fas fa-lock me-1"></i>@L["Close Risk"]
                             </button>
                         }
@@ -508,7 +508,7 @@ else if (isApproaching)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-info">@L["Submit for Assessment"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Submit for Assessment"]</button>
                 </div>
             </form>
         </div></div>
@@ -531,7 +531,7 @@ else if (isApproaching)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Accept Assessment"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Accept Assessment"]</button>
                 </div>
             </form>
         </div></div>
@@ -603,7 +603,7 @@ else if (isApproaching)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Close Risk"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Close Risk"]</button>
                 </div>
             </form>
         </div></div>

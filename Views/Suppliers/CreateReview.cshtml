@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-md-6" id="qualityRecordSection" style="display:none;">
                     <label class="form-label">@L["Linked Quality Record"]</label>
-                    <select id="linkedRecordDropdown" class="form-select">
+                    <select id="linkedRecordDropdown" data-search data-placeholder="none" class="form-select">
                         <option value="">@L["-- Select a record --"]</option>
                     </select>
                     <small class="text-muted">@L["Select the specific record that triggered this review."]</small>
@@ -84,13 +84,15 @@
                 var typeMap = { 1: 0, 2: 3, 3: 5, 4: 4, 5: 2 };
                 var qrType = typeMap[trigger];
                 var dd = $('#linkedRecordDropdown');
-                dd.html('<option value="">-- Loading... --</option>');
+                dd.html('<option value="">-- Loading... --</option>').trigger('change.select2');
 
                 $.getJSON('/Suppliers/GetQualityRecords', { type: qrType }, function (data) {
                     dd.html('<option value="">-- Select a record --</option>');
-                    $.each(data, function (i, item) {
-                        dd.append('<option value="' + item.id + '" data-code="' + item.code + '" data-title="' + item.title + '">' + item.code + ' — ' + item.title + '</option>');
+                    $.each(data, function (i, item) {   // built as text, never as HTML: a title cannot inject markup
+                        dd.append($('<option>').val(item.id).attr('data-code', item.code).attr('data-title', item.title)
+                            .text(item.code + ' — ' + item.title));
                     });
+                    dd.trigger('change.select2');
                 });
             }
 

@@ -32,7 +32,7 @@
         <form method="get" asp-action="Compliance" class="row g-3">
             <div class="col-md-4">
                 <label class="form-label">@L["Document"]</label>
-                <select name="documentId" class="form-select form-select-sm">
+                <select data-search name="documentId" class="form-select form-select-sm">
                     <option value="">@L["— All Documents —"]</option>
                     @foreach (var d in documents)
                     {
@@ -42,7 +42,7 @@
             </div>
             <div class="col-md-3">
                 <label class="form-label">@L["Trainee"]</label>
-                <select name="userId" class="form-select form-select-sm">
+                <select data-search name="userId" class="form-select form-select-sm">
                     <option value="">@L["— All Trainees —"]</option>
                     @foreach (var u in allUsers)
                     {
@@ -102,8 +102,8 @@
                         var badge = ut.Status switch {
                             UserTrainingStatus.Completed                 => "bg-success",
                             UserTrainingStatus.Failed                    => "bg-danger",
-                            UserTrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
-                            UserTrainingStatus.InProgress                => "bg-warning text-dark",
+                            UserTrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
+                            UserTrainingStatus.InProgress                => "bg-primary",
                             _                                            => "bg-secondary"
                         };
                         var isOverdue = ut.Training?.DueDate.HasValue == true

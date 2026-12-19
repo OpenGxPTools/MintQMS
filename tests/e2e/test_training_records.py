@@ -122,7 +122,8 @@ if opened:
           and not soup.select_one("#showDecided").has_attr("checked"))
 else:
     check("proposals: nothing waiting → decided ones shown", not any("f-out" in (tr.get("class") or []) for tr in prow))
-check("picker: type-to-find box", pk.select_one("#personSearch") is not None)
+check("picker: the Person list is itself the search box (no separate box)",
+      pk.select_one("select#userId[data-search]") is not None and pk.select_one("#personSearch") is None)
 acct = soup.select_one("#accountTable")
 check("roles and account: the role added, by whom", acct is not None and has(acct.get_text(), "Role Added") and has(acct.get_text(), "Operations User"))
 blank = [td for t in ("#currentTable", "#historyTable", "#proposalsTable", "#accountTable") for td in soup.select(f"{t} td")

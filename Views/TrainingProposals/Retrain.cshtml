@@ -28,7 +28,7 @@
         <input type="text" name="linkedRecord" class="form-control" maxlength="64" /></div>
     <div class="row g-2 mb-3">
         <div class="col"><label class="form-label">@L["Trainer"]</label>
-            <select name="trainerId" class="form-select"><option value="">@L["— None —"]</option>
+            <select data-search name="trainerId" class="form-select"><option value="">@L["— None —"]</option>
                 @foreach (var t in trainers) { <option value="@t.Id">@TaskAssignmentService.DisplayName(t)</option> }
             </select></div>
         <div class="col"><label class="form-label">@L["Due Date"]</label><input type="date" name="dueDate" class="form-control" /></div>

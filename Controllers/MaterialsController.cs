@@ -68,10 +68,13 @@ namespace OpenQMS.Controllers
                 _context.MaterialProcess.Add(new MaterialProcess { MaterialId = materialId, ProcessId = id });
         }
 
-        private async Task<string?> SyncMaterialRelatedDocs(int materialId, int[] docIds)
+        private async Task<string?> SyncMaterialRelatedDocs(int materialId, int[] docIds, int? previousId = null)
         {
             var existingLinks = await _context.MaterialLinkedDocument.Where(x => x.MaterialId == materialId).ToListAsync();
             var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            if (previousId != null)   // a new revision keeps the links of the revision it was made from, whatever their state
+                alreadyLinked.AddRange(await _context.MaterialLinkedDocument.Where(x => x.MaterialId == previousId)
+                    .Select(x => x.AppDocumentId).ToListAsync());
             _context.MaterialLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
@@ -470,7 +473,7 @@ namespace OpenQMS.Controllers
                         _context.Update(material1);
                         await _context.SaveChangesAsync();
                         await SyncMaterialJunctions(material.Id, selectedProducts ?? Array.Empty<int>(), selectedProcesses ?? Array.Empty<int>());
-                        var linkNote = await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncMaterialRelatedDocs(material.Id, selectedRelatedDocs ?? Array.Empty<int>(), id);
                         if (linkNote != null) AddAuditLog(material.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
                         await _context.SaveChangesAsync();
                         AddAuditLog(material.Id, "Edited (new revision)", "Approved", "Draft", editNotes);

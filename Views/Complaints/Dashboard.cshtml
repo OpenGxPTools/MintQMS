@@ -100,9 +100,9 @@
                             var barClass = kv.Key switch
                             {
                                 "Received"          => "bg-secondary",
-                                "Evaluation"        => "bg-info",
-                                "PendingAcceptance" => "bg-warning",
-                                "Resolution"        => "bg-warning",
+                                "Evaluation"        => "bg-info text-dark",
+                                "PendingAcceptance" => "bg-warning text-dark",
+                                "Resolution"        => "bg-primary",
                                 "Closed"            => "bg-success",
                                 _ => "bg-secondary"
                             };
@@ -111,7 +111,7 @@
                                 <td>@kv.Value</td>
                                 <td>
                                     <div class="progress" style="height:8px">
-                                        <div class="progress-bar @barClass" style="width:@pct%"></div>
+                                        <div class="progress-bar @barClass" data-status="@kv.Key" style="width:@pct%"></div>
                                     </div>
                                 </td>
                             </tr>
@@ -315,7 +315,7 @@
 (function () {
     var labels = @Json.Serialize(statusCounts.Keys.Select(k => L.Message(k)).ToList());
     var data   = @Json.Serialize(statusCounts.Values.ToList());
-    var colors = ['#6c757d','#0dcaf0','#ffc107','#fd7e14','#198754'];
+    var colors = MQ.statusColours(@Json.Serialize(statusCounts.Keys.Select(k => k.ToString()).ToList()));
 
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',

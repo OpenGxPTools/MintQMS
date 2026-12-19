@@ -75,9 +75,9 @@
 <div class="mb-3 d-flex align-items-center gap-2 flex-wrap">
     <span class="text-muted small me-1">@L["Filter by status:"]</span>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="">@L["All"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Scheduled"]">@L["Scheduled"]</button>
+    <button class="btn btn-outline-secondary btn-sm status-filter" data-status="@L["Scheduled"]">@L["Scheduled"]</button>
     <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["In Progress"]">@L["In Progress"]</button>
-    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["Pending Trainer Confirmation"]">@L["Pending Confirmation"]</button>
+    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Pending Trainer Confirmation"]">@L["Pending Confirmation"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="@L["Completed"]">@L["Completed"]</button>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="@L["Cancelled"]">@L["Cancelled"]</button>
     <a asp-action="MyTraining" class="btn btn-outline-success btn-sm ms-auto">
@@ -105,11 +105,11 @@
         @foreach (var item in Model)
         {
             var badge = item.Status switch {
-                Training.TrainingStatus.Scheduled                  => "bg-warning text-dark",
+                Training.TrainingStatus.Scheduled                  => "bg-secondary",
                 Training.TrainingStatus.InProgress                 => "bg-primary",
-                Training.TrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
+                Training.TrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
                 Training.TrainingStatus.Completed                  => "bg-success",
-                Training.TrainingStatus.Cancelled                  => "bg-secondary",
+                Training.TrainingStatus.Cancelled                  => "bg-ended",
                 _                                                  => "bg-secondary"
             };
             var isOverdue = item.DueDate.HasValue && item.DueDate.Value.Date < SiteTime.Today

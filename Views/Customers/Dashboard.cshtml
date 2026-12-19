@@ -160,7 +160,7 @@
 (function () {
     var typeLabels = @Json.Serialize(typeCounts.Keys.Select(k => L.Enum(Enum.Parse<OpenQMS.Models.CustomerType>(k))).ToArray());
     var typeData   = @Json.Serialize(typeCounts.Values.ToArray());
-    var colors     = ['#0d6efd','#198754','#ffc107','#dc3545','#6c757d','#0dcaf0','#fd7e14','#6610f2'];
+    var colors     = MQ.categoryColours(typeLabels.length);
 
     new Chart(document.getElementById('typeChart'), {
         type: 'doughnut',

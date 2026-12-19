@@ -15,11 +15,11 @@
 
     var statusBadge = Model.Status switch
     {
-        OpenQMS.Models.Complaint.ComplaintStatus.Received          => "bg-light text-dark border",
+        OpenQMS.Models.Complaint.ComplaintStatus.Received          => "bg-secondary",
         OpenQMS.Models.Complaint.ComplaintStatus.Evaluation        => "bg-info text-dark",
-        OpenQMS.Models.Complaint.ComplaintStatus.PendingAcceptance => "bg-primary text-white",
-        OpenQMS.Models.Complaint.ComplaintStatus.Accepted          => "bg-warning text-dark",
-        OpenQMS.Models.Complaint.ComplaintStatus.Resolution        => "bg-warning text-dark",
+        OpenQMS.Models.Complaint.ComplaintStatus.PendingAcceptance => "bg-warning text-dark",
+        OpenQMS.Models.Complaint.ComplaintStatus.Accepted          => "bg-primary",
+        OpenQMS.Models.Complaint.ComplaintStatus.Resolution        => "bg-primary",
         OpenQMS.Models.Complaint.ComplaintStatus.Closed            => "bg-success",
         _ => "bg-secondary"
     };
@@ -124,37 +124,37 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <div class="card-body py-2 d-flex flex-wrap gap-2">
             @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Received && isQU)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#evaluationModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#evaluationModal">
                     <i class="fas fa-arrow-right me-1"></i>@L["Submit for Evaluation"]
                 </button>
             }
             @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Evaluation && isQU)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#pendingAcceptanceModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#pendingAcceptanceModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Acceptance"]
                 </button>
             }
             @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.PendingAcceptance && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Complaints", "Accept"))
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
                     <i class="fas fa-check-circle me-1"></i>@L["Accept Complaint"]
                 </button>
             }
             @if (canSubmitResolution)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitResolutionModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitResolutionModal">
                     <i class="fas fa-arrow-right me-1"></i>@L["Submit for Closure"]
                 </button>
             }
             @if (Model.Status == OpenQMS.Models.Complaint.ComplaintStatus.Resolution && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Complaints", "Closed"))
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#closedModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#closedModal">
                     <i class="fas fa-lock me-1"></i>@L["Close Complaint"]
                 </button>
             }
             @if (canReturn)
             {
-                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
+                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
                     <i class="fas fa-undo me-1"></i>@L["Return for Rework"]
                 </button>
             }
@@ -559,9 +559,9 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="Evaluation" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-info text-dark">
+            <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">@L["Send for Evaluation"] — @Model.ComplaintId</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted small">
@@ -573,7 +573,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-info text-dark">@L["Confirm"]</button>
+                <button type="submit" class="btn btn-primary text-dark">@L["Confirm"]</button>
             </div>
         </form>
     </div></div>
@@ -585,9 +585,9 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="PendingAcceptance" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-warning text-dark">
+            <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">@L["Submit for Acceptance"] — @Model.ComplaintId</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted small">
@@ -599,7 +599,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-warning text-dark">@L["Confirm Submit"]</button>
+                <button type="submit" class="btn btn-primary text-dark">@L["Confirm Submit"]</button>
             </div>
         </form>
     </div></div>
@@ -613,7 +613,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="Accept" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-success text-white">
+            <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title"><i class="fas fa-check-circle me-1"></i>@L["Accept Complaint"] — @Model.ComplaintId</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -627,7 +627,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-success">@L["Confirm Accept"]</button>
+                <button type="submit" class="btn btn-primary">@L["Confirm Accept"]</button>
             </div>
         </form>
     </div></div>
@@ -642,7 +642,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="SubmitForResolution" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-success text-white">
+            <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title"><i class="fas fa-arrow-right me-1"></i>@L["Submit for Closure"] — @Model.ComplaintId</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -656,7 +656,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-success">@L["Confirm Submit"]</button>
+                <button type="submit" class="btn btn-primary">@L["Confirm Submit"]</button>
             </div>
         </form>
     </div></div>
@@ -669,7 +669,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="Closed" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-success text-white">
+            <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">@L["Close Complaint"] — @Model.ComplaintId</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -683,7 +683,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-success">@L["Confirm Close"]</button>
+                <button type="submit" class="btn btn-primary">@L["Confirm Close"]</button>
             </div>
         </form>
     </div></div>
@@ -697,9 +697,9 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
         <form asp-action="ReturnComplaint" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="id" value="@Model.Id" />
-            <div class="modal-header bg-warning text-dark">
+            <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title"><i class="fas fa-undo me-1"></i>@L["Return for Rework"] — @Model.ComplaintId</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted small">
@@ -721,7 +721,7 @@ else if (Model.TargetResolutionDate.HasValue && !isLocked && daysUntilDeadline <
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-warning text-dark">@L["Confirm Return"]</button>
+                <button type="submit" class="btn btn-danger text-dark">@L["Confirm Return"]</button>
             </div>
         </form>
     </div></div>

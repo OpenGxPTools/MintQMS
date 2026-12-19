@@ -53,6 +53,8 @@ tamper-resistant history. It runs in an ordinary web browser and you host it you
 - **Time zone.** Times are stored in UTC and displayed in your site's time zone.
 - **Languages.** The language changes what is shown, never what is stored: audit trails and stored values stay
   the same, and issued certificates are kept exactly as issued.
+- **Consistent screens.** Every long pick list is a search box (type any words of a number, name or title), and
+  a status has the same colour by meaning in every module — always written in words too.
 
 ## Who it is for
 

@@ -55,13 +55,9 @@
 @if (people != null)
 {
     <form method="get" class="row g-2 align-items-end mb-3 no-print" id="personPicker">
-        <div class="col-md-3">
-            <label class="form-label small" for="personSearch">@L["Find a person"]</label>
-            <input type="search" id="personSearch" class="form-control form-control-sm" autocomplete="off" placeholder="@L["Name, e-mail or role"]" />
-        </div>
-        <div class="col-md-6">
-            <label class="form-label small" for="userId">@L["Person"] <span class="text-muted" id="personCount"></span></label>
-            <select name="userId" id="userId" class="form-select form-select-sm" onchange="this.form.submit()">
+        <div class="col-md-8">
+            <label class="form-label small" for="userId">@L["Person"]</label>
+            <select data-search name="userId" id="userId" class="form-select form-select-sm" onchange="this.form.submit()">
                 <option value="">@L["-- Select a person --"]</option>
                 @foreach (var u in people)
                 {
@@ -261,23 +257,6 @@ else
 
 <script>
 (function () {
-    // person picker: type to narrow the list (works in every browser: options are rebuilt, not hidden)
-    var search = document.getElementById("personSearch"), sel = document.getElementById("userId");
-    if (search && sel) {
-        var all = Array.prototype.slice.call(sel.options).map(function (o) { return { v: o.value, t: o.text, s: o.selected }; });
-        var count = document.getElementById("personCount");
-        search.addEventListener("input", function () {
-            var q = search.value.trim().toLowerCase(), cur = sel.value, n = 0;
-            sel.innerHTML = "";
-            all.forEach(function (o) {
-                if (o.v && q && o.t.toLowerCase().indexOf(q) < 0 && o.v !== cur) return;
-                var opt = new Option(o.t, o.v, false, o.v === cur);
-                sel.add(opt);
-                if (o.v) n++;
-            });
-            count.textContent = q ? "(" + n + ")" : "";
-        });
-    }
     function rows(id) { var t = document.getElementById(id); return t ? Array.prototype.slice.call(t.tBodies[0].rows) : []; }
     // 1. only outstanding
     var only = document.getElementById("onlyOutstanding");

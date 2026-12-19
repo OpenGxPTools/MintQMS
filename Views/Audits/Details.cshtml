@@ -6,11 +6,11 @@
 
     var statusBadge = Model.Status switch
     {
-        OpenQMS.Models.Audit.AuditStatus.Scheduled   => "bg-light text-dark border",
-        OpenQMS.Models.Audit.AuditStatus.InProgress  => "bg-info text-dark",
-        OpenQMS.Models.Audit.AuditStatus.ReportDraft => "bg-warning text-dark",
-        OpenQMS.Models.Audit.AuditStatus.UnderReview => "bg-warning text-dark",
-        OpenQMS.Models.Audit.AuditStatus.Approved    => "bg-primary",
+        OpenQMS.Models.Audit.AuditStatus.Scheduled   => "bg-secondary",
+        OpenQMS.Models.Audit.AuditStatus.InProgress  => "bg-primary",
+        OpenQMS.Models.Audit.AuditStatus.ReportDraft => "bg-info text-dark",
+        OpenQMS.Models.Audit.AuditStatus.UnderReview => "bg-info text-dark",
+        OpenQMS.Models.Audit.AuditStatus.Approved    => "bg-success",
         OpenQMS.Models.Audit.AuditStatus.Closed      => "bg-success",
         _                                             => "bg-secondary"
     };
@@ -105,11 +105,11 @@ else if (linkedCapa != null)
         <div class="card-body d-flex gap-2 flex-wrap">
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.Scheduled && isAuditor)
             {
-                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#inProgressModal">@L["Start Audit"]</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#inProgressModal">@L["Start Audit"]</button>
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.InProgress && isAuditor)
             {
-                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#reportDraftModal">@L["Submit Report Draft"]</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportDraftModal">@L["Submit Report Draft"]</button>
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.ReportDraft && isAuditor)
             {
@@ -117,19 +117,19 @@ else if (linkedCapa != null)
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.UnderReview && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "Approved"))
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approvedModal">@L["Approve"]</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#approvedModal">@L["Approve"]</button>
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.UnderReview && isQM && OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "ReturnForRevision"))
             {
-                <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnForRevisionModal">@L["Return for Revision"]</button>
+                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnForRevisionModal">@L["Return for Revision"]</button>
             }
             @if (Model.Status == OpenQMS.Models.Audit.AuditStatus.Approved && isQM)
             {
                 @if (OpenQMS.Services.Workflow.WorkflowRules.MaySign(User, "Audits", "Closed"))
                 {
-                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#closedModal">@L["Close"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#closedModal">@L["Close"]</button>
                 }
-                <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#returnToReviewModal">@L["Return to Review"]</button>
+                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#returnToReviewModal">@L["Return to Review"]</button>
                 @if (linkedCapas?.Any() != true && !Model.LinkedCapaId.HasValue)
                 {
                     <form asp-action="CreateCapa" asp-route-id="@Model.Id" method="post" class="d-inline">
@@ -459,7 +459,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-info">@L["Confirm Start"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Confirm Start"]</button>
                 </div>
             </form>
         </div></div>
@@ -480,7 +480,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning">@L["Submit Draft"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Submit Draft"]</button>
                 </div>
             </form>
         </div></div>
@@ -522,7 +522,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Approve"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Approve"]</button>
                 </div>
             </form>
         </div></div>
@@ -543,7 +543,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Close Audit"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Close Audit"]</button>
                 </div>
             </form>
         </div></div>
@@ -566,7 +566,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning">@L["Return for Revision"]</button>
+                    <button type="submit" class="btn btn-danger">@L["Return for Revision"]</button>
                 </div>
             </form>
         </div></div>
@@ -589,7 +589,7 @@ else if (linkedCapa != null)
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning">@L["Return to Review"]</button>
+                    <button type="submit" class="btn btn-danger">@L["Return to Review"]</button>
                 </div>
             </form>
         </div></div>

@@ -156,8 +156,8 @@
                     {
                         ReleaseStatus.Draft             => "bg-secondary",
                         ReleaseStatus.UnderReview       => "bg-info text-dark",
-                        ReleaseStatus.OnHold            => "bg-warning text-dark",
-                        ReleaseStatus.PendingAPDecision => "bg-primary",
+                        ReleaseStatus.OnHold            => "bg-hold",
+                        ReleaseStatus.PendingAPDecision => "bg-warning text-dark",
                         ReleaseStatus.Certified         => "bg-success",
                         ReleaseStatus.Released          => "bg-success",
                         ReleaseStatus.Rejected          => "bg-danger",
@@ -187,7 +187,7 @@
         var data = @Json.Serialize(Model.ByType.ToDictionary(kv => L.Message(kv.Key), kv => kv.Value));
         var labels = Object.keys(data);
         var values = Object.values(data);
-        var colors = ['#0d6efd','#198754','#ffc107','#dc3545','#6c757d'];
+        var colors = MQ.categoryColours(labels.length);
         new Chart(document.getElementById('typeChart'), {
             type: 'doughnut',
             data: { labels: labels, datasets: [{ data: values, backgroundColor: colors }] },
@@ -200,7 +200,7 @@
         var data = @Json.Serialize(Model.ByStatus.ToDictionary(kv => L.Message(kv.Key), kv => kv.Value));
         var labels = Object.keys(data);
         var values = Object.values(data);
-        var colors = ['#6c757d','#0dcaf0','#ffc107','#0d6efd','#198754','#157347','#dc3545','#adb5bd','#e9ecef'];
+        var colors = MQ.statusColours(@Json.Serialize(Model.ByStatus.Keys.ToList()));
         new Chart(document.getElementById('statusChart'), {
             type: 'doughnut',
             data: { labels: labels, datasets: [{ data: values, backgroundColor: colors }] },
@@ -211,17 +211,18 @@
     // Monthly bar chart
     (function () {
         var trend = @Json.Serialize(Model.MonthlyTrend);
+        var trendColours = MQ.categoryColours(5);
         var labels = trend.map(function(d) { return d.monthLabel; });
         new Chart(document.getElementById('monthlyChart'), {
             type: 'bar',
             data: {
                 labels: labels,
                 datasets: [
-                    { label: 'RFS',              data: trend.map(function(d){return d.rFS;}),              backgroundColor: '#0d6efd' },
-                    { label: @Json.Serialize(L["Quarantine"].Value),        data: trend.map(function(d){return d.quarantine;}),       backgroundColor: '#ffc107' },
-                    { label: 'RFFP',              data: trend.map(function(d){return d.rFFP;}),             backgroundColor: '#198754' },
-                    { label: @Json.Serialize(L["To Customer"].Value),       data: trend.map(function(d){return d.releaseToCustomer;}),backgroundColor: '#0dcaf0' },
-                    { label: @Json.Serialize(L["Quality Oversight"].Value), data: trend.map(function(d){return d.qualityOversight;}), backgroundColor: '#6c757d' }
+                    { label: 'RFS',              data: trend.map(function(d){return d.rFS;}),              backgroundColor: trendColours[0] },
+                    { label: @Json.Serialize(L["Quarantine"].Value),        data: trend.map(function(d){return d.quarantine;}),       backgroundColor: trendColours[1] },
+                    { label: 'RFFP',              data: trend.map(function(d){return d.rFFP;}),             backgroundColor: trendColours[2] },
+                    { label: @Json.Serialize(L["To Customer"].Value),       data: trend.map(function(d){return d.releaseToCustomer;}),backgroundColor: trendColours[3] },
+                    { label: @Json.Serialize(L["Quality Oversight"].Value), data: trend.map(function(d){return d.qualityOversight;}), backgroundColor: trendColours[4] }
                 ]
             },
             options: {

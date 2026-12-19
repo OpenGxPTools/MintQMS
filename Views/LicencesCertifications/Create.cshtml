@@ -356,11 +356,9 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script src="~/js/tab-form-validation.js" asp-append-version="true"></script>
     <script src="~/js/field-help.js" asp-append-version="true"></script>
-    <link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
-    <script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
     <script>
         $(document).ready(function () {
-            $('.select2-users, .select2-supplier, .select2-type').select2({ theme: 'classic', width: '100%' });
+            $('.select2-users, .select2-supplier, .select2-type').select2({ width: '100%' });
 
             var ownCompanyName = @Json.Serialize(ViewBag.OrganisationName ?? "");
 

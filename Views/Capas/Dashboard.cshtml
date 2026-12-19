@@ -104,7 +104,7 @@
                                 </td>
                                 <td>
                                     <div class="progress mt-1" style="height:14px">
-                                        <div class="progress-bar @bc" style="width:@pct%"></div>
+                                        <div class="progress-bar @bc" data-status="@kvp.Key" style="width:@pct%"></div>
                                     </div>
                                 </td>
                                 <td class="text-end pe-3" style="width:50px">@kvp.Value</td>
@@ -290,7 +290,7 @@
         (function () {
             var labels = @Json.Serialize(statusCounts.Keys.Select(k => L.Message(k)).ToList());
             var data   = [@Html.Raw(string.Join(",", statusCounts.Values))];
-            var colors = ['#9E9E9E','#29B6F6','#1565C0','#FFA726','#1565C0','#1976D2','#43A047'];
+            var colors = MQ.statusColours(@Json.Serialize(statusCounts.Keys.Select(k => k.ToString()).ToList()));
             new Chart(document.getElementById('statusChart'), {
                 type: 'doughnut',
                 data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 1 }] },

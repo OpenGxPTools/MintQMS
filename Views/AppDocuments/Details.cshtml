@@ -12,9 +12,9 @@
 
     var statusBadge = Model.Status switch {
         AppDocument.DocumentStatus.Effective   => "bg-success",
-        AppDocument.DocumentStatus.Approved    => "bg-primary",
+        AppDocument.DocumentStatus.Approved    => "bg-success",
         AppDocument.DocumentStatus.Rejected    => "bg-danger",
-        AppDocument.DocumentStatus.Obsolete    => "bg-secondary",
+        AppDocument.DocumentStatus.Obsolete    => "bg-ended",
         AppDocument.DocumentStatus.UnderReview => "bg-info text-dark",
         _ => "bg-warning text-dark"
     };
@@ -141,19 +141,19 @@
         <div class="card-body d-flex gap-2 flex-wrap">
             @if (canSubmit)
             {
-                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#submitReviewModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitReviewModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Review"]
                 </button>
             }
             @if (canApprove)
             {
-                <a asp-action="Approve" asp-route-id="@Model.Id" class="btn btn-success btn-sm">
+                <a asp-action="Approve" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">
                     <i class="fas fa-check-circle me-1"></i>@L["Approve Document"]
                 </a>
             }
             @if (canIssue)
             {
-                <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#issueModal">
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#issueModal">
                     <i class="bi bi-send-check me-1"></i>@L["Issue Document"]
                 </button>
             }
@@ -165,7 +165,7 @@
             }
             @if (canReturn)
             {
-                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#returnForReworkModal">
+                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#returnForReworkModal">
                     <i class="fas fa-undo me-1"></i>@L["Return for Rework"]
                 </button>
             }
@@ -183,7 +183,7 @@
             }
             @if (canInitiateReview)
             {
-                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#initiateReviewModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#initiateReviewModal">
                     <i class="fas fa-sync-alt me-1"></i>@L["Initiate Periodic Review"]
                 </button>
             }
@@ -519,9 +519,9 @@
                     {
                         var vBadge = v.Status switch {
                             AppDocument.DocumentStatus.Effective   => "bg-success",
-                            AppDocument.DocumentStatus.Approved    => "bg-primary",
+                            AppDocument.DocumentStatus.Approved    => "bg-success",
                             AppDocument.DocumentStatus.Rejected    => "bg-danger",
-                            AppDocument.DocumentStatus.Obsolete    => "bg-secondary",
+                            AppDocument.DocumentStatus.Obsolete    => "bg-ended",
                             AppDocument.DocumentStatus.UnderReview => "bg-info text-dark",
                             _ => "bg-warning text-dark"
                         };
@@ -591,8 +591,8 @@
                         var mayOpen = seesAllTrainings || (t.Trainees?.Any(x => x.TraineeId == myUserId) ?? false);
                         var tBadge = t.Status switch {
                             Training.TrainingStatus.Completed  => "bg-success",
-                            Training.TrainingStatus.Cancelled  => "bg-secondary",
-                            Training.TrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
+                            Training.TrainingStatus.Cancelled  => "bg-ended",
+                            Training.TrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
                             Training.TrainingStatus.InProgress => "bg-primary",
                             _ => "bg-warning text-dark"
                         };
@@ -665,9 +665,9 @@
             <div class="modal-content">
                 <form asp-action="SubmitForReview" asp-route-id="@Model.Id" method="post">
                     @Html.AntiForgeryToken()
-                    <div class="modal-header bg-info text-dark">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-paper-plane me-1"></i>@L["Submit for Review"]</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <p>@H["You are submitting <strong>{0}</strong> v{1} for review. The document will be locked from further editing.", Model.Title, Model.Version.ToString("0.00")]</p>
@@ -685,7 +685,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-info">@L["Submit for Review"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Submit for Review"]</button>
                     </div>
                 </form>
             </div>
@@ -701,7 +701,7 @@
             <div class="modal-content">
                 <form asp-action="IssueDocument" asp-route-id="@Model.Id" method="post">
                     @Html.AntiForgeryToken()
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="bi bi-send-check me-1"></i>@L["Issue Document"]</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -728,7 +728,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Issue Document"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Issue Document"]</button>
                     </div>
                 </form>
             </div>
@@ -881,7 +881,7 @@
                             <label class="form-label fw-semibold">@L["New Author"]</label>
                             @if (reassignCandidates.Any())
                             {
-                                <select name="NewAuthorId" class="form-select" required>
+                                <select data-search name="NewAuthorId" class="form-select" required>
                                     <option value="">@L["— select a user —"]</option>
                                     @foreach (var c in reassignCandidates)
                                     {
@@ -927,9 +927,9 @@
             <div class="modal-content">
                 <form asp-action="ReturnForRework" asp-route-id="@Model.Id" method="post">
                     @Html.AntiForgeryToken()
-                    <div class="modal-header bg-warning text-dark">
+                    <div class="modal-header bg-danger text-white">
                         <h5 class="modal-title"><i class="fas fa-undo me-1"></i>@L["Return for Rework"]</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <p>@H["Returning <strong>{0}</strong> v{1} to Draft. The author will be able to make changes and resubmit for review.", Model.Title, Model.Version.ToString("0.00")]</p>
@@ -951,7 +951,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-warning btn-sm"><i class="fas fa-undo me-1"></i>@L["Return for Rework"]</button>
+                        <button type="submit" class="btn btn-danger btn-sm"><i class="fas fa-undo me-1"></i>@L["Return for Rework"]</button>
                     </div>
                 </form>
             </div>
@@ -967,9 +967,9 @@
             <div class="modal-content">
                 <form asp-action="InitiatePeriodicReview" asp-route-id="@Model.Id" method="post">
                     @Html.AntiForgeryToken()
-                    <div class="modal-header bg-warning text-dark">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-sync-alt me-1"></i>@L["Initiate Periodic Review"]</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-warning mb-3">
@@ -989,7 +989,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-warning">@L["Initiate Periodic Review"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Initiate Periodic Review"]</button>
                     </div>
                 </form>
             </div>

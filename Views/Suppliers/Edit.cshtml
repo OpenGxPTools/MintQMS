@@ -6,9 +6,9 @@
     var selectedProducts = (ViewBag.SelectedProducts as List<int>) ?? new List<int>();
     var selectedMaterials = (ViewBag.SelectedMaterials as List<int>) ?? new List<int>();
     var selectedServices = (ViewBag.SelectedServices as List<int>) ?? new List<int>();
-    var selectedProductsJson = System.Text.Json.JsonSerializer.Serialize(selectedProducts);
-    var selectedMaterialsJson = System.Text.Json.JsonSerializer.Serialize(selectedMaterials);
-    var selectedServicesJson = System.Text.Json.JsonSerializer.Serialize(selectedServices);
+    var selectedProductsJson = System.Text.Json.JsonSerializer.Serialize(Picks.Chosen((IEnumerable<SelectListItem>)ViewBag.Products, selectedProducts, "product").Select(x => new { id = x.Value, text = x.Text }));
+    var selectedMaterialsJson = System.Text.Json.JsonSerializer.Serialize(Picks.Chosen((IEnumerable<SelectListItem>)ViewBag.Materials, selectedMaterials, "material").Select(x => new { id = x.Value, text = x.Text }));
+    var selectedServicesJson = System.Text.Json.JsonSerializer.Serialize(Picks.Chosen((IEnumerable<SelectListItem>)ViewBag.Services, selectedServices, "service").Select(x => new { id = x.Value, text = x.Text }));
 }
 
 <div class="d-flex align-items-center justify-content-between mb-2">
@@ -218,62 +218,10 @@
         document.getElementById('supplierTypeSelect').addEventListener('change', updateMultiSelect);
         updateMultiSelect();
 
-        function setupPicker(dropdownId, tagsId, hiddenId, inputName, preSelected) {
-            var selected = {};
 
-            // Pre-populate existing selections
-            var dd = document.getElementById(dropdownId);
-            preSelected.forEach(function(id) {
-                var opt = dd.querySelector('option[value="' + id + '"]');
-                if (opt) {
-                    selected[id] = opt.text;
-                    opt.disabled = true;
-                }
-            });
-
-            function renderTags() {
-                var tagsDiv = document.getElementById(tagsId);
-                var hiddenDiv = document.getElementById(hiddenId);
-                tagsDiv.innerHTML = '';
-                hiddenDiv.innerHTML = '';
-                Object.keys(selected).forEach(function(id) {
-                    var text = selected[id];
-                    var chip = document.createElement('span');
-                    chip.style.cssText = 'display:inline-block;background:#0d6efd;color:white;padding:3px 8px;border-radius:12px;margin:2px;font-size:13px;cursor:pointer;';
-                    chip.innerHTML = text + ' &times;';
-                    chip.title = 'Click to remove';
-                    chip.addEventListener('click', function() {
-                        delete selected[id];
-                        var opt = dd.querySelector('option[value="' + id + '"]');
-                        if (opt) opt.disabled = false;
-                        renderTags();
-                    });
-                    tagsDiv.appendChild(chip);
-                    var hidden = document.createElement('input');
-                    hidden.type = 'hidden';
-                    hidden.name = inputName;
-                    hidden.value = id;
-                    hiddenDiv.appendChild(hidden);
-                });
-            }
-
-            dd.addEventListener('change', function() {
-                var id = dd.value;
-                var opt = dd.options[dd.selectedIndex];
-                if (id && !selected[id]) {
-                    selected[id] = opt.text;
-                    opt.disabled = true;
-                    renderTags();
-                }
-                dd.value = '';
-            });
-
-            renderTags();
-        }
-
-        setupPicker('productDropdown', 'productTags', 'productHidden', 'selectedProducts', preSelectedProducts);
-        setupPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', preSelectedMaterials);
-        setupPicker('serviceDropdown', 'serviceTags', 'serviceHidden', 'selectedServices', preSelectedServices);
+        MQ.tagPicker('productDropdown', 'productTags', 'productHidden', 'selectedProducts', preSelectedProducts);
+        MQ.tagPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', preSelectedMaterials);
+        MQ.tagPicker('serviceDropdown', 'serviceTags', 'serviceHidden', 'selectedServices', preSelectedServices);
 
         // Review frequency → next review date toggle
         var reviewFreqSel = document.getElementById('reviewFreqSelect');

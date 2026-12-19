@@ -121,6 +121,151 @@ body {
 .mint-auth-links { margin-top: 1rem; font-size: .9rem; display: flex; flex-direction: column; gap: .35rem; text-align: center; }
 .mint-auth-links a { color: var(--mint-teal); }
 
+/* ============================================================
+   Brand colour everywhere (1.8.0): Bootstrap's "primary" blue becomes the navbar teal, so buttons, links, badges,
+   tabs, highlighted rows and focus outlines match the header. Green / red / yellow keep their meaning
+   (approve / reject or delete / warning). Bootstrap here is 5.1.0, so the button rules are written out.
+   ============================================================ */
+:root {
+  --mint-teal-50:  #f0fdfa;
+  --mint-teal-200: #99f6e4;
+  --mint-teal-900: #134e4a;
+  --mint-teal-focus: rgba(15, 118, 110, .25);
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+}
+a { color: var(--mint-teal); }
+a:hover { color: var(--mint-teal-dark); }
+
+.btn-primary { color: #fff; background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.btn-primary:hover { color: #fff; background-color: var(--mint-teal-dark); border-color: var(--mint-teal-dark); }
+.btn-check:focus + .btn-primary, .btn-primary:focus {
+  color: #fff; background-color: var(--mint-teal-dark); border-color: var(--mint-teal-dark); box-shadow: 0 0 0 .25rem rgba(15, 118, 110, .4);
+}
+.btn-check:checked + .btn-primary, .btn-check:active + .btn-primary, .btn-primary:active, .btn-primary.active,
+.show > .btn-primary.dropdown-toggle { color: #fff; background-color: var(--mint-teal-900); border-color: var(--mint-teal-900); }
+.btn-primary:disabled, .btn-primary.disabled { color: #fff; background-color: var(--mint-teal); border-color: var(--mint-teal); }
+
+.btn-outline-primary { color: var(--mint-teal); border-color: var(--mint-teal); }
+.btn-outline-primary:hover { color: #fff; background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.btn-check:focus + .btn-outline-primary, .btn-outline-primary:focus { box-shadow: 0 0 0 .25rem rgba(15, 118, 110, .4); }
+.btn-check:checked + .btn-outline-primary, .btn-check:active + .btn-outline-primary, .btn-outline-primary:active,
+.btn-outline-primary.active, .btn-outline-primary.dropdown-toggle.show { color: #fff; background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.btn-outline-primary:disabled, .btn-outline-primary.disabled { color: var(--mint-teal); background-color: transparent; }
+
+.btn-link { color: var(--mint-teal); }
+.btn-link:hover { color: var(--mint-teal-dark); }
+.border-primary { border-color: var(--mint-teal) !important; }
+
+/* focus outlines of fields, check boxes and switches */
+.form-control:focus, .form-select:focus { border-color: #5fb3ac; box-shadow: 0 0 0 .25rem var(--mint-teal-focus); }
+.form-check-input:focus { border-color: #5fb3ac; box-shadow: 0 0 0 .25rem var(--mint-teal-focus); }
+.form-check-input:checked { background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.form-switch .form-check-input:focus:not(:checked) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%235fb3ac'/%3e%3c/svg%3e");
+}
+.btn-close:focus { box-shadow: 0 0 0 .25rem var(--mint-teal-focus); }
+
+/* tabs, pills, lists, menus, pages */
+.nav-link { color: var(--mint-teal); }
+.nav-link:hover, .nav-link:focus { color: var(--mint-teal-dark); }
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link { background-color: var(--mint-teal); }
+.list-group-item.active { background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.dropdown-item.active, .dropdown-item:active { background-color: var(--mint-teal); }
+.page-link { color: var(--mint-teal); }
+.page-link:hover { color: var(--mint-teal-dark); }
+.page-link:focus { color: var(--mint-teal-dark); box-shadow: 0 0 0 .25rem var(--mint-teal-focus); }
+.page-item.active .page-link { background-color: var(--mint-teal); border-color: var(--mint-teal); }
+.progress-bar { background-color: var(--mint-teal); }
+
+/* highlighted table rows (e.g. the step due now) */
+.table-primary {
+  --bs-table-bg: var(--mint-teal-100); --bs-table-striped-bg: #c2f0e6; --bs-table-active-bg: #b3e6db;
+  --bs-table-hover-bg: #bbeadf; border-color: #b3e6db;
+}
+.alert-primary { color: var(--mint-teal-900); background-color: var(--mint-teal-50); border-color: var(--mint-teal-200); }
+
+/* ============================================================
+   "Info" colour (1.8.0): Bootstrap's bright cyan becomes a calm slate blue that sits with the teal.
+   Badges and headers get a light slate background with dark text (readable whether a view asked for
+   text-dark or text-white); buttons a darker slate with white text. Charts use the same family
+   (wwwroot/js/chart-colours.js, "being assessed / reviewed").
+   ============================================================ */
+:root {
+  --mint-slate:       #4a6d94;  /* buttons, text, icons            */
+  --mint-slate-dark:  #3e5c7e;  /* hover                           */
+  --mint-slate-light: #d6e2ef;  /* badges, headers                 */
+  --mint-slate-ink:   #1e3a5f;  /* text on the light slate         */
+  --bs-info: #4a6d94;
+  --bs-info-rgb: 74, 109, 148;
+}
+.bg-info { background-color: rgba(214, 226, 239, var(--bs-bg-opacity, 1)) !important; color: var(--mint-slate-ink) !important; }
+.bg-info .btn-close-white { filter: none; }   /* dark cross on the light slate */
+.text-info { color: var(--mint-slate) !important; }
+.border-info { border-color: #8fabc9 !important; }
+.btn-info { color: #fff; background-color: var(--mint-slate); border-color: var(--mint-slate); }
+.btn-info:hover, .btn-check:focus + .btn-info, .btn-info:focus { color: #fff; background-color: var(--mint-slate-dark); border-color: var(--mint-slate-dark); }
+.btn-info:focus, .btn-check:focus + .btn-info { box-shadow: 0 0 0 .25rem rgba(74, 109, 148, .4); }
+.btn-check:checked + .btn-info, .btn-check:active + .btn-info, .btn-info:active, .btn-info.active, .show > .btn-info.dropdown-toggle {
+  color: #fff; background-color: var(--mint-slate-ink); border-color: var(--mint-slate-ink);
+}
+.btn-info:disabled, .btn-info.disabled { color: #fff; background-color: var(--mint-slate); border-color: var(--mint-slate); }
+.btn-outline-info { color: var(--mint-slate); border-color: var(--mint-slate); }
+.btn-outline-info:hover { color: #fff; background-color: var(--mint-slate); border-color: var(--mint-slate); }
+.btn-check:focus + .btn-outline-info, .btn-outline-info:focus { box-shadow: 0 0 0 .25rem rgba(74, 109, 148, .4); }
+.btn-check:checked + .btn-outline-info, .btn-check:active + .btn-outline-info, .btn-outline-info:active, .btn-outline-info.active,
+.btn-outline-info.dropdown-toggle.show { color: #fff; background-color: var(--mint-slate); border-color: var(--mint-slate); }
+.btn-outline-info:disabled, .btn-outline-info.disabled { color: var(--mint-slate); background-color: transparent; }
+.alert-info { color: var(--mint-slate-ink); background-color: #eef3f8; border-color: #cdd9e6; }
+.alert-info .alert-link { color: #14304f; }
+.table-info { --bs-table-bg: #e3ebf4; --bs-table-striped-bg: #d8e1eb; --bs-table-active-bg: #cdd6e0; --bs-table-hover-bg: #d2dce6; color: #000; border-color: #cdd6e0; }
+
+/* Yellow text and yellow outline buttons (1.8.0): Bootstrap's #ffc107 text is hard to read on white, so text and
+   outlines use a darker amber (readable, still clearly "warning"); filled yellow stays bright with dark text. */
+.btn-outline-warning { color: #8a6200; border-color: #e0a800; }
+.btn-outline-warning:hover, .btn-check:checked + .btn-outline-warning, .btn-check:active + .btn-outline-warning,
+.btn-outline-warning:active, .btn-outline-warning.active, .btn-outline-warning.dropdown-toggle.show {
+  color: #000; background-color: #ffc107; border-color: #ffc107;
+}
+.btn-outline-warning:disabled, .btn-outline-warning.disabled { color: #8a6200; background-color: transparent; }
+.text-warning { color: #b07d00 !important; }
+
+/* Status colours by meaning (1.8.0, Resources/StatusColours/status-colours.json): two meanings have no Bootstrap colour. */
+.bg-hold  { background-color: #fd7e14 !important; color: #000 !important; }               /* on hold / suspended */
+.bg-ended { background-color: #e9ecef !important; color: #495057 !important; box-shadow: inset 0 0 0 1px #ced4da; }  /* obsolete, withdrawn… */
+.text-hold { color: #b35400 !important; }
+.btn-outline-hold { color: #b35400; border-color: #fd7e14; }
+.btn-outline-hold:hover, .btn-outline-hold.active, .btn-outline-hold:active { color: #000; background-color: #fd7e14; border-color: #fd7e14; }
+.text-ended { color: #6c757d !important; }
+.border-hold { border-color: #fd7e14 !important; }
+.border-ended { border-color: #ced4da !important; }
+.alert-hold { color: #6b3500; background-color: #ffe5d0; border-color: #fecba1; }
+.alert-ended { color: #495057; background-color: #f8f9fa; border-color: #dee2e6; }
+.btn-hold { color: #000; background-color: #fd7e14; border-color: #fd7e14; }
+.btn-hold:hover { color: #000; background-color: #e8710f; border-color: #e8710f; }
+.btn-ended { color: #495057; background-color: #e9ecef; border-color: #ced4da; }
+.btn-outline-ended { color: #6c757d; border-color: #ced4da; }
+.table-hold { --bs-table-bg: #ffe5d0; }
+.table-ended { --bs-table-bg: #f1f3f5; }
+
 /* The bundled Bootstrap is 5.1.0: these two 5.3 classes are used in views, so define them here (5.3 colours). */
 .text-warning-emphasis { color: #664d03 !important; }
-.border-primary-subtle { border-color: #9ec5fe !important; }
+.border-primary-subtle { border-color: var(--mint-teal-200) !important; }
+
+/* ── Search boxes (1.8.0): Select2 drawn like a Bootstrap form-select ───────────────────────────── */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    min-height: calc(1.5em + .75rem + 2px); border: 1px solid #ced4da; border-radius: .375rem; background-color: #fff;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered { line-height: calc(1.5em + .75rem); padding-left: .75rem; color: #212529; }
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: calc(1.5em + .75rem); }
+.select2-container--default .select2-selection--single .select2-selection__placeholder { color: #6c757d; }
+.select2-container--default.select2-container--focus .select2-selection--multiple,
+.select2-container--default.select2-container--open .select2-selection--single { border-color: #5fb3ac; box-shadow: 0 0 0 .25rem var(--mint-teal-focus); }
+.form-select-sm + .select2-container .select2-selection--single { min-height: calc(1.5em + .5rem + 2px); }
+.form-select-sm + .select2-container .select2-selection--single .select2-selection__rendered { line-height: calc(1.5em + .5rem); font-size: .875rem; }
+.form-select-sm + .select2-container .select2-selection--single .select2-selection__arrow { height: calc(1.5em + .5rem); }
+.select2-dropdown { border-color: #ced4da; z-index: 1060; }
+.select2-results__option { font-size: .9rem; }
+.is-invalid + .select2-container .select2-selection { border-color: #dc3545; }
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background-color: var(--mint-teal); color: #fff; }

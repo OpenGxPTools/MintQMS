@@ -33,10 +33,13 @@ namespace OpenQMS.Controllers
             _signInManager = signInManager;
         }
 
-        private async Task<string?> SyncServiceRelatedDocs(int serviceId, int[] docIds)
+        private async Task<string?> SyncServiceRelatedDocs(int serviceId, int[] docIds, int? previousId = null)
         {
             var existingLinks = await _context.ServiceLinkedDocument.Where(x => x.ServiceId == serviceId).ToListAsync();
             var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            if (previousId != null)   // a new revision keeps the links of the revision it was made from, whatever their state
+                alreadyLinked.AddRange(await _context.ServiceLinkedDocument.Where(x => x.ServiceId == previousId)
+                    .Select(x => x.AppDocumentId).ToListAsync());
             _context.ServiceLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
@@ -367,7 +370,7 @@ namespace OpenQMS.Controllers
                         await _context.SaveChangesAsync();
                         AddAuditLog(service.Id, "Edited (new revision)", "Approved", "Draft", editNotes);
                         await _context.SaveChangesAsync();
-                        var linkNote = await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncServiceRelatedDocs(service.Id, selectedRelatedDocs ?? Array.Empty<int>(), id);
                         if (linkNote != null) AddAuditLog(service.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
                         await _context.SaveChangesAsync();
                     }

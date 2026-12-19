@@ -31,6 +31,7 @@ describes only what the system actually does).
    - [2.8 Linking records & affected items](#28-linking-records--affected-items)
    - [2.9 The four-eyes rule](#29-the-four-eyes-rule)
    - [2.10 Who does each step (task assignment and planning)](#210-who-does-each-step-task-assignment-and-planning)
+   - [2.11 Colours on screen](#211-colours-on-screen)
 3. [Roles & access reference](#3-roles--access-reference)
 4. [Quality Events](#4-quality-events)
    - [4.1 Deviations](#41-deviations)
@@ -247,6 +248,20 @@ record's workflow state):
 
 > Links are for traceability only — they are not approvals, and creating one does not require a signature.
 
+**Choosing items: search boxes.** Wherever you pick from a list that can grow long — affected items, linked records,
+related documents, a customer, product, equipment item, supplier or person, and the person/document filters of the
+training reports — the list is a **search box**: click it and type any part of a number, code, name or title (for
+people, a name or e-mail). Every word you type must appear, in any order and any case: *tablet cleaning* finds
+"Tablet line cleaning SOP". Lists of quality records and controlled documents are searched on the server and show 20
+matches at a time (more as you scroll), so they stay quick however many records there are; they offer every record
+that may be linked, not only the most recent. Boxes where you choose several items show the chosen ones as labels
+underneath; click × on a label to remove it.
+
+**Existing links are kept.** An Edit screen always shows every current link, also one to a record or document that
+can no longer be newly chosen (for example a closed deviation, an obsolete product or a superseded document version),
+and saving keeps it unless you remove it. A new revision of an approved master-data record keeps the links of the
+revision it was made from in the same way.
+
 ### 2.9 The four-eyes rule
 
 A review, acceptance, approval, closure or certification must be signed by **someone who did not do the work
@@ -367,6 +382,39 @@ record is at is marked **Now**; the others are **Later**. Each line shows the pe
   Training is assigned per trainee in the Training module (§8.2). In Batch Release only Authorised Persons are
   offered for *Certify*; an adverse event's due date in the work lists is its reporting deadline unless the step has
   its own.
+
+### 2.11 Colours on screen
+
+Colours in MintQMS mean the same thing in every module, so a screen can be read at a glance. The colour only
+helps: every status and every button is also written in words, which is what counts on a printout or for anyone
+who does not see the colours.
+
+**Statuses** — on record pages, in lists, in the status filters above each list, in the Home work lists and in the
+dashboard charts:
+
+| Colour | Meaning | Examples |
+|---|---|---|
+| Grey | New, draft or not started | Draft, Identification, Proposal, Scheduled, Received |
+| Slate blue | Being assessed or reviewed | Evaluation, Assessment, Under Review, Submitted |
+| Yellow | Waiting for a decision or for someone | Pending Acceptance, Pending Approval, Renewal Due |
+| Teal | Work in progress | Accepted, Implementation, Resolution, In Progress, Mitigation |
+| Green | Done, approved or in force | Approved, Effective, Closed, Completed, Certified, Released |
+| Orange | On hold or suspended | On Hold, Suspended, Clock Stop |
+| Red | Rejected, failed, expired or overdue | Rejected, Failed, Expired, Overdue, a confirmed safety signal |
+| Light grey | Ended without effect | Obsolete, Withdrawn, Cancelled, Voided, Not Applicable |
+
+A word can mean something different in one module, and then it takes the colour of what it means there: a
+periodic safety report that the authority has **Accepted** is finished (green), while an accepted deviation or CAPA
+is work in progress (teal). In a dashboard chart two statuses with the same meaning get two shades of the colour,
+so every slice can be told apart.
+
+**Workflow buttons** — a step that moves a record forward (submit, accept, approve, close, start, complete,
+certify, issue) is **teal**, and so is the signature dialog it opens. Sending a record back for rework is **red**
+(an outlined button that opens a red dialog), and so is rejecting. Putting something on hold or suspending it is
+**yellow**. Ordinary buttons such as *Save* and *Create* are teal; *Back*, *Cancel* and similar are grey.
+
+**Exports.** Excel exports have a teal header row. Certificates and attendance lists issued from 1.8.0 have a teal
+line under their header (copies issued earlier keep their original look).
 
 ---
 
@@ -1882,8 +1930,8 @@ Effective); if the account is reactivated, MintQMS proposes the role-based train
   exported it and when, in the site time zone).
 
 **Training record per person (Training → Training Records).** One page with everything about one person's training —
-the "training file" an inspector asks for. Choose the person (deactivated people are listed too, marked; type part of a name, e-mail or role in
-*Find a person* to narrow the list); the page shows, with the date, time zone and who generated it, a **summary**
+the "training file" an inspector asks for. Choose the person (deactivated people are listed too, marked; type any part of a name, e-mail or role in
+the **Person** box to find them); the page shows, with the date, time zone and who generated it, a **summary**
 (how many documents are required now and how many are in each status, how many history lines, how many proposals
 wait for a decision), then:
 1. **Required now** — each document in force whose requirements include one of the person's roles, with the same

@@ -64,10 +64,13 @@ namespace OpenQMS.Controllers
                 _context.AssetProcess.Add(new AssetProcess { AssetId = assetId, ProcessId = id });
         }
 
-        private async Task<string?> SyncAssetRelatedDocs(int assetId, int[] docIds)
+        private async Task<string?> SyncAssetRelatedDocs(int assetId, int[] docIds, int? previousId = null)
         {
             var existingLinks = await _context.AssetLinkedDocument.Where(x => x.AssetId == assetId).ToListAsync();
             var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            if (previousId != null)   // a new revision keeps the links of the revision it was made from, whatever their state
+                alreadyLinked.AddRange(await _context.AssetLinkedDocument.Where(x => x.AssetId == previousId)
+                    .Select(x => x.AppDocumentId).ToListAsync());
             _context.AssetLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
@@ -452,7 +455,7 @@ namespace OpenQMS.Controllers
                         _context.Update(asset1);
                         await _context.SaveChangesAsync();
                         await SyncAssetJunctions(asset.Id, selectedProcesses ?? Array.Empty<int>());
-                        var linkNote = await SyncAssetRelatedDocs(asset.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncAssetRelatedDocs(asset.Id, selectedRelatedDocs ?? Array.Empty<int>(), id);
                         if (linkNote != null) AddAuditLog(asset.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
                         await _context.SaveChangesAsync();
                         AddAuditLog(asset.Id, "Edited (new revision)", "Approved", "Draft", editNotes);

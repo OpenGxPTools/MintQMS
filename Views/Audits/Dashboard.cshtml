@@ -122,10 +122,10 @@
                             var barClass = kv.Key switch
                             {
                                 "Scheduled"    => "bg-secondary",
-                                "InProgress"   => "bg-info",
-                                "ReportDraft"  => "bg-warning",
-                                "UnderReview"  => "bg-warning",
-                                "Approved"     => "bg-primary",
+                                "InProgress"   => "bg-primary",
+                                "ReportDraft"  => "bg-info text-dark",
+                                "UnderReview"  => "bg-info text-dark",
+                                "Approved"     => "bg-success",
                                 "Closed"       => "bg-success",
                                 _              => "bg-secondary"
                             };
@@ -139,7 +139,7 @@
                             <tr>
                                 <td>@L[statusLabel]</td>
                                 <td>@kv.Value</td>
-                                <td><div class="progress" style="height:8px"><div class="progress-bar @barClass" style="width:@pct%"></div></div></td>
+                                <td><div class="progress" style="height:8px"><div class="progress-bar @barClass" data-status="@kv.Key" style="width:@pct%"></div></div></td>
                             </tr>
                         }
                     </tbody>
@@ -311,7 +311,7 @@
 (function () {
     var labels = @Json.Serialize(statusCounts.Keys.Select(k => L.Enum(Enum.Parse<OpenQMS.Models.Audit.AuditStatus>(k))).ToList());
     var data   = @Json.Serialize(statusCounts.Values.ToList());
-    var colors = ['#6c757d','#0dcaf0','#ffc107','#fd7e14','#0d6efd','#198754'];
+    var colors = MQ.statusColours(@Json.Serialize(statusCounts.Keys.Select(k => k.ToString()).ToList()));
 
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',

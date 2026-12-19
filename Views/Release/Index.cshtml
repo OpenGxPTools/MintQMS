@@ -68,8 +68,8 @@
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="">@L["All"]</button>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="Draft">@L["Draft"]</button>
     <button class="btn btn-outline-info btn-sm status-filter" data-status="Under Review">@L["Under Review"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="On Hold">@L["On Hold"]</button>
-    <button class="btn btn-outline-primary btn-sm status-filter" data-status="Pending AP Decision">@L["Pending AP"]</button>
+    <button class="btn btn-outline-hold btn-sm status-filter" data-status="On Hold">@L["On Hold"]</button>
+    <button class="btn btn-outline-warning btn-sm status-filter" data-status="Pending AP Decision">@L["Pending AP"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="Certified">@L["Certified"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="Released">@L["Released"]</button>
     <button class="btn btn-outline-danger btn-sm status-filter" data-status="Rejected">@L["Rejected"]</button>
@@ -97,13 +97,13 @@
             {
                 ReleaseStatus.Draft             => "bg-secondary",
                 ReleaseStatus.UnderReview       => "bg-info text-dark",
-                ReleaseStatus.OnHold            => "bg-warning text-dark",
-                ReleaseStatus.PendingAPDecision => "bg-primary",
+                ReleaseStatus.OnHold            => "bg-hold",
+                ReleaseStatus.PendingAPDecision => "bg-warning text-dark",
                 ReleaseStatus.Certified         => "bg-success",
                 ReleaseStatus.Released          => "bg-success",
                 ReleaseStatus.Rejected          => "bg-danger",
                 ReleaseStatus.Closed            => "bg-success",
-                ReleaseStatus.Cancelled         => "bg-secondary",
+                ReleaseStatus.Cancelled         => "bg-ended",
                 _                               => "bg-secondary"
             };
             <tr>

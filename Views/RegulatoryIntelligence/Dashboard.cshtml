@@ -79,12 +79,12 @@
                             {
                                 RIApplicationStatus.Approved         => "success",
                                 RIApplicationStatus.ConditionsActive => "success",
-                                RIApplicationStatus.UnderReview      => "warning",
-                                RIApplicationStatus.ClockStop        => "warning",
-                                RIApplicationStatus.Submitted        => "primary",
+                                RIApplicationStatus.UnderReview      => "info",
+                                RIApplicationStatus.ClockStop        => "hold",
+                                RIApplicationStatus.Submitted        => "info",
                                 RIApplicationStatus.Rejected         => "danger",
-                                RIApplicationStatus.Withdrawn        => "dark",
-                                RIApplicationStatus.Suspended        => "danger",
+                                RIApplicationStatus.Withdrawn        => "ended",
+                                RIApplicationStatus.Suspended        => "hold",
                                 _ => "secondary"
                             };
                             int pct = ViewBag.TotalApplications > 0 ? (int)Math.Round(cnt * 100.0 / (int)ViewBag.TotalApplications) : 0;

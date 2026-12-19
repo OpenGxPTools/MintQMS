@@ -247,10 +247,10 @@ namespace OpenQMS.Controllers
                         },
                         BadgeClass = c.Status switch
                         {
-                            Capa.CapaStatus.Determination  => "primary",
-                            Capa.CapaStatus.Assessment     => "warning",
-                            Capa.CapaStatus.Accepted       => "info",
-                            Capa.CapaStatus.Implementation => "info",
+                            Capa.CapaStatus.Determination  => "secondary",
+                            Capa.CapaStatus.Assessment     => "info",
+                            Capa.CapaStatus.Accepted       => "primary",
+                            Capa.CapaStatus.Implementation => "primary",
                             _ => "secondary"
                         },
                         Date = c.DeterminedOn,
@@ -274,11 +274,11 @@ namespace OpenQMS.Controllers
                         },
                         BadgeClass = d.Status switch
                         {
-                            Deviation.DeviationStatus.Identification    => "primary",
+                            Deviation.DeviationStatus.Identification    => "secondary",
                             Deviation.DeviationStatus.Evaluation        => "info",
                             Deviation.DeviationStatus.PendingAcceptance => "warning",
-                            Deviation.DeviationStatus.Accepted          => "info",
-                            Deviation.DeviationStatus.Resolution        => "warning",
+                            Deviation.DeviationStatus.Accepted          => "primary",
+                            Deviation.DeviationStatus.Resolution        => "primary",
                             _ => "secondary"
                         },
                         Date = d.IdentifiedOn,
@@ -300,10 +300,10 @@ namespace OpenQMS.Controllers
                     },
                     BadgeClass = c.Status switch
                     {
-                        Complaint.ComplaintStatus.Received          => "primary",
+                        Complaint.ComplaintStatus.Received          => "secondary",
                         Complaint.ComplaintStatus.Evaluation        => "info",
                         Complaint.ComplaintStatus.PendingAcceptance => "warning",
-                        Complaint.ComplaintStatus.Resolution        => "warning",
+                        Complaint.ComplaintStatus.Resolution        => "primary",
                         _ => "secondary"
                     },
                     Date = c.ReceivedOn,
@@ -326,9 +326,9 @@ namespace OpenQMS.Controllers
                     BadgeClass = r.Status switch
                     {
                         Risk.RiskStatus.Identification    => "secondary",
-                        Risk.RiskStatus.Assessment        => "warning",
+                        Risk.RiskStatus.Assessment        => "info",
                         Risk.RiskStatus.PendingAssessment => "warning",
-                        Risk.RiskStatus.Mitigation        => "info",
+                        Risk.RiskStatus.Mitigation        => "primary",
                         Risk.RiskStatus.PendingReview     => "warning",
                         Risk.RiskStatus.Review            => "warning",
                         _                                  => "secondary"
@@ -355,9 +355,9 @@ namespace OpenQMS.Controllers
                     },
                     BadgeClass = a.Status switch
                     {
-                        Audit.AuditStatus.Scheduled   => "primary",
-                        Audit.AuditStatus.InProgress  => "warning",
-                        Audit.AuditStatus.ReportDraft => "warning",
+                        Audit.AuditStatus.Scheduled   => "secondary",
+                        Audit.AuditStatus.InProgress  => "primary",
+                        Audit.AuditStatus.ReportDraft => "info",
                         Audit.AuditStatus.UnderReview => "info",
                         _ => "secondary"
                     },
@@ -382,8 +382,8 @@ namespace OpenQMS.Controllers
                     Status = EnumHelper.Display(d.Status),
                     BadgeClass = d.Status switch
                     {
-                        AppDocument.DocumentStatus.Draft       => "primary",
-                        AppDocument.DocumentStatus.UnderReview => "warning",
+                        AppDocument.DocumentStatus.Draft       => "secondary",
+                        AppDocument.DocumentStatus.UnderReview => "info",
                         _ => "secondary"
                     },
                     Date = d.AuthoredOn
@@ -427,9 +427,9 @@ namespace OpenQMS.Controllers
                     },
                     BadgeClass = ae.Status switch
                     {
-                        AdverseEvent.AEStatus.Draft              => "primary",
-                        AdverseEvent.AEStatus.UnderMedicalReview => "warning",
-                        AdverseEvent.AEStatus.PendingApproval    => "info",
+                        AdverseEvent.AEStatus.Draft              => "secondary",
+                        AdverseEvent.AEStatus.UnderMedicalReview => "info",
+                        AdverseEvent.AEStatus.PendingApproval    => "warning",
                         _ => "secondary"
                     },
                     Date = ae.TGADeadlineDate ?? ae.ReportDate
@@ -458,7 +458,7 @@ namespace OpenQMS.Controllers
                     },
                     BadgeClass = lc.Status switch
                     {
-                        LCStatus.RenewalDue        => "danger",
+                        LCStatus.RenewalDue        => "warning",
                         LCStatus.ConditionsApplied => "success",
                         _ => "warning"
                     },
@@ -489,13 +489,13 @@ namespace OpenQMS.Controllers
                     BadgeClass = r.Status switch
                     {
                         RIApplicationStatus.Strategy          => "secondary",
-                        RIApplicationStatus.Preparation       => "primary",
+                        RIApplicationStatus.Preparation       => "secondary",
                         RIApplicationStatus.Submitted         => "info",
                         RIApplicationStatus.UnderReview       => "info",
-                        RIApplicationStatus.ClockStop         => "warning",
-                        RIApplicationStatus.ConditionsActive  => "warning",
+                        RIApplicationStatus.ClockStop         => "hold",
+                        RIApplicationStatus.ConditionsActive  => "success",
                         RIApplicationStatus.VariationRequired => "warning",
-                        RIApplicationStatus.RenewalDue        => "danger",
+                        RIApplicationStatus.RenewalDue        => "warning",
                         _ => "secondary"
                     },
                     Date = r.TargetDecisionDate ?? r.SubmissionDate ?? r.CreatedAt
@@ -519,8 +519,8 @@ namespace OpenQMS.Controllers
                     },
                     BadgeClass = s.Status switch
                     {
-                        PVSignalReview.SignalStatus.Open        => "primary",
-                        PVSignalReview.SignalStatus.UnderReview => "warning",
+                        PVSignalReview.SignalStatus.Open        => "secondary",
+                        PVSignalReview.SignalStatus.UnderReview => "info",
                         PVSignalReview.SignalStatus.Confirmed   => "danger",
                         _ => "secondary"
                     },

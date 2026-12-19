@@ -189,7 +189,7 @@
     <script>
         var labels = [@Json.Serialize(L["Scheduled"].Value), @Json.Serialize(L["Completed"].Value)];
         var counts = [@ViewBag.ScheduledCount, @ViewBag.CompletedCount];
-        var colors = ['#ffc107', '#198754'];
+        var colors = MQ.statusColours(['Scheduled', 'Completed']);
 
         new Chart(document.getElementById('statusDoughnut'), {
             type: 'doughnut',

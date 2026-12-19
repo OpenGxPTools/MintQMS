@@ -898,7 +898,7 @@ namespace OpenQMS.Controllers
 
             var headerRow = ws.Row(1);
             headerRow.Style.Font.Bold = true;
-            headerRow.Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E79");
+            headerRow.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             headerRow.Style.Font.FontColor = XLColor.White;
 
             int row = 2;

@@ -122,7 +122,7 @@
     </div>
     <div class="col-auto">
         <label class="form-label small mb-0" for="person">@L["Person"]</label>
-        <select class="form-select form-select-sm" id="person" name="person">
+        <select data-search class="form-select form-select-sm" id="person" name="person">
             <option value="">@L["All"]</option>
             <option value="0" selected="@(person == 0)">@L["No one named"]</option>
             @foreach (var p in byPerson.OrderBy(p => p.Name))

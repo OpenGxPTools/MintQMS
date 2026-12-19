@@ -64,10 +64,13 @@ namespace OpenQMS.Controllers
                 _context.ProcessProduct.Add(new ProcessProduct { ProcessId = processId, ProductId = id });
         }
 
-        private async Task<string?> SyncProcessRelatedDocs(int processId, int[] docIds)
+        private async Task<string?> SyncProcessRelatedDocs(int processId, int[] docIds, int? previousId = null)
         {
             var existingLinks = await _context.ProcessLinkedDocument.Where(x => x.ProcessId == processId).ToListAsync();
             var alreadyLinked = existingLinks.Select(x => x.AppDocumentId).ToList();
+            if (previousId != null)   // a new revision keeps the links of the revision it was made from, whatever their state
+                alreadyLinked.AddRange(await _context.ProcessLinkedDocument.Where(x => x.ProcessId == previousId)
+                    .Select(x => x.AppDocumentId).ToListAsync());
             _context.ProcessLinkedDocument.RemoveRange(existingLinks);
             foreach (var docId in docIds.Distinct())
             {
@@ -453,7 +456,7 @@ namespace OpenQMS.Controllers
                         _context.Update(process1);
                         await _context.SaveChangesAsync();
                         await SyncProcessJunctions(process.Id, selectedProducts ?? Array.Empty<int>());
-                        var linkNote = await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>());
+                        var linkNote = await SyncProcessRelatedDocs(process.Id, selectedRelatedDocs ?? Array.Empty<int>(), id);
                         if (linkNote != null) AddAuditLog(process.Id, "Related Documents Changed", "Draft", "Draft", linkNote);
                         await _context.SaveChangesAsync();
                         AddAuditLog(process.Id, "Edited (new revision)", "Approved", "Draft", editNotes);

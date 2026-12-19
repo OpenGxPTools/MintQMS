@@ -1377,19 +1377,14 @@ namespace OpenQMS.Controllers
         // Everyone may run it; for a record the person may not open only its number, type and status are shown.
 
         /// <summary>The documents the person may pick: one entry per number, its latest version they may see. Filtered by
-        /// <paramref name="q"/> (number or title, any case) and returned a page at a time, so the list stays quick however
+        /// <paramref name="q"/> (every word in the number or title, any case) and returned a page at a time, so the list stays quick however
         /// many documents there are.</summary>
         async Task<(List<SelectListItem> Items, bool More)> MentionPickerAsync(string? q, int page, int pageSize = 20)
         {
             var seesAll = DocumentWorkflowService.SeesAllVersions(User);
             var me = _userManager.GetUserName(User);
             var query = DocumentWorkflowService.Visible(_context.AppDocument.AsNoTracking().Where(d => !d.IsDeleted), seesAll, me);
-            q = q?.Trim();
-            if (!string.IsNullOrEmpty(q))
-            {
-                var ql = q.ToLower();
-                query = query.Where(d => (d.DocumentId != null && d.DocumentId.ToLower().Contains(ql)) || (d.Title != null && d.Title.ToLower().Contains(ql)));
-            }
+            query = OpenQMS.Services.Search.PickSearch.MatchWords(query, q, d => d.DocumentId, d => d.Title);   // every word, number or title
             var docs = await query.Select(d => new { d.Id, d.DocumentId, d.Title, d.Version }).ToListAsync();
             var all = docs.GroupBy(d => d.DocumentId).Select(g => g.OrderByDescending(d => d.Version).First())
                 .OrderBy(d => d.DocumentId, StringComparer.OrdinalIgnoreCase).ToList();
@@ -1405,6 +1400,11 @@ namespace OpenQMS.Controllers
             var (items, more) = await MentionPickerAsync(q, page);
             return Json(new { results = items.Select(i => new { id = i.Value, text = i.Text }), pagination = new { more } });
         }
+
+        // GET: AppDocuments/PickEffective?q=…&page=1 — documents in force, for the related-document boxes of master data
+        // (1.8.0). Every approved version is visible to everyone since 1.6.0, so no role check beyond signing in.
+        public async Task<IActionResult> PickEffective(string? q, int page, [FromServices] OpenQMS.Services.Search.PickLists picks) =>
+            Json(await picks.SearchAsync("effective-documents", q, page));
 
         // GET: AppDocuments/Mentions/5 — where this document's number is mentioned
         public async Task<IActionResult> Mentions(int? id, bool obsolete, [FromServices] OpenQMS.Services.Mentions.MentionSearch mentions)
@@ -1442,7 +1442,7 @@ namespace OpenQMS.Controllers
             for (int i = 0; i < heads.Length; i++)
             {
                 var c = ws.Cell(5, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true;
-                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F"); c.Style.Font.FontColor = XLColor.White;
+                c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill; c.Style.Font.FontColor = XLColor.White;
             }
             int r = 6;
             foreach (var m in res.Rows)
@@ -2264,7 +2264,7 @@ namespace OpenQMS.Controllers
                 ws.Cell(1, i + 1).Value = headers[i];
             }
             ws.Row(1).Style.Font.Bold = true;
-            ws.Row(1).Style.Fill.BackgroundColor = XLColor.FromHtml("#4472C4");
+            ws.Row(1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
             ws.Row(1).Style.Font.FontColor = XLColor.White;
 
             int row = 2;
@@ -2321,12 +2321,13 @@ namespace OpenQMS.Controllers
 
             var statusColors = new Dictionary<AppDocument.DocumentStatus, string>
             {
-                [AppDocument.DocumentStatus.Draft]       = "#ffc107",
-                [AppDocument.DocumentStatus.Approved]    = "#0d6efd",
+                // the shared status colours of every dashboard (wwwroot/js/chart-colours.js)
+                [AppDocument.DocumentStatus.Draft]       = "#6c757d",
+                [AppDocument.DocumentStatus.UnderReview] = "#5b7fa6",
+                [AppDocument.DocumentStatus.Approved]    = "#198754",
+                [AppDocument.DocumentStatus.Effective]   = "#4caf7d",
                 [AppDocument.DocumentStatus.Rejected]    = "#dc3545",
-                [AppDocument.DocumentStatus.Obsolete]    = "#6c757d",
-                [AppDocument.DocumentStatus.UnderReview] = "#0dcaf0",
-                [AppDocument.DocumentStatus.Effective]   = "#198754",
+                [AppDocument.DocumentStatus.Obsolete]    = "#adb5bd",
             };
 
             if (appDocuments != null && appDocuments.Count > 0)
@@ -2365,7 +2366,7 @@ namespace OpenQMS.Controllers
                 labels.Add(month.ToString("MMM yyyy"));
                 var count = appDocuments.Count(d => d.AuthoredOn.Year == month.Year && d.AuthoredOn.Month == month.Month);
                 dataSet.Data.Add(count);
-                dataSet.BackgroundColor.Add("#0d6efd");
+                dataSet.BackgroundColor.Add("#0f766e");   // brand teal
             }
 
             dataSets.Add(dataSet);

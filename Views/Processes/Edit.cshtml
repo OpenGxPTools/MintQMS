@@ -98,12 +98,8 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
             <div class="row g-3">
                 <div class="col-12">
                     <label class="form-label">@L["Linked Approved Documents"]</label>
-                    <select id="relatedDocDropdown" class="form-select">
+                    <select id="relatedDocDropdown" class="form-select" data-source="@Url.Action("PickEffective", "AppDocuments")">
                         <option value="">@L["-- Add Document --"]</option>
-                        @foreach (var d in (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewData["EffectiveDocs"])
-                        {
-                            <option value="@d.Value" data-text="@d.Text">@d.Text</option>
-                        }
                     </select>
                     <div id="relatedDocTags" class="mt-2 d-flex flex-wrap gap-1"></div>
                     <div id="relatedDocHidden" class="d-none"></div>
@@ -124,55 +120,17 @@ along with this program.  If not, see http://www.gnu.org/licenses/.
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-        function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-            var selected = {};
-            preselected.forEach(function (item) { selected[item.id] = item.text; });
-
-            function render() {
-                var tagsDiv = document.getElementById(tagsId);
-                var hiddenDiv = document.getElementById(hiddenId);
-                tagsDiv.innerHTML = '';
-                hiddenDiv.innerHTML = '';
-                Object.keys(selected).forEach(function (id) {
-                    var badge = document.createElement('span');
-                    badge.className = 'badge bg-primary d-flex align-items-center gap-1';
-                    badge.style.fontSize = '0.85rem';
-                    badge.textContent = selected[id];
-                    var btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'btn-close btn-close-white btn-sm ms-1';
-                    btn.style.fontSize = '0.6rem';
-                    btn.addEventListener('click', function () { delete selected[id]; render(); });
-                    badge.appendChild(btn);
-                    tagsDiv.appendChild(badge);
-                    var input = document.createElement('input');
-                    input.type = 'hidden';
-                    input.name = inputName;
-                    input.value = id;
-                    hiddenDiv.appendChild(input);
-                });
-            }
-
-            document.getElementById(dropdownId).addEventListener('change', function () {
-                var id = this.value;
-                var text = this.options[this.selectedIndex].dataset.text;
-                if (id && !selected[id]) { selected[id] = text; render(); }
-                this.value = '';
-            });
-
-            render();
-        }
 
         var selProducts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-            products.Where(x => selProductIds.Contains(int.Parse(x.Value)))
+            Picks.Chosen(products, selProductIds, "product")
                     .Select(x => new { id = x.Value, text = x.Text }).ToList()));
 
-        setupPicker('productDropdown', 'productTags', 'productHidden', 'selectedProducts', selProducts);
+        MQ.tagPicker('productDropdown', 'productTags', 'productHidden', 'selectedProducts', selProducts);
 
         var selRelatedDocs = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
             ((List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewData["EffectiveDocs"])
                 .Where(x => ((List<int>)ViewBag.SelectedRelatedDocIds).Contains(int.Parse(x.Value)))
                 .Select(x => new { id = x.Value, text = x.Text }).ToList()));
-        setupPicker('relatedDocDropdown', 'relatedDocTags', 'relatedDocHidden', 'selectedRelatedDocs', selRelatedDocs);
+        MQ.tagPicker('relatedDocDropdown', 'relatedDocTags', 'relatedDocHidden', 'selectedRelatedDocs', selRelatedDocs);
     </script>
 }

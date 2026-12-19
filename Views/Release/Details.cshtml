@@ -48,13 +48,13 @@
     {
         ReleaseStatus.Draft             => "bg-secondary",
         ReleaseStatus.UnderReview       => "bg-info text-dark",
-        ReleaseStatus.OnHold            => "bg-warning text-dark",
-        ReleaseStatus.PendingAPDecision => "bg-primary",
+        ReleaseStatus.OnHold            => "bg-hold",
+        ReleaseStatus.PendingAPDecision => "bg-warning text-dark",
         ReleaseStatus.Certified         => "bg-success",
         ReleaseStatus.Released          => "bg-success",
         ReleaseStatus.Rejected          => "bg-danger",
         ReleaseStatus.Closed            => "bg-success",
-        ReleaseStatus.Cancelled         => "bg-secondary",
+        ReleaseStatus.Cancelled         => "bg-ended",
         _                               => "bg-secondary"
     };
 
@@ -319,7 +319,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label small mb-1">@L["Record"]</label>
-                        <select id="xrefRecord" class="form-select form-select-sm" disabled required>
+                        <select id="xrefRecord" data-search data-placeholder="none" class="form-select form-select-sm" disabled required>
                             <option value="">@L["-- Select Module first --"]</option>
                         </select>
                         <input type="hidden" name="linkedRecordId"     id="xrefRecordId" />
@@ -484,11 +484,13 @@
             var mod = this.value;
             recordEl.innerHTML = '<option value="">-- Loading... --</option>';
             recordEl.disabled = true;
+            $(recordEl).trigger('change.select2');
             addBtn.disabled = true;
             hiddenId.value = ''; hiddenNum.value = ''; hiddenTit.value = '';
 
             if (!mod) {
                 recordEl.innerHTML = '<option value="">-- Select Module first --</option>';
+                $(recordEl).trigger('change.select2');
                 return;
             }
 
@@ -498,6 +500,7 @@
                     recordEl.innerHTML = '<option value="">-- Select Record --</option>';
                     if (!data.length) {
                         recordEl.innerHTML = '<option value="">No records found</option>';
+                        $(recordEl).trigger('change.select2');   // the box shows the message, not "Loading..."
                         return;
                     }
                     data.forEach(function(item) {
@@ -510,9 +513,11 @@
                         recordEl.appendChild(opt);
                     });
                     recordEl.disabled = false;
+                    $(recordEl).trigger('change.select2');   // search box shows the refilled list (1.8.0)
                 })
                 .catch(function() {
                     recordEl.innerHTML = '<option value="">Error loading records</option>';
+                    $(recordEl).trigger('change.select2');
                 });
         });
 

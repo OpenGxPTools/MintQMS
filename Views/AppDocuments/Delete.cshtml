@@ -5,9 +5,9 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
     var statusBadge = Model.Status switch {
         AppDocument.DocumentStatus.Effective   => "bg-success",
-        AppDocument.DocumentStatus.Approved    => "bg-primary",
+        AppDocument.DocumentStatus.Approved    => "bg-success",
         AppDocument.DocumentStatus.Rejected    => "bg-danger",
-        AppDocument.DocumentStatus.Obsolete    => "bg-secondary",
+        AppDocument.DocumentStatus.Obsolete    => "bg-ended",
         AppDocument.DocumentStatus.UnderReview => "bg-info text-dark",
         _ => "bg-warning text-dark"
     };

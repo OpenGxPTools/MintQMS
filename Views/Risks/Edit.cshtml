@@ -344,52 +344,24 @@
     @if (isIdentificationStage)
     {
         <script>
-        function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-            var selected = {};
-            preselected.forEach(function (item) { selected[item.id] = item.text; });
-            function render() {
-                var tagsDiv   = document.getElementById(tagsId);
-                var hiddenDiv = document.getElementById(hiddenId);
-                tagsDiv.innerHTML = ''; hiddenDiv.innerHTML = '';
-                Object.keys(selected).forEach(function (id) {
-                    var badge = document.createElement('span');
-                    badge.className = 'badge bg-primary d-flex align-items-center gap-1';
-                    badge.textContent = selected[id];
-                    var btn = document.createElement('button');
-                    btn.type = 'button'; btn.className = 'btn-close btn-close-white btn-sm ms-1';
-                    btn.style.fontSize = '0.6rem';
-                    btn.addEventListener('click', function () { delete selected[id]; render(); });
-                    badge.appendChild(btn); tagsDiv.appendChild(badge);
-                    var input = document.createElement('input');
-                    input.type = 'hidden'; input.name = inputName; input.value = id;
-                    hiddenDiv.appendChild(input);
-                });
-            }
-            document.getElementById(dropdownId).addEventListener('change', function () {
-                var id = this.value, text = this.options[this.selectedIndex].dataset.text;
-                if (id && !selected[id]) { selected[id] = text; render(); }
-                this.value = '';
-            });
-            render();
-        }
 
         document.addEventListener('DOMContentLoaded', function () {
             var productsData  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                products.Where(p => selProducts.Contains(int.Parse(p.Value))).Select(p => new { id = p.Value, text = p.Text }).ToList()));
+                Picks.Chosen(products, selProducts, "product").Select(p => new { id = p.Value, text = p.Text }).ToList()));
             var processesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                processes.Where(p => selProcesses.Contains(int.Parse(p.Value))).Select(p => new { id = p.Value, text = p.Text }).ToList()));
+                Picks.Chosen(processes, selProcesses, "process").Select(p => new { id = p.Value, text = p.Text }).ToList()));
             var assetsData    = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                assets.Where(p => selAssets.Contains(int.Parse(p.Value))).Select(p => new { id = p.Value, text = p.Text }).ToList()));
+                Picks.Chosen(assets, selAssets, "asset").Select(p => new { id = p.Value, text = p.Text }).ToList()));
             var materialsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                materials.Where(p => selMaterials.Contains(int.Parse(p.Value))).Select(p => new { id = p.Value, text = p.Text }).ToList()));
+                Picks.Chosen(materials, selMaterials, "material").Select(p => new { id = p.Value, text = p.Text }).ToList()));
             var suppliersData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                suppliers.Where(p => selSuppliers.Contains(int.Parse(p.Value))).Select(p => new { id = p.Value, text = p.Text }).ToList()));
+                Picks.Chosen(suppliers, selSuppliers, "supplier").Select(p => new { id = p.Value, text = p.Text }).ToList()));
 
-            setupPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  productsData);
-            setupPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', processesData);
-            setupPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    assetsData);
-            setupPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', materialsData);
-            setupPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', suppliersData);
+            MQ.tagPicker('productDropdown',  'productTags',  'productHidden',  'selectedProducts',  productsData);
+            MQ.tagPicker('processDropdown',  'processTags',  'processHidden',  'selectedProcesses', processesData);
+            MQ.tagPicker('assetDropdown',    'assetTags',    'assetHidden',    'selectedAssets',    assetsData);
+            MQ.tagPicker('materialDropdown', 'materialTags', 'materialHidden', 'selectedMaterials', materialsData);
+            MQ.tagPicker('supplierDropdown', 'supplierTags', 'supplierHidden', 'selectedSuppliers', suppliersData);
         });
         </script>
     }

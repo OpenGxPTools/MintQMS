@@ -41,26 +41,6 @@ namespace OpenQMS.Controllers
         {
             ViewData["Assets"] = _context.Asset.Where(x => !x.IsDeleted && x.Status == Asset.AssetStatus.Approved).OrderBy(x => x.Name).ToList();
             ViewData["Processes"] = _context.Process.Where(x => !x.IsDeleted && x.Status == Process.ProcessStatus.Approved).OrderBy(x => x.Name).ToList();
-            ViewData["Deviations"] = _context.Deviation
-                .Where(x => !x.IsDeleted && (
-                    x.Status == Deviation.DeviationStatus.Accepted ||
-                    x.Status == Deviation.DeviationStatus.Resolution ||
-                    x.Status == Deviation.DeviationStatus.Approved))
-                .OrderByDescending(x => x.IdentifiedOn)
-                .Take(50)
-                .Select(x => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem { Value = x.Id.ToString(), Text = x.DeviationId + " — " + x.Title })
-                .ToList();
-            ViewData["Capas"] = _context.Capa!
-                .Where(x => !x.IsDeleted && (
-                    x.Status == Capa.CapaStatus.Assessment ||
-                    x.Status == Capa.CapaStatus.Accepted ||
-                    x.Status == Capa.CapaStatus.PendingApproval ||
-                    x.Status == Capa.CapaStatus.Implementation ||
-                    x.Status == Capa.CapaStatus.Approved))
-                .OrderByDescending(x => x.DeterminedOn)
-                .Take(50)
-                .Select(x => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem { Value = x.Id.ToString(), Text = x.CapaId + " — " + x.Title })
-                .ToList();
         }
 
         private async Task SyncMaintenanceJunctions(int maintenanceId, int[] deviationIds, int[] capaIds)
@@ -277,6 +257,14 @@ namespace OpenQMS.Controllers
             ViewBag.SelectedDeviationIds = deviationId.HasValue ? new List<int> { deviationId.Value } : new List<int>();
             ViewBag.SelectedCapaIds = capaId.HasValue ? new List<int> { capaId.Value } : new List<int>();
             return View(maintenance);
+        }
+
+        // GET: Maintenances/PickList?list=…&q=…&page=1 — search-as-you-type for the deviation and CAPA boxes (1.8.0)
+        [Authorize(Roles = "Administrator,QualityManager,QualityUser,AuthorisedPerson,Auditor,Trainer,OperationsUser")]
+        public async Task<IActionResult> PickList(string list, string? q, int page, [FromServices] OpenQMS.Services.Search.PickLists picks)
+        {
+            if (!new[] { "maintenance-deviations", "maintenance-capas" }.Contains(list)) return NotFound();
+            return Json(await picks.SearchAsync(list, q, page));
         }
 
         // POST: Maintenances/Create
@@ -1149,7 +1137,7 @@ namespace OpenQMS.Controllers
             {
                 ws.Cell(1, i + 1).Value = headers[i];
                 ws.Cell(1, i + 1).Style.Font.Bold = true;
-                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E79");
+                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 ws.Cell(1, i + 1).Style.Font.FontColor = XLColor.White;
             }
             ws.SheetView.FreezeRows(1);

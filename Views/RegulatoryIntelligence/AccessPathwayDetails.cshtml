@@ -22,8 +22,8 @@
                     RIAccessPathwayStatus.Active    => "success",
                     RIAccessPathwayStatus.Approved  => "success",
                     RIAccessPathwayStatus.Rejected  => "danger",
-                    RIAccessPathwayStatus.Closed    => "dark",
-                    RIAccessPathwayStatus.Submitted => "primary",
+                    RIAccessPathwayStatus.Closed    => "success",
+                    RIAccessPathwayStatus.Submitted => "info",
                     _ => "secondary"
                 };
             }
@@ -133,7 +133,7 @@
                         {
                             string rBadge = r.Status switch
                             {
-                                RIReportStatus.Submitted     => "success",
+                                RIReportStatus.Submitted     => "info",
                                 RIReportStatus.Overdue       => "danger",
                                 RIReportStatus.PendingReview => "warning",
                                 _ => "secondary"

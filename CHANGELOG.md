@@ -1,5 +1,57 @@
 # Changelog
 
+## MintQMS 1.8.0 (2026-12-19)
+
+**Search boxes**
+
+- Every list where you pick something that can grow long is now a search box: click it and type any part of a
+  number, code, name or title (people: name or e-mail). Every word must appear, in any order and any case.
+  Affected items and linked records on deviations, complaints, CAPAs, changes, audits, risks, maintenance and
+  suppliers; related documents on products, materials, processes, assets, services and customers; customer,
+  product, equipment, supplier, person and trainer choices; the person and document filters of the training reports;
+  the record lists of batch-release cross-references and supplier reviews. Short fixed choices stay as they were.
+- Quality records and controlled documents are searched on the server, 20 at a time: the lists stay quick however
+  many records there are, and they now offer every record that may be linked (CAPA used to offer only the latest
+  100 deviations, complaints and audits, Maintenance the latest 50 deviations and CAPAs).
+- The 1.7.0 "Where is this document mentioned?" box now matches each word separately too.
+- One shared search box replaces the copies each screen had; same look and behaviour everywhere. On *Training
+  Records* the separate "Find a person" box is gone: type a name, e-mail or role in the **Person** box itself.
+
+**Colours**
+
+- Buttons, links, badges, tabs, highlighted rows, search-box highlights and the outline of the field being typed in
+  now use the teal of the menu bar instead of bright blue.
+- Workflow steps have one look in every module: a step that moves a record forward (submit, accept, approve, close,
+  start, complete, certify, issue) is teal, with a teal dialog; sending a record back is red, with a red dialog.
+  Rejecting stays red; putting on hold or suspending stays yellow; test results keep pass green / fail red.
+- The bright cyan is replaced by a calm slate blue (statuses such as "Evaluation" or "Under Review", information
+  notes and buttons).
+- Every status has one colour by its meaning, the same in every module: on badges, status filter buttons, the Home
+  work list and dashboard charts. Grey new, slate blue being assessed, yellow waiting for a decision, teal in
+  progress, green done, orange on hold or suspended, red rejected, failed, expired or overdue, light grey ended
+  (obsolete, withdrawn, cancelled). Each module used to choose its own (an accepted deviation was yellow, an accepted
+  CAPA blue). The table is `Resources/StatusColours/status-colours.json`. No two statuses in a chart share a colour
+  any more (Change Control and CAPA each had two; the document chart had two statuses with no colour).
+- Release certificates, training certificates and attendance lists issued from now on have a teal header line.
+  Certificates issued earlier are unchanged.
+- The status bars next to each dashboard chart use the chart's colours.
+- Every Excel export has the same teal header row (they used six different blues and greys) and the same grey stripes.
+- Yellow text and yellow outlined buttons (status filters such as "Accepted") use a darker amber that is readable on
+  white.
+
+**Fixes**
+
+- Edit screens dropped a link, on saving, to a record that could no longer be newly chosen (for example a CAPA
+  linked to a deviation no longer open, a deviation linked to a product made obsolete, or a CAPA's link to a
+  deviation older than the latest 100). Every current link is now shown and kept unless removed on purpose.
+- A new revision of an approved product, material, process, asset or service dropped its links to document
+  versions no longer in force (customers already kept them). They are now kept, as 1.6.0 intended.
+- Supplier review and supplier quality-record lists built their entries from record titles as page code; a title
+  can no longer inject anything into the page.
+
+- No database change.
+- Tests: new `test_search_boxes.py`, `test_status_colours.py` (every screen's status colours follow the table); `test_document_links.py` checks that revisions keep their links.
+
 ## MintQMS 1.7.0 (2026-12-14)
 
 **Where is this document mentioned?**

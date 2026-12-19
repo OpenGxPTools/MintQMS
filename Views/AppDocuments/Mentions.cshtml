@@ -11,11 +11,7 @@
     var links = rows.Where(r => r.Section == MentionSection.MasterData).ToList();
     string KindCss(MentionKind k) => k switch { MentionKind.InUse => "bg-warning text-dark", MentionKind.Event => "bg-secondary", _ => "bg-primary" };
 }
-<link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
 <style>
-    #mentionsForm .select2-container .select2-selection--single { height: calc(1.5em + .5rem + 2px); border: 1px solid #ced4da; border-radius: .25rem; }
-    #mentionsForm .select2-container .select2-selection--single .select2-selection__rendered { line-height: calc(1.5em + .5rem); font-size: .875rem; }
-    #mentionsForm .select2-container .select2-selection--single .select2-selection__arrow { height: calc(1.5em + .5rem); }
     @@media print { nav, footer, .no-print, .dataTables_length, .dataTables_filter, .dataTables_paginate, .dt-buttons { display: none !important; } .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .collapse { display: block !important; } }
 </style>
 
@@ -42,7 +38,7 @@
 <form method="get" asp-action="Mentions" class="row g-2 align-items-end mb-3 no-print" id="mentionsForm">
     <div class="col-md-7">
         <label class="form-label small fw-semibold" for="mentionDoc">@L["Document"]</label>
-        <select class="form-select form-select-sm" name="id" id="mentionDoc" data-source="@Url.Action("MentionDocuments")">
+        <select class="form-select form-select-sm" name="id" id="mentionDoc" data-search data-source="@Url.Action("MentionDocuments")" data-no-results="@L["No document found."]">
             <option value="">@L["Choose a document…"]</option>
             @if (picked != null) { <option value="@picked.Value" selected>@picked.Text</option> }
         </select>
@@ -166,23 +162,8 @@ else
 }
 
 @section Scripts {
-    <script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
     <script>
         $(function () {
-            // Search as you type: the server returns the matching documents 20 at a time (more load on scrolling).
-            var $doc = $('#mentionDoc');
-            $doc.select2({
-                width: '100%',
-                placeholder: @Json.Serialize(L["Choose a document…"].Value),
-                ajax: { url: $doc.data('source'), dataType: 'json', delay: 250,
-                        data: function (p) { return { q: p.term || '', page: p.page || 1 }; } },
-                language: {
-                    searching: function () { return @Json.Serialize(L["Searching…"].Value); },
-                    loadingMore: function () { return @Json.Serialize(L["Loading more…"].Value); },
-                    noResults: function () { return @Json.Serialize(L["No document found."].Value); },
-                    errorLoading: function () { return @Json.Serialize(L["The list could not be loaded."].Value); }
-                }
-            });
             var tables = {};
             $('.mention-table').each(function () {
                 tables[this.id] = $(this).DataTable({ paging: true, pageLength: 25, order: [], lengthMenu: [[25, 100, -1], [25, 100, @Json.Serialize(L["All"].Value)]] });

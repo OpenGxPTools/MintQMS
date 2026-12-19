@@ -22,9 +22,7 @@ $(document).ready(function () {
             datasets: [{
                 label: @Json.Serialize(L["Cases"].Value),
                 data: @Html.Raw(ViewBag.StatusData ?? "[]"),
-                backgroundColor: [
-                    '#6c757d','#17a2b8','#ffc107','#28a745','#343a40','#dc3545'
-                ],
+                backgroundColor: MQ.statusColours(@Html.Raw(ViewBag.StatusKeys ?? "[]")),
                 borderRadius: 4
             }]
         },
@@ -43,7 +41,7 @@ $(document).ready(function () {
             labels: [@Json.Serialize(L["Serious"].Value), @Json.Serialize(L["Non-Serious"].Value)],
             datasets: [{
                 data: [@(ViewBag.SeriousTotal ?? 0), @(ViewBag.NonSeriousTotal ?? 0)],
-                backgroundColor: ['#dc3545', '#28a745']
+                backgroundColor: ['#dc3545', '#198754']
             }]
         },
         options: {

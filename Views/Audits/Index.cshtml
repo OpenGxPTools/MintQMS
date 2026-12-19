@@ -68,10 +68,10 @@
     <span class="text-muted small me-1">@L["Filter by status:"]</span>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="">@L["All"]</button>
     <button class="btn btn-outline-secondary btn-sm status-filter" data-status="@L["Scheduled"]">@L["Scheduled"]</button>
-    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["In Progress"]">@L["In Progress"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Report Draft"]">@L["Report Draft"]</button>
-    <button class="btn btn-outline-warning btn-sm status-filter" data-status="@L["Under Review"]">@L["Under Review"]</button>
-    <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["Approved"]">@L["Approved"]</button>
+    <button class="btn btn-outline-primary btn-sm status-filter" data-status="@L["In Progress"]">@L["In Progress"]</button>
+    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["Report Draft"]">@L["Report Draft"]</button>
+    <button class="btn btn-outline-info btn-sm status-filter" data-status="@L["Under Review"]">@L["Under Review"]</button>
+    <button class="btn btn-outline-success btn-sm status-filter" data-status="@L["Approved"]">@L["Approved"]</button>
     <button class="btn btn-outline-success btn-sm status-filter" data-status="@L["Closed"]">@L["Closed"]</button>
     <partial name="_AssignedToMeFilter" model="8" />
 </div>
@@ -111,10 +111,10 @@
             var statusBadge = item.Status switch
             {
                 OpenQMS.Models.Audit.AuditStatus.Scheduled   => "bg-secondary",
-                OpenQMS.Models.Audit.AuditStatus.InProgress  => "bg-info text-dark",
-                OpenQMS.Models.Audit.AuditStatus.ReportDraft => "bg-warning text-dark",
-                OpenQMS.Models.Audit.AuditStatus.UnderReview => "bg-warning text-dark",
-                OpenQMS.Models.Audit.AuditStatus.Approved    => "bg-primary",
+                OpenQMS.Models.Audit.AuditStatus.InProgress  => "bg-primary",
+                OpenQMS.Models.Audit.AuditStatus.ReportDraft => "bg-info text-dark",
+                OpenQMS.Models.Audit.AuditStatus.UnderReview => "bg-info text-dark",
+                OpenQMS.Models.Audit.AuditStatus.Approved    => "bg-success",
                 OpenQMS.Models.Audit.AuditStatus.Closed      => "bg-success",
                 _                                             => "bg-secondary"
             };

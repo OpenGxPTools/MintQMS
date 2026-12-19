@@ -35,7 +35,7 @@
             {
                 @if (May("SubmitForReview"))
                 {
-                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#submitReviewModal">@L["Submit for Review"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitReviewModal">@L["Submit for Review"]</button>
                 }
                 @if (May("Cancel"))
                 {
@@ -68,7 +68,7 @@
             {
                 @if (May("LiftHold"))
                 {
-                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#liftHoldModal">@L["Lift Hold"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#liftHoldModal">@L["Lift Hold"]</button>
                 }
                 @if (May("Cancel"))
                 {
@@ -80,7 +80,7 @@
             {
                 @if (May("Certify"))
                 {
-                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#certifyModal">@L["Certify Batch"]</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#certifyModal">@L["Certify Batch"]</button>
                 }
                 @if (May("Reject"))
                 {
@@ -98,7 +98,7 @@
 
             @if (Model.Status == ReleaseStatus.Certified && May("ConfirmRelease"))
             {
-                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confirmReleaseModal">@L["Confirm Transfer to Saleable Stock"]</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#confirmReleaseModal">@L["Confirm Transfer to Saleable Stock"]</button>
             }
 
             @if (Model.Status == ReleaseStatus.Rejected)
@@ -143,7 +143,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-info">@L["Submit for Review"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Submit for Review"]</button>
                 </div>
             </form>
         </div></div>
@@ -279,7 +279,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Lift Hold"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Lift Hold"]</button>
                 </div>
             </form>
         </div></div>
@@ -359,7 +359,7 @@
         <div class="modal-dialog modal-lg"><div class="modal-content">
             <form asp-action="Certify" asp-route-id="@Model.Id" method="post">
                 @Html.AntiForgeryToken()
-                <div class="modal-header bg-success text-white"><h5 class="modal-title">@L["AP Certification — Electronic Signature"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-header bg-primary text-white"><h5 class="modal-title">@L["AP Certification — Electronic Signature"]</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
                 <div class="modal-body">
                     <div class="alert alert-info small">@L["By certifying this batch, you are signing electronically as the person responsible for batch certification (e.g. PIC/S Annex 16). Your email and password confirm your identity."]</div>
                     <div class="mb-3">
@@ -382,7 +382,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Certify Batch"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Certify Batch"]</button>
                 </div>
             </form>
         </div></div>
@@ -454,7 +454,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success">@L["Confirm Release"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Confirm Release"]</button>
                 </div>
             </form>
         </div></div>

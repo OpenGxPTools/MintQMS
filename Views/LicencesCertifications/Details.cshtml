@@ -6,16 +6,16 @@
     string statusBadge = Model.Status switch
     {
         LCStatus.IssuedActive      => "bg-success",
-        LCStatus.ConditionsApplied => "bg-warning text-dark",
+        LCStatus.ConditionsApplied => "bg-success",
         LCStatus.RenewalDue        => "bg-warning text-dark",
         LCStatus.VariationRequired => "bg-warning text-dark",
         LCStatus.Expired           => "bg-danger",
-        LCStatus.Suspended         => "bg-danger",
-        LCStatus.Withdrawn         => "bg-secondary",
-        LCStatus.Draft             => "bg-light text-dark border",
+        LCStatus.Suspended         => "bg-hold",
+        LCStatus.Withdrawn         => "bg-ended",
+        LCStatus.Draft             => "bg-secondary",
         LCStatus.Applied           => "bg-info text-dark",
         LCStatus.UnderAssessment   => "bg-info text-dark",
-        LCStatus.NotApplicable     => "bg-secondary",
+        LCStatus.NotApplicable     => "bg-ended",
         _                          => "bg-secondary"
     };
 
@@ -103,16 +103,16 @@
             {
                 string btnClass = target switch
                 {
-                    LCStatus.IssuedActive      => "btn-success",
-                    LCStatus.ConditionsApplied => "btn-warning",
+                    LCStatus.IssuedActive      => "btn-primary",
+                    LCStatus.ConditionsApplied => "btn-outline-primary",
                     LCStatus.Suspended         => "btn-danger",
                     LCStatus.Withdrawn         => "btn-outline-dark",
                     LCStatus.Expired           => "btn-outline-danger",
                     LCStatus.RenewalDue        => "btn-warning",
                     LCStatus.VariationRequired => "btn-outline-warning",
-                    LCStatus.Applied           => "btn-outline-primary",
-                    LCStatus.UnderAssessment   => "btn-info",
-                    LCStatus.Draft             => "btn-outline-secondary",
+                    LCStatus.Applied           => "btn-primary",
+                    LCStatus.UnderAssessment   => "btn-primary",
+                    LCStatus.Draft             => "btn-outline-danger",
                     LCStatus.NotApplicable     => "btn-outline-secondary",
                     _                          => "btn-outline-secondary"
                 };
@@ -449,8 +449,8 @@
                         string condBadge = cond.Status switch {
                             LCConditionStatus.Active    => overdueCond ? "bg-danger" : "bg-warning text-dark",
                             LCConditionStatus.Completed => "bg-success",
-                            LCConditionStatus.Waived    => "bg-secondary",
-                            LCConditionStatus.Closed    => "bg-secondary",
+                            LCConditionStatus.Waived    => "bg-ended",
+                            LCConditionStatus.Closed    => "bg-success",
                             _                           => "bg-secondary"
                         };
                         <tr class="@(overdueCond ? "table-danger" : "")">
@@ -815,9 +815,9 @@
             <form mint-only-if-allowed asp-action="AddCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
-                <div class="modal-header bg-warning">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-tasks me-2"></i>@L["Add Condition"]</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
@@ -833,7 +833,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning"><i class="fas fa-plus me-1"></i>@L["Add Condition"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>@L["Add Condition"]</button>
                 </div>
             </form>
         </div>
@@ -879,7 +879,7 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <input type="hidden" name="conditionId" id="completeConditionId" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>@L["Mark Condition Complete"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -892,7 +892,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success"><i class="fas fa-check me-1"></i>@L["Mark Complete"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>@L["Mark Complete"]</button>
                 </div>
             </form>
         </div>
@@ -907,7 +907,7 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="recordId" value="@Model.Id" />
                 <input type="hidden" name="conditionId" id="waiveConditionId" />
-                <div class="modal-header bg-info text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-ban me-2"></i>@L["Waive Condition"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -921,7 +921,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-info text-white"><i class="fas fa-ban me-1"></i>@L["Confirm Waiver"]</button>
+                    <button type="submit" class="btn btn-primary text-white"><i class="fas fa-ban me-1"></i>@L["Confirm Waiver"]</button>
                 </div>
             </form>
         </div>
@@ -1013,9 +1013,9 @@
             <form mint-only-if-allowed asp-action="InitiateRenewal" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
-                <div class="modal-header bg-warning">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-sync me-2"></i>@L["Initiate Renewal Now"]</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <p>@H["This will move <strong>{0}</strong> to <strong class=\"text-warning-emphasis\">Renewal Due</strong> so the renewal application can be progressed.", Model.LCNumber]</p>
@@ -1032,7 +1032,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning"><i class="fas fa-sync me-1"></i>@L["Initiate Renewal"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-sync me-1"></i>@L["Initiate Renewal"]</button>
                 </div>
             </form>
         </div>
@@ -1045,7 +1045,7 @@
             <form mint-only-if-allowed asp-action="IssueRecord" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>@L["Issue / Activate Licence"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -1064,7 +1064,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success"><i class="fas fa-check-circle me-1"></i>@L["Confirm Issue"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check-circle me-1"></i>@L["Confirm Issue"]</button>
                 </div>
             </form>
         </div>
@@ -1172,12 +1172,10 @@
 </div>
 
 @section Scripts {
-    <link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
-    <script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
     <script>
         $(document).ready(function () {
             // Select2 for Add Dependency modal RI application lookup
-            $('.select2-ri').select2({ theme: 'classic', width: '100%', dropdownParent: $('#addDependencyModal') });
+            $('.select2-ri').select2({ width: '100%', dropdownParent: $('#addDependencyModal') });
 
             // Wire Edit Condition modal data-attributes
             $('#editConditionModal').on('show.bs.modal', function (e) {

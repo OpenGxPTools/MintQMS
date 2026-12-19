@@ -70,7 +70,7 @@ namespace OpenQMS.Controllers
             ws.Cell(1, 1).Value = R("Task Assignments");
             ws.Cell(1, 1).Style.Font.Bold = true;
             ws.Cell(1, 1).Style.Font.FontSize = 14;
-            ws.Cell(1, 1).Style.Font.FontColor = XLColor.FromHtml("#00467F");
+            ws.Cell(1, 1).Style.Font.FontColor = ExcelExportHelper.HeaderFill;
             ws.Cell(2, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}");
             var headers = new[] { R("Module"), R("Record"), R("Title"), R("Status"), R("Task"), R("Assigned to"),
                                   R("Assigned On"), R("Due Date"), R("Overdue"), R("Note"), R("Planned next") };
@@ -79,7 +79,7 @@ namespace OpenQMS.Controllers
                 var cell = ws.Cell(4, i + 1);
                 cell.Value = headers[i];
                 cell.Style.Font.Bold = true;
-                cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                cell.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 cell.Style.Font.FontColor = XLColor.White;
             }
             int row = 5;
@@ -214,7 +214,7 @@ namespace OpenQMS.Controllers
             ws.Cell(1, 1).Value = R("Management Review Input Report");
             ws.Cell(1, 1).Style.Font.Bold = true;
             ws.Cell(1, 1).Style.Font.FontSize = 16;
-            ws.Cell(1, 1).Style.Font.FontColor = XLColor.FromHtml("#00467F");
+            ws.Cell(1, 1).Style.Font.FontColor = ExcelExportHelper.HeaderFill;
             ws.Cell(2, 1).Value = R("Period: {0} to {1}", from.ToString("dd MMM yyyy"), to.ToString("dd MMM yyyy"));
             ws.Cell(2, 1).Style.Font.Italic = true;
             ws.Cell(3, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}");
@@ -227,9 +227,9 @@ namespace OpenQMS.Controllers
                 ws.Cell(row, 1).Value = title;
                 ws.Cell(row, 1).Style.Font.Bold = true;
                 ws.Cell(row, 1).Style.Font.FontSize = 12;
-                ws.Cell(row, 1).Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                ws.Cell(row, 1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 ws.Cell(row, 1).Style.Font.FontColor = XLColor.White;
-                ws.Cell(row, 2).Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                ws.Cell(row, 2).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 row++;
                 foreach (var (label, value) in rows)
                 {
@@ -360,7 +360,7 @@ namespace OpenQMS.Controllers
             ws1.Cell(1, 1).Value = R("Training Compliance Report — By Session");
             ws1.Cell(1, 1).Style.Font.Bold = true;
             ws1.Cell(1, 1).Style.Font.FontSize = 14;
-            ws1.Cell(1, 1).Style.Font.FontColor = XLColor.FromHtml("#00467F");
+            ws1.Cell(1, 1).Style.Font.FontColor = ExcelExportHelper.HeaderFill;
             ws1.Cell(2, 1).Value = R("Period: {0} to {1}", from.ToString("dd MMM yyyy"), to.ToString("dd MMM yyyy"));
             ws1.Cell(3, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}");
 
@@ -370,7 +370,7 @@ namespace OpenQMS.Controllers
                 var cell = ws1.Cell(5, i + 1);
                 cell.Value = headers1[i];
                 cell.Style.Font.Bold = true;
-                cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                cell.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 cell.Style.Font.FontColor = XLColor.White;
             }
             int r1 = 6;
@@ -392,7 +392,7 @@ namespace OpenQMS.Controllers
             ws2.Cell(1, 1).Value = R("Training Compliance Report — By User");
             ws2.Cell(1, 1).Style.Font.Bold = true;
             ws2.Cell(1, 1).Style.Font.FontSize = 14;
-            ws2.Cell(1, 1).Style.Font.FontColor = XLColor.FromHtml("#00467F");
+            ws2.Cell(1, 1).Style.Font.FontColor = ExcelExportHelper.HeaderFill;
             ws2.Cell(2, 1).Value = R("Period: {0} to {1}", from.ToString("dd MMM yyyy"), to.ToString("dd MMM yyyy"));
             ws2.Cell(3, 1).Value = R("Generated: {0}", $"{SiteTime.Now:dd MMM yyyy HH:mm} {SiteTime.Label}");
 
@@ -402,7 +402,7 @@ namespace OpenQMS.Controllers
                 var cell = ws2.Cell(5, i + 1);
                 cell.Value = headers2[i];
                 cell.Style.Font.Bold = true;
-                cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F");
+                cell.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 cell.Style.Font.FontColor = XLColor.White;
             }
 
@@ -563,7 +563,7 @@ namespace OpenQMS.Controllers
             for (int i = 0; i < heads.Length; i++)
             {
                 var c = ws.Cell(4, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true;
-                c.Style.Fill.BackgroundColor = XLColor.FromHtml("#00467F"); c.Style.Font.FontColor = XLColor.White;
+                c.Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill; c.Style.Font.FontColor = XLColor.White;
             }
             int r = 5;
             foreach (var (l, info) in rows)

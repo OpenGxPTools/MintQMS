@@ -29,6 +29,27 @@ or screenshots.
    `python3 tools/check_libraries.py --record`, then `python3 tools/check_libraries.py` (newer versions and known
    vulnerabilities) and the e2e tests. The *Library check* workflow repeats the online check every week.
 
+## Colours
+
+Colours carry meaning, the same in every module (see the
+[User & Operations Guide, §2.11](docs/MintQMS_User_and_Operations_Guide.md#211-colours-on-screen)).
+
+- **Status colours come from one table:** `Resources/StatusColours/status-colours.json` (grey new, slate blue
+  being assessed, yellow waiting for a decision, teal in progress, green done, orange on hold, red rejected or
+  overdue, light grey ended). Never pick a status colour for one screen. In a view use
+  `StatusColours.Badge(x.Status)` (badge classes), `StatusColours.Name(x.Status)` (for `bg-@…`) or
+  `StatusColours.Outline(…)` (status filter buttons); dashboard charts use `MQ.statusColours(keys)`. A new status
+  goes into the table under its meaning; if a module gives a common word another meaning, add an `overrides`
+  entry (`EnumType.Member`). `tests/e2e/test_status_colours.py` fails when a screen differs from the table or a
+  status has no meaning.
+- **Workflow buttons:** a step that moves a record forward is `btn-primary` (teal) with a `bg-primary` dialog
+  header; sending back is `btn-outline-danger` opening a `bg-danger` dialog; reject is `btn-danger`; hold or
+  suspend is yellow (`btn-warning`).
+- **No new colour values in pages:** use the Bootstrap classes (re-coloured to the brand teal and slate blue in
+  `wwwroot/css/site.css`) or the `--mint-*` variables there. Excel exports use
+  `ExcelExportHelper.HeaderFill` for their header row.
+- Colour is never the only signal: always show the status or action in words too.
+
 ## Interface text and translations
 
 MintQMS can be shown in English, Spanish and Portuguese (Brazil). English text in the code is the

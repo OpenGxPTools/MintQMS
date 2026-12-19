@@ -14,17 +14,17 @@
                 var statusBadge = Model.Status switch
                 {
                     RIApplicationStatus.Strategy          => "secondary",
-                    RIApplicationStatus.Preparation       => "info",
-                    RIApplicationStatus.Submitted         => "primary",
-                    RIApplicationStatus.UnderReview       => "warning",
-                    RIApplicationStatus.ClockStop         => "warning",
+                    RIApplicationStatus.Preparation       => "secondary",
+                    RIApplicationStatus.Submitted         => "info",
+                    RIApplicationStatus.UnderReview       => "info",
+                    RIApplicationStatus.ClockStop         => "hold",
                     RIApplicationStatus.Approved          => "success",
                     RIApplicationStatus.ConditionsActive  => "success",
                     RIApplicationStatus.VariationRequired => "warning",
                     RIApplicationStatus.RenewalDue        => "warning",
                     RIApplicationStatus.Rejected          => "danger",
-                    RIApplicationStatus.Withdrawn         => "dark",
-                    RIApplicationStatus.Suspended         => "danger",
+                    RIApplicationStatus.Withdrawn         => "ended",
+                    RIApplicationStatus.Suspended         => "hold",
                     _                                     => "secondary"
                 };
             }
@@ -161,7 +161,7 @@
                         <i class="fas fa-pause me-1"></i>@L["Clock Stop"]
                     </button>
                 </form>
-                <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#approveModal">
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#approveModal">
                     <i class="fas fa-check me-1"></i>@L["Approve"]
                 </button>
                 <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal">
@@ -194,7 +194,7 @@
                         <i class="fas fa-edit me-1"></i>@L["Variation Required"]
                     </button>
                 </form>
-                <button type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#initiateRenewalModal"
+                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#initiateRenewalModal"
                         title="@L["Start the renewal cycle now, ahead of the expiry-driven reminders."]">
                     <i class="fas fa-sync me-1"></i>@L["Initiate Renewal Now"]
                 </button>
@@ -210,7 +210,7 @@
 
             @if (Model.Status == RIApplicationStatus.ConditionsActive)
             {
-                <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#approveModal">
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#approveModal">
                     <i class="fas fa-check me-1"></i>@L["Approve (Conditions Met)"]
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#suspendModal">
@@ -271,7 +271,7 @@
             <form mint-only-if-allowed asp-action="ApproveApplication" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title" id="approveModalLabel"><i class="fas fa-check-circle me-2"></i>@L["Approve Application"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -295,7 +295,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success"><i class="fas fa-check me-1"></i>@L["Confirm Approval"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>@L["Confirm Approval"]</button>
                 </div>
             </form>
         </div>
@@ -414,9 +414,9 @@
             <form mint-only-if-allowed asp-action="InitiateRenewal" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@Model.Id" />
-                <div class="modal-header bg-warning">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title" id="initiateRenewalModalLabel"><i class="fas fa-sync me-2"></i>@L["Initiate Renewal Now"]</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <p>@H["This will move <strong>{0}</strong> to <strong class=\"text-warning-emphasis\">Renewal Due</strong> so the renewal submission can be progressed.", Model.RINumber]</p>
@@ -434,7 +434,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-warning"><i class="fas fa-sync me-1"></i>@L["Initiate Renewal"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-sync me-1"></i>@L["Initiate Renewal"]</button>
                 </div>
             </form>
         </div>
@@ -724,11 +724,11 @@
                         bool canClose    = c.Status != RIConditionStatus.Closed && c.Status != RIConditionStatus.Waived;
                         string cBadge   = c.Status switch
                         {
-                            RIConditionStatus.Outstanding => "danger",
-                            RIConditionStatus.InProgress  => "warning",
-                            RIConditionStatus.Submitted   => "primary",
+                            RIConditionStatus.Outstanding => "warning",
+                            RIConditionStatus.InProgress  => "primary",
+                            RIConditionStatus.Submitted   => "info",
                             RIConditionStatus.Closed      => "success",
-                            RIConditionStatus.Waived      => "secondary",
+                            RIConditionStatus.Waived      => "ended",
                             _                             => "secondary"
                         };
                         <tr class="@(cOverdue ? "table-danger" : "")">
@@ -764,7 +764,7 @@
                                     </button>
                                     @if (canClose)
                                     {
-                                        <button type="button" class="btn btn-sm btn-outline-success ms-1 close-condition-btn"
+                                        <button type="button" class="btn btn-sm btn-outline-primary ms-1 close-condition-btn"
                                                 data-bs-toggle="modal" data-bs-target="#closeConditionModal"
                                                 data-id="@c.Id"
                                                 data-desc="@c.ConditionDescription">
@@ -973,9 +973,9 @@
                                 RIApplicationStatus.Approved          => "success",
                                 RIApplicationStatus.ConditionsActive  => "success",
                                 RIApplicationStatus.Rejected          => "danger",
-                                RIApplicationStatus.Withdrawn         => "dark",
-                                RIApplicationStatus.UnderReview       => "warning",
-                                RIApplicationStatus.Submitted         => "primary",
+                                RIApplicationStatus.Withdrawn         => "ended",
+                                RIApplicationStatus.UnderReview       => "info",
+                                RIApplicationStatus.Submitted         => "info",
                                 _                                     => "secondary"
                             };
                             <tr>
@@ -1064,8 +1064,8 @@
                                 RIAccessPathwayStatus.Active    => "success",
                                 RIAccessPathwayStatus.Approved  => "success",
                                 RIAccessPathwayStatus.Rejected  => "danger",
-                                RIAccessPathwayStatus.Closed    => "dark",
-                                RIAccessPathwayStatus.Submitted => "primary",
+                                RIAccessPathwayStatus.Closed    => "success",
+                                RIAccessPathwayStatus.Submitted => "info",
                                 _ => "secondary"
                             };
                             <tr class="@(apExpired ? "table-warning" : "")">
@@ -1177,11 +1177,11 @@
                                             m.Status == RIMilestoneStatus.Skipped   ? "table-secondary" : "";
                             string msBadge = m.Status switch
                             {
-                                RIMilestoneStatus.Pending    => "secondary",
+                                RIMilestoneStatus.Pending    => "warning",
                                 RIMilestoneStatus.InProgress => "primary",
                                 RIMilestoneStatus.Completed  => "success",
                                 RIMilestoneStatus.Overdue    => "danger",
-                                RIMilestoneStatus.Skipped    => "dark",
+                                RIMilestoneStatus.Skipped    => "ended",
                                 _                            => "secondary"
                             };
                             string statusLabel = isEffectivelyOverdue && m.Status == RIMilestoneStatus.Pending
@@ -1277,8 +1277,8 @@
                         OpenQMS.Models.LC.LCStatus.ConditionsApplied => "bg-success",
                         OpenQMS.Models.LC.LCStatus.RenewalDue       => "bg-warning text-dark",
                         OpenQMS.Models.LC.LCStatus.Expired          => "bg-danger",
-                        OpenQMS.Models.LC.LCStatus.Suspended        => "bg-warning text-dark",
-                        OpenQMS.Models.LC.LCStatus.Withdrawn        => "bg-secondary",
+                        OpenQMS.Models.LC.LCStatus.Suspended        => "bg-hold",
+                        OpenQMS.Models.LC.LCStatus.Withdrawn        => "bg-ended",
                         _ => "bg-light text-dark"
                     };
                     <tr>
@@ -1514,7 +1514,7 @@
             <form mint-only-if-allowed asp-action="CloseCondition" method="post">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" id="closeConditionId" />
-                <div class="modal-header bg-success text-white">
+                <div class="modal-header bg-primary text-white">
                     <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>@L["Close Condition"]</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
@@ -1535,7 +1535,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-success"><i class="fas fa-check me-1"></i>@L["Close Condition"]</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>@L["Close Condition"]</button>
                 </div>
             </form>
         </div>

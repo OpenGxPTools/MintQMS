@@ -34,9 +34,9 @@
     {
         Capa.CapaStatus.Determination     => "bg-secondary",
         Capa.CapaStatus.Assessment        => "bg-info text-dark",
-        Capa.CapaStatus.PendingAssessment => "bg-primary text-white",
-        Capa.CapaStatus.Implementation    => "bg-warning text-dark",
-        Capa.CapaStatus.PendingApproval   => "bg-primary text-white",
+        Capa.CapaStatus.PendingAssessment => "bg-warning text-dark",
+        Capa.CapaStatus.Implementation    => "bg-primary",
+        Capa.CapaStatus.PendingApproval   => "bg-warning text-dark",
         Capa.CapaStatus.Approved          => "bg-success",
         _                                 => "bg-secondary"
     };
@@ -232,13 +232,9 @@
                             <!-- Deviations -->
                             <div class="col-md-6">
                                 <label class="form-label">@L["Linked Deviations"]</label>
-                                <select id="deviationDropdown" class="form-select form-select-sm">
+                                <select id="deviationDropdown" class="form-select form-select-sm" data-source="@Url.Action("PickList", new { list = "capa-deviations" })">
                                     <option value="">@L["-- Add Deviation --"]</option>
-                                    @foreach (var item in deviations)
-                                    {
-                                        <option value="@item.Value" data-text="@item.Text">@item.Text</option>
-                                    }
-                                </select>
+                            </select>
                                 <div id="deviationTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                                 <div id="deviationHidden" class="d-none"></div>
                             </div>
@@ -246,13 +242,9 @@
                             <!-- Complaints -->
                             <div class="col-md-6">
                                 <label class="form-label">@L["Linked Complaints"]</label>
-                                <select id="complaintDropdown" class="form-select form-select-sm">
+                                <select id="complaintDropdown" class="form-select form-select-sm" data-source="@Url.Action("PickList", new { list = "capa-complaints" })">
                                     <option value="">@L["-- Add Complaint --"]</option>
-                                    @foreach (var item in complaints)
-                                    {
-                                        <option value="@item.Value" data-text="@item.Text">@item.Text</option>
-                                    }
-                                </select>
+                            </select>
                                 <div id="complaintTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                                 <div id="complaintHidden" class="d-none"></div>
                             </div>
@@ -260,13 +252,9 @@
                             <!-- Audits -->
                             <div class="col-md-6">
                                 <label class="form-label">@L["Linked Audits"]</label>
-                                <select id="auditDropdown" class="form-select form-select-sm">
+                                <select id="auditDropdown" class="form-select form-select-sm" data-source="@Url.Action("PickList", new { list = "capa-audits" })">
                                     <option value="">@L["-- Add Audit --"]</option>
-                                    @foreach (var item in audits)
-                                    {
-                                        <option value="@item.Value" data-text="@item.Text">@item.Text</option>
-                                    }
-                                </select>
+                            </select>
                                 <div id="auditTags" class="mt-1 d-flex flex-wrap gap-1"></div>
                                 <div id="auditHidden" class="d-none"></div>
                             </div>
@@ -402,55 +390,6 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script>
-    function setupPicker(dropdownId, tagsId, hiddenId, inputName, preselected) {
-        var selected = {};
-        preselected = preselected || [];
-
-        function renderTags() {
-            var tagsDiv   = document.getElementById(tagsId);
-            var hiddenDiv = document.getElementById(hiddenId);
-            tagsDiv.innerHTML   = '';
-            hiddenDiv.innerHTML = '';
-            Object.keys(selected).forEach(function(id) {
-                var text = selected[id];
-                var chip = document.createElement('span');
-                chip.style.cssText = 'display:inline-block;background:#0d6efd;color:white;padding:2px 8px;border-radius:12px;margin:2px;font-size:12px;cursor:pointer;';
-                chip.innerHTML = text + ' &times;';
-                chip.title = @Json.Serialize(L["Click to remove"].Value);
-                chip.addEventListener('click', function() {
-                    delete selected[id];
-                    var opt = document.querySelector('#' + dropdownId + ' option[value="' + id + '"]');
-                    if (opt) opt.disabled = false;
-                    renderTags();
-                });
-                tagsDiv.appendChild(chip);
-                var hidden = document.createElement('input');
-                hidden.type  = 'hidden';
-                hidden.name  = inputName;
-                hidden.value = id;
-                hiddenDiv.appendChild(hidden);
-            });
-        }
-
-        preselected.forEach(function(item) {
-            selected[item.id] = item.text;
-            var opt = document.querySelector('#' + dropdownId + ' option[value="' + item.id + '"]');
-            if (opt) opt.disabled = true;
-        });
-        renderTags();
-
-        document.getElementById(dropdownId).addEventListener('change', function() {
-            var dd   = document.getElementById(dropdownId);
-            var id   = dd.value;
-            var text = dd.options[dd.selectedIndex].dataset.text;
-            if (id && !selected[id]) {
-                selected[id] = text;
-                dd.options[dd.selectedIndex].disabled = true;
-                renderTags();
-            }
-            dd.value = '';
-        });
-    }
 
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.help-btn').forEach(function (btn) {
@@ -475,22 +414,22 @@
     {
         <script>
         document.addEventListener('DOMContentLoaded', function () {
-            var selProducts   = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(products.Where(x => selProductIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selProcesses  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(processes.Where(x => selProcessIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selAssets     = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(assets.Where(x => selAssetIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selMaterials  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(materials.Where(x => selMaterialIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selSuppliers  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(suppliers.Where(x => selSupplierIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selDeviations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(deviations.Where(x => selDeviationIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selComplaints = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(complaints.Where(x => selComplaintIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            var selAudits     = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(audits.Where(x => selAuditIds.Contains(int.Parse(x.Value))).Select(x => new { id = x.Value, text = x.Text }).ToList()));
-            setupPicker('productDropdown',   'productTags',   'productHidden',   'selectedProducts',   selProducts);
-            setupPicker('processDropdown',   'processTags',   'processHidden',   'selectedProcesses',  selProcesses);
-            setupPicker('assetDropdown',     'assetTags',     'assetHidden',     'selectedAssets',     selAssets);
-            setupPicker('materialDropdown',  'materialTags',  'materialHidden',  'selectedMaterials',  selMaterials);
-            setupPicker('supplierDropdown',  'supplierTags',  'supplierHidden',  'selectedSuppliers',  selSuppliers);
-            setupPicker('deviationDropdown', 'deviationTags', 'deviationHidden', 'selectedDeviations', selDeviations);
-            setupPicker('complaintDropdown', 'complaintTags', 'complaintHidden', 'selectedComplaints', selComplaints);
-            setupPicker('auditDropdown',     'auditTags',     'auditHidden',     'selectedAudits',     selAudits);
+            var selProducts   = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(products, selProductIds, "product").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selProcesses  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(processes, selProcessIds, "process").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selAssets     = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(assets, selAssetIds, "asset").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selMaterials  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(materials, selMaterialIds, "material").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selSuppliers  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(suppliers, selSupplierIds, "supplier").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selDeviations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(deviations, selDeviationIds, "capa-deviations").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selComplaints = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(complaints, selComplaintIds, "capa-complaints").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            var selAudits     = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Picks.Chosen(audits, selAuditIds, "capa-audits").Select(x => new { id = x.Value, text = x.Text }).ToList()));
+            MQ.tagPicker('productDropdown',   'productTags',   'productHidden',   'selectedProducts',   selProducts);
+            MQ.tagPicker('processDropdown',   'processTags',   'processHidden',   'selectedProcesses',  selProcesses);
+            MQ.tagPicker('assetDropdown',     'assetTags',     'assetHidden',     'selectedAssets',     selAssets);
+            MQ.tagPicker('materialDropdown',  'materialTags',  'materialHidden',  'selectedMaterials',  selMaterials);
+            MQ.tagPicker('supplierDropdown',  'supplierTags',  'supplierHidden',  'selectedSuppliers',  selSuppliers);
+            MQ.tagPicker('deviationDropdown', 'deviationTags', 'deviationHidden', 'selectedDeviations', selDeviations);
+            MQ.tagPicker('complaintDropdown', 'complaintTags', 'complaintHidden', 'selectedComplaints', selComplaints);
+            MQ.tagPicker('auditDropdown',     'auditTags',     'auditHidden',     'selectedAudits',     selAudits);
         });
         </script>
     }

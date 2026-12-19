@@ -127,6 +127,23 @@ au = q1("select Notes from MasterDataAuditLog where ParentId=? and Action='Relat
 check("the link change is in the record's audit trail (added A v2.00, removed A v1.00 and B)",
       au is not None and f"{P}-A v2.00" in au["Notes"] and f"{P}-A v1.00" in au["Notes"] and f"{P}-B v1.00" in au["Notes"], au and au["Notes"])
 
+# ── a new revision of an approved record keeps its links, also to versions no longer in force (1.8.0 fix:
+#    before, only Customers did; the other screens silently dropped a superseded or withdrawn version) ──
+for mod, table, uniq, linkt, col in [("Products", "Product", "ProductId", "ProductLinkedDocument", "ProductId"),
+                                     ("Materials", "Material", "MaterialId", "MaterialLinkedDocument", "MaterialId"),
+                                     ("Processes", "Process", "ProcessId", "ProcessLinkedDocument", "ProcessId"),
+                                     ("Assets", "Asset", "AssetId", "AssetLinkedDocument", "AssetId"),
+                                     ("Services", "Service", "ServiceId", "ServiceLinkedDocument", "ServiceId"),
+                                     ("Customers", "Customer", "CustomerId", "CustomerLinkedDocument", "CustomerId")]:
+    rec = new_record(table, uniq, f"{P}-R{table[:3].upper()}", {"Status": 1, "IsDeleted": 0, "IsLocked": 0,
+                     ("LegalName" if table == "Customer" else "Name"): f"{P} revised {table}"})
+    for d in (A1, C1):
+        exec_sql(f"insert into {linkt} ({col}, AppDocumentId, LinkedVersion) values (?,?,1.0)", (rec, d))
+    step(qm, f"/{mod}/Edit/{rec}", f"/{mod}/Edit", signer=QM, extra={"selectedRelatedDocs": [str(A1), str(C1)]})
+    rev = q1(f"select Id from {table} where GeneratedFrom=? order by Id desc", (str(rec),))
+    got = sorted(r["AppDocumentId"] for r in q(f"select AppDocumentId from {linkt} where {col}=?", (rev["Id"],))) if rev else None
+    check(f"{mod}: new revision keeps both links (superseded A v1 and C in force)", got == sorted([A1, C1]), (rev, got))
+
 # ── review report ──
 rep = BeautifulSoup(get(qm, "/Reports/DocumentLinks").text, "html.parser")
 rows = {(tr["data-module"], tr["data-record"], tr["data-doc"]): tr["data-state"] for tr in rep.select("#linksTable tbody tr")}

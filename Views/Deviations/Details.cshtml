@@ -14,11 +14,11 @@
 
     var badgeClass = Model.Status switch
     {
-        OpenQMS.Models.Deviation.DeviationStatus.Identification    => "bg-light text-dark border",
+        OpenQMS.Models.Deviation.DeviationStatus.Identification    => "bg-secondary",
         OpenQMS.Models.Deviation.DeviationStatus.Evaluation        => "bg-info text-dark",
-        OpenQMS.Models.Deviation.DeviationStatus.PendingAcceptance => "bg-primary text-white",
-        OpenQMS.Models.Deviation.DeviationStatus.Accepted          => "bg-warning text-dark",
-        OpenQMS.Models.Deviation.DeviationStatus.Resolution        => "bg-warning text-dark",
+        OpenQMS.Models.Deviation.DeviationStatus.PendingAcceptance => "bg-warning text-dark",
+        OpenQMS.Models.Deviation.DeviationStatus.Accepted          => "bg-primary",
+        OpenQMS.Models.Deviation.DeviationStatus.Resolution        => "bg-primary",
         OpenQMS.Models.Deviation.DeviationStatus.Approved          => "bg-success",
         _ => "bg-secondary"
     };
@@ -132,37 +132,37 @@ else if (isApproaching)
         <div class="card-body py-2 d-flex flex-wrap gap-2">
             @if (canForwardToEvaluation)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitEvaluationModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitEvaluationModal">
                     <i class="fas fa-arrow-right me-1"></i>@L["Submit for Evaluation"]
                 </button>
             }
             @if (canSubmitEvaluation)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitForAcceptanceModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitForAcceptanceModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Acceptance"]
                 </button>
             }
             @if (canAccept)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
                     <i class="fas fa-check-circle me-1"></i>@L["Accept Deviation"]
                 </button>
             }
             @if (canSubmitResolution)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitResolutionModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitResolutionModal">
                     <i class="fas fa-arrow-right me-1"></i>@L["Submit for Approval"]
                 </button>
             }
             @if (canApprove)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#approveModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#approveModal">
                     <i class="fas fa-thumbs-up me-1"></i>@L["Approve Deviation"]
                 </button>
             }
             @if (canReturn)
             {
-                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
+                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
                     <i class="fas fa-undo me-1"></i>@L["Return for Rework"]
                 </button>
             }
@@ -545,7 +545,7 @@ else if (isApproaching)
                 <form asp-action="SubmitForEvaluation" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-arrow-right me-1"></i>@L["Submit for Evaluation"] — @Model.DeviationId</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -566,7 +566,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Confirm Submit"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Confirm Submit"]</button>
                     </div>
                 </form>
             </div>
@@ -583,7 +583,7 @@ else if (isApproaching)
                 <form asp-action="SubmitEvaluation" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-paper-plane me-1"></i>@L["Submit for Acceptance"] — @Model.DeviationId</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -605,7 +605,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Confirm Submit"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Confirm Submit"]</button>
                     </div>
                 </form>
             </div>
@@ -622,7 +622,7 @@ else if (isApproaching)
                 <form asp-action="SubmitForResolution" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-arrow-right me-1"></i>@L["Submit for Approval"] — @Model.DeviationId</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -643,7 +643,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Confirm Submit"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Confirm Submit"]</button>
                     </div>
                 </form>
             </div>
@@ -660,9 +660,9 @@ else if (isApproaching)
                 <form asp-action="ReturnDeviation" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-warning">
+                    <div class="modal-header bg-danger text-white">
                         <h5 class="modal-title"><i class="fas fa-undo me-1"></i>@L["Return for Rework"] — @Model.DeviationId</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <p class="text-muted small">
@@ -691,7 +691,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-warning">@L["Confirm Return"]</button>
+                        <button type="submit" class="btn btn-danger">@L["Confirm Return"]</button>
                     </div>
                 </form>
             </div>
@@ -708,7 +708,7 @@ else if (isApproaching)
                 <form asp-action="AcceptDeviation" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-check-circle me-1"></i>@L["Accept Deviation"] — @Model.DeviationId</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -729,7 +729,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Confirm Accept"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Confirm Accept"]</button>
                     </div>
                 </form>
             </div>
@@ -746,7 +746,7 @@ else if (isApproaching)
                 <form asp-action="ApproveDeviation" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title"><i class="fas fa-thumbs-up me-1"></i>@L["Approve Deviation"] — @Model.DeviationId</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -767,7 +767,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Confirm Approve"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Confirm Approve"]</button>
                     </div>
                 </form>
             </div>

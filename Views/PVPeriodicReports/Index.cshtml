@@ -43,7 +43,7 @@
             var statusClass = r.Status switch {
                 PVPeriodicReport.PSURStatus.InPreparation => "secondary",
                 PVPeriodicReport.PSURStatus.UnderReview   => "info",
-                PVPeriodicReport.PSURStatus.Submitted     => "primary",
+                PVPeriodicReport.PSURStatus.Submitted     => "info",
                 PVPeriodicReport.PSURStatus.Accepted      => "success",
                 _ => "secondary"
             };

@@ -23,10 +23,10 @@ Copyright (C) 2022-2025  C-realize IT Services SRL (https://www.c-realize.com)
     {
         Capa.CapaStatus.Determination   => "bg-secondary",
         Capa.CapaStatus.Assessment      => "bg-info text-dark",
-        Capa.CapaStatus.PendingAssessment => "bg-primary text-white",
-        Capa.CapaStatus.Accepted        => "bg-warning text-dark",
-        Capa.CapaStatus.Implementation  => "bg-warning text-dark",
-        Capa.CapaStatus.PendingApproval => "bg-primary text-white",
+        Capa.CapaStatus.PendingAssessment => "bg-warning text-dark",
+        Capa.CapaStatus.Accepted        => "bg-primary",
+        Capa.CapaStatus.Implementation  => "bg-primary",
+        Capa.CapaStatus.PendingApproval => "bg-warning text-dark",
         Capa.CapaStatus.Approved        => "bg-success",
         _                               => "bg-secondary"
     };
@@ -119,31 +119,31 @@ else if (isApproaching)
         <div class="card-body py-2 d-flex flex-wrap gap-2">
             @if (canSubmitForAcceptance)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitForAcceptanceModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitForAcceptanceModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Acceptance"]
                 </button>
             }
             @if (canAccept)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#acceptModal">
                     <i class="fas fa-check-circle me-1"></i>@L["Accept CAPA"]
                 </button>
             }
             @if (canSubmitForApproval)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#submitForApprovalModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitForApprovalModal">
                     <i class="fas fa-paper-plane me-1"></i>@L["Submit for Approval"]
                 </button>
             }
             @if (canApprove)
             {
-                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#approveModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#approveModal">
                     <i class="fas fa-thumbs-up me-1"></i>@L["Approve CAPA"]
                 </button>
             }
             @if (canReturn)
             {
-                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
+                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#returnModal">
                     <i class="fas fa-undo me-1"></i>@L["Return for Rework"]
                 </button>
             }
@@ -521,7 +521,7 @@ else if (isApproaching)
                 <form asp-action="AcceptCapa" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title">@L["Accept CAPA"]</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -542,7 +542,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Accept CAPA"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Accept CAPA"]</button>
                     </div>
                 </form>
             </div>
@@ -597,7 +597,7 @@ else if (isApproaching)
                 <form asp-action="ApproveCapa" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header bg-primary text-white">
                         <h5 class="modal-title">@L["Approve CAPA"]</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -618,7 +618,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-success">@L["Approve CAPA"]</button>
+                        <button type="submit" class="btn btn-primary">@L["Approve CAPA"]</button>
                     </div>
                 </form>
             </div>
@@ -635,9 +635,9 @@ else if (isApproaching)
                 <form asp-action="ReturnCapa" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <div class="modal-header bg-warning text-dark">
+                    <div class="modal-header bg-danger text-white">
                         <h5 class="modal-title">@L["Return for Rework"]</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         @if (Model.Status == Capa.CapaStatus.PendingAssessment)
@@ -667,7 +667,7 @@ else if (isApproaching)
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-warning">@L["Return for Rework"]</button>
+                        <button type="submit" class="btn btn-danger">@L["Return for Rework"]</button>
                     </div>
                 </form>
             </div>

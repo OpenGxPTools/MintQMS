@@ -174,14 +174,12 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <link href="~/lib/select2-4.1.0-rc.0/select2.min.css" rel="stylesheet" asp-append-version="true" />
-    <script src="~/lib/select2-4.1.0-rc.0/select2.min.js" asp-append-version="true"></script>
     <script>
         $(document).ready(function () {
             var preselectedType = '@Model.DocType?.ToString()';
 
-            $('#categorySelect').select2({ theme: 'classic', width: '100%', placeholder: @Json.Serialize(L["-- Select category --"].Value), allowClear: true });
-            $('#docTypeSelect').select2({ theme: 'classic', width: '100%', placeholder: @Json.Serialize(L["-- Select type --"].Value), allowClear: true });
+            $('#categorySelect').select2({ width: '100%', placeholder: @Json.Serialize(L["-- Select category --"].Value), allowClear: true });
+            $('#docTypeSelect').select2({ width: '100%', placeholder: @Json.Serialize(L["-- Select type --"].Value), allowClear: true });
 
             $('#categorySelect').on('change', function () {
                 var cat = $(this).val();

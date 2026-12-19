@@ -8,9 +8,9 @@
 
     var statusBadge = Model.Status switch {
         Training.TrainingStatus.Completed                 => "bg-success",
-        Training.TrainingStatus.Cancelled                 => "bg-secondary",
-        Training.TrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
-        Training.TrainingStatus.InProgress                => "bg-warning text-dark",
+        Training.TrainingStatus.Cancelled                 => "bg-ended",
+        Training.TrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
+        Training.TrainingStatus.InProgress                => "bg-primary",
         _                                                 => "bg-warning text-dark"
     };
 
@@ -254,8 +254,8 @@
                         var utBadge = ut.Status switch {
                             UserTrainingStatus.Completed                 => "bg-success",
                             UserTrainingStatus.Failed                    => "bg-danger",
-                            UserTrainingStatus.PendingTrainerConfirmation => "bg-info text-dark",
-                            UserTrainingStatus.InProgress                => "bg-warning text-dark",
+                            UserTrainingStatus.PendingTrainerConfirmation => "bg-warning text-dark",
+                            UserTrainingStatus.InProgress                => "bg-primary",
                             _                                            => "bg-secondary"
                         };
                         var completedOn = isCA

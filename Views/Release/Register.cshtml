@@ -57,8 +57,8 @@
             var cbadge = c.Status switch
             {
                 CertificateStatus.Issued     => "bg-success",
-                CertificateStatus.Superseded => "bg-secondary",
-                CertificateStatus.Withdrawn  => "bg-danger",
+                CertificateStatus.Superseded => "bg-ended",
+                CertificateStatus.Withdrawn  => "bg-ended",
                 _                            => "bg-secondary"
             };
             <tr>

@@ -992,7 +992,7 @@ namespace OpenQMS.Controllers
             {
                 ws.Cell(1, i + 1).Value = headers[i];
                 ws.Cell(1, i + 1).Style.Font.Bold = true;
-                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = XLColor.FromHtml("#1F4E79");
+                ws.Cell(1, i + 1).Style.Fill.BackgroundColor = ExcelExportHelper.HeaderFill;
                 ws.Cell(1, i + 1).Style.Font.FontColor = XLColor.White;
             }
             ws.SheetView.FreezeRows(1);
