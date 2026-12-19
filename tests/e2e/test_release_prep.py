@@ -102,6 +102,10 @@ if ok:
     if OUT: img.save(os.path.join(OUT, f"watermark_live_{run}.png"))
     check("image size unchanged", img.size == (900, 600), img.size)
     check("footer text drawn at the bottom", non_white(img, (0, 560, 900, 600)) > 200)
+    darkest = lambda box: min(sum(p[:3]) / 3 for p in img.crop(box).getdata())
+    check("banner and footer marks are solid, not faint", img.getpixel((5, 5))[:3] == (180, 180, 180)
+          and darkest((0, 0, 900, 30)) < 70 and darkest((0, 560, 900, 600)) < 80,
+          (img.getpixel((5, 5)), darkest((0, 0, 900, 30)), darkest((0, 560, 900, 600))))
     check("centre left clean (no diagonal on a live attachment)", non_white(img, (300, 250, 600, 350)) == 0)
 
 gone = plant_png(f"deleted-{run}.png", True)
@@ -112,6 +116,7 @@ if ok:
     img = Image.open(io.BytesIO(r.content)).convert("RGBA")
     if OUT: img.save(os.path.join(OUT, f"watermark_deleted_{run}.png"))
     check("diagonal mark drawn across the centre", non_white(img, (300, 250, 600, 350)) > 200)
+    check("diagonal mark is solid, not faint", min(sum(p[:3]) / 3 for p in img.crop((300, 250, 600, 350)).getdata()) < 160)
 
 # A TIFF renamed to .png must not reach the TIFF decoder: it is served unchanged (not watermarked), promptly
 tbuf = io.BytesIO()
@@ -123,5 +128,25 @@ png = saved
 r = s.get(BASE + f"/Deviations/DownloadAttachment/{disguised}", allow_redirects=False, timeout=30)
 check("TIFF disguised as .png served unchanged (TIFF decoder not used)", r.status_code == 200 and r.content == tiff,
       (r.status_code, len(r.content)))
+
+# A phone photo stored sideways (EXIF orientation 6: turn 90 degrees clockwise): the copy comes out upright, with the
+# footer along its bottom edge. Left half red, right half white as stored, so red on top once upright.
+photo = Image.new("RGB", (900, 600), (255, 255, 255))
+photo.paste((200, 30, 30), (0, 0, 450, 600))
+exif = Image.Exif(); exif[0x0112] = 6
+jbuf = io.BytesIO(); photo.save(jbuf, "JPEG", quality=95, exif=exif)
+saved, png = png, jbuf.getvalue()
+sideways = plant_png(f"sideways-{run}.jpg", False)
+original, png = png, saved
+r = s.get(BASE + f"/Deviations/DownloadAttachment/{sideways}", allow_redirects=False)
+ok = r.status_code == 200 and r.content[:3] == b"\xff\xd8\xff" and r.content != original
+check("JPEG attachment downloads as a watermarked JPEG", ok, (r.status_code, len(r.content)))
+if ok:
+    img = Image.open(io.BytesIO(r.content)).convert("RGB")
+    if OUT: img.save(os.path.join(OUT, f"watermark_sideways_{run}.png"))
+    top, low = img.getpixel((img.width // 2, 150)), img.getpixel((img.width // 2, 700)) if img.height > 700 else None
+    check("a sideways phone photo comes out upright", img.size == (600, 900) and top[0] > 150 and top[1] < 90
+          and low is not None and min(low) > 240, (img.size, top, low))
+    check("its footer runs along the bottom", sum(1 for p in img.crop((0, 860, 600, 900)).getdata() if min(p) < 200) > 150)
 
 sys.exit(summary())

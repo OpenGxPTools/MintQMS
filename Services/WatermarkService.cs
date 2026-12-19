@@ -13,14 +13,8 @@ using iText.Kernel.Pdf.Canvas;
 using iText.Kernel.Pdf.Extgstate;
 using OpenQMS.Models;
 using static OpenQMS.Localization.RecordText;
-using SixLabors.Fonts;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Drawing;
-using SixLabors.ImageSharp.Drawing.Processing;
-using SixLabors.ImageSharp.Processing;
 using PdfRect      = iText.Kernel.Geom.Rectangle;
-using SixFontFamily = SixLabors.Fonts.FontFamily;
-using SixSystemFonts = SixLabors.Fonts.SystemFonts;
+using SkiaSharp;
 
 namespace OpenQMS.Services;
 
@@ -812,16 +806,8 @@ public static class WatermarkService
     }
 
     // ─────────────────────────────────────────────────────────────────
-    // Images — SixLabors.ImageSharp + ImageSharp.Drawing
+    // Images — SkiaSharp (MIT licence; its Linux files are part of the program)
     // ─────────────────────────────────────────────────────────────────
-
-    private static readonly SixLabors.ImageSharp.Formats.DecoderOptions ImageDecoderOptions = new()
-    {
-        Configuration = new SixLabors.ImageSharp.Configuration(
-            new SixLabors.ImageSharp.Formats.Png.PngConfigurationModule(),
-            new SixLabors.ImageSharp.Formats.Jpeg.JpegConfigurationModule(),
-            new SixLabors.ImageSharp.Formats.Gif.GifConfigurationModule())
-    };
 
     private static byte[] ApplyToImage(byte[] input, string ext, WatermarkContext ctx)
     {
@@ -829,97 +815,148 @@ public static class WatermarkService
         bool   docIdentity = HasDocumentIdentity(ctx);
         string bannerText  = docIdentity ? $"{BuildIdentityLine(ctx)} · {ResolveStatusTag(ctx)}" : (header ?? "");
         bool   drawBanner  = docIdentity || header != null;
-        string diagonalText = diagonal ?? "";
         string footerText  = BuildFooter(ctx);
-        bool   isDiagonal  = diagonal != null;
 
-        // Decode only the formats that are watermarked. Image.Load detects the format from the content,
-        // so without this a TIFF renamed to .png would reach the TIFF decoder (GHSA-wmxv-xphr-5c9g).
-        using var image = SixLabors.ImageSharp.Image.Load(ImageDecoderOptions, input);
-        float w = image.Width;
-        float h = image.Height;
+        using var bold    = ImageFont(bold: true);
+        using var regular = ImageFont(bold: false);
+        if (bold == null || regular == null) return input;      // no font on this computer
 
-        // Attempt to resolve a system font; return original if none found.
-        SixFontFamily fontFamily = default;
-        bool found = SixSystemFonts.TryGet("Arial", out fontFamily)
-                  || SixSystemFonts.TryGet("Liberation Sans", out fontFamily)
-                  || SixSystemFonts.TryGet("DejaVu Sans", out fontFamily)
-                  || SixSystemFonts.TryGet("FreeSans", out fontFamily);
+        using var bitmap = DecodeUpright(input);
+        if (bitmap == null) return input;                       // not a PNG, JPEG or GIF
+        float w = bitmap.Width, h = bitmap.Height;
 
-        if (!found)
+        using var canvas = new SKCanvas(bitmap);
+        using var paint  = new SKPaint { IsAntialias = true };
+        // Solid colours: the marks must stay readable on a printout, and match the copies of earlier versions.
+        var textColor = new SKColor(50, 50, 50);
+
+        if (drawBanner)
         {
-            var all = SixSystemFonts.Families.ToList();
-            if (all.Count == 0) return input;
-            fontFamily = all[0];
+            // Header banner across the top ~5.5% of the image height
+            paint.Color = new SKColor(180, 180, 180);
+            canvas.DrawRect(0, 0, w, h * 0.055f, paint);
+            using var font = new SKFont(bold, Math.Max(w / 45f, 10f));
+            paint.Color = textColor;
+            DrawCentred(canvas, bannerText, w / 2f, h * 0.027f, font, paint);
         }
 
-        var bannerFont = fontFamily.CreateFont(Math.Max(w / 45f, 10f), FontStyle.Bold);
-        var diagFont   = fontFamily.CreateFont(Math.Max(w / 18f, 14f), FontStyle.Bold);
-        // Shrink the diagonal mark until it fits ~85% of the image diagonal (long marks overflowed)
-        if (isDiagonal)
+        // Diagonal overlay for unapproved / obsolete documents (~-35 degrees), shrunk until it fits
+        // ~85% of the image diagonal
+        if (diagonal != null)
         {
-            float diagLen  = (float)Math.Sqrt(w * w + h * h) * 0.85f;
-            float textLen  = TextMeasurer.MeasureSize(diagonalText, new TextOptions(diagFont)).Width;
-            if (textLen > diagLen)
-                diagFont = fontFamily.CreateFont(Math.Max(diagFont.Size * diagLen / textLen, 8f), FontStyle.Bold);
+            using var font = new SKFont(bold, Math.Max(w / 18f, 14f));
+            float room = (float)Math.Sqrt(w * w + h * h) * 0.85f, length = font.MeasureText(diagonal);
+            if (length > room) font.Size = Math.Max(font.Size * room / length, 8f);
+            paint.Color = new SKColor(150, 150, 150);
+            canvas.Save();
+            canvas.RotateDegrees(-35, w / 2f, h / 2f);
+            DrawCentred(canvas, diagonal, w / 2f, h / 2f, font, paint);
+            canvas.Restore();
         }
-        var footerFont = fontFamily.CreateFont(Math.Max(w / 90f,  7f));
 
-        var bannerBg  = SixLabors.ImageSharp.Color.FromRgba(180, 180, 180, 50);
-        var diagColor = SixLabors.ImageSharp.Color.FromRgba(150, 150, 150, 70);
-        var textColor = SixLabors.ImageSharp.Color.FromRgba( 50,  50,  50, 200);
-
-        image.Mutate(proc =>
+        // Footer, anchored by its bottom edge so one that wraps onto more lines stays inside the image
+        using (var font = new SKFont(regular, Math.Max(w / 90f, 7f)))
         {
-            if (drawBanner)
+            paint.Color = textColor;
+            var lines = WrapText(footerText, font, w * 0.95f);
+            float y = h * 0.99f - font.Metrics.Descent - (lines.Count - 1) * font.Spacing;
+            foreach (var line in lines)
             {
-                // Translucent header banner across top ~5.5% of image height
-                proc.Fill(bannerBg, new RectangularPolygon(0f, 0f, w, h * 0.055f));
-
-                var hOpts = new RichTextOptions(bannerFont)
-                {
-                    Origin              = new System.Numerics.Vector2(w / 2f, h * 0.027f),
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment   = VerticalAlignment.Center
-                };
-                proc.DrawText(hOpts, bannerText, textColor);
+                canvas.DrawText(line, w / 2f, y, SKTextAlign.Center, font, paint);
+                y += font.Spacing;
             }
+        }
+        canvas.Flush();
 
-            // Diagonal overlay for unapproved / obsolete documents (~-35 degrees)
-            if (isDiagonal)
+        bool jpeg = ext.TrimStart('.').ToLowerInvariant() is "jpg" or "jpeg";
+        using var image = SKImage.FromBitmap(bitmap);
+        using var data  = image.Encode(jpeg ? SKEncodedImageFormat.Jpeg : SKEncodedImageFormat.Png, 90);
+        return data.ToArray();
+    }
+
+    /// Decodes a PNG, JPEG or GIF — judged by the content, not the file name, so a file of another format renamed
+    /// to .png never reaches another decoder — and turns it the right way up: phone photos are often stored
+    /// sideways with a note saying how to turn them, and that note is not kept in the watermarked copy.
+    private static SKBitmap? DecodeUpright(byte[] input)
+    {
+        using var data  = SKData.CreateCopy(input);
+        using var codec = SKCodec.Create(data);
+        if (codec == null || codec.EncodedFormat is not (SKEncodedImageFormat.Png or SKEncodedImageFormat.Jpeg or SKEncodedImageFormat.Gif))
+            return null;
+
+        var info = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKImageInfo.PlatformColorType, SKAlphaType.Premul, SKColorSpace.CreateSrgb());
+        var raw  = new SKBitmap(info);
+        // A cut-short file: the watermark must not hide the damage, so the original is served as it is.
+        if (codec.GetPixels(info, raw.GetPixels()) != SKCodecResult.Success) { raw.Dispose(); return null; }
+
+        var origin = codec.EncodedOrigin;
+        if (origin == SKEncodedOrigin.TopLeft) return raw;
+        using (raw)
+        {
+            float w = raw.Width, h = raw.Height;
+            bool turned = origin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;
+            var upright = new SKBitmap(info.WithSize(turned ? raw.Height : raw.Width, turned ? raw.Width : raw.Height));
+            using var canvas = new SKCanvas(upright);
+            canvas.Clear(SKColors.Transparent);
+            canvas.SetMatrix(origin switch
             {
-                float angle = -(float)(35.0 * Math.PI / 180.0);
-                proc.SetDrawingTransform(System.Numerics.Matrix3x2.CreateRotation(
-                    angle, new System.Numerics.Vector2(w / 2f, h / 2f)));
-                var dOpts = new RichTextOptions(diagFont)
-                {
-                    Origin              = new System.Numerics.Vector2(w / 2f, h / 2f),
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment   = VerticalAlignment.Center
-                };
-                proc.DrawText(dOpts, diagonalText, diagColor);
-                proc.SetDrawingTransform(System.Numerics.Matrix3x2.Identity);
+                SKEncodedOrigin.TopRight    => new SKMatrix(-1, 0, w, 0, 1, 0, 0, 0, 1),
+                SKEncodedOrigin.BottomRight => new SKMatrix(-1, 0, w, 0, -1, h, 0, 0, 1),
+                SKEncodedOrigin.BottomLeft  => new SKMatrix(1, 0, 0, 0, -1, h, 0, 0, 1),
+                SKEncodedOrigin.LeftTop     => new SKMatrix(0, 1, 0, 1, 0, 0, 0, 0, 1),
+                SKEncodedOrigin.RightTop    => new SKMatrix(0, -1, h, 1, 0, 0, 0, 0, 1),
+                SKEncodedOrigin.RightBottom => new SKMatrix(0, -1, h, -1, 0, w, 0, 0, 1),
+                _                           => new SKMatrix(0, 1, 0, -1, 0, w, 0, 0, 1),     // LeftBottom
+            });
+            canvas.DrawBitmap(raw, 0, 0);
+            return upright;
+        }
+    }
+
+    private static void DrawCentred(SKCanvas canvas, string text, float x, float y, SKFont font, SKPaint paint) =>
+        canvas.DrawText(text, x, y - (font.Metrics.Ascent + font.Metrics.Descent) / 2f, SKTextAlign.Center, font, paint);
+
+    private static List<string> WrapText(string text, SKFont font, float maxWidth)
+    {
+        var lines = new List<string>();
+        string line = "";
+        foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            string longer = line.Length == 0 ? word : line + " " + word;
+            if (line.Length > 0 && font.MeasureText(longer) > maxWidth) { lines.Add(line); line = word; }
+            else line = longer;
+        }
+        if (line.Length > 0) lines.Add(line);
+        return lines;
+    }
+
+    /// A common sans-serif font: asked of the system first (Windows, macOS), then looked for as a file, because the
+    /// Linux build of SkiaSharp used here brings no system font list. Null when the computer has none.
+    private static SKTypeface? ImageFont(bool bold)
+    {
+        var style = bold ? SKFontStyle.Bold : SKFontStyle.Normal;
+        foreach (var family in new[] { "Arial", "Liberation Sans", "DejaVu Sans", "FreeSans" })
+            if (SKFontManager.Default.MatchFamily(family, style) is { } face)
+            {
+                if (string.Equals(face.FamilyName, family, StringComparison.OrdinalIgnoreCase)) return face;
+                face.Dispose();
             }
+        return (bold ? BoldFontFile : RegularFontFile).Value is { } path ? SKTypeface.FromFile(path) : null;
+    }
 
-            // Footer at bottom of image
-            // Anchored by its bottom edge so a footer that wraps onto two lines stays inside the image
-            var fOpts = new RichTextOptions(footerFont)
-            {
-                Origin              = new System.Numerics.Vector2(w / 2f, h * 0.99f),
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment   = VerticalAlignment.Bottom,
-                TextAlignment       = SixLabors.Fonts.TextAlignment.Center,
-                WrappingLength      = w * 0.95f
-            };
-            proc.DrawText(fOpts, footerText, textColor);
-        });
+    private static readonly Lazy<string?> BoldFontFile = new(() => FindFontFile(
+        "Arial_Bold.ttf", "arialbd.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf", "FreeSansBold.ttf"));
+    private static readonly Lazy<string?> RegularFontFile = new(() => FindFontFile(
+        "Arial.ttf", "LiberationSans-Regular.ttf", "DejaVuSans.ttf", "FreeSans.ttf"));
 
-        using var outMs = new MemoryStream();
-        if (ext.TrimStart('.').ToLowerInvariant() is "jpg" or "jpeg")
-            image.SaveAsJpeg(outMs);
-        else
-            image.SaveAsPng(outMs);
-
-        return outMs.ToArray();
+    private static string? FindFontFile(params string[] names)
+    {
+        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, MatchCasing = MatchCasing.CaseInsensitive };
+        var folders = new[] { "/usr/share/fonts", "/usr/local/share/fonts", "/Library/Fonts", "/System/Library/Fonts",
+                              Environment.GetFolderPath(Environment.SpecialFolder.Fonts) }.Where(Directory.Exists).ToList();
+        foreach (var name in names.Append("*.ttf"))             // any font is better than no watermark
+            foreach (var folder in folders)
+                if (Directory.EnumerateFiles(folder, name, options).FirstOrDefault() is { } file) return file;
+        return null;
     }
 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## MintQMS 1.8.1 (2026-12-19)
+
+**Fixes the server installation.** From 1.3.1 to 1.8.0 the server build (`dotnet publish -c Release`) stopped with
+*"No Six Labors license found"*. If you could not install one of those versions, use this one.
+
+- **Who was affected:** anyone building 1.3.1 to 1.8.0 for a server. Not affected: the *Try it* instructions in the
+  README (`dotnet run`), versions up to 1.3.0, and a MintQMS that is already running. No data was at risk.
+- **Cause:** since its 3.2 versions, the library that drew the watermark on downloaded pictures
+  (SixLabors.ImageSharp) refuses a Release build without a licence file. It is replaced by **SkiaSharp** (MIT
+  licence, no key). Nothing to install or configure.
+- The watermark on downloaded pictures looks the same: banner, diagonal mark and footer. The stored original is never
+  changed.
+- **Fixed:** on a phone photo stored sideways, the watermark ran up the side of the picture. The copy is now turned
+  upright first.
+- A picture file that is damaged or cut short is downloaded as it is stored, without a watermark.
+- User guide: there are eleven roles, not twelve.
+- No database change.
+- Tests: `test_release_prep.py` also checks JPEG pictures, sideways photos and the strength of the marks. A new GitHub
+  check (*Release build*) builds the server version from a clean copy on every change, starts it and tests it.
+
 ## MintQMS 1.8.0 (2026-12-19)
 
 **Search boxes**

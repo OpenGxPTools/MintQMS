@@ -75,12 +75,10 @@
     <PackageReference Include="QRCoder" Version="1.6.0" />
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="ClosedXML" Version="0.102.3" />
-    <!-- Stays on 3.x: ImageSharp 4 needs SixLabors.Fonts 3, which ClosedXML (Fonts < 3) cannot load.
-         3.2.x fixes the 2026-10/11 advisories (ICC parsing, HistogramEqualization, TIFF CCITT encoders,
-         BigTIFF loop, tiled fax TIFF) on the 3.x line; same licence as 3.1.x.
-         Re-check when ClosedXML supports SixLabors.Fonts 3, then move to ImageSharp 4. -->
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
-    <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
+    <!-- Draws the watermark on downloaded pictures. MIT licence, no key needed to build. (Until 1.8.0 this was
+         SixLabors.ImageSharp, whose 3.2 versions refuse Release builds without a licence file.) -->
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <PackageReference Include="itext7" Version="8.0.4" />
     <PackageReference Include="itext7.bouncy-castle-adapter" Version="8.0.4" />
     <PackageReference Include="MailKit" Version="4.18.1" />

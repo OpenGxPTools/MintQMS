@@ -360,6 +360,9 @@ the SMTP password must be re-entered in **Settings → System Settings**: it is 
 6. `sudo systemctl start mintqms` — database changes are applied automatically at start-up. Watch
    `journalctl -u mintqms` for errors, log in and check a few records.
 
+**Versions 1.3.1 to 1.8.0 cannot be built for a server** (step 3 stops with *"No Six Labors license found"*). Go
+straight to 1.8.1 or later; there is no need to install the versions in between.
+
 **Upgrading to 1.7.0** adds one database table (the text of stored files, for *Where is this document
 mentioned?*). After the first start MintQMS reads every existing document and attachment once, in the background
 and one at a time (in our tests about a hundred ordinary office files a second; large PDFs take longer); the database grows by the files' text

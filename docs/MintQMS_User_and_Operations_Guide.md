@@ -115,7 +115,7 @@ short.
 
 ### 2.1 Roles & permissions
 
-Every user is assigned one or more **roles**. Roles decide what you can see and do. The twelve roles are:
+Every user is assigned one or more **roles**. Roles decide what you can see and do. The eleven roles are:
 
 | Role | What it does in MintQMS |
 |---|---|

@@ -1,0 +1,38 @@
+# Builds the server version exactly as DEPLOYMENT.md says, from a clean copy, then starts it and runs the tests that
+# need the real program (pages, picture watermarks). Versions 1.3.1 to 1.8.0 built for development but not for a
+# server, and nothing noticed; this does.
+name: Release build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the server version
+        run: dotnet publish -c Release -o ./publish
+      - name: Start it and test it
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq fonts-liberation
+          pip install -q requests beautifulsoup4 pillow
+          cd publish
+          ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5099 SeedAdminPW='E2e!Passw0rd#1' \
+            ConnectionStrings__DefaultConnection="Data Source=$RUNNER_TEMP/e2e.sqlite" dotnet OpenQMS.dll > "$RUNNER_TEMP/app.log" 2>&1 &
+          curl -s -o /dev/null --retry 60 --retry-delay 2 --retry-all-errors http://localhost:5099/ || { cat "$RUNNER_TEMP/app.log"; exit 1; }
+          cd "$GITHUB_WORKSPACE/tests/e2e"
+          E2E_DB="$RUNNER_TEMP/e2e.sqlite" E2E_APP_ROOT="$GITHUB_WORKSPACE/publish" python3 test_release_prep.py
